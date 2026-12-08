@@ -3439,6 +3439,7 @@
   "lj.band.ready": "సిద్ధం",
   "lj.band.nearly": "దాదాపు సిద్ధం",
   "lj.band.building": "తయారవుతున్నారు",
+  "lj.band.needs_one": "ఇంకా 1 skills కావాలి",
   "lj.band.needs": "ఇంకా {n} skills కావాలి",
   "lj.bars.you": "మీరు ఎక్కడ ఉన్నారు",
   "lj.bars.course": "మీ కోర్సు ఎక్కడికి తీసుకెళ్తుంది",

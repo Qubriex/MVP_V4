@@ -19,6 +19,7 @@ import * as market from '../../core/market/sampleMarket.js';
 import { getLearnerSkillState, scoreJob } from '../../core/market/skillGap.js';
 import { learnerRequests, respond, withdrawFrom, applyToRole, matchedRoles } from '../../core/hiringLoop.js';
 import { BANDS } from '../../core/readiness/cohort.js';
+import { readinessScorer } from '../../core/journey/readiness.js';
 import { mapSeq } from '../../core/util/seq.js';
 import { learnerBridges } from '../../core/collegeLoop.js';
 import { nowIsoFor } from '../../core/requestContext.js';
@@ -51,9 +52,11 @@ router.get('/jobs-hub', async (req, res) => {
   const db = dal.legacyHandle();
   const state = await getLearnerSkillState(db, req.user);
   const saved = await dal.all('SELECT job_id, status, created_at, applied_at, withdrawn_at FROM learner_jobs WHERE learner_id = ?', req.user.id);
+  // QBX-004: the same readiness function as the Readiness page.
+  const score = await readinessScorer(req.user);
   const posts = await mapSeq(market.JOBS.filter(j => !city || j.city === city), async (j) => {
-    const s = await scoreJob(j, state);
-    return { id: j.id, title: j.title, role: j.role, company_type: j.company_type, city: j.city, salary_min: j.salary_min, salary_max: j.salary_max, readiness: s.match, points_short: Math.max(0, BANDS.ready - s.match) };
+    const s = await score(j.skills);
+    return { id: j.id, title: j.title, role: j.role, company_type: j.company_type, city: j.city, salary_min: j.salary_min, salary_max: j.salary_max, readiness: s.readiness, points_short: Math.max(0, BANDS.ready - s.readiness) };
   });
   const byId = new Map(posts.map(p => [p.id, p]));
   const applications = saved.filter(s => s.status !== 'saved').map(s => {

@@ -10,6 +10,7 @@ import { aiRateLimitPosts } from '../middleware/rateLimit.js';
 import { authenticateToken, requireRole, requireActiveLearner } from '../middleware/auth.js';
 import * as market from '../../core/market/sampleMarket.js';
 import { getLearnerSkillState, classifySkill, scoreJob } from '../../core/market/skillGap.js';
+import { readinessScorer } from '../../core/journey/readiness.js';
 import { explainJobAloud, explainTopicAloud, interviewTurn } from '../../core/portfolio.js';
 import { aiNotConfigured, aiUnavailableMessage } from '../../core/ai/gateway.js';
 import { mapSeq } from '../../core/util/seq.js';
@@ -31,14 +32,21 @@ async function withState(req, fn) {
   try {
     const state = await getLearnerSkillState(db, req.user);
     const saved = await db.prepare('SELECT job_id, status FROM learner_jobs WHERE learner_id = ?').all(req.user.id);
-    return await fn({ db, state, saved: new Map(saved.map(r => [r.job_id, r.status])) });
+    // QBX-004: one readiness function for every page (core/journey/readiness.js).
+    const score = req.user?.el_id ? await readinessScorer(req.user).catch(() => null) : null;
+    return await fn({ db, state, saved: new Map(saved.map(r => [r.job_id, r.status])), score });
   } finally {
     db.close();
   }
 }
 
-async function jobCard(job, state, saved) {
+async function jobCard(job, state, saved, readiness = null) {
   const score = await scoreJob(job, state);
+  if (readiness) {
+    const r = await readiness(job.skills);
+    score.match = r.readiness;
+    score.gap_hours = Math.round(r.hours_to_close);
+  }
   return {
     id: job.id, title: job.title, company: job.company, company_type: job.company_type,
     city: job.city, mode: job.mode, salary_min: job.salary_min, salary_max: job.salary_max,
@@ -59,13 +67,13 @@ router.get('/jobs', async (req, res) => {
   const minSalary = parseFloat(req.query.min_salary) || 0;
   const minMatch = parseInt(req.query.min_match, 10) || 0;
 
-  await withState(req, async ({ state, saved }) => {
+  await withState(req, async ({ state, saved, score }) => {
     const needle = q.trim().toLowerCase();
     let cards = await mapSeq(market.JOBS
       .filter(j => !city || j.city === city)
       .filter(j => !mode || j.mode === mode)
       .filter(j => j.salary_max >= minSalary)
-      .filter(j => !needle || matchesJob(j, needle)), async j => await jobCard(j, state, saved));
+      .filter(j => !needle || matchesJob(j, needle)), async j => await jobCard(j, state, saved, score));
 
     const counts = {
       all: cards.filter(c => c.match >= minMatch).length,
@@ -104,7 +112,7 @@ router.get('/jobs', async (req, res) => {
 // ─── GET /market/trends — headline numbers, monthly demand, top skills ─────────
 router.get('/trends', async (req, res) => {
   const city = req.query.city && market.MONTHLY_DEMAND[req.query.city] ? req.query.city : 'all';
-  await withState(req, async ({ state, saved }) => {
+  await withState(req, async ({ state, saved, score }) => {
     const series = market.MONTHLY_DEMAND[city];
     const months = Object.keys(series).sort().slice(-6).map(key => ({
       month: key, label: MONTH_NAMES[parseInt(key.slice(5), 10) - 1], count: series[key]
@@ -119,7 +127,7 @@ router.get('/trends', async (req, res) => {
     });
 
     const best = (await mapSeq(market.JOBS
-      .filter(j => city === 'all' || j.city === city), async j => await jobCard(j, state, saved)))
+      .filter(j => city === 'all' || j.city === city), async j => await jobCard(j, state, saved, score)))
       .sort((a, b) => b.match - a.match)[0];
 
     res.json({
@@ -148,8 +156,9 @@ function findJob(req, res) {
 router.get('/jobs/:id', async (req, res) => {
   const job = findJob(req, res);
   if (!job) return;
-  await withState(req, async ({ state, saved }) => {
+  await withState(req, async ({ state, saved, score }) => {
     const gap = await scoreJob(job, state);
+    if (score) { const r = await score(job.skills); gap.match = r.readiness; gap.gap_hours = Math.round(r.hours_to_close); }
     res.json({
       ...META,
       job: {
@@ -168,7 +177,11 @@ router.get('/jobs/:id', async (req, res) => {
 router.get('/jobs/:id/gap', async (req, res) => {
   const job = findJob(req, res);
   if (!job) return;
-  await withState(req, async ({ state }) => res.json({ ...META, job_id: job.id, gap: await scoreJob(job, state) }));
+  await withState(req, async ({ state, score }) => {
+    const gap = await scoreJob(job, state);
+    if (score) { const r = await score(job.skills); gap.match = r.readiness; gap.gap_hours = Math.round(r.hours_to_close); }
+    res.json({ ...META, job_id: job.id, gap });
+  });
 });
 
 // ─── Read the JD aloud in the learner's language ─────────────────────────────
@@ -287,8 +300,8 @@ router.post('/topics/:id/intro', async (req, res) => {
 
 // ─── GET /market/snapshot — the three career cards on the home dashboard ──────
 router.get('/snapshot', async (req, res) => {
-  await withState(req, async ({ state, saved }) => {
-    const jobs = (await mapSeq(market.JOBS, async j => await jobCard(j, state, saved))).sort((a, b) => b.match - a.match).slice(0, 3)
+  await withState(req, async ({ state, saved, score }) => {
+    const jobs = (await mapSeq(market.JOBS, async j => await jobCard(j, state, saved, score))).sort((a, b) => b.match - a.match).slice(0, 3)
       .map(j => ({ ...j, missing: j.skills.filter(s => s.required && (s.status === 'not_in_path' || s.status === 'requested')).map(s => s.name),
         // Every skill not yet mastered, required first: a card under 100% always names what is left.
         to_learn: j.skills.filter(s => s.status !== 'mastered').sort((a, b) => b.required - a.required).slice(0, 3).map(s => s.name) }));

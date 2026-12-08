@@ -3439,6 +3439,7 @@
   "lj.band.ready": "तैयार",
   "lj.band.nearly": "लगभग तैयार",
   "lj.band.building": "तैयारी चल रही है",
+  "lj.band.needs_one": "1 और skills चाहिए",
   "lj.band.needs": "{n} और skills चाहिए",
   "lj.bars.you": "आप कहाँ हैं",
   "lj.bars.course": "आपका कोर्स कहाँ तक ले जाएगा",

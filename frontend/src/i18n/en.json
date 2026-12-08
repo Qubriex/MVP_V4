@@ -3438,6 +3438,7 @@
   "lj.band.ready": "Ready",
   "lj.band.nearly": "Nearly ready",
   "lj.band.building": "Building",
+  "lj.band.needs_one": "needs 1 more skill",
   "lj.band.needs": "needs {n} more skills",
   "lj.bars.you": "Where you are",
   "lj.bars.course": "Where your course takes you",

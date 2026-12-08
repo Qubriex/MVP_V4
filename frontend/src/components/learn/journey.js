@@ -78,7 +78,7 @@ export function StatusWord({ stage }) {
 export function ReadinessWords({ band, short }) {
   const { t } = useUiLang();
   const b = band === 'ready' ? 'lj.band.ready' : band === 'nearly' ? 'lj.band.nearly' : 'lj.band.building';
-  return <span>{t(b)}{band !== 'ready' && short > 0 ? ` · ${t('lj.band.needs', { n: short })}` : ''}</span>;
+  return <span>{t(b)}{band !== 'ready' && short > 0 ? ` · ${t('lj.band.needs', { n: short, count: short })}` : ''}</span>;
 }
 
 /** Three bars for one skill: you, your course, what employers ask. */
