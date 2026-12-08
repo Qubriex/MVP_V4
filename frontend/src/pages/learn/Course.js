@@ -46,7 +46,7 @@ export default function CoursePage() {
         <div className="ln-col" style={{ gap: 4, minWidth: 0 }}>
           <h1 className="ln-title">{c.title}</h1>
           <span className="ln-sub">{c.summary}</span>
-          <span className="ln-small ln-muted">{t('lj.courses.shape', { m: c.modules.length, l: c.modules.reduce((a, m) => a + m.lessons.length, 0) })} · {t('lj.courses.hours', { h: c.hours })} · {c.level}</span>
+          <span className="ln-small ln-muted">{t('lj.courses.shape', { m: c.modules.length, l: c.modules.reduce((a, m) => a + m.lessons.length, 0) })} · {t('lj.courses.hours', { h: c.hours })} · {t(`lj.courses.level.${String(c.level).toLowerCase()}`)}</span>
         </div>
         <div className="ln-col" style={{ gap: 8, alignItems: 'flex-end' }}>
           <LearningLangPicker onChange={reload} />

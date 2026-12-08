@@ -22,7 +22,7 @@ function CourseCard({ c }) {
           <span className="ln-xs ln-muted ln-row" style={{ gap: 10, flexWrap: 'wrap' }}>
             {c.status !== 'draft' && <span className="ln-row" style={{ gap: 4 }}><Layers size={13} aria-hidden="true" />{t('lj.courses.shape', { m: c.modules, l: c.lessons })}</span>}
             <span className="ln-row" style={{ gap: 4 }}><Clock size={13} aria-hidden="true" />{t('lj.courses.hours', { h: c.hours })}</span>
-            <span>{c.level}</span>
+            <span>{t(`lj.courses.level.${String(c.level).toLowerCase()}`)}</span>
           </span>
         </div>
         {c.status === 'draft' && <span className="ln-tag ln-tag-neutral" data-coming-soon>{t('lj.courses.drafts')}</span>}

@@ -8,8 +8,8 @@
  "icon": "sparkle",
  "title": {
   "en": "AI Basics",
-  "te": "AI Basics",
-  "hi": "AI Basics"
+  "te": "AI మూలాంశాలు",
+  "hi": "AI की मूल बातें"
  },
  "summary": {
   "en": "Understand how AI works and use it well: data, models, training, prompts, limits and responsible use.",

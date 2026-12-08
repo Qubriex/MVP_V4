@@ -8,8 +8,8 @@
  "icon": "python",
  "title": {
   "en": "Python Programming",
-  "te": "Python Programming",
-  "hi": "Python Programming"
+  "te": "పైథాన్ ప్రోగ్రామింగ్ (Python)",
+  "hi": "पाइथन प्रोग्रामिंग (Python)"
  },
  "summary": {
   "en": "Learn Python from the first line to a small app: variables, decisions, loops, functions, data, files, classes and libraries. Every lesson is taught first, then practised, then checked.",

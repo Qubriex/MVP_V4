@@ -8,8 +8,8 @@
  "icon": "database",
  "title": {
   "en": "SQL & Databases",
-  "te": "SQL & Databases",
-  "hi": "SQL & Databases"
+  "te": "SQL, డేటాబేస్‌లు",
+  "hi": "SQL और डेटाबेस"
  },
  "summary": {
   "en": "Store and ask questions of data: tables, SELECT, filtering, joins, grouping and designing a database.",

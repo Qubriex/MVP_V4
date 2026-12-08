@@ -8,8 +8,8 @@
  "icon": "globe",
  "title": {
   "en": "Web Basics",
-  "te": "Web Basics",
-  "hi": "Web Basics"
+  "te": "వెబ్ మూలాంశాలు (HTML, CSS)",
+  "hi": "वेब की मूल बातें (HTML, CSS)"
  },
  "summary": {
   "en": "Build web pages with HTML and CSS, make them work on phones, and publish them.",
