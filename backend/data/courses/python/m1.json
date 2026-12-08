@@ -324,7 +324,7 @@
      "వంటగదిలో పేర్లు రాసిన steel డబ్బాలు ఊహించండి: చక్కెర, ఉప్పు, బియ్యం.",
      "Variable కూడా అంతే: ఒక పేరు, లోపల ఉన్నది.",
      "పేరు, equals గుర్తు, తర్వాత value రాస్తాం: marks = 85.",
-     "ఇక్కడ equals అంటే \"దాచు\", \"సమానం\" కాదు.",
+     "ఇక్కడ equals అంటే \"నిల్వ చేయి\", \"సమానం\" కాదు.",
      "పూర్ణ సంఖ్యలు int, దశాంశాలు float, quotes లోని text str, True లేదా False bool.",
      "డబ్బాలో ఉన్నదాన్ని తర్వాత మార్చవచ్చు; కొత్త value పాతదాని స్థానంలో వస్తుంది."
     ],
@@ -539,7 +539,7 @@
      "type(x) shows the type."
     ],
     "te": [
-     "name = value ఒక value దాచుతుంది.",
+     "name = value ఒక value నిల్వ చేస్తుంది.",
      "int 5 · float 5.5 · str \"5\" · bool True",
      "type(x) type చూపిస్తుంది."
     ],
@@ -553,7 +553,7 @@
     "questions": [
      {
       "en": "A ration card app stores the family name, number of members, monthly quota in kilograms like 12.5, and whether the card is active. Which data type fits each, and why?",
-      "te": "Ration card app కుటుంబం పేరు, సభ్యుల సంఖ్య, 12.5 లాంటి నెలవారీ kilo quota, card active ఆ కాదా దాచుతుంది. ప్రతిదానికి ఏ data type సరిపోతుంది, ఎందుకు?",
+      "te": "Ration card app కుటుంబం పేరు, సభ్యుల సంఖ్య, 12.5 లాంటి నెలవారీ kilo quota, card active ఆ కాదా నిల్వ చేస్తుంది. ప్రతిదానికి ఏ data type సరిపోతుంది, ఎందుకు?",
       "hi": "Ration card app परिवार का नाम, सदस्यों की संख्या, 12.5 जैसा मासिक kilo quota और card चालू है या नहीं, रखता है। हर एक के लिए कौन-सा data type ठीक है और क्यों?"
      },
      {
@@ -631,7 +631,7 @@
      "Arithmetic operators calculator లాగే పనిచేస్తాయి: plus, minus, గుణకారానికి star, భాగహారానికి slash.",
      "ఇంకా రెండు ఉపయోగపడతాయి: // భాగహారంలో పూర్ణ భాగం ఇస్తుంది, % శేషం ఇస్తుంది.",
      "Comparison operators ఒక ప్రశ్న అడిగి True లేదా False జవాబిస్తాయి.",
-     "Double equals == అంటే \"ఇవి సమానమా?\" అని అడగడం. ఒక్క = value ని దాచుతుంది మాత్రమే.",
+     "Double equals == అంటే \"ఇవి సమానమా?\" అని అడగడం. ఒక్క = value ని నిల్వ చేస్తుంది మాత్రమే.",
      "and కి రెండు వైపులా True కావాలి; or కి కనీసం ఒకటి; not జవాబును తిప్పుతుంది."
     ],
     "hi": [
@@ -703,7 +703,7 @@
      "wrong": "if marks = 35:",
      "fix": {
       "en": "Use == to compare; = only stores.",
-      "te": "పోల్చడానికి == వాడండి; = దాచుతుంది మాత్రమే.",
+      "te": "పోల్చడానికి == వాడండి; = నిల్వ చేస్తుంది మాత్రమే.",
       "hi": "तुलना के लिए == लिखिए; = सिर्फ़ रखता है।"
      }
     },
@@ -1255,7 +1255,7 @@
     "answer": 1,
     "why": {
      "en": "== compares; = stores.",
-     "te": "== పోలుస్తుంది; = దాచుతుంది.",
+     "te": "== పోలుస్తుంది; = నిల్వ చేస్తుంది.",
      "hi": "== तुलना करता है; = रखता है।"
     }
    }
