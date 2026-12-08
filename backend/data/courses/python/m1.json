@@ -218,6 +218,11 @@
      {
       "name": "prints both lines in order",
       "output": "Welcome to Qubirex\nLet us learn Python"
+     },
+     {
+      "name": "hidden: exactly these two lines, nothing else",
+      "output": "Welcome to Qubirex\nLet us learn Python",
+      "hidden": true
      }
     ],
     "hints": [
@@ -520,6 +525,21 @@
       "name": "open_now is True",
       "call": "open_now",
       "expected": "True",
+      "hidden": true
+     },
+     {
+      "name": "city is Vijayawada",
+      "call": "city",
+      "expected": "'Vijayawada'"
+     },
+     {
+      "name": "prints city and rank on one line",
+      "output": "Vijayawada 3"
+     },
+     {
+      "name": "hidden: open_now is a bool",
+      "call": "type(open_now).__name__",
+      "expected": "'bool'",
       "hidden": true
      }
     ],
@@ -1102,6 +1122,12 @@
       "name": "Sita books 5",
       "stdin": "Sita\n5",
       "output": "Sita booked 5 tickets",
+      "hidden": true
+     },
+     {
+      "name": "hidden: a longer name, 10 tickets",
+      "stdin": "Lakshmi\n10",
+      "output": "Lakshmi booked 10 tickets",
       "hidden": true
      }
     ],

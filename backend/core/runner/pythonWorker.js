@@ -66,6 +66,20 @@ async function loadImports(p, code) {
   files.forEach(f => loaded.add(f));
 }
 
+// QBX-030: numbers that are equal pass however they are written (30 and 30.0).
+const numEq = (a, b) => {
+  const x = Number(a); const y = Number(b);
+  return a != null && b != null && String(a).trim() !== '' && String(b).trim() !== '' && Number.isFinite(x) && Number.isFinite(y) && Math.abs(x - y) <= 1e-6 * Math.max(1, Math.abs(y));
+};
+const sameText = (got, want) => {
+  const g = String(got).trim().split('\n'); const w = String(want).trim().split('\n');
+  return g.length === w.length && g.every((line, i) => {
+    if (line.trimEnd() === w[i].trimEnd()) return true;
+    const a = line.trim().split(/\s+/); const b = w[i].trim().split(/\s+/);
+    return a.length === b.length && a.every((t, k) => t === b[k] || numEq(t, b[k]));
+  });
+};
+
 let py = null;
 async function boot() {
   if (py) return py;
@@ -91,11 +105,11 @@ parentPort.on('message', async ({ id, code, tests = [], setup = '' }) => {
       if (t.call != null) {
         const r = call(g, t.call);
         const got = r.get(0) ?? null; const err = r.get(1) ?? null;
-        results.push({ name: t.name, hidden: !!t.hidden, passed: err == null && got === t.expected, got: err || got });
+        results.push({ name: t.name, hidden: !!t.hidden, passed: err == null && (got === t.expected || numEq(got, t.expected)), got: err || got });
       } else if (t.output != null) {
         const r = run(src, t.stdin || '');
         const printed = String(r.get(1)).trim(); const err = r.get(2) ?? null;
-        results.push({ name: t.name, hidden: !!t.hidden, passed: !err && printed === String(t.output).trim(), got: err || printed });
+        results.push({ name: t.name, hidden: !!t.hidden, passed: !err && sameText(printed, t.output), got: err || printed });
       } else {
         results.push({ name: t.name, hidden: !!t.hidden, passed: false, got: 'This test cannot run on the server.' });
       }

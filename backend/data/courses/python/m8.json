@@ -269,6 +269,18 @@
       "call": "'subtotal' in final_bill.__code__.co_names",
       "expected": "True",
       "hidden": true
+     },
+     {
+      "name": "hidden: exactly 200 gets the discount",
+      "call": "final_bill({\"x\": 1}, {\"x\": 200})",
+      "expected": "180.0",
+      "hidden": true
+     },
+     {
+      "name": "hidden: 199 does not",
+      "call": "final_bill({\"x\": 1}, {\"x\": 199})",
+      "expected": "199",
+      "hidden": true
      }
     ],
     "hints": [

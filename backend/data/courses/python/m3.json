@@ -248,6 +248,17 @@
       "name": "prints the two menu lines",
       "call": "_qbx_out(show_menu)",
       "expected": "'1. Tea\\n2. Coffee\\n'"
+     },
+     {
+      "name": "hidden: the program does not call it",
+      "output": "",
+      "hidden": true
+     },
+     {
+      "name": "hidden: calling it twice prints the menu twice",
+      "call": "_qbx_out(lambda: (show_menu(), show_menu()))",
+      "expected": "'1. Tea\\n2. Coffee\\n1. Tea\\n2. Coffee\\n'",
+      "hidden": true
      }
     ],
     "hints": [
@@ -543,6 +554,12 @@
       "name": "another name and city",
       "call": "_qbx_out(welcome, 'Sita', 'Nagpur')",
       "expected": "'Welcome Sita from Nagpur\\n'",
+      "hidden": true
+     },
+     {
+      "name": "hidden: a two-word city",
+      "call": "_qbx_out(welcome, 'Anu', 'New Delhi')",
+      "expected": "'Welcome Anu from New Delhi\\n'",
       "hidden": true
      }
     ],
