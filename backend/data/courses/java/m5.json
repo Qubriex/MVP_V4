@@ -1790,37 +1790,37 @@
    "quick": [
     {
      "q": {
-      "en": "A constructor's name is…",
-      "te": "Constructor పేరు…",
-      "hi": "Constructor का नाम…"
+      "en": "Encapsulation means…",
+      "te": "Encapsulation అంటే…",
+      "hi": "Encapsulation का मतलब…"
      },
      "options": [
       {
-       "en": "the class name",
-       "te": "Class పేరు",
-       "hi": "class का नाम"
+       "en": "fields are private and changed only through methods",
+       "te": "fields private గా ఉండి methods ద్వారానే మారతాయి",
+       "hi": "fields private रहते हैं और methods से ही बदलते हैं"
       },
       {
-       "en": "init",
-       "te": "init",
-       "hi": "init"
+       "en": "every field is public",
+       "te": "ప్రతి field public",
+       "hi": "हर field public"
       },
       {
-       "en": "constructor",
-       "te": "constructor",
-       "hi": "constructor"
+       "en": "a class has only one method",
+       "te": "class కి ఒకే method",
+       "hi": "class में एक ही method"
       },
       {
-       "en": "any name ending in Init",
-       "te": "Init తో ముగిసే ఏ పేరైనా",
-       "hi": "Init पर ख़त्म होने वाला कोई भी नाम"
+       "en": "fields cannot be read at all",
+       "te": "fields ని అసలు చదవలేం",
+       "hi": "fields को बिल्कुल पढ़ नहीं सकते"
       }
      ],
      "answer": 0,
      "why": {
-      "en": "Same as the class.",
-      "te": "Class పేరే.",
-      "hi": "Class जैसा।"
+      "en": "Private fields plus methods that check the change: that is encapsulation.",
+      "te": "Private fields, మార్పును చెక్ చేసే methods: అదే encapsulation.",
+      "hi": "Private fields और बदलाव जाँचने वाले methods: यही encapsulation है।"
      }
     },
     {

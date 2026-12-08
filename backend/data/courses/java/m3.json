@@ -455,37 +455,21 @@
    "quick": [
     {
      "q": {
-      "en": "void means the method…",
-      "te": "void అంటే method…",
-      "hi": "void मतलब method…"
+      "en": "static int area(int w, int h): how many parameters?",
+      "te": "static int area(int w, int h): ఎన్ని parameters?",
+      "hi": "static int area(int w, int h): कितने parameters?"
      },
      "options": [
-      {
-       "en": "returns nothing",
-       "te": "ఏమీ return చేయదు",
-       "hi": "कुछ return नहीं करता"
-      },
-      {
-       "en": "is empty",
-       "te": "ఖాళీ",
-       "hi": "ख़ाली है"
-      },
-      {
-       "en": "it can only print text",
-       "te": "అది text మాత్రమే print చేయగలదు",
-       "hi": "वह सिर्फ़ text print कर सकता है"
-      },
-      {
-       "en": "it takes no parameters",
-       "te": "అది parameters తీసుకోదు",
-       "hi": "वह parameters नहीं लेता"
-      }
+      "1",
+      "2",
+      "3",
+      "0"
      ],
-     "answer": 0,
+     "answer": 1,
      "why": {
-      "en": "No return value.",
-      "te": "Return value లేదు.",
-      "hi": "कोई return value नहीं।"
+      "en": "w and h: two parameters, separated by a comma.",
+      "te": "w, h: comma తో వేరైన రెండు parameters.",
+      "hi": "w और h: comma से अलग दो parameters।"
      }
     },
     {

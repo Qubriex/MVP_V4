@@ -87,7 +87,7 @@ def check_java():
     for f in sorted(glob.glob(os.path.join(DATA, 'java', 'm*.json'))):
         m = json.load(open(f))
         for l in m['lessons']:
-            out, err = compile_run(l['code']['source'])
+            out, err = compile_run(l['code']['source'], l['code'].get('stdin', ''))
             if out is None or out.strip() != l['code'].get('output', '').strip():
                 bad += 1; print('java: example', l['id'], repr(out), err)
         for name, task in [(l['id'], l['task']) for l in m['lessons']] + [(m['id'] + '-project', m['project'])]:

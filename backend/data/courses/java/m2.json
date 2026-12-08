@@ -38,21 +38,24 @@
      "if (condition) { ... } runs the block only when it is true. The condition sits in round brackets.",
      "else if checks another condition; else runs when none matched.",
      "Compare with == != < > <= >=. Join with && (and), || (or), ! (not).",
-     "switch (day) { case 1 -> ...; default -> ...; } is neat when one value has many fixed choices."
+     "switch (day) { case 1 -> ...; default -> ...; } is neat when one value has many fixed choices.",
+     "Older code and many lab exams use the classic form: switch (day) { case 6: name = \"Weekend\"; break; default: name = \"Weekday\"; } — without break, the next case also runs."
     ],
     "te": [
      "Condition అంటే true లేదా false జవాబు ఉన్న ప్రశ్న, age < 12 లాగా.",
      "if (condition) { ... } అది true అయినప్పుడే block నడుపుతుంది. Condition round brackets లో ఉంటుంది.",
      "else if మరో condition చూస్తుంది; ఏదీ సరిపోకపోతే else నడుస్తుంది.",
      "== != < > <= >= తో పోల్చండి. && (మరియు), || (లేదా), ! (కాదు) తో కలపండి.",
-     "ఒక value కి చాలా స్థిర ఎంపికలు ఉంటే switch (day) { case 1 -> ...; default -> ...; } చక్కగా ఉంటుంది."
+     "ఒక value కి చాలా స్థిర ఎంపికలు ఉంటే switch (day) { case 1 -> ...; default -> ...; } చక్కగా ఉంటుంది.",
+     "పాత code లో, చాలా lab పరీక్షల్లో classic రూపం వస్తుంది: switch (day) { case 6: name = \"Weekend\"; break; default: name = \"Weekday\"; } — break లేకపోతే తర్వాతి case కూడా నడుస్తుంది."
     ],
     "hi": [
      "Condition एक सवाल है जिसका जवाब true या false हो, जैसे age < 12।",
      "if (condition) { ... } block तभी चलाता है जब वह true हो। Condition round brackets में होती है।",
      "else if दूसरी condition जाँचता है; कोई न मिले तो else चलता है।",
      "== != < > <= >= से तुलना कीजिए। && (और), || (या), ! (नहीं) से जोड़िए।",
-     "जब एक value के कई तय विकल्प हों तो switch (day) { case 1 -> ...; default -> ...; } साफ़ रहता है।"
+     "जब एक value के कई तय विकल्प हों तो switch (day) { case 1 -> ...; default -> ...; } साफ़ रहता है।",
+     "पुराने code और कई lab परीक्षाओं में classic रूप आता है: switch (day) { case 6: name = \"Weekend\"; break; default: name = \"Weekday\"; } — break न हो तो अगला case भी चलता है।"
     ]
    },
    "simpler": {

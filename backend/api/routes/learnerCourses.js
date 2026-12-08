@@ -99,8 +99,9 @@ router.get('/lessons/:id', wrap(async (req, res) => {
   const course = courseById(lesson.course_id);
   const all = course.modules.flatMap(m => m.lessons);
   const i = all.findIndex(x => x.id === lesson.id);
-  // Suggested, never locked: the lesson before this one, if it is not done yet.
-  const prev = all[i - 1];
+  // Suggested, never locked: the lesson before this one in the same module, if
+  // it is not done yet (a first lesson suggests nothing: QBX-031).
+  const prev = all[i - 1]?.module_id === lesson.module_id ? all[i - 1] : null;
   const prevDone = prev ? (await dal.one("SELECT 1 FROM lesson_progress WHERE learner_id = ? AND lesson_id = ? AND status IN ('done','known')", req.user.id, prev.id)) : true;
   const view = lessonView(lesson, l);
   // QBX-026: quiz options come in an order of their own for each learner,

@@ -219,9 +219,9 @@
    ],
    "task": {
     "prompt": {
-     "en": "Add a class Coupon with a private int percent, a constructor, and int apply(int amount) that returns the amount after the discount (integer maths). In main, apply a 10% coupon to a bill of 85 and print \"Pay: Rs 77\".",
-     "te": "Private int percent, constructor, తగ్గింపు తర్వాత amount (integer లెక్క) return చేసే int apply(int amount) ఉన్న Coupon class జోడించండి. main లో 85 bill కి 10% coupon వర్తింపజేసి \"Pay: Rs 77\" print చేయండి.",
-     "hi": "Coupon class जोड़िए जिसमें private int percent, constructor, और int apply(int amount) हो जो छूट के बाद की रक़म (integer गणित) return करे। main में 85 के bill पर 10% coupon लगाकर \"Pay: Rs 77\" print कीजिए।"
+     "en": "Add a class Coupon with a private int percent, a constructor, and int apply(int amount) that returns amount - amount * percent / 100 in integer maths (for 85 and 10%: 85 - 8 = 77). In main, apply a 10% coupon to a bill of 85 and print \"Pay: Rs 77\".",
+     "te": "Private int percent, constructor, తగ్గింపు తర్వాత amount (integer లెక్క) return చేసే int apply(int amount) ఉన్న Coupon class జోడించండి. main లో 85 bill కి 10% coupon వర్తింపజేసి \"Pay: Rs 77\" print చేయండి. (లెక్క: amount - amount * percent / 100, పూర్ణ సంఖ్యల్లో; 85, 10% కి: 85 - 8 = 77.)",
+     "hi": "Coupon class जोड़िए जिसमें private int percent, constructor, और int apply(int amount) हो जो छूट के बाद की रक़म (integer गणित) return करे। main में 85 के bill पर 10% coupon लगाकर \"Pay: Rs 77\" print कीजिए। (हिसाब: amount - amount * percent / 100, पूरे अंकों में; 85 और 10% के लिए: 85 - 8 = 77।)"
     },
     "starter": "public class Main {\n    public static void main(String[] args) {\n        int bill = 85;\n        System.out.println(\"Pay: Rs \" + bill);\n    }\n}\n",
     "tests": [

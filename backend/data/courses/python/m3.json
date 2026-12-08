@@ -1061,7 +1061,7 @@
    },
    "picture": "flowchart TD\n  A[\"fact(3)\"] --> B[\"3 * fact(2)\"]\n  B --> C[\"2 * fact(1)\"]\n  C --> D[\"base case: 1\"]\n  D --> E[\"answer 6\"]",
    "code": {
-    "source": "shop = \"Ravi Stores\"\n\ndef factorial(n):\n    if n == 1:\n        return 1\n    return n * factorial(n - 1)\n\nprint(shop)\nprint(factorial(4))",
+    "source": "shop = \"Ravi Stores\"\n\ndef factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)\n\nprint(shop)\nprint(factorial(4))",
     "output": "Ravi Stores\n24",
     "notes": [
      {

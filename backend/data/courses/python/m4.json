@@ -203,9 +203,9 @@
    ],
    "task": {
     "prompt": {
-     "en": "Write a function top_three(scores) that returns the three highest scores, highest first. Hint: sorted(scores, reverse=True).",
-     "te": "top_three(scores) function రాయండి: అత్యధిక మూడు scores ని, ఎక్కువది ముందు, return చేయాలి. సూచన: sorted(scores, reverse=True).",
-     "hi": "top_three(scores) function लिखिए जो सबसे ज़्यादा तीन scores, सबसे बड़ा पहले, return करे। संकेत: sorted(scores, reverse=True)।"
+     "en": "Write a function top_three(scores) that returns the three highest scores, highest first. Hint: sorted(scores, reverse=True). (Useful here: sorted(scores, reverse=True) puts them from high to low, and a slice like [:3] takes the first three; both are explained fully in Lesson 4.5.)",
+     "te": "top_three(scores) function రాయండి: అత్యధిక మూడు scores ని, ఎక్కువది ముందు, return చేయాలి. సూచన: sorted(scores, reverse=True). (ఇక్కడ ఉపయోగపడేవి: sorted(scores, reverse=True) పెద్ద నుంచి చిన్నకు వరుసలో పెడుతుంది, [:3] లాంటి slice మొదటి మూడు తీసుకుంటుంది; రెండూ Lesson 4.5 లో పూర్తిగా నేర్చుకుంటాం.)",
+     "hi": "top_three(scores) function लिखिए जो सबसे ज़्यादा तीन scores, सबसे बड़ा पहले, return करे। संकेत: sorted(scores, reverse=True)। (यहाँ काम आएगा: sorted(scores, reverse=True) बड़े से छोटे क्रम में रखता है, और [:3] जैसा slice पहले तीन लेता है; दोनों Lesson 4.5 में पूरे समझाए गए हैं।)"
     },
     "starter": "def top_three(scores):\n    pass\n",
     "tests": [
