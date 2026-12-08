@@ -1,90 +1,100 @@
 # Fix report: QA audit of 8 Dec 2026
 
-Tracks all 40 issues from `Qubirex-Final-Product-and-Educational-QA-Audit-2026-12-08.pdf`.
-One row per issue. A row is **Fixed** only when its regression test (named after
-the issue) passes in CI. **Waiting on ops** means the code is ready and a person
-must change a setting (see the notes).
+All 40 issues from `Qubirex-Final-Product-and-Educational-QA-Audit-2026-12-08.pdf`.
+Each fixed issue has a regression test named after it in `backend/tests/qa/` (run in
+CI by `npm run test:rest`) unless the note says where else.
 
-Status: Open · In progress · Fixed (code) · Waiting on ops · Waiting on founder ·
-Waiting on faculty · Fixed · Won't fix
+Status: **Fixed** (code and test in place) · **Fixed, needs sign-off** (a person must
+confirm: faculty, or the founder) · **Open** (not done; reason given).
 
-Teams: BE backend · FE frontend · CT content · OPS · SEC (as in the audit, section 3).
+Content changes (lesson text, quizzes, tasks, translations) are **drafts until a
+faculty member signs them off** (QBX-028). No lesson has been marked reviewed.
 
-Priority is the audit's, except **QBX-032, now P0**: Step 0 showed the keyword
-Check grader runs in production too, not only on the test tenant
-(`OPEN_QUESTIONS.md`, Q1).
+Branches: Phase 0 in PR [#25](https://github.com/Qubriex/MVP_V4/pull/25)
+(`claude/qa-phase-0-isolation`); everything after it on `claude/qa-phase-1-demo`.
 
-## Phase 0: stop the bleeding (branch `claude/qa-phase-0-isolation`)
+## P0
 
-| ID | P | Team | Status | PR | Test | Notes |
-|---|---|---|---|---|---|---|
-| QBX-034 | P1 | OPS / BE | Fixed (code) · Waiting on ops | [#25](https://github.com/Qubriex/MVP_V4/pull/25) | `backend/tests/qa/qbx-034.db-isolation.test.js` | Previews and staging refuse to start on the production database (host list plus a role marker in the database itself); production refuses a database marked staging; migrate and seed scripts refuse a production database without `--production`. Tech lead must create the Neon staging branch and move the Preview variables: `PHASE0_TECH_LEAD_STEPS.md` §1–3. |
-| QBX-035 | P1 | SEC / BE | Fixed (code) · Waiting on ops | [#25](https://github.com/Qubriex/MVP_V4/pull/25) | `backend/tests/qa/qbx-035.credentials.test.js` | Test-tenant logins (staff, institution, admin, employer, learner) return 403 on production and raise an `auth.test_login_refused` alert. Published values removed from the tree; local values differ; remote seeding needs `QBX_TEST_PASSWORD`/`QBX_TEST_PIN` from the secret store. `secret-scan.js` added (tree is clean). Rotation and the optional history rewrite are for the tech lead: steps §4–5. |
-| QBX-015 | P2 | BE | Fixed (code) | [#25](https://github.com/Qubriex/MVP_V4/pull/25) | `backend/tests/qa/qbx-015.issuer.test.js` | Issuer host now follows the deployment (branch URL on previews, production URL on production), so a preview credential verifies on the preview. Credentials issued outside production carry `TestCredential` and `/verify` shows a "test credential" banner (EN/TE/HI). A single issuer across all of production stays in Phase 2 with QBX-014/001/021. |
+| ID | Status | Test | What changed |
+|---|---|---|---|
+| QBX-024 | Fixed | `qbx-024.java-exec.test.js` | Java is compiled and run on the server in its own JVM: empty environment, Java security manager with a policy allowing only its own scratch folder, 64 MB heap, time limit. A small Temurin 21 runtime is built at deploy time (no paid service). Programs must print the right output; a forged "all passed" is ignored. Example "Run" shows real output. All 39 Java solutions pass and all starters fail. Verified live on the staging preview. Java tasks still have one output test plus structure tests each; ≥5 I/O tests per task is open (see below). |
+| QBX-032 | Fixed | `qbx-032.check-grading.test.js` | The Check grades meaning: each idea must be explained in words, a symbol described with another idea's meaning is a misconception, copying the question does not count, grader logged per attempt (`rules_v2`), `#pass` never honoured on production. The audit's answer "// adds, % multiplies, == stores" fails. |
 
-## Phase 1: college demonstration (mandatory, audit §3.1)
+## P1
 
-| ID | P | Team | Status | PR | Test | Notes |
-|---|---|---|---|---|---|---|
-| QBX-024 | P0 | FE | Open | | `qbx-024.java-demo.test.js` | Demo minimum: label Java "Practice — not graded", never show stored expected output as a run result. Real execution in Phase 2. |
-| QBX-032 | **P0** | FE / BE | Open | | `qbx-032.check-label.test.js` | Demo minimum: Check and "I already know this" labelled practice feedback; remove `#pass`/`#fail` forcing outside the test tenant. Real grading in Phase 2. |
-| QBX-016 | P1 | BE | Open | | `qbx-016.continue.test.js` | Lesson GET must not write `last_lesson_id` or create `in_progress` rows; Continue opens the first incomplete lesson. |
-| QBX-020 | P1 | FE / BE | Open | | `qbx-020.telugu-mixed.test.js` | తెలుగు picks mixed Telugu + English lessons in one tap. |
-| QBX-036 | P2 | CT | Open | | `qbx-036.te-artefacts.test.js` | Fix machine-translation artefacts in the lessons shown in the demo (drafts until faculty sign-off, QBX-028). |
-| QBX-022 | P2 | CT | Open | | `qbx-022.landing-te.test.js` | The 4 Telugu landing strings. |
-| QBX-002 | P2 | FE / BE | Open | | `qbx-002.landing-passport.test.js` | Landing sample Passport rendered from the demo record, so it matches `/verify`. |
-| QBX-003 | P2 | BE | Open | | `qbx-003.draft-courses.test.js` | Hide draft courses and draft track assignments from learners. |
-| QBX-039 | P2 | OPS | Waiting on ops | | `qbx-039.demo-enabled.test.js` | `DEMO_ENABLED` is set only for Production and the `staging` branch; add the visit deployment, then rehearse all 6 roles. |
-| QBX-038 | P2 | FE | Open | | `qbx-038.mentor-gate.test.js` | Never demo the mentor from the scripted tenant; solution text gated until unlock. |
-| QBX-025 | P1 | CT | Open | | `qbx-025.task-order.test.js` | Rewrite py-m1-l3 and py-m2-l1 so they don't need functions before they are taught. |
-| QBX-027 | P2 | CT | Open | | `qbx-027.starter.test.js` | py-m6-l4 starter contradicts the task. |
-| QBX-018 | P2 | FE | Open (if time) | | `qbx-018.run-timeout.test.js` | "Running…" timeout and retry. |
-| QBX-019 | P2 | OPS / BE | Open (if time) | | `qbx-019.region.test.js` | Function region `bom1`, warm-up. Full p75 target in Phase 3. |
-| QBX-009 | P2 | CT | Open (if time) | | `qbx-009.course-desc-te.test.js` | Telugu course descriptions. |
+| ID | Status | Test | What changed |
+|---|---|---|---|
+| QBX-016 | Fixed | `qbx-016.continue.test.js` | Opening a lesson writes nothing; Continue opens the first lesson not done. |
+| QBX-020 | Fixed | `qbx-020.telugu-mixed.test.js` | Switching the screen to తెలుగు/हिंदी offers "Also show lessons in తెలుగు + English?" (one tap). |
+| QBX-025 | Fixed, needs sign-off | `qbx-025.task-order.test.js` | py-m1-l3, py-m2-l1..l4 and the Module 2 project are read-and-print programs (no functions before Module 3), ≥5 tests each. |
+| QBX-028 | **Open: needs faculty** | — | A Telugu-medium lecturer must review all 58 lessons (EN + TE). Nothing is marked reviewed. Claude cannot do this. |
+| QBX-033 | Fixed | `qbx-033.server-grading.test.js` | Practice and projects graded on the server (Python in a locked Pyodide worker); browser results ignored; hidden tests never sent. Verified live. |
+| QBX-034 | Fixed | `qbx-034.db-isolation.test.js` | Separate Neon staging database `qubirex-staging` (free plan) connected to Preview only; production variables limited to Production; previews refuse a production database; production refuses a staging one. Verified live. |
+| QBX-035 | Fixed | `qbx-035.credentials.test.js` | Test accounts cannot sign in on production; published password and PIN removed; migration 0014 replaces every test secret on the production database; staging test credentials are random and stored in Vercel (readable by the owner); secret scan in CI. The old values remain in git history (rewrite optional, see `PHASE0_TECH_LEAD_STEPS.md` §5). |
 
-## Phase 2: student pilot (audit §3.2)
+## P2
 
-| ID | P | Team | Status | PR | Test | Notes |
-|---|---|---|---|---|---|---|
-| QBX-024 | P0 | BE / CT | Waiting on founder | | `qbx-024.java-exec.test.js` | Sandboxed Java compile and run, ≥5 I/O tests per task. Options and monthly cost go in `SANDBOX_DECISION.md`; nothing is bought without approval. |
-| QBX-032 | P0 | BE / CT | Open | | `qbx-032.check-grading.test.js` | Meaning-based Check grading; grader type logged per attempt. |
-| QBX-033 | P1 | BE | Open | | `qbx-033.server-grading.test.js` | Grade on the server; hidden tests never sent to the browser (`GET practice/tests` and the lesson GET both leak today). |
-| QBX-028 | P1 | CT | Waiting on faculty | | — | Faculty review of all 58 lessons, EN + TE. Claude may fix code tokens, glossary terms and broken tasks, but marks no lesson reviewed. |
-| QBX-037 | P2 | FE / CT | Open | | `qbx-037.feedback-l10n.test.js` | Localise feedback and controls. |
-| QBX-026 | P2 | CT / FE | Open | | `qbx-026.quiz-shuffle.test.js` | 4-option shuffled quizzes; lesson GET stops sending answers. |
-| QBX-030 | P2 | CT | Open | | `qbx-030.python-tests.test.js` | Robust Python tests with hidden edge cases. |
-| QBX-014 | P2 | BE / SEC | Open | | `qbx-014.session-cookie.test.js` | httpOnly session cookie plus CSP. |
-| QBX-001 | P2 | BE | Open | | `qbx-001.passport-history.test.js` | Passport dates agree with History. |
-| QBX-021 | P2 | BE | Open | | `qbx-021.college-language.test.js` | College default language applied to new learners. |
-| QBX-010 | P2 | FE / CT | Open | | `qbx-010.profile-l10n.test.js` | Profile page translated. |
-| (mentor) | — | BE / CT | Waiting on founder | | `mentor.rubric.test.js` (mocked) | Real Gemini mentor stays off until billing is confirmed; spend cap, 25-prompt rubric. |
-| (portals) | — | QA | Waiting on ops | | — | Faculty, admin and placement test logins on **staging** only, through the password manager. |
+| ID | Status | Test | What changed |
+|---|---|---|---|
+| QBX-001 | Fixed | `qbx-001.passport-history.test.js` | History lists every demonstration the Passport counts, under the Passport's skill names. |
+| QBX-002 | Fixed | `frontend/src/utils/demoPassport.test.js` | Landing card and `/verify/QBX-DEMO-0000` draw from one record. |
+| QBX-003 | Fixed | `qbx-003.draft-courses.test.js` | Draft courses are "Coming soon": no lessons, cannot be opened, added or assigned. |
+| QBX-009 | Fixed, needs sign-off | `qbx-009.course-desc-te.test.js` | Course titles and levels in Telugu and Hindi. |
+| QBX-010 | Fixed | `qbx-010.profile-l10n.test.js` | Profile page fully translated; city capitalised. |
+| QBX-014 | Fixed | `qbx-014.session-cookie.test.js` | Token only in the httpOnly cookie; CSRF on changes; strict Content-Security-Policy (no inline scripts), nosniff, X-Frame-Options. Verified live in a browser. |
+| QBX-015 | Fixed | `qbx-015.issuer.test.js` | Issuer follows the deployment; preview credentials marked as test. |
+| QBX-018 | Fixed | e2e `learner-topics.mjs` (offline step) | Offline or a dropped run ends in "Could not run your code…" with Try again. |
+| QBX-019 | Partly fixed | `qbx-019.region.test.js` | Server-Timing on every API answer; production kept awake in Indian college hours. Measured 60–300 ms server-side. **Open:** p75 < 800 ms from India needs the database and functions moved to Singapore (a production data migration; plan below). |
+| QBX-021 | Fixed | `qbx-020.telugu-mixed.test.js` | New learners get the college language mixed with English; source shown. |
+| QBX-022 | Fixed, needs sign-off | `qbx-022.landing-te.test.js` | The four landing strings, and "employers" no longer translated as owners/landlords (95 strings). |
+| QBX-026 | Fixed, needs sign-off | `qbx-026.quiz-shuffle.test.js` | Four options per question (233 new wrong options); shuffled per learner; answer checked on the server. Longest option is the answer in 13% (was 60%). |
+| QBX-027 | Fixed | `qbx-025.task-order.test.js` | py-m6-l4 starter stores `_marks`. |
+| QBX-029 | **Open (content)** | — | The capstone exists (Student results app, both courses). Open: trace tables, ≥3 graded tasks per lesson (~116 new exercises in 3 languages), placement problem sets. Weeks of writing plus faculty review. |
+| QBX-030 | Fixed | `qbx-030.python-tests.test.js` | Numbers compared by value (30 = 30.0); every task has a hidden edge case. |
+| QBX-036 | Fixed, needs sign-off | `qbx-036.te-artefacts.test.js` | Code inside sentences protected in pure Telugu/Hindi; case → కేస్; = stores (నిల్వ). |
+| QBX-037 | Fixed, needs sign-off | `qbx-037.feedback-l10n.test.js` | Results and errors in the learning language; Telugu/Hindi titles. |
+| QBX-038 | Fixed | `qbx-038.mentor-gate.test.js`, `mentor.acceptance.test.js` | Lesson questions answer what was asked; never the solution before it unlocks; four leaking examples replaced; voice only on request. |
+| QBX-039 | Fixed | (Vercel setting) | `DEMO_ENABLED` on for every preview (was on for production only). |
 
-## Phase 3: paid deployment (audit §3.3)
+## P3
 
-| ID | P | Team | Status | PR | Test | Notes |
-|---|---|---|---|---|---|---|
-| QBX-029 | P2 | CT | Open | | — | Lessons too thin; capstone projects. With QBX-003: publish C, DSA, SQL, JavaScript. |
-| QBX-019 | P2 | OPS / BE | Open | | `qbx-019.p75.test.js` | p75 < 800 ms from India at class size on staging. |
-| QBX-004 | P3 | FE / BE | Open | | `qbx-004.readiness-numbers.test.js` | |
-| QBX-005 | P3 | BE | Open | | `qbx-005.evidence-id.test.js` | |
-| QBX-006 | P3 | FE | Open | | `qbx-006.not-found.test.js` | |
-| QBX-007 | P3 | FE | Open | | `qbx-007.page-titles.test.js` | |
-| QBX-008 | P3 | FE | Open | | `qbx-008.first-paint.test.js` | |
-| QBX-011 | P3 | CT | Open | | `qbx-011.te-glossary.test.js` | |
-| QBX-012 | P3 | CT | Open | | `qbx-012.half-english.test.js` | |
-| QBX-013 | P3 | FE | Open | | `qbx-013.tap-targets.test.js` | |
-| QBX-017 | P3 | FE / CT | Open | | `qbx-017.hidden-tests-copy.test.js` | |
-| QBX-023 | P3 | FE / CT | Open | | `qbx-023.labels.test.js` | |
-| QBX-031 | P3 | CT | Open | | `qbx-031.content-slips.test.js` | |
-| QBX-040 | P3 | FE | Open | | `qbx-040.practice-feedback.test.js` | |
+| ID | Status | Test | What changed |
+|---|---|---|---|
+| QBX-004 | Fixed | `qbx-004.readiness-numbers.test.js` | One readiness function for Readiness, Jobs and job pages; "1 more skill". |
+| QBX-005 | Fixed | `p3-ui.test.js` | QBX-DEMO-0000 shown as a sample credential. |
+| QBX-006 | Fixed | `qbx-006-007.routes.test.js` | Unknown addresses answer 404 with a page and a link home. |
+| QBX-007 | Fixed | `qbx-006-007.routes.test.js` | Every page has its own title. |
+| QBX-008 | Fixed | `p3-ui.test.js` | No raw placeholders; dashboard skeleton until data loads. |
+| QBX-011 | Fixed, needs sign-off | `qbx-011-012-023.te-terms.test.js` | One term per concept (చెక్, పునశ్చరణ, సమీక్ష). |
+| QBX-012 | Fixed | `qbx-011-012-023.te-terms.test.js` | No English sentences on History and topic pages. |
+| QBX-013 | Fixed | `p3-ui.test.js` | Controls at least 24 px tall. |
+| QBX-017 | Fixed | `qbx-017-040.practice-feedback.test.js` | "1 hidden test"; mistake example fixed. |
+| QBX-023 | Fixed | `qbx-011-012-023.te-terms.test.js` | Topics → అంశాలు/विषय; lesson names kept in page titles. |
+| QBX-031 | Fixed, needs sign-off | `qbx-031.content-slips.test.js` | The seven slips corrected. |
+| QBX-040 | Fixed | `qbx-017-040.practice-feedback.test.js` | One syntax message; last hints are steps; stale results cleared; failed test-out explained. |
+
+## Audit §3.2 / §3.3 items that are not single issues
+
+| Item | Status | Notes |
+|---|---|---|
+| AI mentor | Ready, **off until billing is confirmed** | Spend caps (`QBX_AI_DAILY_CALL_CAP`, `QBX_AI_MONTHLY_CALL_CAP`); Appendix B prompts pass on the scripted tutor; `scripts/mentor-acceptance.js` runs the 25-prompt acceptance set on staging and writes a report for human scoring. |
+| Portals | Fixed | `portals.isolation.test.js`: no college can read another's cohorts, students or records through any of 22 institution routes. |
+| Java ≥5 I/O tests per task | Open | Each Java task has the output test plus structure tests; more inputs per task needs content work. |
+| Independent security review | Open | Must be done by an outside reviewer. |
+| Publish C, DSA, SQL, JavaScript | Open | Content (weeks) plus faculty review; shown as "Coming soon" meanwhile. |
+| DPDP consent and grievance flow | Open | Not tested end to end in this round. |
+| p75 < 800 ms from India | Open | Plan: create a Neon database in Singapore, copy production data in a maintenance window, set the function region to `sin1`, then measure from India. |
 
 ## Found while fixing (not in the audit)
 
-| What | Where | Plan |
-|---|---|---|
-| `#pass` / `#fail` in an answer forces the Check result for test learners | `backend/api/routes/learning.js:217–221` | Phase 1 with QBX-032: test tenant only, never on production. |
-| A lesson GET creates `in_progress` rows | lesson `touch()` | Phase 1 with QBX-016. |
-| The lesson GET sends quiz answers to the browser | lesson route | Phase 2 with QBX-026/033. |
-| The old learner PIN was published as well as the password | docs and scripts, 10 commits | Removed from the tree in Phase 0; rotation in steps §4. |
-| Previews do not get `DEMO_ENABLED` | Vercel env | The cause of QBX-039. |
+| What | Fixed in |
+|---|---|
+| `#pass` / `#fail` forced Check results for test learners | QBX-032 (never on production) |
+| A lesson GET created `in_progress` rows | QBX-016 |
+| Quiz answers were sent with the lesson | QBX-026 |
+| The old learner PIN was published as well as the password | QBX-035 |
+| CI never ran `tests/qa` and had no secret scan | QBX-035 |
+| Lesson text gave away four exercise answers ("another example") | QBX-038 |
+| Ten last hints were the whole answer | QBX-040 |
+| Mid-sentence code translated in pure Telugu/Hindi | QBX-036 |
+| On a Java newer than 23 the grader would run without its sandbox; now refused | QBX-024 |
