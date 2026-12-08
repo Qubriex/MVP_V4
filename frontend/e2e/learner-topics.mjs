@@ -81,7 +81,7 @@ async function setLearning(page, value) {
 async function setLearningApi(page, value) {
   await page.evaluate(async (v) => {
     const csrf = decodeURIComponent((document.cookie.match(/(?:^|;\s*)qbx_csrf=([^;]+)/) || [])[1] || '');
-    await fetch('/api/learner/learning-language', { method: 'PUT', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify({ value: v }) });
+    await fetch('/api/learner/learning-language', { method: 'PUT', headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrf }, body: JSON.stringify({ value: v }) });
   }, value);
 }
 
