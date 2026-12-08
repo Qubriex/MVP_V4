@@ -380,6 +380,8 @@
   "verify.skills": "Skills",
   "verify.private": "The holder has not made skill details public. Ask them to share them with you.",
   "verify.skillLine": "Last shown {date}",
+  "verify.sampleBanner": "Sample credential — not a real Passport",
+  "verify.sampleBannerText": "QBX-DEMO-0000 shows what a Passport looks like, with made-up data. Real Evidence IDs are QBX- followed by 12 letters and digits.",
   "verify.sampleNote": "This is a sample Passport with made-up data, for the demo. Try the name check with “Lakshmi Rao”.",
   "verify.labelsNote": "Labels are worked out today by the published label rule ({fn}) from signed, dated facts — the same Passport shows a lower label if a skill has not been shown again recently.",
   "verify.nameTitle": "Is this the person in front of you?",

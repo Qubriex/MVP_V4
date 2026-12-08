@@ -380,6 +380,8 @@
   "verify.skills": "कौशल",
   "verify.private": "धारक ने कौशल विवरण सार्वजनिक नहीं किए। उनसे साझा करने को कहें।",
   "verify.skillLine": "आख़िरी बार दिखाया {date}",
+  "verify.sampleBanner": "नमूना credential — असली Passport नहीं",
+  "verify.sampleBannerText": "QBX-DEMO-0000 दिखाता है कि Passport कैसा दिखता है, बनावटी data के साथ। असली Evidence IDs में QBX- के बाद 12 अक्षर और अंक होते हैं।",
   "verify.sampleNote": "यह डेमो के लिए काल्पनिक डेटा वाला नमूना पासपोर्ट है। “Lakshmi Rao” नाम से जाँच आज़माएँ।",
   "verify.labelsNote": "लेबल आज प्रकाशित नियम ({fn}) से हस्ताक्षरित, दिनांकित तथ्यों पर निकाले जाते हैं — हाल में दोबारा न दिखाए कौशल का लेबल कम दिखता है।",
   "verify.nameTitle": "क्या यह वही व्यक्ति है जो आपके सामने है?",
