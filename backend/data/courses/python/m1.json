@@ -142,7 +142,8 @@
      "options": [
       "show(\"Hello\")",
       "print(\"Hello\")",
-      "Print(Hello)"
+      "Print(Hello)",
+      "echo \"Hello\""
      ],
      "answer": 1,
      "why": {
@@ -160,7 +161,8 @@
      "options": [
       "4 + 4",
       "8",
-      "44"
+      "44",
+      "\"8\""
      ],
      "answer": 1,
      "why": {
@@ -190,6 +192,11 @@
        "en": "Random",
        "te": "ఏ క్రమమైనా",
        "hi": "कोई भी क्रम"
+      },
+      {
+       "en": "Shortest line first",
+       "te": "చిన్న line ముందు",
+       "hi": "सबसे छोटी line पहले"
       }
      ],
      "answer": 0,
@@ -211,6 +218,11 @@
      {
       "name": "prints both lines in order",
       "output": "Welcome to Qubirex\nLet us learn Python"
+     },
+     {
+      "name": "hidden: exactly these two lines, nothing else",
+      "output": "Welcome to Qubirex\nLet us learn Python",
+      "hidden": true
      }
     ],
     "hints": [
@@ -324,7 +336,7 @@
      "వంటగదిలో పేర్లు రాసిన steel డబ్బాలు ఊహించండి: చక్కెర, ఉప్పు, బియ్యం.",
      "Variable కూడా అంతే: ఒక పేరు, లోపల ఉన్నది.",
      "పేరు, equals గుర్తు, తర్వాత value రాస్తాం: marks = 85.",
-     "ఇక్కడ equals అంటే \"దాచు\", \"సమానం\" కాదు.",
+     "ఇక్కడ equals అంటే \"నిల్వ చేయి\", \"సమానం\" కాదు.",
      "పూర్ణ సంఖ్యలు int, దశాంశాలు float, quotes లోని text str, True లేదా False bool.",
      "డబ్బాలో ఉన్నదాన్ని తర్వాత మార్చవచ్చు; కొత్త value పాతదాని స్థానంలో వస్తుంది."
     ],
@@ -437,7 +449,8 @@
      "options": [
       "int",
       "float",
-      "str"
+      "str",
+      "bool"
      ],
      "answer": 1,
      "why": {
@@ -455,7 +468,8 @@
      "options": [
       "int",
       "str",
-      "bool"
+      "bool",
+      "float"
      ],
      "answer": 1,
      "why": {
@@ -473,7 +487,8 @@
      "options": [
       "5",
       "9",
-      "14"
+      "14",
+      "an error"
      ],
      "answer": 1,
      "why": {
@@ -511,6 +526,21 @@
       "call": "open_now",
       "expected": "True",
       "hidden": true
+     },
+     {
+      "name": "city is Vijayawada",
+      "call": "city",
+      "expected": "'Vijayawada'"
+     },
+     {
+      "name": "prints city and rank on one line",
+      "output": "Vijayawada 3"
+     },
+     {
+      "name": "hidden: open_now is a bool",
+      "call": "type(open_now).__name__",
+      "expected": "'bool'",
+      "hidden": true
      }
     ],
     "hints": [
@@ -539,7 +569,7 @@
      "type(x) shows the type."
     ],
     "te": [
-     "name = value ఒక value దాచుతుంది.",
+     "name = value ఒక value నిల్వ చేస్తుంది.",
      "int 5 · float 5.5 · str \"5\" · bool True",
      "type(x) type చూపిస్తుంది."
     ],
@@ -553,7 +583,7 @@
     "questions": [
      {
       "en": "A ration card app stores the family name, number of members, monthly quota in kilograms like 12.5, and whether the card is active. Which data type fits each, and why?",
-      "te": "Ration card app కుటుంబం పేరు, సభ్యుల సంఖ్య, 12.5 లాంటి నెలవారీ kilo quota, card active ఆ కాదా దాచుతుంది. ప్రతిదానికి ఏ data type సరిపోతుంది, ఎందుకు?",
+      "te": "Ration card app కుటుంబం పేరు, సభ్యుల సంఖ్య, 12.5 లాంటి నెలవారీ kilo quota, card active ఆ కాదా నిల్వ చేస్తుంది. ప్రతిదానికి ఏ data type సరిపోతుంది, ఎందుకు?",
       "hi": "Ration card app परिवार का नाम, सदस्यों की संख्या, 12.5 जैसा मासिक kilo quota और card चालू है या नहीं, रखता है। हर एक के लिए कौन-सा data type ठीक है और क्यों?"
      },
      {
@@ -606,8 +636,8 @@
    "minutes": 20,
    "title": {
     "en": "Operators",
-    "te": "Operators",
-    "hi": "Operators"
+    "te": "ఆపరేటర్లు (Operators)",
+    "hi": "ऑपरेटर (Operators)"
    },
    "oneLine": {
     "en": "Operators are the symbols that do work on values: + - * / for sums, == and < to compare, and and/or/not to combine conditions.",
@@ -631,7 +661,7 @@
      "Arithmetic operators calculator లాగే పనిచేస్తాయి: plus, minus, గుణకారానికి star, భాగహారానికి slash.",
      "ఇంకా రెండు ఉపయోగపడతాయి: // భాగహారంలో పూర్ణ భాగం ఇస్తుంది, % శేషం ఇస్తుంది.",
      "Comparison operators ఒక ప్రశ్న అడిగి True లేదా False జవాబిస్తాయి.",
-     "Double equals == అంటే \"ఇవి సమానమా?\" అని అడగడం. ఒక్క = value ని దాచుతుంది మాత్రమే.",
+     "Double equals == అంటే \"ఇవి సమానమా?\" అని అడగడం. ఒక్క = value ని నిల్వ చేస్తుంది మాత్రమే.",
      "and కి రెండు వైపులా True కావాలి; or కి కనీసం ఒకటి; not జవాబును తిప్పుతుంది."
     ],
     "hi": [
@@ -703,7 +733,7 @@
      "wrong": "if marks = 35:",
      "fix": {
       "en": "Use == to compare; = only stores.",
-      "te": "పోల్చడానికి == వాడండి; = దాచుతుంది మాత్రమే.",
+      "te": "పోల్చడానికి == వాడండి; = నిల్వ చేస్తుంది మాత్రమే.",
       "hi": "तुलना के लिए == लिखिए; = सिर्फ़ रखता है।"
      }
     },
@@ -726,7 +756,8 @@
      "options": [
       "3",
       "1",
-      "0"
+      "0",
+      "3.33"
      ],
      "answer": 1,
      "why": {
@@ -744,7 +775,8 @@
      "options": [
       "5",
       "True",
-      "False"
+      "False",
+      "None"
      ],
      "answer": 1,
      "why": {
@@ -762,7 +794,8 @@
      "options": [
       "True",
       "False",
-      "Error"
+      "Error",
+      "None"
      ],
      "answer": 1,
      "why": {
@@ -774,53 +807,59 @@
    ],
    "task": {
     "prompt": {
-     "en": "Write a function share(total, people) that returns how much each person pays when the bill is shared equally, as a whole number (use //), and a function left(total, people) that returns the remainder.",
-     "te": "share(total, people) function రాయండి: bill సమానంగా పంచితే ఒక్కొక్కరు ఎంత కట్టాలో పూర్ణ సంఖ్యగా (// వాడి) return చేయాలి. left(total, people) function శేషాన్ని return చేయాలి.",
-     "hi": "share(total, people) function लिखिए जो bill बराबर बाँटने पर हर व्यक्ति का हिस्सा पूरे अंक में (// से) return करे, और left(total, people) जो शेष return करे।"
+     "en": "A bill is shared equally. Read the total (a whole number) and the number of people. Print how much each person pays as a whole number (use //), and on the next line the amount left over (use %). For 100 and 3 it prints 33 and then 1.",
+     "te": "Bill ని అందరూ సమానంగా పంచుకుంటారు. మొత్తం (పూర్ణ సంఖ్య), మనుషుల సంఖ్య చదవండి. ఒక్కొక్కరు కట్టాల్సింది పూర్ణ సంఖ్యగా (// వాడి) print చేయండి, తర్వాతి లైన్‌లో మిగిలిన మొత్తం (% వాడి) print చేయండి. 100, 3 ఇస్తే 33, తర్వాత 1 print అవ్వాలి.",
+     "hi": "Bill सब बराबर बाँटते हैं। कुल रकम (पूरा अंक) और लोगों की गिनती पढ़िए। हर व्यक्ति का हिस्सा पूरे अंक में (// से) print कीजिए, और अगली लाइन में बची रकम (% से) print कीजिए। 100 और 3 देने पर 33 और फिर 1 print हो।"
     },
-    "starter": "def share(total, people):\n    pass\n\ndef left(total, people):\n    pass\n",
+    "starter": "total = int(input())\npeople = int(input())\n# print each share with //, then the leftover with %\n",
     "tests": [
      {
-      "name": "share(100, 3) gives 33",
-      "call": "share(100, 3)",
-      "expected": "33"
+      "name": "100 shared by 3",
+      "stdin": "100\n3",
+      "output": "33\n1"
      },
      {
-      "name": "left(100, 3) gives 1",
-      "call": "left(100, 3)",
-      "expected": "1"
+      "name": "90 shared by 9",
+      "stdin": "90\n9",
+      "output": "10\n0"
      },
      {
-      "name": "share(90, 9) gives 10",
-      "call": "share(90, 9)",
-      "expected": "10",
+      "name": "hidden: 7 shared by 7",
+      "stdin": "7\n7",
+      "output": "1\n0",
       "hidden": true
      },
      {
-      "name": "left(90, 9) gives 0",
-      "call": "left(90, 9)",
-      "expected": "0",
+      "name": "hidden: 5 shared by 8",
+      "stdin": "5\n8",
+      "output": "0\n5",
+      "hidden": true
+     },
+     {
+      "name": "hidden: 1000 shared by 7",
+      "stdin": "1000\n7",
+      "output": "142\n6",
       "hidden": true
      }
     ],
     "hints": [
      {
-      "en": "Each function needs one return line.",
-      "te": "ప్రతి function కి ఒక return line కావాలి.",
-      "hi": "हर function में एक return line चाहिए।"
+      "en": "// gives the whole part of a division: 100 // 3 is 33.",
+      "te": "// భాగహారంలో పూర్ణ భాగం ఇస్తుంది: 100 // 3 అంటే 33.",
+      "hi": "// भाग का पूरा हिस्सा देता है: 100 // 3 यानी 33।"
      },
      {
-      "en": "// gives the whole part, % gives the remainder.",
-      "te": "// పూర్ణ భాగం, % శేషం.",
-      "hi": "// पूरा हिस्सा, % शेष।"
+      "en": "% gives what is left over: 100 % 3 is 1.",
+      "te": "% మిగిలింది ఇస్తుంది: 100 % 3 అంటే 1.",
+      "hi": "% बचा हुआ देता है: 100 % 3 यानी 1।"
      },
      {
-      "en": "return total // people and return total % people",
-      "te": "return total // people మరియు return total % people",
-      "hi": "return total // people और return total % people"
+      "en": "First line: print(total // people). The second line is the same with the other operator.",
+      "te": "మొదటి లైన్: print(total // people). రెండో లైన్ అదే, వేరే operator తో.",
+      "hi": "पहली लाइन: print(total // people)। दूसरी लाइन वैसी ही, दूसरे operator के साथ।"
      }
     ],
-    "solution": "def share(total, people):\n    return total // people\n\ndef left(total, people):\n    return total % people"
+    "solution": "total = int(input())\npeople = int(input())\nprint(total // people)\nprint(total % people)"
    },
    "cheat": {
     "en": [
@@ -1017,7 +1056,8 @@
      "options": [
       "int",
       "str",
-      "float"
+      "float",
+      "bool"
      ],
      "answer": 1,
      "why": {
@@ -1035,7 +1075,8 @@
      "options": [
       "n = input()",
       "n = int(input())",
-      "n = print()"
+      "n = print()",
+      "n = input(int)"
      ],
      "answer": 1,
      "why": {
@@ -1053,7 +1094,8 @@
      "options": [
       "HiRavi",
       "Hi Ravi",
-      "\"Hi\" \"Ravi\""
+      "\"Hi\" \"Ravi\"",
+      "Hi,Ravi"
      ],
      "answer": 1,
      "why": {
@@ -1081,6 +1123,12 @@
       "stdin": "Sita\n5",
       "output": "Sita booked 5 tickets",
       "hidden": true
+     },
+     {
+      "name": "hidden: a longer name, 10 tickets",
+      "stdin": "Lakshmi\n10",
+      "output": "Lakshmi booked 10 tickets",
+      "hidden": true
      }
     ],
     "hints": [
@@ -1095,9 +1143,9 @@
       "hi": "Commas वाला print शब्दों के बीच spaces डालता है।"
      },
      {
-      "en": "print(name, \"booked\", tickets, \"tickets\")",
-      "te": "print(name, \"booked\", tickets, \"tickets\")",
-      "hi": "print(name, \"booked\", tickets, \"tickets\")"
+      "en": "print(name, \"booked\", ...): finish it with the number and the last word.",
+      "te": "print(name, \"booked\", ...): సంఖ్య, చివరి పదంతో పూర్తి చేయండి.",
+      "hi": "print(name, \"booked\", ...): संख्या और आख़िरी शब्द से पूरा कीजिए।"
      }
     ],
     "solution": "name = input()\ntickets = int(input())\nprint(name, \"booked\", tickets, \"tickets\")"
@@ -1249,7 +1297,7 @@
     "answer": 1,
     "why": {
      "en": "== compares; = stores.",
-     "te": "== పోలుస్తుంది; = దాచుతుంది.",
+     "te": "== పోలుస్తుంది; = నిల్వ చేస్తుంది.",
      "hi": "== तुलना करता है; = रखता है।"
     }
    }

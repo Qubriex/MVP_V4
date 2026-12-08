@@ -10,6 +10,7 @@
 //      real employers never find test learners, test numbers never reach
 //      real analytics, and a test or developer session never sees real people.
 import * as dal from './db/dal.js';
+import { isProductionDeploy } from './deployEnv.js';
 import { JOURNEY } from './journey/accounts.js';
 
 export const TEST_INSTITUTION_ID = 'test-inst-0001';
@@ -84,4 +85,17 @@ export async function testScope(req) {
     case 'learner': return (await institutionIsTest(req.session.institution_id)) ? 1 : 0;
     default: return 0;
   }
+}
+
+// ─── QBX-035: no test-tenant sign-in on the production site ─────────────────────
+// Test accounts (is_test = 1) are refused on the production deployment unless
+// their email or learner reference is in QBX_TEST_LOGIN_ALLOWLIST (comma-
+// separated; empty by default). Every refusal is logged for alerting.
+export const TEST_LOGIN_REFUSED = 'Test accounts cannot sign in on this site. Use the staging site.';
+export function testLoginBlocked(identifier, isTest, env = process.env) {
+  if (!isTest || !isProductionDeploy(env)) return false;
+  const allow = String(env.QBX_TEST_LOGIN_ALLOWLIST || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean);
+  const blocked = !allow.includes(String(identifier || '').trim().toLowerCase());
+  if (blocked) console.warn(JSON.stringify({ level: 'warn', msg: 'auth.test_login_refused', alert: true, at: new Date().toISOString() }));
+  return blocked;
 }

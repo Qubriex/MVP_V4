@@ -28,6 +28,12 @@ const TITLES = [
   ['/learn/profile', 'title.learn.profile'], ['/learn/settings', 'title.learn.settings'], ['/learn/resume', 'title.learn.resume'], ['/learn/reviews', 'title.learn.reviews'], ['/learn/passport', 'title.learn.passport'],
   ['/learn/courses', 'title.learn.courses'], ['/learn/courses/:courseId', 'title.learn.course'], ['/learn/lesson/:lessonId', 'title.learn.lesson'],
   ['/learn/modules/:moduleId/test', 'title.learn.moduleTest'], ['/learn/modules/:moduleId/project', 'title.learn.moduleProject'],
+  // QBX-007: every page has its own title.
+  ['/admin/voice', 'title.adm.voice'], ['/institution/dashboard', 'title.inst.home'], ['/institution/upload-target', 'title.inst.uploadTarget'],
+  ['/institution/engagement/new', 'title.inst.newCohort'], ['/institution/engagement/:id', 'title.inst.cohort'],
+  ['/learn/baseline', 'title.learn.baseline'], ['/learn/skill/:nodeId', 'title.learn.skill'], ['/learn/history', 'title.learn.history'], ['/learn/readiness', 'title.learn.readiness'],
+  ['/learn/assigned', 'title.learn.assigned'], ['/learn/dayone', 'title.learn.dayone'], ['/learn/apply/:roleId', 'title.learn.apply'], ['/learn/requests/:id', 'title.learn.request'],
+  ['/learn/notifications', 'title.learn.notifications'],
   ['/institution/topics', 'title.inst.topics'], ['/topics', 'title.topics'], ['/topics/sample/:lessonId', 'title.topicSample']
 ];
 
@@ -37,10 +43,14 @@ export function titleKeyFor(pathname) {
 }
 
 const set = (text) => { document.title = text ? `${text} — Qubirex` : 'Qubirex'; };
+// QBX-023: a page's own title (a lesson's name) wins over the route's generic
+// one, whichever effect runs last.
+let pageTitle = { path: null, text: null };
 
 /** A page-specific title (already translated text). */
 export default function usePageTitle(text) {
-  useEffect(() => { if (text) set(text); }, [text]);
+  const { pathname } = useLocation();
+  useEffect(() => { if (text) { pageTitle = { path: pathname, text }; set(text); } }, [text, pathname]);
 }
 
 /** Mounted once inside the router: the title for the current route. */
@@ -48,6 +58,7 @@ export function RouteTitle() {
   const { pathname } = useLocation();
   const { t } = useUiLang();
   useEffect(() => {
+    if (pageTitle.path === pathname && pageTitle.text) { set(pageTitle.text); return; }
     const key = titleKeyFor(pathname);
     set(key ? t(key) : '');
   }, [pathname, t]);

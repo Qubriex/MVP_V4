@@ -8,8 +8,8 @@
  "icon": "chart",
  "title": {
   "en": "Data Analysis",
-  "te": "Data Analysis",
-  "hi": "Data Analysis"
+  "te": "డేటా విశ్లేషణ (Data Analysis)",
+  "hi": "डेटा विश्लेषण (Data Analysis)"
  },
  "summary": {
   "en": "Turn data into answers with Python: reading CSV files, cleaning, summarising, grouping and charts.",

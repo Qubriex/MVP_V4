@@ -8,8 +8,8 @@
  "icon": "code",
  "title": {
   "en": "C Programming",
-  "te": "C Programming",
-  "hi": "C Programming"
+  "te": "C ప్రోగ్రామింగ్",
+  "hi": "C प्रोग्रामिंग"
  },
  "summary": {
   "en": "Learn how computers really work with C: types, control flow, functions, arrays, pointers, structures and files.",

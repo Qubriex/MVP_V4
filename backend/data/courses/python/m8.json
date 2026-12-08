@@ -4,8 +4,8 @@
  "skill": "python-project",
  "title": {
   "en": "Project",
-  "te": "Project",
-  "hi": "Project"
+  "te": "ప్రాజెక్ట్ (Project)",
+  "hi": "प्रोजेक्ट (Project)"
  },
  "summary": {
   "en": "Plan, build and test a complete small app that uses everything from this course.",
@@ -126,7 +126,7 @@
      }
     },
     {
-     "wrong": "def bill(order):\n    print(total)",
+     "wrong": "def bill(order):\n    total = sum(MENU[i] * q for i, q in order.items())\n    print(total)",
      "fix": {
       "en": "Return the result so other steps can use it; print only at the end.",
       "te": "ఇతర steps వాడేలా ఫలితం return చేయండి; చివర మాత్రమే print.",
@@ -151,6 +151,16 @@
        "en": "The steps in plain words",
        "te": "సాధారణ పదాల్లో steps",
        "hi": "सादे शब्दों में steps"
+      },
+      {
+       "en": "The tests for every possible input",
+       "te": "ప్రతి input కి tests",
+       "hi": "हर संभव input के tests"
+      },
+      {
+       "en": "The final report",
+       "te": "చివరి report",
+       "hi": "आख़िरी report"
       }
      ],
      "answer": 1,
@@ -176,6 +186,16 @@
        "en": "as many lines as possible",
        "te": "వీలైనన్ని lines",
        "hi": "जितनी हो सकें उतनी lines"
+      },
+      {
+       "en": "no parameters and many prints",
+       "te": "parameters లేకుండా చాలా prints",
+       "hi": "कोई parameter नहीं और कई prints"
+      },
+      {
+       "en": "every task of the program in it",
+       "te": "program పనులన్నీ అందులోనే",
+       "hi": "program का हर काम उसी में"
       }
      ],
      "answer": 0,
@@ -201,6 +221,16 @@
        "en": "It runs faster",
        "te": "వేగంగా నడుస్తుంది",
        "hi": "तेज़ चलता है"
+      },
+      {
+       "en": "Python needs files under 50 lines",
+       "te": "Python కి 50 lines లోపు files కావాలి",
+       "hi": "Python को 50 lines से छोटी files चाहिए"
+      },
+      {
+       "en": "Small pieces use less memory",
+       "te": "చిన్న ముక్కలు తక్కువ memory వాడతాయి",
+       "hi": "छोटे टुकड़े कम memory लेते हैं"
       }
      ],
      "answer": 0,
@@ -238,6 +268,18 @@
       "name": "final_bill uses subtotal",
       "call": "'subtotal' in final_bill.__code__.co_names",
       "expected": "True",
+      "hidden": true
+     },
+     {
+      "name": "hidden: exactly 200 gets the discount",
+      "call": "final_bill({\"x\": 1}, {\"x\": 200})",
+      "expected": "180.0",
+      "hidden": true
+     },
+     {
+      "name": "hidden: 199 does not",
+      "call": "final_bill({\"x\": 1}, {\"x\": 199})",
+      "expected": "199",
       "hidden": true
      }
     ],
@@ -463,6 +505,16 @@
        "en": "raises an error",
        "te": "Error ఇస్తుంది",
        "hi": "error देता है"
+      },
+      {
+       "en": "prints True",
+       "te": "True print చేస్తుంది",
+       "hi": "True print करता है"
+      },
+      {
+       "en": "returns 4",
+       "te": "4 return చేస్తుంది",
+       "hi": "4 return करता है"
       }
      ],
      "answer": 0,
@@ -481,7 +533,8 @@
      "options": [
       "[70, 80]",
       "[]",
-      "[60, 65]"
+      "[60, 65]",
+      "[100, 100]"
      ],
      "answer": 1,
      "why": {
@@ -499,7 +552,8 @@
      "options": [
       "ValueError",
       "AssertionError",
-      "KeyError"
+      "KeyError",
+      "AssertError"
      ],
      "answer": 1,
      "why": {

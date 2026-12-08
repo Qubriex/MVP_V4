@@ -4,8 +4,8 @@
  "skill": "python-oop",
  "title": {
   "en": "Object-Oriented Programming",
-  "te": "Object-Oriented Programming",
-  "hi": "Object-Oriented Programming"
+  "te": "ఆబ్జెక్ట్-ఓరియెంటెడ్ ప్రోగ్రామింగ్ (Object-Oriented Programming)",
+  "hi": "ऑब्जेक्ट-ओरिएंटेड प्रोग्रामिंग (Object-Oriented Programming)"
  },
  "summary": {
   "en": "Model real things with classes and objects: data, methods, inheritance and special methods.",
@@ -19,8 +19,8 @@
    "minutes": 20,
    "title": {
     "en": "Classes and objects",
-    "te": "Classes, objects",
-    "hi": "Classes और objects"
+    "te": "క్లాసులు, ఆబ్జెక్టులు (Classes, objects)",
+    "hi": "क्लास और ऑब्जेक्ट (Classes, objects)"
    },
    "oneLine": {
     "en": "A class is a design for a kind of thing; each object made from it holds its own data.",
@@ -164,6 +164,11 @@
        "en": "A loop",
        "te": "ఒక loop",
        "hi": "एक loop"
+      },
+      {
+       "en": "The parent class",
+       "te": "parent class",
+       "hi": "parent class"
       }
      ],
      "answer": 1,
@@ -194,6 +199,11 @@
        "en": "Never",
        "te": "ఎప్పుడూ కాదు",
        "hi": "कभी नहीं"
+      },
+      {
+       "en": "Each time a method is called",
+       "te": "ప్రతి method call కి",
+       "hi": "हर method call पर"
       }
      ],
      "answer": 0,
@@ -212,7 +222,8 @@
      "options": [
       "s[\"name\"]",
       "s.name",
-      "name(s)"
+      "name(s)",
+      "s.get(name)"
      ],
      "answer": 1,
      "why": {
@@ -259,9 +270,9 @@
       "hi": "हर एक को self पर रखिए।"
      },
      {
-      "en": "self.title = title, self.author = author, self.pages = pages",
-      "te": "self.title = title, self.author = author, self.pages = pages",
-      "hi": "self.title = title, self.author = author, self.pages = pages"
+      "en": "In __init__, store each parameter on self, for example self.title = title; do the same for the other two.",
+      "te": "__init__ లో ప్రతి parameter ని self మీద నిల్వ చేయండి, ఉదాహరణకు self.title = title; మిగతా రెండింటికీ అలాగే.",
+      "hi": "__init__ में हर parameter को self पर रखिए, जैसे self.title = title; बाक़ी दो के लिए भी वैसे ही।"
      }
     ],
     "solution": "class Book:\n    def __init__(self, title, author, pages):\n        self.title = title\n        self.author = author\n        self.pages = pages"
@@ -323,8 +334,8 @@
    "minutes": 20,
    "title": {
     "en": "Inheritance",
-    "te": "Inheritance",
-    "hi": "Inheritance"
+    "te": "వారసత్వం (Inheritance)",
+    "hi": "इनहेरिटेंस (Inheritance)"
    },
    "oneLine": {
     "en": "Inheritance lets a new class reuse everything from an existing class and add or change only what is different.",
@@ -455,7 +466,9 @@
      },
      "options": [
       "A",
-      "B"
+      "B",
+      "both",
+      "neither"
      ],
      "answer": 0,
      "why": {
@@ -485,6 +498,11 @@
        "en": "The child's method",
        "te": "Child method",
        "hi": "Child का method"
+      },
+      {
+       "en": "The same method again",
+       "te": "అదే method మళ్లీ",
+       "hi": "वही method दोबारा"
       }
      ],
      "answer": 0,
@@ -503,7 +521,8 @@
      "options": [
       "overriding",
       "importing",
-      "looping"
+      "looping",
+      "overloading"
      ],
      "answer": 0,
      "why": {
@@ -616,8 +635,8 @@
    "minutes": 20,
    "title": {
     "en": "Polymorphism",
-    "te": "Polymorphism",
-    "hi": "Polymorphism"
+    "te": "పాలిమార్ఫిజం (Polymorphism)",
+    "hi": "पॉलीमॉर्फ़िज़्म (Polymorphism)"
    },
    "oneLine": {
     "en": "Polymorphism means different classes have a method with the same name, so one piece of code can work with all of them.",
@@ -665,13 +684,13 @@
    },
    "anotherExample": {
     "en": [
-     "Shapes in a drawing app: Circle and Square both have area(); total = sum(s.area() for s in shapes)."
+     "Notifications in a college app: SmsAlert and EmailAlert both have send(); for a in alerts: a.send() works for any mix of alerts."
     ],
     "te": [
-     "Drawing app లో shapes: Circle, Square రెండింటికీ area(); total = sum(s.area() for s in shapes)."
+     "College app లో notifications: SmsAlert, EmailAlert రెండింటికీ send() ఉంది; for a in alerts: a.send() ఏ రకం alerts కలిసినా పనిచేస్తుంది."
     ],
     "hi": [
-     "Drawing app में shapes: Circle और Square दोनों में area(); total = sum(s.area() for s in shapes)।"
+     "College app में notifications: SmsAlert और EmailAlert दोनों में send() है; for a in alerts: a.send() किसी भी तरह के alerts के मेल पर चलता है।"
     ]
    },
    "picture": "flowchart LR\n  L[\"for v in vehicles\"] -->|\"v.fare(10)\"| B[\"Bus: 20\"]\n  L -->|\"v.fare(10)\"| A[\"Auto: 175\"]\n  L -->|\"v.fare(10)\"| M[\"Metro: 40\"]",
@@ -756,6 +775,16 @@
        "en": "run faster",
        "te": "వేగంగా నడుస్తుంది",
        "hi": "तेज़ चलता है"
+      },
+      {
+       "en": "only call methods with different names",
+       "te": "వేరే పేర్ల methods మాత్రమే call చేయడం",
+       "hi": "सिर्फ़ अलग नामों के methods call करना"
+      },
+      {
+       "en": "make every object belong to one class",
+       "te": "ప్రతి object ని ఒకే class కి చెందేలా చేయడం",
+       "hi": "हर object को एक ही class का बनाना"
       }
      ],
      "answer": 0,
@@ -781,6 +810,16 @@
        "en": "only needs the method to exist",
        "te": "Method ఉంటే చాలు",
        "hi": "बस method होना चाहिए"
+      },
+      {
+       "en": "converts objects to ducks",
+       "te": "objects ని ducks గా మారుస్తుంది",
+       "hi": "objects को ducks में बदलता है"
+      },
+      {
+       "en": "needs every class to inherit from one parent",
+       "te": "ప్రతి class ఒకే parent నుంచి రావాలి",
+       "hi": "हर class का एक ही parent होना चाहिए"
       }
      ],
      "answer": 1,
@@ -799,7 +838,8 @@
      "options": [
       "obj.__str__()",
       "obj.print()",
-      "str.print(obj)"
+      "str.print(obj)",
+      "obj.__init__()"
      ],
      "answer": 0,
      "why": {
@@ -924,8 +964,8 @@
    "minutes": 20,
    "title": {
     "en": "Encapsulation",
-    "te": "Encapsulation",
-    "hi": "Encapsulation"
+    "te": "ఎన్‌క్యాప్సులేషన్ (Encapsulation)",
+    "hi": "एनकैप्सुलेशन (Encapsulation)"
    },
    "oneLine": {
     "en": "Encapsulation keeps an object's data inside it and lets the outside change it only through methods that check the values.",
@@ -1064,6 +1104,16 @@
        "en": "a global variable",
        "te": "Global variable",
        "hi": "global variable"
+      },
+      {
+       "en": "the value can never change",
+       "te": "value ఎప్పటికీ మారదు",
+       "hi": "value कभी नहीं बदल सकती"
+      },
+      {
+       "en": "Python hides it completely from everyone",
+       "te": "Python దాన్ని అందరి నుంచీ పూర్తిగా దాచేస్తుంది",
+       "hi": "Python उसे सबसे पूरी तरह छिपा देता है"
       }
      ],
      "answer": 0,
@@ -1089,6 +1139,16 @@
        "en": "It is shorter",
        "te": "చిన్నది",
        "hi": "छोटा है"
+      },
+      {
+       "en": "Python does not allow changing fields directly",
+       "te": "fields ని నేరుగా మార్చడం Python అనుమతించదు",
+       "hi": "Python fields सीधे बदलने नहीं देता"
+      },
+      {
+       "en": "Methods run faster than fields",
+       "te": "fields కంటే methods వేగంగా నడుస్తాయి",
+       "hi": "fields से methods तेज़ चलते हैं"
       }
      ],
      "answer": 0,
@@ -1114,6 +1174,16 @@
        "en": "delete the object",
        "te": "Object ని తొలగించనిస్తుంది",
        "hi": "object हटाने देता है"
+      },
+      {
+       "en": "change any private value directly",
+       "te": "ఏ private value అయినా నేరుగా మార్చడం",
+       "hi": "कोई भी private value सीधे बदलना"
+      },
+      {
+       "en": "call a method without brackets that prints",
+       "te": "brackets లేకుండా print చేసే method call",
+       "hi": "बिना brackets print करने वाला method call करना"
       }
      ],
      "answer": 0,
@@ -1130,7 +1200,7 @@
      "te": "దాచిన _marks (0 తో మొదలు), 0–100 మాత్రమే అంగీకరించి True లేదా False return చేసే set_marks(m), read-only property marks ఉన్న Student(name) class రాయండి.",
      "hi": "Student(name) class लिखिए जिसमें छिपा _marks (0 से शुरू), set_marks(m) जो सिर्फ़ 0–100 माने और True या False return करे, और read-only property marks हो।"
     },
-    "starter": "class Student:\n    def __init__(self, name):\n        self.name = name\n        self.marks = 0\n",
+    "starter": "class Student:\n    def __init__(self, name):\n        self.name = name\n        self._marks = 0\n\n    # add set_marks(m) that accepts 0 to 100, and a read-only marks property\n",
     "tests": [
      {
       "name": "set_marks(88) then marks",

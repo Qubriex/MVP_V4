@@ -4,7 +4,7 @@
 // Known, Done, Confirmed), the module test, the project and the module's
 // progress. Add to my topics, Start Module 1 / Continue. Any lesson can be
 // started; the one before it is suggested, never locked.
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { CheckCircle2, Circle, CircleDot, ClipboardCheck, Hammer, Plus, Play, ChevronDown, ShieldCheck } from 'lucide-react';
 import api from '../../utils/api';
@@ -23,15 +23,17 @@ export default function CoursePage() {
   const { t } = useUiLang();
   const { courseId } = useParams();
   const { data: c, error, reload } = useCachedGet(`/learner/courses/${courseId}`);
+  useEffect(() => { window.addEventListener('qbx:learning-language', reload); return () => window.removeEventListener('qbx:learning-language', reload); }, [reload]);
   usePageTitle(c?.title);
   const [open, setOpen] = useState(null);
   const [msg, setMsg] = useState('');
   usePageCrumbs(c ? [{ key: 'nav.courses', to: '/learn/courses' }, { label: c.title }] : null);
+  if (error && !c && error.response?.data?.coming_soon) return <div className="ln-note" data-coming-soon>{t('lj.courses.comingSoonPage')}</div>;
   if (error && !c) return <div className="ln-error">{errMsg(error)}</div>;
   if (!c) return <LoadingRows rows={5} />;
   const p = c.progress;
   const firstModule = c.modules[0];
-  const nextId = p.last_lesson_id && p.lessons[p.last_lesson_id]?.status === 'in_progress' ? p.last_lesson_id : p.next_lesson_id;
+  const nextId = p.next_lesson_id; // the first lesson not done yet (QBX-016)
   const openId = open || c.modules.find(m => m.lessons.some(l => l.id === nextId))?.id || firstModule?.id;
   const add = async () => {
     try { await api.post(`/learner/courses/${c.id}/add`); dropCached('/learner/courses'); reload(); setMsg(t('lj.course.added')); } catch (e) { setMsg(errMsg(e)); }
@@ -44,7 +46,7 @@ export default function CoursePage() {
         <div className="ln-col" style={{ gap: 4, minWidth: 0 }}>
           <h1 className="ln-title">{c.title}</h1>
           <span className="ln-sub">{c.summary}</span>
-          <span className="ln-small ln-muted">{t('lj.courses.shape', { m: c.modules.length, l: c.modules.reduce((a, m) => a + m.lessons.length, 0) })} · {t('lj.courses.hours', { h: c.hours })} · {c.level}</span>
+          <span className="ln-small ln-muted">{t('lj.courses.shape', { m: c.modules.length, l: c.modules.reduce((a, m) => a + m.lessons.length, 0) })} · {t('lj.courses.hours', { h: c.hours })} · {t(`lj.courses.level.${String(c.level).toLowerCase()}`)}</span>
         </div>
         <div className="ln-col" style={{ gap: 8, alignItems: 'flex-end' }}>
           <LearningLangPicker onChange={reload} />

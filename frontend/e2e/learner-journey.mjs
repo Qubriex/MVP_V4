@@ -17,6 +17,7 @@
 //   Exit code 0 only when every check passed. The run time is printed at the end.
 import { createRequire } from 'module';
 import path from 'path';
+import { LOCAL_TEST_PIN } from '../../backend/scripts/testCredentials.js';
 
 const require = createRequire(import.meta.url);
 let chromium;
@@ -24,7 +25,7 @@ try { ({ chromium } = require('playwright')); } catch { ({ chromium } = require(
 const BASE = process.env.BASE || 'http://localhost:3000';
 const BYPASS = process.env.VERCEL_BYPASS ? { extraHTTPHeaders: { 'x-vercel-protection-bypass': process.env.VERCEL_BYPASS, 'x-vercel-set-bypass-cookie': 'true' } } : {};
 const PASS = process.env.DEV_PASS;
-const PIN = '410585';
+const PIN = process.env.QBX_TEST_PIN || LOCAL_TEST_PIN;
 if (!PASS) { console.error('Set DEV_PASS to the deployment\'s DEV_LOGIN_SECRET.'); process.exit(2); }
 
 const started = Date.now();

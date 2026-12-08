@@ -80,7 +80,7 @@ export default function Topics() {
               <div className="ln-between"><b style={{ fontSize: 'var(--fs-h3)' }}>{c.title}</b>
                 {c.status === 'draft' ? <span className="ln-tag ln-tag-warning">{t('lj.courses.draft')}</span> : <span className="ln-tag ln-tag-success">{t('pub.topics.ready')}</span>}</div>
               <span className="ln-small">{c.summary}</span>
-              <span className="ln-xs ln-muted">{t('lj.courses.shape', { m: c.modules.length, l: lessons })} · {t('lj.courses.hours', { h: c.hours })} · {c.level}</span>
+              <span className="ln-xs ln-muted">{t('lj.courses.shape', { m: c.modules.length, l: lessons })} · {t('lj.courses.hours', { h: c.hours })} · {t(`lj.courses.level.${String(c.level).toLowerCase()}`)}</span>
               <ol className="ln-small" style={{ margin: 0, paddingLeft: 18, display: 'grid', gap: 2 }}>
                 {c.modules.map(m => <li key={m.id}>{m.title}{m.lessons.length ? ` (${m.lessons.length})` : ''}</li>)}
               </ol>

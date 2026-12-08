@@ -9,6 +9,7 @@
 // builds them again, so each stage comes back exactly. Their PIN is the
 // public test PIN; never seed a real deployment.
 import bcrypt from 'bcryptjs';
+import { testCredentials } from './testCredentials.js';
 import crypto from 'crypto';
 import * as dal from '../core/db/dal.js';
 import { deleteJourneyLearners } from '../core/demo/cleanup.js';
@@ -19,7 +20,8 @@ import { courseById } from '../core/courses/catalog.js';
 
 export { JOURNEY };
 
-export const JOURNEY_PIN = '410585';
+/** The test learners' PIN (scripts/testCredentials.js, QBX-035). */
+export const journeyPin = () => testCredentials().pin;
 const INSTITUTION = 'test-inst-0001';
 const ENG_TE = '4a4c13c4-989e-4c03-b636-3bdba7fd1025';
 const EMPLOYER = 'test-employer-0002';
@@ -222,7 +224,7 @@ const CURRENT = { S0: 0, S1: 0, S2: 2, S3: 6, S4: 7, S5: 5, S6: 17 };
  */
 export async function seedJourney({ only = null } = {}) {
   const pick = JOURNEY.filter(j => !only || only.includes(j.key));
-  const pinHash = bcrypt.hashSync(JOURNEY_PIN, 10);
+  const pinHash = bcrypt.hashSync(journeyPin(), 10);
   await deleteJourneyLearners(pick.map(j => j.learnerId), INSTITUTION);
   await dal.run("DELETE FROM test_learner_controls WHERE el_id = ANY(?::text[])", pick.map(j => j.elId));
   await dal.run("DELETE FROM passport_views WHERE id LIKE ANY(?::text[])", pick.map(j => `${j.learnerId}-view-%`));

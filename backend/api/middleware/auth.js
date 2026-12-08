@@ -164,7 +164,8 @@ export function authenticate({ errors = 'legacy', optional = false } = {}) {
       const ll = await dal.one('SELECT learning_language FROM learners WHERE id = ?', session.actor_id);
       req.user = { ...payload, cohort_language: payload.language };
       if (ll?.learning_language) req.user.language = String(ll.learning_language).replace(/_en$/, '');
-      req.user.learning_language = ll?.learning_language || payload.language;
+      // Until they choose: the college's language mixed with English (QBX-021).
+      req.user.learning_language = ll?.learning_language || ({ telugu: 'telugu_en', hindi: 'hindi_en' }[payload.language] || payload.language);
     }
     req.session = session;
     req.tenant = tenantFor(session, payload);

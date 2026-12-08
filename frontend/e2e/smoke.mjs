@@ -15,6 +15,7 @@ import { createRequire } from 'module';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { LOCAL_TEST_PASSWORD, LOCAL_TEST_PIN } from '../../backend/scripts/testCredentials.js';
 
 const require = createRequire(import.meta.url);
 let chromium;
@@ -26,12 +27,12 @@ const BASE = process.env.BASE || 'http://localhost:3000';
 // project's "Protection Bypass for Automation" secret (never committed).
 const BYPASS = process.env.VERCEL_BYPASS ? { extraHTTPHeaders: { 'x-vercel-protection-bypass': process.env.VERCEL_BYPASS, 'x-vercel-set-bypass-cookie': 'true' } } : {};
 const OUT = process.argv.includes('--out') ? process.argv[process.argv.indexOf('--out') + 1] : null;
-const PASSWORD = 'QubirexTest2026!';
+const PASSWORD = process.env.QBX_TEST_PASSWORD || LOCAL_TEST_PASSWORD;
 
 const PUBLIC = ['/', '/pricing', '/learners', '/colleges', '/employers', '/demo', '/signin',
   '/legal/privacy', '/legal/terms', '/legal/dpdp', '/legal/grievance', '/developers', '/dev', '/login', '/learner-login', '/employer/login', '/employer/register', '/admin/login', '/verify', '/verify/QBX-DEMO-0000'];
 const ROLES = {
-  learner: { login: async (p) => { await p.goto(`${BASE}/learner-login`); await p.fill('#lref', 'TEST-LRNR-001'); await p.fill('#leng', 'QX-FSD-T01'); await p.fill('#lpin', '410585'); await p.click('form button[type=submit]'); await p.waitForURL(/\/learn\//); },
+  learner: { login: async (p) => { await p.goto(`${BASE}/learner-login`); await p.fill('#lref', 'TEST-LRNR-001'); await p.fill('#leng', 'QX-FSD-T01'); await p.fill('#lpin', (process.env.QBX_TEST_PIN || LOCAL_TEST_PIN)); await p.click('form button[type=submit]'); await p.waitForURL(/\/learn\//); },
     routes: ['/learn/dashboard', '/learn/record', '/learn/reviews', '/learn/passport', '/learn/jobs', '/learn/courses', '/learn/courses/python', '/learn/lesson/py-m3-l3', '/learn/profile', '/learn/resume', '/learn/settings', '/learn/session'] },
   college: { login: async (p) => { await p.goto(`${BASE}/login`); await p.fill('#em', 'test.institution@qubirex.local'); await p.fill('#pw', PASSWORD); await p.click('form button[type=submit]'); await p.waitForURL(/\/institution\/(?!invite)/); },
     routes: ['/institution/home', '/institution/team', '/institution/students', '/institution/students/add', '/institution/cohorts', '/institution/cohorts/new', '/institution/curriculum', '/institution/benchmark', '/institution/review', '/institution/bridges', '/institution/placements', '/institution/board-report', '/institution/profile'],

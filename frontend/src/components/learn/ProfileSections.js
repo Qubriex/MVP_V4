@@ -221,11 +221,11 @@ export function EducationSection({ form }) {
   const { t } = useUiLang();
   return (
     <Section id="education" title={t('learn.profileSections.education')}>
-      <RecordList items={form.draft.education} onChange={v => form.set('education', v)} addLabel="Add education"
-        empty={{ title: 'No education added', text: 'Add your degree or diploma, where you studied and when.' }}
-        fields={[{ key: 'degree', label: 'Degree', placeholder: 'B.Tech, Computer Science' }, { key: 'institution_name', label: 'College or school' },
-          { key: 'city', label: 'City' }, { key: 'grade', label: 'CGPA or %' }, { key: 'start_year', label: 'Start year' }, { key: 'end_year', label: 'End year' }]}
-        render={e => <><span style={{ fontSize: 'var(--fs-body)', fontWeight: 600 }}>{e.degree || t('learn.profileSections.untitled')}</span><span className="ln-small">{[e.institution_name, e.city].filter(Boolean).join(', ')}{e.start_year || e.end_year ? ` · ${e.start_year || ''}–${e.end_year || ''}` : ''}</span>{e.grade && <span className="ln-small ln-muted">{e.grade}</span>}</>} />
+      <RecordList items={form.draft.education} onChange={v => form.set('education', v)} addLabel={t('learn.profileRecords.addEducation')}
+        empty={{ title: t('learn.profileRecords.noEducation'), text: t('learn.profileRecords.noEducationText') }}
+        fields={[{ key: 'degree', label: t('learn.profileRecords.degree'), placeholder: t('learn.profileRecords.degreeExample') }, { key: 'institution_name', label: t('learn.profileRecords.collegeOrSchool') },
+          { key: 'city', label: t('learn.profileRecords.city') }, { key: 'grade', label: t('learn.profileRecords.grade') }, { key: 'start_year', label: t('learn.profileRecords.startYear') }, { key: 'end_year', label: t('learn.profileRecords.endYear') }]}
+        render={e => <><span style={{ fontSize: 'var(--fs-body)', fontWeight: 600 }}>{e.degree || t('learn.profileSections.untitled')}</span><span className="ln-small">{[e.institution_name, e.city && e.city.replace(/\b\p{L}/gu, c => c.toUpperCase())].filter(Boolean).join(', ')}{e.start_year || e.end_year ? ` · ${e.start_year || ''}–${e.end_year || ''}` : ''}</span>{e.grade && <span className="ln-small ln-muted">{e.grade}</span>}</>} />
     </Section>
   );
 }
@@ -234,9 +234,9 @@ export function ExperienceSection({ form }) {
   const { t } = useUiLang();
   return (
     <Section id="experience" title={t('learn.profileSections.experience')} note={t('learn.profileSections.optionalInternshipsPartTime')}>
-      <RecordList items={form.draft.experience} onChange={v => form.set('experience', v)} addLabel="Add experience"
-        empty={{ title: 'No experience added', text: 'Freshers often skip this. Internships and volunteering count.' }}
-        fields={[{ key: 'role', label: 'Role' }, { key: 'org', label: 'Organisation' }, { key: 'period', label: 'When', placeholder: 'May–Jul 2026' }, { key: 'notes', label: 'What you did', multiline: true }]}
+      <RecordList items={form.draft.experience} onChange={v => form.set('experience', v)} addLabel={t('learn.profileRecords.addExperience')}
+        empty={{ title: t('learn.profileRecords.noExperience'), text: t('learn.profileRecords.noExperienceText') }}
+        fields={[{ key: 'role', label: t('learn.profileRecords.role') }, { key: 'org', label: t('learn.profileRecords.organisation') }, { key: 'period', label: t('learn.profileRecords.when'), placeholder: t('learn.profileRecords.whenExample') }, { key: 'notes', label: t('learn.profileRecords.whatYouDid'), multiline: true }]}
         render={x => <><span style={{ fontSize: 'var(--fs-body)', fontWeight: 600 }}>{x.role || t('learn.profileSections.untitled')}</span><span className="ln-small">{[x.org, x.period].filter(Boolean).join(' · ')}</span></>} />
     </Section>
   );
@@ -246,9 +246,9 @@ export function ProjectsSection({ form }) {
   const { t } = useUiLang();
   return (
     <Section id="projects" title={t('learn.profileSections.projects')}>
-      <RecordList items={form.draft.projects} onChange={v => form.set('projects', v)} addLabel="Add project"
-        empty={{ title: 'No projects yet', text: 'Add a title, what you built, the tools you used and a GitHub or demo link. Projects are what recruiters read first on a fresher resume.' }}
-        fields={[{ key: 'title', label: 'Title' }, { key: 'link_url', label: 'GitHub or demo link', placeholder: 'https://' }, { key: 'tools', label: 'Tools (comma separated)', list: true }, { key: 'description', label: 'What you built', multiline: true }]}
+      <RecordList items={form.draft.projects} onChange={v => form.set('projects', v)} addLabel={t('learn.profileRecords.addProject')}
+        empty={{ title: t('learn.profileRecords.noProjects'), text: t('learn.profileRecords.noProjectsText') }}
+        fields={[{ key: 'title', label: t('learn.profileRecords.title') }, { key: 'link_url', label: t('learn.profileRecords.link'), placeholder: 'https://' }, { key: 'tools', label: t('learn.profileRecords.tools'), list: true }, { key: 'description', label: t('learn.profileRecords.whatYouBuilt'), multiline: true }]}
         render={p => <><span style={{ fontSize: 'var(--fs-body)', fontWeight: 600 }}>{p.title || t('learn.profileSections.untitled')}</span>{p.description && <span className="ln-small">{p.description}</span>}{(p.tools || []).length > 0 && <span className="ln-xs ln-muted">{p.tools.join(' · ')}</span>}</>} />
     </Section>
   );
@@ -282,9 +282,9 @@ export function CertificationsSection({ form }) {
           {clusters.map(c => <span key={c} className="ln-chip ln-tag-success">{t('learn.profileSections.qubirexClusterCertificateC', { c })}</span>)}
         </div>
       )}
-      <RecordList items={form.draft.certifications} onChange={v => form.set('certifications', v)} addLabel="Add certification"
-        empty={{ title: 'No other certifications', text: 'Add certificates from courses or exams you have passed elsewhere.' }}
-        fields={[{ key: 'name', label: 'Name' }, { key: 'issuer', label: 'Issued by' }, { key: 'year', label: 'Year' }]}
+      <RecordList items={form.draft.certifications} onChange={v => form.set('certifications', v)} addLabel={t('learn.profileRecords.addCertification')}
+        empty={{ title: t('learn.profileRecords.noCertifications'), text: t('learn.profileRecords.noCertificationsText') }}
+        fields={[{ key: 'name', label: t('learn.profileRecords.name') }, { key: 'issuer', label: t('learn.profileRecords.issuedBy') }, { key: 'year', label: t('learn.profileRecords.year') }]}
         render={c => <><span style={{ fontSize: 'var(--fs-body)', fontWeight: 600 }}>{c.name || t('learn.profileSections.untitled')}</span><span className="ln-small">{[c.issuer, c.year].filter(Boolean).join(' · ')}</span></>} />
     </Section>
   );

@@ -12,6 +12,7 @@ import { issueSession, revokeSession, clearSessionCookies, rotateCsrf, authentic
 import { loginRateLimits, rateLimit, clientIp, isLockedOut, recordLoginFailure, clearLoginFailures } from '../middleware/rateLimit.js';
 import { MAX_PIN_ATTEMPTS, normaliseJoinCode, hashToken, hashPin, isValidPin, logEvent, lockActive, openResetRequest } from '../../core/access.js';
 import 'dotenv/config';
+import { testLoginBlocked, TEST_LOGIN_REFUSED, institutionIsTest, employerIsTest } from '../../core/testTenant.js';
 const router = express.Router();
 
 const minPassword = () => params.get('security.passwordMinLength');
@@ -43,7 +44,10 @@ router.post('/institution/login', loginRateLimits(), async (req, res) => {
   const ip = clientIp(req);
   if (await isLockedOut('staff', email, ip)) return res.status(429).json({ error: LOCKED_MSG });
   const bad = async () => { await recordLoginFailure('staff', email, ip); return res.status(401).json({ error: 'Invalid credentials' }); };
-  const ok = async (db, staff) => { await clearLoginFailures('staff', email); return res.json(await staffResponse(req, res, db, staff)); };
+  const ok = async (db, staff) => {
+    if (testLoginBlocked(email, await institutionIsTest(staff.institution_id))) return res.status(403).json({ error: TEST_LOGIN_REFUSED, code: 'test_account_refused' });
+    await clearLoginFailures('staff', email); return res.json(await staffResponse(req, res, db, staff));
+  };
 
   const db = getDb();
   try {
@@ -212,6 +216,7 @@ router.post('/learner/login', learnerLoginLimit, async (req, res) => {
       await db.prepare('UPDATE engagement_learners SET failed_pin_attempts = ? WHERE id = ?').run(attempts, data.el_id);
       return res.status(401).json({ error: `Invalid PIN. ${MAX_PIN_ATTEMPTS - attempts} attempt${MAX_PIN_ATTEMPTS - attempts === 1 ? '' : 's'} left.` });
     }
+    if (testLoginBlocked(learner_ref, await institutionIsTest(data.eng_institution_id))) return res.status(403).json({ error: TEST_LOGIN_REFUSED, code: 'test_account_refused' });
 
     await db.prepare("UPDATE engagement_learners SET failed_pin_attempts = 0, last_login_at = datetime('now') WHERE id = ?").run(data.el_id);
     if (!data.last_login_at) await logEvent(db, { institutionId: data.eng_institution_id, learnerId: data.id, elId: data.el_id, event: 'signed_in', detail: 'First sign-in' });
@@ -308,6 +313,7 @@ router.post('/admin/login', loginRateLimits(), async (req, res) => {
     await recordLoginFailure('admin', email, ip);
     return res.status(401).json({ error: 'Invalid credentials' });
   }
+  if (testLoginBlocked(email, !!admin.is_test)) return res.status(403).json({ error: TEST_LOGIN_REFUSED, code: 'test_account_refused' });
   await clearLoginFailures('admin', email);
   const session = await issueSession(res, { actorType: 'admin', actorId: admin.id, req, claims: { id: admin.id, email: admin.email } });
   res.json({ token: session.token, csrf_token: session.csrfToken });
@@ -357,6 +363,7 @@ router.post('/employer/login', loginRateLimits(), async (req, res) => {
   if (user.status !== 'active' || user.kyb_status === 'suspended' || user.kyb_status === 'rejected') {
     return v2(res, 403, 'account_inactive', 'This employer account is not active.');
   }
+  if (testLoginBlocked(email, await employerIsTest(user.employer_id))) return v2(res, 403, 'test_account_refused', TEST_LOGIN_REFUSED);
   await clearLoginFailures('employer', email);
   await dal.run('UPDATE employer_users SET last_login_at = ? WHERE id = ?', dal.nowIso(), user.id);
   const session = await issueSession(res, { actorType: 'employer', actorId: user.id, employerId: user.employer_id, req, claims: { id: user.id, employer_id: user.employer_id } });

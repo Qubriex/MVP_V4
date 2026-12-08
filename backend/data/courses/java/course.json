@@ -8,8 +8,8 @@
  "icon": "java",
  "title": {
   "en": "Java Programming",
-  "te": "Java Programming",
-  "hi": "Java Programming"
+  "te": "జావా ప్రోగ్రామింగ్ (Java)",
+  "hi": "जावा प्रोग्रामिंग (Java)"
  },
  "summary": {
   "en": "Learn Java from the first class to a small app: types, decisions, loops, methods, arrays, strings, objects, exceptions, files, collections, lambdas and streams. Every lesson is taught first, then practised, then checked.",

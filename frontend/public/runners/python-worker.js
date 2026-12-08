@@ -4,6 +4,20 @@
    Tests: { name, call, expected } compares repr(eval(call)) with expected
    (_qbx_out(fn, *args) gives what fn printed);
    { name, stdin, output } runs the whole program and compares what it printed. */
+// QBX-030: numbers that are equal pass however they are written (30 and 30.0).
+const numEq = (a, b) => {
+  const x = Number(a); const y = Number(b);
+  return a != null && b != null && String(a).trim() !== '' && String(b).trim() !== '' && Number.isFinite(x) && Number.isFinite(y) && Math.abs(x - y) <= 1e-6 * Math.max(1, Math.abs(y));
+};
+const sameText = (got, want) => {
+  const g = String(got).trim().split('\n'); const w = String(want).trim().split('\n');
+  return g.length === w.length && g.every((line, i) => {
+    if (line.trimEnd() === w[i].trimEnd()) return true;
+    const a = line.trim().split(/\s+/); const b = w[i].trim().split(/\s+/);
+    return a.length === b.length && a.every((t, k) => t === b[k] || numEq(t, b[k]));
+  });
+};
+
 let ready = null;
 function boot() {
   if (!ready) {
@@ -82,11 +96,11 @@ self.onmessage = async (e) => {
           py.globals.set('_qbx_g', globals);
           got = py.runPython(`repr(eval(${JSON.stringify(t.call)}, _qbx_g))`);
         } catch (ex) { err = String(ex.message || ex).split('\n').filter(Boolean).pop(); }
-        results.push({ name: t.name, hidden: !!t.hidden, passed: err == null && got === t.expected, got: err || got, expected: t.expected, call: t.hidden ? null : t.call });
+        results.push({ name: t.name, hidden: !!t.hidden, passed: err == null && (got === t.expected || numEq(got, t.expected)), got: err || got, expected: t.expected, call: t.hidden ? null : t.call });
       } else if (t.output != null) {
         const r = run(code, t.stdin || '');
         const printed = String(r.get(1)).trim(); const err = r.get(2) ?? null;
-        results.push({ name: t.name, hidden: !!t.hidden, passed: !err && printed === String(t.output).trim(), got: err || printed, expected: t.output, stdin: t.hidden ? null : t.stdin });
+        results.push({ name: t.name, hidden: !!t.hidden, passed: !err && sameText(printed, t.output), got: err || printed, expected: t.output, stdin: t.hidden ? null : t.stdin });
       }
     }
     self.postMessage({ ok: !error, output, error, results });

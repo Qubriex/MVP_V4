@@ -8,8 +8,8 @@
  "icon": "code",
  "title": {
   "en": "JavaScript",
-  "te": "JavaScript",
-  "hi": "JavaScript"
+  "te": "జావాస్క్రిప్ట్ (JavaScript)",
+  "hi": "जावास्क्रिप्ट (JavaScript)"
  },
  "summary": {
   "en": "Make web pages interactive: values, functions, arrays and objects, the DOM, events and fetching data.",

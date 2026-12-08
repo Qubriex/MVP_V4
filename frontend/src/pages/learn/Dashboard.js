@@ -16,6 +16,7 @@ import { Bar, SampleBadge, StatusTag, salary, minutes, RequestButton, useSkillRe
 import { useLowBandwidth, slowConnection, cacheOutlines, cachedOutlines } from '../../utils/lowBandwidth';
 import CommandBox from '../../components/shared/CommandBox';
 import { ProgressRing } from '../../components/shared/ui';
+import { LoadingRows } from '../../components/shared/EmptyState';
 import { WhyThis } from '../../components/shared/Popover';
 
 // "Start here": the one next real step for this learner's journey stage,
@@ -139,6 +140,9 @@ export default function Dashboard() {
   const firstName = (user?.name || '').split(' ')[0];
   const done = data?.overall_status === 'completed';
   const missing = (profile?.completeness?.missing || []).filter(k => SECTION_NAMES[k]);
+
+  // QBX-008: nothing is drawn from empty data ("0 of 0", "{label}") before it loads.
+  if (!data) return <LoadingRows rows={6} />;
 
   return (
     <>

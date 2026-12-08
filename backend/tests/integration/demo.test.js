@@ -14,6 +14,7 @@ import { freshDb, makeApp, seedInstitution, seedAdmin, login, PIN, PASSWORD } fr
 import { setResponder } from '../../core/ai/adapters/mock.js';
 import { createWorker } from '../../core/events/worker.js';
 import { registerHandlers } from '../../core/events/handlers.js';
+import { LOCAL_TEST_PASSWORD } from '../../scripts/testCredentials.js';
 
 let app; let real;
 const bearer = (t) => ({ Authorization: `Bearer ${t}` });
@@ -111,7 +112,7 @@ describe('isolation in every direction', () => {
     const realRole = (await request(app).post('/api/employer/roles').set(bearer(realEmp)).send(role)).body.id;
     const seen = (await request(app).get(`/api/employer/roles/${realRole}/candidates`).set(bearer(realEmp))).body;
     expect(JSON.stringify(seen)).not.toMatch(/Sample Engineering|dm[a-z0-9]{10}/);
-    const testEmp = (await login(app, '/api/auth/employer/login', { email: 'test.employer.verified@qubirex.local', password: 'QubirexTest2026!' })).token;
+    const testEmp = (await login(app, '/api/auth/employer/login', { email: 'test.employer.verified@qubirex.local', password: LOCAL_TEST_PASSWORD })).token;
     const testRole = (await request(app).post('/api/employer/roles').set(bearer(testEmp)).send(role)).body.id;
     expect(JSON.stringify((await request(app).get(`/api/employer/roles/${testRole}/candidates`).set(bearer(testEmp))).body)).not.toMatch(/Sample Engineering/);
   });
@@ -176,7 +177,7 @@ describe('demo Passports', () => {
   it('real employers\' bulk verify refuses them; the same sandbox\'s recruiter can check them', async () => {
     const v = await visitor('recruiter');
     const ev = (await v.agent.get('/api/demo/me')).body.lakshmi_evidence_id;
-    const realEmp = (await login(app, '/api/auth/employer/login', { email: 'test.employer.verified@qubirex.local', password: 'QubirexTest2026!' })).token;
+    const realEmp = (await login(app, '/api/auth/employer/login', { email: 'test.employer.verified@qubirex.local', password: LOCAL_TEST_PASSWORD })).token;
     const outside = (await request(app).post('/api/employer/verify/bulk').set(bearer(realEmp)).send({ ids: [ev] })).body.results[0];
     expect(outside.status).toBe('demo_not_accepted');
     const inside = (await request(app).post('/api/employer/verify/bulk').set(as(v)).send({ ids: [ev] })).body.results[0];

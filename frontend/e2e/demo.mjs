@@ -177,7 +177,7 @@ try {
   check('Reset my demo gives a fresh copy', after.lakshmi_ref !== me.lakshmi_ref && after.inbox_count === 0, `${me.lakshmi_ref} → ${after.lakshmi_ref}`);
   await page.click('.dm-bar-exit');
   await page.waitForURL('**/demo', { timeout: 10000 });
-  const left = await page.evaluate(() => ({ token: localStorage.getItem('qubirex_token'), demo: localStorage.getItem('qubirex_demo') }));
+  const left = await page.evaluate(() => ({ token: localStorage.getItem('qubirex_signed_in') || localStorage.getItem('qubirex_token'), demo: localStorage.getItem('qubirex_demo') }));
   const meAfter = await page.request.get(`${BASE}/api/demo/me`);
   check('Exit demo clears the session', !left.token && !left.demo && meAfter.status() === 401 && !(await page.locator('.dm-bar').count()));
   check('No console errors in the loop', !errors.length, errors.slice(0, 3).join(' | '));
