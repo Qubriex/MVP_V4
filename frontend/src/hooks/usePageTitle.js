@@ -43,10 +43,14 @@ export function titleKeyFor(pathname) {
 }
 
 const set = (text) => { document.title = text ? `${text} — Qubirex` : 'Qubirex'; };
+// QBX-023: a page's own title (a lesson's name) wins over the route's generic
+// one, whichever effect runs last.
+let pageTitle = { path: null, text: null };
 
 /** A page-specific title (already translated text). */
 export default function usePageTitle(text) {
-  useEffect(() => { if (text) set(text); }, [text]);
+  const { pathname } = useLocation();
+  useEffect(() => { if (text) { pageTitle = { path: pathname, text }; set(text); } }, [text, pathname]);
 }
 
 /** Mounted once inside the router: the title for the current route. */
@@ -54,6 +58,7 @@ export function RouteTitle() {
   const { pathname } = useLocation();
   const { t } = useUiLang();
   useEffect(() => {
+    if (pageTitle.path === pathname && pageTitle.text) { set(pageTitle.text); return; }
     const key = titleKeyFor(pathname);
     set(key ? t(key) : '');
   }, [pathname, t]);
