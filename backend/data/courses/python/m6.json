@@ -270,9 +270,9 @@
       "hi": "हर एक को self पर रखिए।"
      },
      {
-      "en": "self.title = title, self.author = author, self.pages = pages",
-      "te": "self.title = title, self.author = author, self.pages = pages",
-      "hi": "self.title = title, self.author = author, self.pages = pages"
+      "en": "In __init__, store each parameter on self, for example self.title = title; do the same for the other two.",
+      "te": "__init__ లో ప్రతి parameter ని self మీద నిల్వ చేయండి, ఉదాహరణకు self.title = title; మిగతా రెండింటికీ అలాగే.",
+      "hi": "__init__ में हर parameter को self पर रखिए, जैसे self.title = title; बाक़ी दो के लिए भी वैसे ही।"
      }
     ],
     "solution": "class Book:\n    def __init__(self, title, author, pages):\n        self.title = title\n        self.author = author\n        self.pages = pages"

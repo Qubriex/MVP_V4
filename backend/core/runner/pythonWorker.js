@@ -101,6 +101,13 @@ parentPort.on('message', async ({ id, code, tests = [], setup = '' }) => {
     const first = run(src, firstStdin);
     const g = first.get(0); const output = String(first.get(1)); const error = first.get(2) ?? null;
     const results = [];
+    // QBX-040: code that cannot even be read fails every test for one reason;
+    // say it once instead of a cascade of NameErrors.
+    if (error && /^(SyntaxError|IndentationError|TabError)/.test(error)) {
+      for (const t of tests) results.push({ name: t.name, hidden: !!t.hidden, passed: false, got: 'not run: fix the error above first' });
+      parentPort.postMessage({ id, ok: false, output: output.slice(0, 20000), error, results });
+      return;
+    }
     for (const t of tests) {
       if (t.call != null) {
         const r = call(g, t.call);

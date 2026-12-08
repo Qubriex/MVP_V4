@@ -854,9 +854,9 @@
       "hi": "% बचा हुआ देता है: 100 % 3 यानी 1।"
      },
      {
-      "en": "print(total // people) then print(total % people)",
-      "te": "print(total // people) తర్వాత print(total % people)",
-      "hi": "print(total // people) फिर print(total % people)"
+      "en": "First line: print(total // people). The second line is the same with the other operator.",
+      "te": "మొదటి లైన్: print(total // people). రెండో లైన్ అదే, వేరే operator తో.",
+      "hi": "पहली लाइन: print(total // people)। दूसरी लाइन वैसी ही, दूसरे operator के साथ।"
      }
     ],
     "solution": "total = int(input())\npeople = int(input())\nprint(total // people)\nprint(total % people)"
@@ -1143,9 +1143,9 @@
       "hi": "Commas वाला print शब्दों के बीच spaces डालता है।"
      },
      {
-      "en": "print(name, \"booked\", tickets, \"tickets\")",
-      "te": "print(name, \"booked\", tickets, \"tickets\")",
-      "hi": "print(name, \"booked\", tickets, \"tickets\")"
+      "en": "print(name, \"booked\", ...): finish it with the number and the last word.",
+      "te": "print(name, \"booked\", ...): సంఖ్య, చివరి పదంతో పూర్తి చేయండి.",
+      "hi": "print(name, \"booked\", ...): संख्या और आख़िरी शब्द से पूरा कीजिए।"
      }
     ],
     "solution": "name = input()\ntickets = int(input())\nprint(name, \"booked\", tickets, \"tickets\")"

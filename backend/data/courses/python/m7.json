@@ -238,9 +238,9 @@
       "hi": "math.ceil ऊपर round करता है।"
      },
      {
-      "en": "return math.ceil(students / seats)",
-      "te": "return math.ceil(students / seats)",
-      "hi": "return math.ceil(students / seats)"
+      "en": "Divide students by seats and round up with math.ceil(...).",
+      "te": "Students ని seats తో భాగించి math.ceil(...) తో పైకి round చేయండి.",
+      "hi": "Students को seats से भाग देकर math.ceil(...) से ऊपर round कीजिए।"
      }
     ],
     "solution": "import math\n\ndef buses_needed(students, seats):\n    return math.ceil(students / seats)"
@@ -532,9 +532,9 @@
       "hi": "Counter(words).most_common(1) देता है [(word, count)]।"
      },
      {
-      "en": "return Counter(text.lower().split()).most_common(1)[0][0]",
-      "te": "return Counter(text.lower().split()).most_common(1)[0][0]",
-      "hi": "return Counter(text.lower().split()).most_common(1)[0][0]"
+      "en": "Lower-case and split the text, count with Counter, then most_common(1) gives the top word and its count.",
+      "te": "Text ని lower case చేసి split చేయండి, Counter తో లెక్కించండి; most_common(1) మొదటి పదం, దాని లెక్క ఇస్తుంది.",
+      "hi": "Text को lower case करके split कीजिए, Counter से गिनिए; most_common(1) सबसे ऊपर का शब्द और उसकी गिनती देता है।"
      }
     ],
     "solution": "from collections import Counter\n\ndef top_word(text):\n    return Counter(text.lower().split()).most_common(1)[0][0]"

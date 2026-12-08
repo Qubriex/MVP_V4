@@ -568,9 +568,9 @@
       "hi": "ZeroDivisionError पकड़िए।"
      },
      {
-      "en": "except ZeroDivisionError:\n    return \"cannot divide by zero\"",
-      "te": "except ZeroDivisionError:\n    return \"cannot divide by zero\"",
-      "hi": "except ZeroDivisionError:\n    return \"cannot divide by zero\""
+      "en": "Catch ZeroDivisionError with except, and return the message the task asks for.",
+      "te": "except తో ZeroDivisionError ని పట్టుకుని, task అడిగిన message return చేయండి.",
+      "hi": "except से ZeroDivisionError पकड़िए, और task में माँगा गया message return कीजिए।"
      }
     ],
     "solution": "def safe_divide(a, b):\n    try:\n        return a / b\n    except ZeroDivisionError:\n        return \"cannot divide by zero\""

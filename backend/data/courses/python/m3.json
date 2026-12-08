@@ -1234,9 +1234,9 @@
       "hi": "बाकी किसी भी n के लिए जवाब n जमा n - 1 तक का योग है।"
      },
      {
-      "en": "Write: return n + sum_to(n - 1)",
-      "te": "ఇలా రాయండి: return n + sum_to(n - 1)",
-      "hi": "लिखिए: return n + sum_to(n - 1)"
+      "en": "The recursive line adds n to the sum of the numbers below it: return n + sum_to(...). What goes in the brackets?",
+      "te": "Recursive line n ని దాని కింది సంఖ్యల మొత్తానికి కలుపుతుంది: return n + sum_to(...). Brackets లో ఏం రావాలి?",
+      "hi": "Recursive line n को उसके नीचे की संख्याओं के जोड़ में जोड़ती है: return n + sum_to(...)। Brackets में क्या आएगा?"
      }
     ],
     "solution": "def sum_to(n):\n    if n == 0:\n        return 0\n    return n + sum_to(n - 1)"

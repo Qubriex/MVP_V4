@@ -238,9 +238,9 @@
       "hi": "reverse=True सबसे बड़ा पहले रखता है।"
      },
      {
-      "en": "Take the first three with [:3]: return sorted(scores, reverse=True)[:3]",
-      "te": "మొదటి మూడు [:3] తో: return sorted(scores, reverse=True)[:3]",
-      "hi": "पहले तीन [:3] से: return sorted(scores, reverse=True)[:3]"
+      "en": "Sort from high to low with sorted(scores, reverse=True), then take the first three with a slice.",
+      "te": "sorted(scores, reverse=True) తో పెద్ద నుంచి చిన్నకు sort చేసి, slice తో మొదటి మూడు తీసుకోండి.",
+      "hi": "sorted(scores, reverse=True) से बड़े से छोटे क्रम में sort कीजिए, फिर slice से पहले तीन लीजिए।"
      }
     ],
     "solution": "def top_three(scores):\n    return sorted(scores, reverse=True)[:3]"
@@ -539,9 +539,9 @@
       "hi": "Round brackets में दो values return कीजिए।"
      },
      {
-      "en": "return (min(nums), max(nums))",
-      "te": "return (min(nums), max(nums))",
-      "hi": "return (min(nums), max(nums))"
+      "en": "min() and max() give the two values; return them together inside round brackets.",
+      "te": "min(), max() రెండు values ఇస్తాయి; రెండింటినీ round brackets లో కలిపి return చేయండి.",
+      "hi": "min() और max() दोनों values देते हैं; दोनों को round brackets में साथ return कीजिए।"
      }
     ],
     "solution": "def min_max(nums):\n    return (min(nums), max(nums))"
@@ -830,9 +830,9 @@
       "hi": "len set के items गिनता है।"
      },
      {
-      "en": "return len(set(names))",
-      "te": "return len(set(names))",
-      "hi": "return len(set(names))"
+      "en": "A set keeps each name once. Turn the list into a set, then count it.",
+      "te": "Set ప్రతి పేరును ఒక్కసారే ఉంచుతుంది. List ని set గా మార్చి, లెక్కించండి.",
+      "hi": "Set हर नाम को एक बार रखता है। List को set में बदलिए, फिर गिनिए।"
      }
     ],
     "solution": "def unique_count(names):\n    return len(set(names))"

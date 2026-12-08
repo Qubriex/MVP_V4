@@ -428,7 +428,7 @@ export default function Lesson() {
                 <p className="ln-small" style={{ margin: 0 }}>{P.task.prompt}</p>
                 {showEn && P.task.prompt_en && <p className="ln-xs ln-muted" lang="en">{P.task.prompt_en}</p>}
                 <textarea className="lj-editor" value={draft} spellCheck={false} aria-label={t('lj.lesson.editor')} data-editor rows={Math.max(6, draft.split('\n').length + 1)}
-                  onChange={e => setDraft(e.target.value)}
+                  onChange={e => { setDraft(e.target.value); if (!e.target.value.trim()) setPractice(null); }}
                   onKeyDown={e => {
                     if (e.key === 'Tab') {
                       e.preventDefault();
@@ -437,7 +437,8 @@ export default function Lesson() {
                       setDraft(next); requestAnimationFrame(() => { el.selectionStart = el.selectionEnd = s + 4; });
                     }
                   }} />
-                <span className="ln-xs ln-muted">{t('lj.lesson.testsInfo', { shown: P.task.tests.length, hidden: P.task.hidden_tests })}</span>
+                <span className="ln-xs ln-muted">{t('lj.lesson.testsShown', { count: P.task.tests.length })}, {t('lj.lesson.testsHidden', { count: P.task.hidden_tests })}</span>
+                {!draft.trim() && <span className="ln-xs" data-write-first>{tl('lj.lesson.writeFirst')}</span>}
                 <div className="ln-row ln-wrap" style={{ gap: 8 }}>
                   <button type="button" className="ln-btn ln-btn-primary" onClick={runPractice} disabled={busy || !draft.trim()} data-run-tests><Play size={16} aria-hidden="true" />{busy ? t('lj.lesson.running') : t('lj.lesson.runTests')}</button>
                   <button type="button" className="ln-btn" onClick={hint} disabled={hints.length >= P.task.hint_count} data-hint><Lightbulb size={16} aria-hidden="true" />{t('lj.lesson.hint', { n: Math.min(hints.length + 1, P.task.hint_count) })}</button>
@@ -544,7 +545,7 @@ export default function Lesson() {
             </label>
           ))}
           <button type="button" className="ln-btn ln-btn-primary" style={{ alignSelf: 'flex-start' }} onClick={sendTestout} disabled={busy || testout.answers.some(a => !a.trim())} data-testout-send>{t('lj.lesson.testoutSend')}</button>
-          {testout.result && <span className="ln-small" role="status" data-testout-result={testout.result.known ? 'known' : 'learn'}>{testout.result.known ? t('lj.lesson.testoutKnown') : t('lj.lesson.testoutLearn')}</span>}
+          {testout.result && <span className="ln-small" role="status" data-testout-result={testout.result.known ? 'known' : 'learn'}>{testout.result.known ? t('lj.lesson.testoutKnown') : `${t('lj.lesson.testoutNotYet')} ${testout.result.feedback_parts?.missing || ''}`.trim()}</span>}
         </div>
       )}
     </div>
