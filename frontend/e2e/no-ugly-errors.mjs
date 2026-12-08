@@ -83,7 +83,7 @@ async function sweep(side, lang, width) {
     if (side === 'learner') {
       await page.goto(`${BASE}/learn/dashboard`);
       await page.waitForLoadState('networkidle', { timeout: 12000 }).catch(() => {});
-      await page.evaluate(async (v) => { await fetch('/api/learner/learning-language', { method: 'PUT', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${localStorage.getItem('qubirex_token')}` }, body: JSON.stringify({ value: v }) }); }, lang);
+      await page.evaluate(async (v) => { await fetch('/api/learner/learning-language', { method: 'PUT', headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': decodeURIComponent((document.cookie.match(/(?:^|;\s*)qbx_csrf=([^;]+)/) || [])[1] || '') }, body: JSON.stringify({ value: v }) }); }, lang);
     }
   } catch (err) { results.push({ side, lang, width, route: '(sign-in)', found: [`could not sign in: ${String(err.message).slice(0, 80)}`] }); await ctx.close(); return; }
   for (const r of def.routes) {

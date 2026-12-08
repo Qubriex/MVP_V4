@@ -1,11 +1,15 @@
 // src/utils/api.js
 import axios from 'axios';
 
-const api = axios.create({ baseURL: process.env.REACT_APP_API_BASE_URL || '/api' });
+const api = axios.create({ baseURL: process.env.REACT_APP_API_BASE_URL || '/api', withCredentials: true });
 
+// QBX-014: the session is the httpOnly qbx_session cookie; a change also
+// carries the CSRF token from the readable qbx_csrf cookie.
+export const csrfToken = () => (typeof document !== 'undefined' ? (document.cookie.match(/(?:^|;\s*)qbx_csrf=([^;]+)/) || [])[1] : null) || null;
 api.interceptors.request.use(config => {
-  const token = localStorage.getItem('qubirex_token');
-  if (token) config.headers.Authorization = `Bearer ${token}`;
+  const method = String(config.method || 'get').toLowerCase();
+  const csrf = csrfToken();
+  if (csrf && !['get', 'head', 'options'].includes(method)) config.headers['X-CSRF-Token'] = decodeURIComponent(csrf);
   return config;
 });
 
@@ -46,7 +50,8 @@ api.interceptors.response.use(
       const e = err.response?.data?.error;
       const msg = typeof e === 'string' ? e : e?.message;
       if (/another device/i.test(msg || '')) { try { sessionStorage.setItem('qubirex_signout_reason', msg); } catch { /* ignore */ } }
-      localStorage.removeItem('qubirex_token');
+      localStorage.removeItem('qubirex_signed_in');
+      localStorage.removeItem('qubirex_demo_session');
       localStorage.removeItem('qubirex_user');
       localStorage.removeItem('qubirex_role');
       localStorage.removeItem('qubirex_dev');

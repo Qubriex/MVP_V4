@@ -80,7 +80,7 @@ async function setLearning(page, value) {
 
 async function setLearningApi(page, value) {
   await page.evaluate(async (v) => {
-    const token = localStorage.getItem('qubirex_token');
+    const csrf = decodeURIComponent((document.cookie.match(/(?:^|;\s*)qbx_csrf=([^;]+)/) || [])[1] || '');
     await fetch('/api/learner/learning-language', { method: 'PUT', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify({ value: v }) });
   }, value);
 }
@@ -293,7 +293,7 @@ try {
     await vp.waitForTimeout(4000);
     const typed = await vp.$('textarea, input[type=text]');
     if (typed) { await typed.fill('I am ready for the check'); await typed.press('Enter').catch(() => {}); await vp.waitForTimeout(3000); }
-    const out = { url: new URL(vp.url()).pathname, token: await vp.evaluate(() => !!localStorage.getItem('qubirex_token')) };
+    const out = { url: new URL(vp.url()).pathname, token: await vp.evaluate(() => !!localStorage.getItem('qubirex_signed_in')) };
     check('Voice session: opening and using it never signs out', out.url.startsWith('/learn/') && out.token, JSON.stringify(out));
     await vp.goto(`${BASE}/learn/dashboard`); await settle(vp);
     check('Voice session: still signed in afterwards', new URL(vp.url()).pathname === '/learn/dashboard');
@@ -397,8 +397,8 @@ try {
   // The rest of Java Module 1, then its test and project, through the same API the pages use.
   const m1 = JSON.parse(fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), '../../backend/data/courses/java/m1.json'), 'utf8'));
   const api = (method, url, body) => me.evaluate(async ([m, u, b]) => {
-    const token = localStorage.getItem('qubirex_token');
-    const r = await fetch(`/api/learner${u}`, { method: m, headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) }, body: b ? JSON.stringify(b) : undefined });
+    const csrf = decodeURIComponent((document.cookie.match(/(?:^|;\s*)qbx_csrf=([^;]+)/) || [])[1] || '');
+    const r = await fetch(`/api/learner${u}`, { method: m, headers: { 'Content-Type': 'application/json', ...(csrf ? { 'X-CSRF-Token': csrf } : {}) }, body: b ? JSON.stringify(b) : undefined });
     return { status: r.status, body: await r.json().catch(() => null) };
   }, [method, url, body]);
   for (const l of m1.lessons.slice(1)) await api('POST', `/lessons/${l.id}/testout`, { answers: ['#pass', '#pass'] });

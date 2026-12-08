@@ -49,4 +49,5 @@ if (process.env.VERCEL || process.env.QBX_BUILD_JAVA === '1') {
   buildJavaRuntime();
 }
 
-execSync('npm run build', { cwd: path.join(ROOT, 'frontend'), stdio: 'inherit', env: { ...process.env, CI: 'true' } });
+// No inline runtime script: the Content-Security-Policy forbids inline scripts (QBX-014).
+execSync('npm run build', { cwd: path.join(ROOT, 'frontend'), stdio: 'inherit', env: { ...process.env, CI: 'true', INLINE_RUNTIME_CHUNK: 'false' } });

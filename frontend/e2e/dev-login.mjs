@@ -131,7 +131,7 @@ try {
   await page.goto(`${BASE}/learn/dashboard`); await settle();
   await page.click('.dx-bar-end');
   await page.waitForSelector('#dev-pass', { timeout: 10000 }).catch(() => {});
-  const left = await page.evaluate(() => ({ token: localStorage.getItem('qubirex_token'), dev: localStorage.getItem('qubirex_dev') }));
+  const left = await page.evaluate(() => ({ token: localStorage.getItem('qubirex_signed_in') || localStorage.getItem('qubirex_token'), dev: localStorage.getItem('qubirex_dev') }));
   check('End developer session', new URL(page.url()).pathname === '/dev' && !left.token && !left.dev && !(await page.$('.dx-bar')));
 } finally {
   await browser.close();
