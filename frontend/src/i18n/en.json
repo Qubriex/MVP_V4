@@ -3380,6 +3380,7 @@
   "lj.result.partial": "Nearly there",
   "lj.result.fail": "Not yet",
   "lj.feedback.good": "What was good",
+  "lj.feedback.wrong": "To fix",
   "lj.feedback.missing": "What was missing",
   "lj.feedback.next": "Next time",
   "lj.labelChanged": "Your label changed:",

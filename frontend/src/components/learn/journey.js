@@ -22,9 +22,10 @@ export function ResultCard({ result, feedback, labelChange, title, children }) {
   return (
     <section className={`ln-card lj-result is-${result}`} role="status" aria-live="polite" data-result={result}>
       <strong className="ln-row" style={{ gap: 8, fontSize: 'var(--fs-h3)' }}><Icon size={22} aria-hidden="true" />{title || t(`lj.result.${result}`)}</strong>
-      {feedback && (feedback.good || feedback.missing || feedback.next) && (
+      {feedback && (feedback.good || feedback.missing || feedback.wrong || feedback.next) && (
         <dl className="lj-feedback">
           {feedback.good && <><dt>{t('lj.feedback.good')}</dt><dd>{feedback.good}</dd></>}
+          {feedback.wrong && <><dt>{t('lj.feedback.wrong')}</dt><dd data-feedback-wrong>{feedback.wrong}</dd></>}
           {feedback.missing && <><dt>{t('lj.feedback.missing')}</dt><dd>{feedback.missing}</dd></>}
           {feedback.next && <><dt>{t('lj.feedback.next')}</dt><dd>{feedback.next}</dd></>}
         </dl>

@@ -3381,6 +3381,7 @@
   "lj.result.partial": "దాదాపు వచ్చేశారు",
   "lj.result.fail": "ఇంకా లేదు",
   "lj.feedback.good": "ఏది బాగుంది",
+  "lj.feedback.wrong": "సరిచేయాల్సింది",
   "lj.feedback.missing": "ఏది లేదు",
   "lj.feedback.next": "తర్వాతిసారి",
   "lj.labelChanged": "మీ label మారింది:",
