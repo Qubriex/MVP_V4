@@ -1130,7 +1130,7 @@
      "te": "దాచిన _marks (0 తో మొదలు), 0–100 మాత్రమే అంగీకరించి True లేదా False return చేసే set_marks(m), read-only property marks ఉన్న Student(name) class రాయండి.",
      "hi": "Student(name) class लिखिए जिसमें छिपा _marks (0 से शुरू), set_marks(m) जो सिर्फ़ 0–100 माने और True या False return करे, और read-only property marks हो।"
     },
-    "starter": "class Student:\n    def __init__(self, name):\n        self.name = name\n        self.marks = 0\n",
+    "starter": "class Student:\n    def __init__(self, name):\n        self.name = name\n        self._marks = 0\n\n    # add set_marks(m) that accepts 0 to 100, and a read-only marks property\n",
     "tests": [
      {
       "name": "set_marks(88) then marks",
