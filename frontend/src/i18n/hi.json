@@ -3252,6 +3252,8 @@
   "demo2.notInDemo": "डेमो में उपलब्ध नहीं: यहाँ कोई प्लान नहीं खरीदा जाता और कोई भुगतान नहीं लिया जाता।",
   "verify.demoBanner": "DEMO — असली क्रेडेंशियल नहीं",
   "verify.demoBannerText": "यह Passport Qubirex डेमो के एक नमूना व्यक्ति का है। यह डेमो कुंजी से हस्ताक्षरित है और कभी असली क्रेडेंशियल के रूप में स्वीकार नहीं होता।",
+  "verify.testBanner": "TEST — असली क्रेडेंशियल नहीं",
+  "verify.testBannerText": "यह Passport Qubirex के test deployment से जारी हुआ है, live site से नहीं। यह किसी असली learner के बारे में कुछ साबित नहीं करता।",
   "emp.tools.status.demoNotAccepted": "डेमो Passport: स्वीकार नहीं",
   "devx.pages.title": "सभी पेज",
   "devx.pages.sub": "हर हिस्से का हर पेज। एक क्लिक सही टेस्ट खाते से साइन इन करके पेज खोलता है।",

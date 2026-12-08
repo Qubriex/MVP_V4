@@ -3252,6 +3252,8 @@
   "demo2.notInDemo": "డెమోలో అందుబాటులో లేదు: ఇక్కడ ప్లాన్‌లు కొనబడవు, చెల్లింపులు తీసుకోబడవు.",
   "verify.demoBanner": "DEMO — నిజమైన క్రెడెన్షియల్ కాదు",
   "verify.demoBannerText": "ఈ Passport Qubirex డెమోలోని ఒక నమూనా వ్యక్తిది. ఇది డెమో కీతో సంతకం చేయబడింది, నిజమైన క్రెడెన్షియల్‌గా ఎప్పుడూ అంగీకరించబడదు.",
+  "verify.testBanner": "TEST — ఇది నిజమైన క్రెడెన్షియల్ కాదు",
+  "verify.testBannerText": "ఈ Passport Qubirex test deployment నుంచి వచ్చింది, live site నుంచి కాదు. ఇది ఏ నిజమైన విద్యార్థి గురించీ ఏమీ నిరూపించదు.",
   "emp.tools.status.demoNotAccepted": "డెమో Passport: అంగీకరించబడదు",
   "devx.pages.title": "అన్ని పేజీలు",
   "devx.pages.sub": "ప్రతి వైపు ప్రతి పేజీ. ఒక్క క్లిక్‌తో సరైన టెస్ట్ ఖాతాగా సైన్ ఇన్ చేసి తెరుస్తుంది.",

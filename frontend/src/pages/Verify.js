@@ -140,6 +140,12 @@ export default function Verify() {
                 <span className="ln-small">{t('verify.demoBannerText')}</span>
               </div>
             )}
+            {result.test && !result.demo && (
+              <div className="dm-verify-banner" role="alert" data-test-credential>
+                <strong>{t('verify.testBanner')}</strong>
+                <span className="ln-small">{t('verify.testBannerText')}</span>
+              </div>
+            )}
             <section className="ln-card" style={{ gap: 10 }}>
               <div className="ln-between ln-wrap" style={{ gap: 10 }}>
                 <strong className="ln-row" style={{ gap: 8, fontSize: 'var(--fs-h3)' }}><ShieldCheck size={20} aria-hidden="true" color="var(--status-success)" />{t('verify.authentic')}</strong>

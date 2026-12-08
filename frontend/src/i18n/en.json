@@ -3251,6 +3251,8 @@
   "demo2.notInDemo": "Not available in the demo: no plans are bought and no payments are taken here.",
   "verify.demoBanner": "DEMO — not a real credential",
   "verify.demoBannerText": "This Passport belongs to a sample person in the Qubirex demo. It is signed with a demo key and is never accepted as a real credential.",
+  "verify.testBanner": "TEST — not a real credential",
+  "verify.testBannerText": "This Passport was issued by a test deployment of Qubirex, not by the live site. It proves nothing about a real learner.",
   "emp.tools.status.demoNotAccepted": "Demo Passport: not accepted",
   "devx.pages.title": "All pages",
   "devx.pages.sub": "Every page of every side. One click signs in as the right test account and opens it.",

@@ -24,6 +24,7 @@ import { signingKid, isDemoKid } from './signing.js';
 import { resolveTheta } from '../graph/theta.js';
 import { mapSeq } from '../util/seq.js';
 import { nowIsoFor } from '../requestContext.js';
+import { deployEnv } from '../deployEnv.js';
 
 const LABEL_RANK = { none: 0, Foundational: 1, Partial: 2, Confirmed: 3 };
 const CODE_EVIDENCE = new Set(['sql_exec', 'python_exec']);
@@ -32,6 +33,9 @@ export const issuerHost = () => process.env.PUBLIC_HOST || 'qubirex.in';
 export const issuerDid = () => `did:web:${issuerHost()}`;
 // Demo sandboxes (migration 0008) issue under their own issuer and key.
 export const demoIssuerDid = () => `did:web:${issuerHost()}:demo`;
+// QBX-015: a Passport issued by a preview or development deployment is a TEST credential.
+export const isTestDeployment = () => ['preview', 'development'].includes(deployEnv());
+export const TEST_CREDENTIAL_NOTE = 'TEST — issued by a test deployment, not by Qubirex production';
 export const publicBase = () => (process.env.PUBLIC_URL || process.env.FRONTEND_URL || 'http://localhost:3000').replace(/\/$/, '');
 
 function subjectSecret() {
@@ -136,6 +140,7 @@ export async function issueCredential(elId, { reason = 'issue' } = {}) {
   if (!el) throw Object.assign(new Error('Unknown enrolment'), { status: 404 });
   const demo = !!(await dal.one('SELECT sandbox_id FROM institutions WHERE id = ?', el.institution_id))?.sandbox_id;
   const iss = demo ? demoIssuerDid() : issuerDid();
+  const test = !demo && isTestDeployment();
   // The college programme's skills, plus every course module the learner completed (test and project).
   const skills = [...await skillFacts(elId), ...await courseSkillFacts(el.learner_id)];
   if (!skills.length) return null;
@@ -154,8 +159,8 @@ export async function issueCredential(elId, { reason = 'issue' } = {}) {
       iss, iat: Math.floor(now.getTime() / 1000), vct: 'QubirexCapabilityPassport',
       vc: {
         '@context': ['https://www.w3.org/ns/credentials/v2', 'https://qubirex.in/qep/v1'],
-        type: ['VerifiableCredential', 'QubirexCapabilityPassport', ...(demo ? ['DemoCredential'] : [])],
-        id: `urn:qbx:${evidenceId}`, issuer: iss, version, ...(demo ? { demo: 'DEMO — not a real credential' } : {}),
+        type: ['VerifiableCredential', 'QubirexCapabilityPassport', ...(demo ? ['DemoCredential'] : []), ...(test ? ['TestCredential'] : [])],
+        id: `urn:qbx:${evidenceId}`, issuer: iss, version, ...(demo ? { demo: 'DEMO — not a real credential' } : {}), ...(test ? { test: TEST_CREDENTIAL_NOTE } : {}),
         validFrom: now.toISOString(), validUntil: until.toISOString(),
         credentialStatus: { type: 'BitstringStatusListEntry', statusPurpose: 'revocation', statusListIndex: String(index), statusListCredential: `${publicBase()}/api/verify/status/${listId}` },
         credentialSubject: { id: subject, target: { title: el.title, version: el.ct_version, commissionedBy: el.institution, language: el.language }, labelFunction: LABEL_FUNCTION }
@@ -218,6 +223,7 @@ export async function verify(rawId, asOf = new Date().toISOString()) {
   const demo = !!sandbox || isDemoKid(checked.header.kid) || vc.issuer === demoIssuerDid();
   const base = {
     status: 'valid', proof: 'authentic_and_unaltered', evidence_id: evidenceId, issuer: vc.issuer, demo, sandbox,
+    test: Array.isArray(vc.type) && vc.type.includes('TestCredential'),
     version: vc.version, valid_from: vc.validFrom, valid_until: vc.validUntil, target: vc.credentialSubject.target,
     label_function: vc.credentialSubject.labelFunction, key_id: checked.header.kid
   };
