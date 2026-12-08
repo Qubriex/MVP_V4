@@ -80,6 +80,17 @@ export function createApp({ drainOutbox = null } = {}) {
   app.disable('x-powered-by');
   app.set('trust proxy', process.env.TRUST_PROXY ? Number(process.env.TRUST_PROXY) || process.env.TRUST_PROXY : false);
 
+  // QBX-019: every API answer says how long the server took (Server-Timing),
+  // so slowness can be split into network time and server time.
+  app.use((req, res, next) => {
+    const t0 = process.hrtime.bigint();
+    const end = res.end;
+    res.end = function (...args) {
+      if (!res.headersSent) res.setHeader('Server-Timing', `app;dur=${Number(process.hrtime.bigint() - t0) / 1e6}`);
+      return end.apply(this, args);
+    };
+    next();
+  });
   app.use(cors({ origin: process.env.FRONTEND_URL || 'http://localhost:3000', credentials: true }));
   app.use(express.json({ limit: '5mb' }));
   app.use(express.urlencoded({ extended: true }));
