@@ -143,7 +143,7 @@ export function lessonView(lesson, learning = 'telugu') {
     course: { id: course.id, title: pickText(course.title, code || 'en'), language: course.language },
     module: { id: mod.id, n: mod.n, title: pickText(mod.title, code || 'en') },
     title: pickText(lesson.title, code || 'en'), title_en: pickText(lesson.title, 'en'),
-    language: learning, content_language: code, available: ready, caption_language: caption,
+    language: learning, content_language: code, content_mix: code && String(learning).endsWith("_en") ? `${code}_en` : code, available: ready, caption_language: caption,
     parts: code ? {
       oneLine: p(lesson.oneLine), oneLine_en: cap(lesson.oneLine),
       useCase: p(lesson.useCase), useCase_en: cap(lesson.useCase),

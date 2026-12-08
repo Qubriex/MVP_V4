@@ -174,6 +174,8 @@ export default function Lesson() {
     } catch (e) { setError(errMsg(e)); }
   }, [lessonId]);
   useEffect(() => { setD(null); setResult(null); setCheck(null); setRun(null); setPractice(null); setHints([]); setSolution(''); setAsks([]); setDraft(''); setStepState('learn'); load(); }, [load]);
+  // The top bar's one-tap "show lessons in తెలుగు + English" (QBX-020) reloads the lesson.
+  useEffect(() => { window.addEventListener('qbx:learning-language', load); return () => window.removeEventListener('qbx:learning-language', load); }, [load]);
 
   const lang = d?.language || 'telugu';
   const speech = useSpeechOutput({ lang: learningSpeechTag(lang), rate });

@@ -8,7 +8,8 @@ import { freshDb, makeApp, seedInstitution, seedPathway, login, PIN } from '../h
 import { lessonFor, grade, questionFor, intentOf } from '../../core/ai/adapters/scripted.js';
 import { withContext } from '../../core/requestContext.js';
 // The learner here chose full Telugu, so the scripts reach her in that style.
-const fullTelugu = (node) => withContext({ learningMode: 'telugu' }, () => lessonFor(node, 'telugu'));
+// A learner who has not chosen gets the college language mixed with English (QBX-021).
+const fullTelugu = (node) => withContext({ learningMode: 'telugu_en' }, () => lessonFor(node, 'telugu'));
 
 const typed = { mode: 'typed', pasted_chars: 0, paste_events: 0, largest_paste: 0 };
 let app; let A; let T; let real; let test;

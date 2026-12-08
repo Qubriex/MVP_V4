@@ -4,7 +4,7 @@
 // Known, Done, Confirmed), the module test, the project and the module's
 // progress. Add to my topics, Start Module 1 / Continue. Any lesson can be
 // started; the one before it is suggested, never locked.
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { CheckCircle2, Circle, CircleDot, ClipboardCheck, Hammer, Plus, Play, ChevronDown, ShieldCheck } from 'lucide-react';
 import api from '../../utils/api';
@@ -23,6 +23,7 @@ export default function CoursePage() {
   const { t } = useUiLang();
   const { courseId } = useParams();
   const { data: c, error, reload } = useCachedGet(`/learner/courses/${courseId}`);
+  useEffect(() => { window.addEventListener('qbx:learning-language', reload); return () => window.removeEventListener('qbx:learning-language', reload); }, [reload]);
   usePageTitle(c?.title);
   const [open, setOpen] = useState(null);
   const [msg, setMsg] = useState('');

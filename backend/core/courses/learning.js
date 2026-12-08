@@ -26,10 +26,21 @@ const sha = (s) => crypto.createHash('sha256').update(String(s)).digest('hex');
 const THETA = 0.7;
 const DEMO_KIND = { check: 'mastery', testout: 'mastery', practice: 'practice', challenge: 'challenge', module_test: 'review', project: 'practical', review: 'review' };
 
-/** The learner's learning language: their own choice, else the cohort's. */
-export async function learningLanguage(learnerId) {
+// Until a learner chooses, lessons come in their college's language mixed
+// with English (QBX-020, QBX-021): the mix is the clearest form for most
+// learners (pure Telugu/Hindi is one choice away).
+const COLLEGE_DEFAULT = { telugu: 'telugu_en', hindi: 'hindi_en', english: 'english' };
+
+/** The learner's learning language and where it came from: { value, source: 'learner' | 'college' }. */
+export async function learningLanguageWithSource(learnerId) {
   const l = await dal.one('SELECT learning_language, language FROM learners WHERE id = ?', learnerId);
-  return LEARNING_LANGUAGES.includes(l?.learning_language) ? l.learning_language : (l?.language || 'telugu');
+  if (LEARNING_LANGUAGES.includes(l?.learning_language)) return { value: l.learning_language, source: 'learner' };
+  return { value: COLLEGE_DEFAULT[l?.language] || 'telugu_en', source: 'college' };
+}
+
+/** The learner's learning language: their own choice, else the college's, mixed with English. */
+export async function learningLanguage(learnerId) {
+  return (await learningLanguageWithSource(learnerId)).value;
 }
 
 export async function setLearningLanguage(learnerId, value) {

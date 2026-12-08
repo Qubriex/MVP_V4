@@ -4,7 +4,7 @@
 import React from 'react';
 import { Languages } from 'lucide-react';
 import { useUiLang } from '../../context/UiLangContext';
-import { useLearningLanguage, LEARNING_LANGUAGES } from '../../utils/learningLanguage';
+import { useLearningLanguage, LEARNING_LANGUAGES, learningLanguageSource } from '../../utils/learningLanguage';
 
 export const LEARNING_LABEL = { telugu: 'తెలుగు', hindi: 'हिंदी', english: 'English', telugu_en: 'తెలుగు + English', hindi_en: 'हिंदी + English' };
 // One line in each mode, so the difference is clear before choosing: full
@@ -29,6 +29,7 @@ export default function LearningLangPicker({ onChange, compact = false }) {
       <select value={value} onChange={change} aria-label={t('lang.learningLanguage')}>
         {LEARNING_LANGUAGES.map(v => <option key={v} value={v} data-sample={LEARNING_SAMPLE[v]}>{LEARNING_LABEL[v]} — “{LEARNING_SAMPLE[v]}”</option>)}
       </select>
+      {!compact && <span className="ln-xs ln-muted" data-learning-source={learningLanguageSource() || ''}>{learningLanguageSource() === 'college' ? t('lang.sourceCollege') : learningLanguageSource() === 'learner' ? t('lang.sourceYou') : ''}</span>}
     </label>
   );
 }

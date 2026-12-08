@@ -23,7 +23,7 @@ import { ulid } from '../../core/db/ulid.js';
 import { authenticateToken, requireRole, requireActiveLearner } from '../middleware/auth.js';
 import { courseById, lessonById, courseOutline, lessonView, LESSON_PARTS } from '../../core/courses/catalog.js';
 import {
-  allCourses, learningLanguage, setLearningLanguage, addCourse, removeCourse, courseProgress, myCourses, openLesson, setStep,
+  allCourses, learningLanguage, learningLanguageWithSource, setLearningLanguage, addCourse, removeCourse, courseProgress, myCourses, openLesson, setStep,
   recordPractice, nextHint, startCheck, answerCheck, answerChallenge, testOut, testOutQuestions,
   moduleTest, answerModuleTest, moduleProject, submitProject, lessonLabel
 } from '../../core/courses/learning.js';
@@ -53,8 +53,8 @@ async function refreshPassport(req) {
 // topics (FEATURE_LEARNER_JOBS=true turns them on; off by default).
 router.get('/features', (req, res) => res.json({ learner_jobs: process.env.FEATURE_LEARNER_JOBS === 'true' }));
 
-router.get('/learning-language', wrap(async (req, res) => res.json({ value: await lang(req) })));
-router.put('/learning-language', wrap(async (req, res) => res.json({ value: await setLearningLanguage(req.user.id, String(req.body?.value || '')) })));
+router.get('/learning-language', wrap(async (req, res) => res.json(await learningLanguageWithSource(req.user.id))));
+router.put('/learning-language', wrap(async (req, res) => res.json({ value: await setLearningLanguage(req.user.id, String(req.body?.value || '')), source: 'learner' })));
 
 router.get('/courses', wrap(async (req, res) => {
   const l = await lang(req);
