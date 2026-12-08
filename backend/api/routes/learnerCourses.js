@@ -32,7 +32,7 @@ import { askLesson } from '../../core/courses/ask.js';
 import { lessonReviewBadge } from '../../core/courses/review.js';
 import { issueCredential } from '../../core/return/credentialEngine.js';
 import { visibleTests } from '../../core/runner/grade.js';
-import { compileAndRun } from '../../core/runner/java.js';
+import { compileAndRun, javaAvailable } from '../../core/runner/java.js';
 
 const router = express.Router();
 router.use(authenticateToken, requireRole('learner'), requireActiveLearner);
@@ -132,6 +132,7 @@ router.post('/lessons/:id/example/run', wrap(async (req, res) => {
   const lesson = lessonById(req.params.id);
   if (!lesson?.code) return res.status(404).json({ error: 'No such lesson.' });
   if (courseById(lesson.course_id).language !== 'java') return res.status(400).json({ error: 'This example runs in your browser.' });
+  if (!(await javaAvailable())) return res.status(503).json({ ok: false, output: '', error: 'Java is not available on this server right now.' });
   if (!exampleRuns.has(lesson.id)) {
     const r = await compileAndRun(lesson.code.source, [lesson.code.stdin || '']);
     const run = r.runs[0] || {};

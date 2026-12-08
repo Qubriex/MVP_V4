@@ -6,7 +6,9 @@
 //     files, no network, environment variables or other programs,
 //   - a 64 MB heap and a time limit, after which the process is killed.
 // The runtime: QBX_JAVA_HOME, else the one made at build time
-// (backend/runtime/jre, scripts/build-java-runtime.js), else `java` on PATH.
+// (backend/runtime/jre, scripts/build-java-runtime.js), else JAVA_HOME, else
+// `java` on the server's PATH. It must be Java 21 (17 to 23): Java 24 removed
+// the security manager, and the grader refuses to run without it.
 import { spawn } from 'child_process';
 import fs from 'fs';
 import os from 'os';
@@ -21,7 +23,7 @@ const RUN_MS = Number(process.env.QBX_JAVA_RUN_MS) || 6000;
 let home = null;
 function javaHome() {
   if (home !== null) return home;
-  const candidates = [process.env.QBX_JAVA_HOME, BUNDLED].filter(Boolean);
+  const candidates = [process.env.QBX_JAVA_HOME, BUNDLED, process.env.JAVA_HOME].filter(Boolean);
   for (const c of candidates) {
     const bin = path.join(c, 'bin/java');
     if (!fs.existsSync(bin)) continue;
@@ -34,17 +36,32 @@ function javaHome() {
       home = copy; return home;
     }
   }
-  home = ''; // use PATH
+  // `java` on the server's PATH, found now: the child itself runs with no PATH.
+  for (const dir of String(process.env.PATH || '').split(path.delimiter)) {
+    const bin = path.join(dir, 'java');
+    if (dir && fs.existsSync(bin)) { home = path.dirname(path.dirname(fs.realpathSync(bin))); return home; }
+  }
+  home = '';
   return home;
 }
 const javaBin = () => (javaHome() ? path.join(javaHome(), 'bin/java') : 'java');
 
+let available = null;
+/** True when a Java runtime that still has the security manager (17 to 23) is there. */
 export function javaAvailable() {
-  return new Promise((resolve) => {
+  if (available) return available;
+  available = new Promise((resolve) => {
     const p = spawn(javaBin(), ['-version'], { env: {} });
+    let out = '';
+    p.stderr.on('data', d => { out += d; });
+    p.stdout.on('data', d => { out += d; });
     p.on('error', () => resolve(false));
-    p.on('close', (c) => resolve(c === 0));
+    p.on('close', (c) => {
+      const major = Number((/version "(\d+)/.exec(out) || [])[1]);
+      resolve(c === 0 && major >= 17 && major < 24);
+    });
   });
+  return available;
 }
 
 function exec(args, { stdin = '', timeoutMs, cwd }) {
