@@ -30,6 +30,8 @@ import {
 import { askLesson } from '../../core/courses/ask.js';
 import { lessonReviewBadge } from '../../core/courses/review.js';
 import { issueCredential } from '../../core/return/credentialEngine.js';
+import { visibleTests } from '../../core/runner/grade.js';
+import { compileAndRun } from '../../core/runner/java.js';
 
 const router = express.Router();
 router.use(authenticateToken, requireRole('learner'), requireActiveLearner);
@@ -104,12 +106,29 @@ router.post('/lessons/:id/ask', wrap(async (req, res) => {
   res.json(await askLesson(lesson, q, await lang(req)));
 }));
 router.post('/lessons/:id/hint', wrap(async (req, res) => res.json(await nextHint(req.user.id, req.params.id, { language: await lang(req), solution: req.body?.solution === true }))));
-router.post('/lessons/:id/practice', wrap(async (req, res) => res.json(await recordPractice(req.user.id, req.params.id, { results: req.body?.results, hintsUsed: req.body?.hints_used, code: String(req.body?.code || '').slice(0, 20000) }))));
-// The runner needs every test, hidden ones included; their content is never shown on the page.
+// The server grades the code (QBX-033); any results the browser sends are ignored.
+router.post('/lessons/:id/practice', wrap(async (req, res) => res.json(await recordPractice(req.user.id, req.params.id, { hintsUsed: req.body?.hints_used, code: String(req.body?.code || '').slice(0, 20000) }))));
+// The browser may run the visible tests for quick feedback. Hidden tests stay on the server.
 router.get('/lessons/:id/practice/tests', wrap(async (req, res) => {
   const lesson = lessonById(req.params.id);
   if (!lesson?.task) return res.status(404).json({ error: 'No such practice.' });
-  res.json({ tests: lesson.task.tests, setup: lesson.task.setup || '', language: courseById(lesson.course_id).language });
+  res.json({ tests: visibleTests(lesson.task.tests), hidden_tests: lesson.task.tests.length - visibleTests(lesson.task.tests).length, setup: lesson.task.setup || '', language: courseById(lesson.course_id).language });
+}));
+// Run the lesson's own Java example on the server (QBX-024): the page shows
+// what the program really printed. Examples never change, so each is run once.
+const exampleRuns = new Map();
+router.post('/lessons/:id/example/run', wrap(async (req, res) => {
+  const lesson = lessonById(req.params.id);
+  if (!lesson?.code) return res.status(404).json({ error: 'No such lesson.' });
+  if (courseById(lesson.course_id).language !== 'java') return res.status(400).json({ error: 'This example runs in your browser.' });
+  if (!exampleRuns.has(lesson.id)) {
+    const r = await compileAndRun(lesson.code.source, [lesson.code.stdin || '']);
+    const run = r.runs[0] || {};
+    const out = { ok: r.compiled && !run.err, output: run.out || '', error: r.compiled ? (run.err || null) : r.error, timedOut: !!run.timedOut, runner: 'java-server' };
+    if (out.ok) exampleRuns.set(lesson.id, out);
+    return res.json(out);
+  }
+  res.json(exampleRuns.get(lesson.id));
 }));
 router.post('/lessons/:id/check', wrap(async (req, res) => res.json(await startCheck(req.user.id, req.params.id, await lang(req)))));
 router.post('/lessons/:id/check/answer', wrap(async (req, res) => res.json(await answerCheck(req.user.id, req.params.id, { answer: String(req.body?.answer || '').slice(0, 5000), provenance: req.body?.provenance, language: await lang(req) }))));
@@ -134,11 +153,10 @@ router.post('/modules/:id/test', wrap(async (req, res) => {
 }));
 router.get('/modules/:id/project', wrap(async (req, res) => {
   const p = moduleProject(req.params.id, await lang(req));
-  const { all_tests: allTests, ...shown } = p;
-  res.json({ ...shown, runner_tests: allTests });
+  res.json({ ...p, runner_tests: p.tests });
 }));
 router.post('/modules/:id/project', wrap(async (req, res) => {
-  const out = await submitProject(req.user.id, req.params.id, { results: req.body?.results, code: String(req.body?.code || '').slice(0, 40000) });
+  const out = await submitProject(req.user.id, req.params.id, { code: String(req.body?.code || '').slice(0, 40000) });
   if (out.module.completed_now) await refreshPassport(req);
   res.json(out);
 }));

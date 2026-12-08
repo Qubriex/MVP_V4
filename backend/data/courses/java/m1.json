@@ -239,7 +239,8 @@
      }
     ],
     "solution": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Ravi Kumar\");\n        System.out.println(\"Govt Degree College\");\n    }\n}",
-    "output": "Ravi Kumar\nGovt Degree College"
+    "output": "Ravi Kumar\nGovt Degree College",
+    "output_check": "lines"
    },
    "cheat": {
     "en": [

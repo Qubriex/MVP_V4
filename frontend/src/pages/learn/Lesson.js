@@ -151,7 +151,6 @@ export default function Lesson() {
   const [run, setRun] = useState(null);
   const [running, setRunning] = useState(false);
   const [draft, setDraft] = useState('');
-  const [tests, setTests] = useState(null);
   const [practice, setPractice] = useState(null);
   const [hints, setHints] = useState([]);
   const [solution, setSolution] = useState('');
@@ -205,18 +204,19 @@ export default function Lesson() {
 
   const runExample = async () => {
     setRunning(true); setRun(null);
-    const r = await runCode({ language: codeLang, code: P.code.source, setup: P.code.setup, expectedOutput: P.code.output });
+    // Java runs on the server (QBX-024); the other languages in the browser.
+    const r = codeLang === 'java'
+      ? await api.post(`/learner/lessons/${lessonId}/example/run`).then(x => x.data).catch(e => ({ ok: false, output: '', error: errMsg(e) }))
+      : await runCode({ language: codeLang, code: P.code.source, setup: P.code.setup, expectedOutput: P.code.output });
     setRun(r); setRunning(false);
   };
 
   const runPractice = async () => {
     setBusy(true); setPractice(null);
     try {
-      const tt = tests || (await api.get(`/learner/lessons/${lessonId}/practice/tests`)).data;
-      if (!tests) setTests(tt);
-      const r = await runCode({ language: tt.language, code: draft, tests: tt.tests, setup: tt.setup });
-      const saved = (await api.post(`/learner/lessons/${lessonId}/practice`, { results: r.results, hints_used: hints.length, code: draft })).data;
-      setPractice({ ...r, ...saved });
+      // The server runs the code against every test, hidden ones too (QBX-033).
+      const saved = (await api.post(`/learner/lessons/${lessonId}/practice`, { hints_used: hints.length, code: draft })).data;
+      setPractice(saved);
       if (saved.practice_passed) setReached(s => (STEPS.indexOf(s) < STEPS.indexOf('check') ? 'check' : s));
     } catch (e) { setError(errMsg(e)); }
     setBusy(false);
@@ -390,7 +390,6 @@ export default function Lesson() {
                   <div className="lj-output" data-output>
                     <span className="ln-xs ln-muted">{t('lj.lesson.output')}</span>
                     <pre>{run.timedOut ? t('lj.lesson.timedOut') : run.error ? run.error : (run.output || '')}</pre>
-                    {run.runner === 'java-structure' && <span className="ln-xs ln-muted">{t('lj.lesson.javaPending')}</span>}
                   </div>
                 )}
                 <details className="ln-small"><summary>{t('lj.lesson.allNotes')}</summary>
@@ -430,8 +429,10 @@ export default function Lesson() {
                   <div className="ln-col" style={{ gap: 6 }} role="status">
                     {practice.timedOut && <span className="ln-error">{t('lj.lesson.timedOut')}</span>}
                     {practice.error && !practice.timedOut && <span className="ln-small lj-runerror">{t('lj.lesson.codeError', { error: practice.error })}</span>}
+                    {practice.graded === false && <span className="ln-tag ln-tag-warning" style={{ alignSelf: 'flex-start' }} data-not-graded>{t('lj.lesson.notGraded')}</span>}
                     <TestResults results={practice.results} />
-                    <b className="ln-small" data-practice-result={practice.passed ? 'pass' : 'fail'}>{practice.passed ? t('lj.lesson.allPassed') : t('lj.lesson.notYet')}</b>
+                    <b className="ln-small" data-practice-result={practice.passed ? 'pass' : practice.graded === false ? 'practice' : 'fail'}>
+                      {practice.passed ? t('lj.lesson.allPassed') : practice.graded === false ? t('lj.lesson.notGradedNow') : t('lj.lesson.notYet')}</b>
                   </div>
                 )}
                 {solution && <pre className="lj-code-small" data-solution-text><code>{solution}</code></pre>}

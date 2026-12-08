@@ -14,6 +14,9 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { currentLearningMode } from '../requestContext.js';
 import { styleDeep, namesIn } from '../language/style.js';
+import { javaTests } from '../runner/tests.js';
+
+const gradedTaskTests = (task, language) => (language === 'java' ? javaTests(task) : (task.tests || []));
 
 const DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../data/courses');
 export const LANG_CODE = { telugu: 'te', hindi: 'hi', english: 'en' };
@@ -153,14 +156,14 @@ export function lessonView(lesson, learning = 'telugu') {
       listen: spoken,
       quick: lesson.quick.map((q, i) => ({ i, q: p(q.q), options: q.options.map((o) => pickText(o, code)), answer: q.answer, why: p(q.why) })),
       task: { prompt: p(lesson.task.prompt), prompt_en: cap(lesson.task.prompt), starter: lesson.task.starter || '', setup: lesson.task.setup || '',
-        tests: (lesson.task.tests || []).filter((t) => !t.hidden).map((t) => ({ ...t })), hidden_tests: (lesson.task.tests || []).filter((t) => t.hidden).length,
+        tests: gradedTaskTests(lesson.task, course.language).filter((t) => !t.hidden).map((t) => ({ ...t })), hidden_tests: gradedTaskTests(lesson.task, course.language).filter((t) => t.hidden).length,
         hint_count: lesson.task.hints.length },
       cheat: p(lesson.cheat), cheat_en: cap(lesson.cheat)
     } : null
   };
 }
 
-/** The tests a practice run must pass, hidden ones included (sent to the runner, never shown). */
+/** The tests a practice run must pass, hidden ones included (graded on the server, never sent). */
 export const practiceTests = (lesson) => lesson.task?.tests || [];
 
 /** Course outline for the course page, in the learner's language. */

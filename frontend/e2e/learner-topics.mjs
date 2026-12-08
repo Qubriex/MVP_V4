@@ -394,7 +394,10 @@ try {
   for (const l of m1.lessons.slice(1)) await api('POST', `/lessons/${l.id}/testout`, { answers: ['#pass', '#pass'] });
   const t = await api('POST', '/modules/jv-m1/test', { answers: m1.test.questions.map(q => q.answer) });
   const proj = await api('GET', '/modules/jv-m1/project');
-  const done = await api('POST', '/modules/jv-m1/project', { results: (proj.body?.runner_tests || []).map(x => ({ name: x.name, passed: true })) });
+  // The project is graded on the server (QBX-024/033): send the real code.
+  const forged = await api('POST', '/modules/jv-m1/project', { results: (proj.body?.runner_tests || []).map(x => ({ name: x.name, passed: true })), code: m1.project.starter });
+  check('A forged "all passed" Java project does not pass', forged.body?.passed === false, JSON.stringify(forged.body || {}).slice(0, 120));
+  const done = await api('POST', '/modules/jv-m1/project', { code: m1.project.solution });
   check('Java Module 1 test and project pass', t.body?.passed === true && done.body?.module?.completed === true, JSON.stringify(done.body?.module || t.body).slice(0, 120));
   await me.goto(`${BASE}/learn/passport`); await settle(me);
   const javaGroup = await me.waitForSelector('[data-passport-group="java"]', { timeout: 15000 }).then(e => e.textContent()).catch(() => '');

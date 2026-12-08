@@ -1,7 +1,7 @@
 {
   "name": "qubirex-backend",
   "version": "2.0.0",
-  "description": "Qubirex \u2014 RAG Multi-Brain V2 Instruction Engine Backend (Inferexaa Private Limited)",
+  "description": "Qubirex — RAG Multi-Brain V2 Instruction Engine Backend (Inferexaa Private Limited)",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -11,7 +11,7 @@
     "seed:admin": "node scripts/seed-admin.js",
     "test": "npm run test:structural && npm run test:rest",
     "test:structural": "vitest run tests/structural",
-    "test:rest": "vitest run tests/unit tests/integration tests/property",
+    "test:rest": "vitest run tests/unit tests/integration tests/property tests/qa",
     "check:secrets": "node scripts/check-secrets.js",
     "voice:prerender": "node scripts/voice-prerender.js",
     "openapi": "node scripts/openapi.js",
@@ -31,6 +31,7 @@
     "jsonwebtoken": "^9.0.2",
     "multer": "^1.4.5-lts.1",
     "pg": "^8.23.0",
+    "pyodide": "^0.27.8",
     "uuid": "^9.0.0"
   },
   "devDependencies": {

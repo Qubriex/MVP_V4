@@ -4,7 +4,8 @@
 //   2. Write backend/config/build-info.json (commit, branch, build time) for
 //      the developer page's "current build" panel.
 //   3. Record the home page's sample lesson (scripts/record-sample-lesson.js).
-//   4. Build the React frontend into frontend/build.
+//   4. Make the small Java runtime the Java grader uses (QBX-024).
+//   5. Build the React frontend into frontend/build.
 import { execSync } from 'child_process';
 import fs from 'fs';
 import path from 'path';
@@ -15,6 +16,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 if (process.env.DATABASE_URL || process.env.POSTGRES_URL) {
   const { migrate } = await import('../core/db/migrate.js');
   const { close } = await import('../core/db/dal.js');
+  // QBX-034: the same check as at start-up, before any migration touches it.
+  const { guardDatabase } = await import('../core/deployEnv.js');
+  await guardDatabase(process.env, process.env.DATABASE_URL || process.env.POSTGRES_URL);
   const applied = await migrate();
   console.log(applied.length ? `Migrations applied: ${applied.join(', ')}` : 'Database schema is up to date.');
   await close();
@@ -36,6 +40,13 @@ try {
   await recordSampleLesson();
 } catch (err) {
   console.warn(`Sample lesson not recorded: ${err.message}`);
+}
+
+// The Java grader's runtime. A failure here fails the build: without it Java
+// answers could not be graded.
+if (process.env.VERCEL || process.env.QBX_BUILD_JAVA === '1') {
+  const { buildJavaRuntime } = await import('./build-java-runtime.js');
+  buildJavaRuntime();
 }
 
 execSync('npm run build', { cwd: path.join(ROOT, 'frontend'), stdio: 'inherit', env: { ...process.env, CI: 'true' } });

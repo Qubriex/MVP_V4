@@ -15,6 +15,10 @@ import params from '../../config/params.js';
 import { labelV1, missingForConfirmed } from '../qep/labelFn.js';
 import { catalog, courseById, moduleById, lessonById, languagePair, LEARNING_LANGUAGES } from './catalog.js';
 import { nowIsoFor, isTestLearner } from '../requestContext.js';
+import { gradeCode, publicResults, javaTests } from '../runner/grade.js';
+
+/** Every test the server grades a task with (Java adds its run tests). */
+export const gradedTests = (task, language) => (language === 'java' ? javaTests(task) : task.tests);
 
 const err = (status, message) => Object.assign(new Error(message), { status });
 const sha = (s) => crypto.createHash('sha256').update(String(s)).digest('hex');
@@ -157,25 +161,31 @@ async function record(learnerId, { lesson = null, module = null, kind, passed, s
   answer ? sha(answer) : null, detail ? JSON.stringify(detail) : null, nowIsoFor());
 }
 
-// ─── Practise: code checked against tests in the browser runner ────────────────
+// ─── Practise: code graded on the server ───────────────────────────────────────
 /**
- * The page runs the code against every test (hidden ones too) in a Web
- * Worker and reports the results. A first all-pass is practice evidence (L2).
+ * The server runs the code against every test, hidden ones too (QBX-033):
+ * results sent by the browser are ignored. A first all-pass is practice
+ * evidence (L2). Java is compiled and run on the server too (QBX-024).
  */
-export async function recordPractice(learnerId, lessonId, { results = [], hintsUsed = 0, code = '' }) {
+export async function recordPractice(learnerId, lessonId, { hintsUsed = 0, code = '' }) {
   const lesson = lessonById(lessonId);
   if (!lesson?.task) throw err(404, 'No such practice.');
-  const expected = lesson.task.tests.length;
-  const passedAll = Array.isArray(results) && results.length === expected && results.every(r => r && r.passed === true);
+  const language = courseById(lesson.course_id).language;
+  const tests = gradedTests(lesson.task, language);
+  const g = await gradeCode({ language, code, tests, setup: lesson.task.setup || '' });
   const cur = await touch(learnerId, lesson);
   await touch(learnerId, lesson, { practice_tries: (cur.practice_tries || 0) + 1, hints_used: Math.max(cur.hints_used || 0, Number(hintsUsed) || 0) });
-  if (passedAll && !cur.practice_passed) {
+  if (g.graded && g.passed && !cur.practice_passed) {
     await touch(learnerId, lesson, { practice_passed: 1 });
-    await record(learnerId, { lesson, kind: 'practice', passed: true, score: 1, level: 'L2', answer: code, detail: { tests: expected, hints: Number(hintsUsed) || 0 } });
+    await record(learnerId, { lesson, kind: 'practice', passed: true, score: 1, level: 'L2', answer: code, detail: { tests: tests.length, hints: Number(hintsUsed) || 0, runner: g.runner } });
     await setStep(learnerId, lessonId, 'check');
   }
   const after = await dal.one('SELECT practice_tries, practice_passed FROM lesson_progress WHERE learner_id = ? AND lesson_id = ?', learnerId, lessonId);
-  return { passed: passedAll, tries: after.practice_tries, practice_passed: !!after.practice_passed, solution_available: !!after.practice_passed || after.practice_tries >= 3 };
+  return {
+    graded: g.graded, passed: g.graded && g.passed, structure_ok: g.structure_ok ?? null,
+    results: publicResults(g.results, tests), error: g.error, output: g.output, timedOut: !!g.timedOut,
+    tries: after.practice_tries, practice_passed: !!after.practice_passed, solution_available: !!after.practice_passed || after.practice_tries >= 3
+  };
 }
 
 /** The next hint, one at a time; the solution only after three tries, or when asked for. */
@@ -353,17 +363,23 @@ export function moduleProject(moduleId, language) {
   const { main } = languagePair(language);
   const t = (v) => (v && typeof v === 'object' ? v[main] || v.en : v);
   const p = mod.project;
-  return { title: t(p.title), prompt: t(p.prompt), starter: p.starter || '', setup: p.setup || '', language: courseById(mod.course_id).language,
-    tests: p.tests.filter(x => !x.hidden), hidden_tests: p.tests.filter(x => x.hidden).length, all_tests: p.tests, hints: (p.hints || []).map(t), expected_output: p.output || '' };
+  const runtime = courseById(mod.course_id).language;
+  const all = gradedTests(p, runtime);
+  return { title: t(p.title), prompt: t(p.prompt), starter: p.starter || '', setup: p.setup || '', language: runtime,
+    tests: all.filter(x => !x.hidden), hidden_tests: all.filter(x => x.hidden).length, hints: (p.hints || []).map(t) };
 }
 
-export async function submitProject(learnerId, moduleId, { results = [], code = '' }) {
+/** The project is graded on the server like practice (QBX-033). */
+export async function submitProject(learnerId, moduleId, { code = '' }) {
   const mod = moduleById(moduleId);
   if (!mod?.project) throw err(404, 'No module project.');
-  const passed = Array.isArray(results) && results.length === mod.project.tests.length && results.every(r => r && r.passed === true);
-  await record(learnerId, { module: mod, kind: 'project', passed, score: passed ? 1 : 0, level: 'L2', answer: code });
+  const language = courseById(mod.course_id).language;
+  const tests = gradedTests(mod.project, language);
+  const g = await gradeCode({ language, code, tests, setup: mod.project.setup || '' });
+  const passed = g.graded && g.passed;
+  if (g.graded) await record(learnerId, { module: mod, kind: 'project', passed, score: passed ? 1 : 0, level: 'L2', answer: code, detail: { runner: g.runner } });
   const r = await moduleResult(learnerId, mod, passed ? { project_passed: 1 } : {});
-  return { passed, module: moduleState(r) };
+  return { graded: g.graded, passed, structure_ok: g.structure_ok ?? null, results: publicResults(g.results, tests), error: g.error, output: g.output, timedOut: !!g.timedOut, module: moduleState(r) };
 }
 
 const moduleState = (r) => ({ test_passed: !!r.test_passed, project_passed: !!r.project_passed, completed: !!r.completed_at, completed_now: !!r.completed_now });

@@ -7,7 +7,7 @@
   "functions": {
     "api/index.js": {
       "maxDuration": 60,
-      "includeFiles": "backend/{migrations,config,scripts,data/scripted,data/courses}/**"
+      "includeFiles": "backend/{migrations,config,scripts,data/scripted,data/courses,core/runner,node_modules/pyodide,runtime/jre}/**"
     }
   },
   "rewrites": [
