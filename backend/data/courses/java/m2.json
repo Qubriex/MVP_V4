@@ -653,13 +653,13 @@
    },
    "anotherExample": {
     "en": [
-     "Counting digits of a number: while (n > 0) { n /= 10; digits++; }"
+     "Halving a cash pile until less than 100 is left: while (amount >= 100) { amount /= 2; steps++; }"
     ],
     "te": [
-     "ఒక number అంకెలు లెక్కించడం: while (n > 0) { n /= 10; digits++; }"
+     "100 కంటే తక్కువ మిగిలే వరకు డబ్బును సగం చేయడం: while (amount >= 100) { amount /= 2; steps++; }"
     ],
     "hi": [
-     "किसी number के अंक गिनना: while (n > 0) { n /= 10; digits++; }"
+     "100 से कम बचने तक रकम को आधा करना: while (amount >= 100) { amount /= 2; steps++; }"
     ]
    },
    "picture": "flowchart TD\n  S[\"balance = 10000\"] --> C{\"balance > 0?\"}\n  C -->|yes| P[\"pay 4000, month++\"] --> C\n  C -->|no| E[\"done\"]",

@@ -639,13 +639,13 @@
    },
    "anotherExample": {
     "en": [
-     "A leap-year check: (year % 4 == 0 && year % 100 != 0) || year % 400 == 0."
+     "A ticket-price rule: age < 12 || age >= 60 gets the concession, and marks >= 35 && attendance >= 75 means a student may sit the exam."
     ],
     "te": [
-     "Leap year check: (year % 4 == 0 && year % 100 != 0) || year % 400 == 0."
+     "టికెట్ రాయితీ నియమం: age < 12 || age >= 60 అయితే రాయితీ; marks >= 35 && attendance >= 75 అయితేనే విద్యార్థి పరీక్ష రాయవచ్చు."
     ],
     "hi": [
-     "Leap year जाँच: (year % 4 == 0 && year % 100 != 0) || year % 400 == 0।"
+     "टिकट छूट का नियम: age < 12 || age >= 60 हो तो छूट; marks >= 35 && attendance >= 75 हो तभी छात्र परीक्षा दे सकता है।"
     ]
    },
    "picture": "flowchart LR\n  A[\"1000 / 3\"] --> B[\"333\"]\n  C[\"1000 % 3\"] --> D[\"1\"]\n  E[\"total > 500 && member\"] --> F[\"true / false\"]",

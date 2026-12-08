@@ -106,7 +106,9 @@ router.post('/lessons/:id/ask', wrap(async (req, res) => {
   if (!lesson) return res.status(404).json({ error: 'No such lesson.' });
   const q = String(req.body?.question || '').trim().slice(0, 500);
   if (!q) return res.status(400).json({ error: 'Ask a question first.' });
-  res.json(await askLesson(lesson, q, await lang(req)));
+  // The solution may appear in an answer only once it has unlocked (QBX-038).
+  const p = await dal.one('SELECT practice_passed, practice_tries FROM lesson_progress WHERE learner_id = ? AND lesson_id = ?', req.user.id, lesson.id);
+  res.json(await askLesson(lesson, q, await lang(req), { unlocked: !!p?.practice_passed || (p?.practice_tries || 0) >= 3 }));
 }));
 router.post('/lessons/:id/hint', wrap(async (req, res) => res.json(await nextHint(req.user.id, req.params.id, { language: await lang(req), solution: req.body?.solution === true }))));
 // The server grades the code (QBX-033); any results the browser sends are ignored.

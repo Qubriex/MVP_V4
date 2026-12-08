@@ -1278,13 +1278,13 @@
    },
    "anotherExample": {
     "en": [
-     "interface Shape { double area(); } — Circle and Square both implement area, and a loop adds up the area of any shapes."
+     "interface Payable { double amountDue(); } — a FeeBill and an ElectricityBill both implement amountDue, and one method can total any list of Payable bills."
     ],
     "te": [
-     "interface Shape { double area(); } — Circle, Square రెండూ area implement చేస్తాయి; ఒక loop ఏ shapes area నైనా కలుపుతుంది."
+     "interface Payable { double amountDue(); } — FeeBill, ElectricityBill రెండూ amountDue ని implement చేస్తాయి; ఒకే method ఏ Payable bills జాబితా మొత్తాన్నైనా కలుపుతుంది."
     ],
     "hi": [
-     "interface Shape { double area(); } — Circle और Square दोनों area implement करते हैं, और एक loop किसी भी shapes का area जोड़ता है।"
+     "interface Payable { double amountDue(); } — FeeBill और ElectricityBill दोनों amountDue implement करते हैं; एक ही method किसी भी Payable bills की सूची का कुल जोड़ सकता है।"
     ]
    },
    "picture": "flowchart TD\n  P[\"interface Payment: pay(amount)\"] --> U[\"Upi\"]\n  P --> C[\"Card\"]\n  K[\"checkout(Payment p)\"] -->|\"p.pay(500)\"| P",

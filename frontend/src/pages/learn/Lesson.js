@@ -258,7 +258,7 @@ export default function Lesson() {
       const r = (await api.post(`/learner/lessons/${lessonId}/ask`, { question: q })).data;
       setAsks(a => [...a, { q, ...r }]);
       if (r.rate) setRate(r.rate);
-      speech.speak(r.answer, `ask-${asks.length}`, r.language ? { lang: learningSpeechTag(r.language) } : {});
+      // Spoken only when the learner presses play (QBX-038: no voice calls nobody asked for).
     } catch (err) { setError(errMsg(err)); }
   };
 
@@ -494,6 +494,11 @@ export default function Lesson() {
               <div key={i} className="ln-col" style={{ gap: 2 }} data-ask-answer={i}>
                 <span className="ln-xs ln-muted">{a.q}</span>
                 <span className="ln-small">{a.answer}</span>
+                {a.lesson_id && <Link className="ln-xs" to={`/learn/lesson/${a.lesson_id}`} data-ask-lesson-link>{t('lj.lesson.openThatLesson')}</Link>}
+                <button type="button" className="ln-btn ln-btn-ghost ln-btn-sm" style={{ alignSelf: 'flex-start' }} data-ask-listen={i}
+                  onClick={() => (speech.speakingId === `ask-${i}` ? speech.stop() : speech.speak(a.answer, `ask-${i}`, a.language ? { lang: learningSpeechTag(a.language) } : {}))}>
+                  {speech.speakingId === `ask-${i}` ? <Square size={14} aria-hidden="true" /> : <Headphones size={14} aria-hidden="true" />}{speech.speakingId === `ask-${i}` ? t('lj.lesson.stop') : t('lj.lesson.listen')}
+                </button>
               </div>
             ))}
             <form className="ln-row" style={{ gap: 6 }} onSubmit={ask}>

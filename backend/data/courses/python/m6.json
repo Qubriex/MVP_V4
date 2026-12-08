@@ -665,13 +665,13 @@
    },
    "anotherExample": {
     "en": [
-     "Shapes in a drawing app: Circle and Square both have area(); total = sum(s.area() for s in shapes)."
+     "Notifications in a college app: SmsAlert and EmailAlert both have send(); for a in alerts: a.send() works for any mix of alerts."
     ],
     "te": [
-     "Drawing app లో shapes: Circle, Square రెండింటికీ area(); total = sum(s.area() for s in shapes)."
+     "College app లో notifications: SmsAlert, EmailAlert రెండింటికీ send() ఉంది; for a in alerts: a.send() ఏ రకం alerts కలిసినా పనిచేస్తుంది."
     ],
     "hi": [
-     "Drawing app में shapes: Circle और Square दोनों में area(); total = sum(s.area() for s in shapes)।"
+     "College app में notifications: SmsAlert और EmailAlert दोनों में send() है; for a in alerts: a.send() किसी भी तरह के alerts के मेल पर चलता है।"
     ]
    },
    "picture": "flowchart LR\n  L[\"for v in vehicles\"] -->|\"v.fare(10)\"| B[\"Bus: 20\"]\n  L -->|\"v.fare(10)\"| A[\"Auto: 175\"]\n  L -->|\"v.fare(10)\"| M[\"Metro: 40\"]",
