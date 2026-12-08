@@ -126,7 +126,7 @@
      }
     },
     {
-     "wrong": "def bill(order):\n    print(total)",
+     "wrong": "def bill(order):\n    total = sum(MENU[i] * q for i, q in order.items())\n    print(total)",
      "fix": {
       "en": "Return the result so other steps can use it; print only at the end.",
       "te": "ఇతర steps వాడేలా ఫలితం return చేయండి; చివర మాత్రమే print.",

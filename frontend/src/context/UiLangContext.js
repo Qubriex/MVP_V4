@@ -27,7 +27,9 @@ const UiLangContext = createContext(null);
 // Translate in a given interface language (e.g. a report printed in Hindi
 // while the screen is in English).
 export function translate(lang, key, vars) {
-  const raw = DICTS[lang]?.[key] ?? en[key] ?? key;
+  // Plurals (QBX-017): with { count: 1 } a "<key>_one" form is used when there is one.
+  const one = vars && Number(vars.count) === 1 ? (DICTS[lang]?.[`${key}_one`] ?? en[`${key}_one`]) : null;
+  const raw = one ?? DICTS[lang]?.[key] ?? en[key] ?? key;
   return vars ? raw.replace(/\{(\w+)\}/g, (m, k) => (vars[k] != null ? String(vars[k]) : m)) : raw;
 }
 

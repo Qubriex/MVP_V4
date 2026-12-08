@@ -108,7 +108,7 @@ export function ModuleProject() {
       <section className="ln-card ln-col" style={{ gap: 10 }} data-project>
         <p className="ln-small" style={{ margin: 0 }}>{d.prompt}</p>
         <textarea className="lj-editor" value={code} onChange={e => setCode(e.target.value)} spellCheck={false} rows={Math.max(10, code.split('\n').length + 1)} aria-label={t('lj.lesson.editor')} data-editor />
-        <span className="ln-xs ln-muted">{t('lj.lesson.testsInfo', { shown: d.tests.length, hidden: d.hidden_tests })}{d.language === 'java' ? ` · ${t('lj.lesson.notGraded')}` : ''}</span>
+        <span className="ln-xs ln-muted">{t('lj.lesson.testsShown', { count: d.tests.length })}, {t('lj.lesson.testsHidden', { count: d.hidden_tests })}{d.language === 'java' ? ` · ${t('lj.lesson.notGraded')}` : ''}</span>
         <div className="ln-row ln-wrap" style={{ gap: 8 }}>
           <button type="button" className="ln-btn ln-btn-primary" onClick={submit} disabled={busy} data-run-project><Play size={16} aria-hidden="true" />{busy ? t('lj.lesson.running') : t('lj.module.runProject')}</button>
           {d.hints.length > 0 && <button type="button" className="ln-btn" onClick={() => setHints(h => Math.min(h + 1, d.hints.length))} disabled={hints >= d.hints.length}>{t('lj.lesson.hint', { n: Math.min(hints + 1, d.hints.length) })}</button>}
