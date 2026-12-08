@@ -774,53 +774,59 @@
    ],
    "task": {
     "prompt": {
-     "en": "Write a function share(total, people) that returns how much each person pays when the bill is shared equally, as a whole number (use //), and a function left(total, people) that returns the remainder.",
-     "te": "share(total, people) function రాయండి: bill సమానంగా పంచితే ఒక్కొక్కరు ఎంత కట్టాలో పూర్ణ సంఖ్యగా (// వాడి) return చేయాలి. left(total, people) function శేషాన్ని return చేయాలి.",
-     "hi": "share(total, people) function लिखिए जो bill बराबर बाँटने पर हर व्यक्ति का हिस्सा पूरे अंक में (// से) return करे, और left(total, people) जो शेष return करे।"
+     "en": "A bill is shared equally. Read the total (a whole number) and the number of people. Print how much each person pays as a whole number (use //), and on the next line the amount left over (use %). For 100 and 3 it prints 33 and then 1.",
+     "te": "Bill ని అందరూ సమానంగా పంచుకుంటారు. మొత్తం (పూర్ణ సంఖ్య), మనుషుల సంఖ్య చదవండి. ఒక్కొక్కరు కట్టాల్సింది పూర్ణ సంఖ్యగా (// వాడి) print చేయండి, తర్వాతి లైన్‌లో మిగిలిన మొత్తం (% వాడి) print చేయండి. 100, 3 ఇస్తే 33, తర్వాత 1 print అవ్వాలి.",
+     "hi": "Bill सब बराबर बाँटते हैं। कुल रकम (पूरा अंक) और लोगों की गिनती पढ़िए। हर व्यक्ति का हिस्सा पूरे अंक में (// से) print कीजिए, और अगली लाइन में बची रकम (% से) print कीजिए। 100 और 3 देने पर 33 और फिर 1 print हो।"
     },
-    "starter": "def share(total, people):\n    pass\n\ndef left(total, people):\n    pass\n",
+    "starter": "total = int(input())\npeople = int(input())\n# print each share with //, then the leftover with %\n",
     "tests": [
      {
-      "name": "share(100, 3) gives 33",
-      "call": "share(100, 3)",
-      "expected": "33"
+      "name": "100 shared by 3",
+      "stdin": "100\n3",
+      "output": "33\n1"
      },
      {
-      "name": "left(100, 3) gives 1",
-      "call": "left(100, 3)",
-      "expected": "1"
+      "name": "90 shared by 9",
+      "stdin": "90\n9",
+      "output": "10\n0"
      },
      {
-      "name": "share(90, 9) gives 10",
-      "call": "share(90, 9)",
-      "expected": "10",
+      "name": "hidden: 7 shared by 7",
+      "stdin": "7\n7",
+      "output": "1\n0",
       "hidden": true
      },
      {
-      "name": "left(90, 9) gives 0",
-      "call": "left(90, 9)",
-      "expected": "0",
+      "name": "hidden: 5 shared by 8",
+      "stdin": "5\n8",
+      "output": "0\n5",
+      "hidden": true
+     },
+     {
+      "name": "hidden: 1000 shared by 7",
+      "stdin": "1000\n7",
+      "output": "142\n6",
       "hidden": true
      }
     ],
     "hints": [
      {
-      "en": "Each function needs one return line.",
-      "te": "ప్రతి function కి ఒక return line కావాలి.",
-      "hi": "हर function में एक return line चाहिए।"
+      "en": "// gives the whole part of a division: 100 // 3 is 33.",
+      "te": "// భాగహారంలో పూర్ణ భాగం ఇస్తుంది: 100 // 3 అంటే 33.",
+      "hi": "// भाग का पूरा हिस्सा देता है: 100 // 3 यानी 33।"
      },
      {
-      "en": "// gives the whole part, % gives the remainder.",
-      "te": "// పూర్ణ భాగం, % శేషం.",
-      "hi": "// पूरा हिस्सा, % शेष।"
+      "en": "% gives what is left over: 100 % 3 is 1.",
+      "te": "% మిగిలింది ఇస్తుంది: 100 % 3 అంటే 1.",
+      "hi": "% बचा हुआ देता है: 100 % 3 यानी 1।"
      },
      {
-      "en": "return total // people and return total % people",
-      "te": "return total // people మరియు return total % people",
-      "hi": "return total // people और return total % people"
+      "en": "print(total // people) then print(total % people)",
+      "te": "print(total // people) తర్వాత print(total % people)",
+      "hi": "print(total // people) फिर print(total % people)"
      }
     ],
-    "solution": "def share(total, people):\n    return total // people\n\ndef left(total, people):\n    return total % people"
+    "solution": "total = int(input())\npeople = int(input())\nprint(total // people)\nprint(total % people)"
    },
    "cheat": {
     "en": [

@@ -215,52 +215,64 @@
    ],
    "task": {
     "prompt": {
-     "en": "Write a function ticket(age) that returns \"Child\" for ages under 12, \"Senior\" for 60 and above, and \"Adult\" for everyone else.",
-     "te": "ticket(age) function రాయండి: 12 కంటే తక్కువ వయసుకు \"Child\", 60 మరియు ఎక్కువకు \"Senior\", మిగతా అందరికీ \"Adult\" return చేయాలి.",
-     "hi": "ticket(age) function लिखिए जो 12 से कम उम्र पर \"Child\", 60 और ज़्यादा पर \"Senior\", और बाकी सबके लिए \"Adult\" return करे।"
+     "en": "Read an age and print \"Child\" for ages under 12, \"Senior\" for 60 and above, and \"Adult\" for everyone else.",
+     "te": "Age చదివి, 12 కంటే తక్కువైతే \"Child\", 60 లేదా ఎక్కువైతే \"Senior\", మిగతా అందరికీ \"Adult\" print చేయండి.",
+     "hi": "Age पढ़िए और 12 से कम हो तो \"Child\", 60 या ज़्यादा हो तो \"Senior\", बाक़ी सबके लिए \"Adult\" print कीजिए।"
     },
-    "starter": "def ticket(age):\n    pass\n",
+    "starter": "age = int(input())\n# use if, elif and else to print Child, Senior or Adult\n",
     "tests": [
      {
-      "name": "ticket(8)",
-      "call": "ticket(8)",
-      "expected": "'Child'"
+      "name": "age 8 is Child",
+      "stdin": "8",
+      "output": "Child"
      },
      {
-      "name": "ticket(30)",
-      "call": "ticket(30)",
-      "expected": "'Adult'"
+      "name": "age 30 is Adult",
+      "stdin": "30",
+      "output": "Adult"
      },
      {
-      "name": "ticket(60)",
-      "call": "ticket(60)",
-      "expected": "'Senior'"
+      "name": "age 65 is Senior",
+      "stdin": "65",
+      "output": "Senior"
      },
      {
-      "name": "edge at 12",
-      "call": "ticket(12)",
-      "expected": "'Adult'",
+      "name": "hidden: edge at 12",
+      "stdin": "12",
+      "output": "Adult",
+      "hidden": true
+     },
+     {
+      "name": "hidden: edge at 60",
+      "stdin": "60",
+      "output": "Senior",
+      "hidden": true
+     },
+     {
+      "name": "hidden: age 11",
+      "stdin": "11",
+      "output": "Child",
       "hidden": true
      }
     ],
     "hints": [
      {
-      "en": "Start with if age < 12: return \"Child\".",
-      "te": "if age < 12: return \"Child\" తో మొదలుపెట్టండి.",
-      "hi": "if age < 12: return \"Child\" से शुरू कीजिए।"
+      "en": "Check the smallest group first: if age < 12:",
+      "te": "ముందు చిన్న గుంపు చూడండి: if age < 12:",
+      "hi": "पहले सबसे छोटा समूह देखिए: if age < 12:"
      },
      {
-      "en": "Then elif age >= 60: return \"Senior\".",
-      "te": "తర్వాత elif age >= 60: return \"Senior\".",
-      "hi": "फिर elif age >= 60: return \"Senior\"।"
+      "en": "Then elif age >= 60:, and else for everyone else.",
+      "te": "తర్వాత elif age >= 60:, మిగతా వారికి else.",
+      "hi": "फिर elif age >= 60:, और बाक़ी सबके लिए else।"
      },
      {
-      "en": "Finish with else: return \"Adult\".",
-      "te": "చివరిగా else: return \"Adult\".",
-      "hi": "अंत में else: return \"Adult\"।"
+      "en": "Each branch has one print: print(\"Child\"), print(\"Senior\"), print(\"Adult\").",
+      "te": "ప్రతి branch లో ఒక print: print(\"Child\"), print(\"Senior\"), print(\"Adult\").",
+      "hi": "हर branch में एक print: print(\"Child\"), print(\"Senior\"), print(\"Adult\")।"
      }
     ],
-    "solution": "def ticket(age):\n    if age < 12:\n        return \"Child\"\n    elif age >= 60:\n        return \"Senior\"\n    else:\n        return \"Adult\""
+    "solution": "age = int(input())\nif age < 12:\n    print(\"Child\")\nelif age >= 60:\n    print(\"Senior\")\nelse:\n    print(\"Adult\")"
    },
    "cheat": {
     "en": [
@@ -523,53 +535,59 @@
    ],
    "task": {
     "prompt": {
-     "en": "Write a function total_sales(sales) that uses a for loop to add up a list of daily sales and returns the total.",
-     "te": "total_sales(sales) function రాయండి. అది for loop తో రోజువారీ sales list ని కలిపి total return చేయాలి.",
-     "hi": "total_sales(sales) function लिखिए जो for loop से रोज़ की sales की list जोड़कर total return करे।"
+     "en": "Read the number of days, then that many daily sales, one per line. Use a for loop to add them up and print the total.",
+     "te": "రోజుల సంఖ్య చదవండి, తర్వాత అన్ని రోజుల sales ఒక్కో లైన్‌లో చదవండి. for loop తో అన్నీ కలిపి మొత్తం print చేయండి.",
+     "hi": "दिनों की गिनती पढ़िए, फिर उतने दिनों की sales, हर लाइन में एक। for loop से सब जोड़कर कुल print कीजिए।"
     },
-    "starter": "def total_sales(sales):\n    total = 0\n    # loop over sales and add each one\n    return total\n",
+    "starter": "days = int(input())\ntotal = 0\n# for each day: read the sale and add it to total\n# then print total\n",
     "tests": [
      {
-      "name": "total_sales([100, 250, 50])",
-      "call": "total_sales([100, 250, 50])",
-      "expected": "400"
+      "name": "3 days: 100, 250, 50",
+      "stdin": "3\n100\n250\n50",
+      "output": "400"
      },
      {
-      "name": "empty list gives 0",
-      "call": "total_sales([])",
-      "expected": "0"
+      "name": "1 day: 75",
+      "stdin": "1\n75",
+      "output": "75"
      },
      {
-      "name": "one day",
-      "call": "total_sales([999])",
-      "expected": "999",
+      "name": "hidden: no days",
+      "stdin": "0",
+      "output": "0",
       "hidden": true
      },
      {
-      "name": "uses a for loop",
-      "call": "'sum' not in total_sales.__code__.co_names",
-      "expected": "True",
+      "name": "hidden: 5 days",
+      "stdin": "5\n10\n20\n30\n40\n50",
+      "output": "150",
+      "hidden": true
+     },
+     {
+      "name": "hidden: a zero day",
+      "stdin": "3\n0\n0\n9",
+      "output": "9",
       "hidden": true
      }
     ],
     "hints": [
      {
-      "en": "Write for s in sales: inside the function.",
-      "te": "Function లోపల for s in sales: రాయండి.",
-      "hi": "Function के अंदर for s in sales: लिखिए।"
+      "en": "for day in range(days): repeats once for each day.",
+      "te": "for day in range(days): ప్రతి రోజుకి ఒకసారి నడుస్తుంది.",
+      "hi": "for day in range(days): हर दिन के लिए एक बार चलता है।"
      },
      {
-      "en": "Inside the loop, add s to total.",
-      "te": "Loop లోపల s ని total కి కలపండి.",
-      "hi": "Loop के अंदर s को total में जोड़िए।"
+      "en": "Inside the loop: total = total + int(input())",
+      "te": "Loop లోపల: total = total + int(input())",
+      "hi": "Loop के अंदर: total = total + int(input())"
      },
      {
-      "en": "total = total + s, then return total after the loop.",
-      "te": "total = total + s, loop తర్వాత return total.",
-      "hi": "total = total + s, फिर loop के बाद return total।"
+      "en": "print(total) after the loop, not inside it.",
+      "te": "print(total) loop తర్వాత, లోపల కాదు.",
+      "hi": "print(total) loop के बाद, अंदर नहीं।"
      }
     ],
-    "solution": "def total_sales(sales):\n    total = 0\n    for s in sales:\n        total = total + s\n    return total"
+    "solution": "days = int(input())\ntotal = 0\nfor day in range(days):\n    total = total + int(input())\nprint(total)"
    },
    "cheat": {
     "en": [
@@ -835,47 +853,59 @@
    ],
    "task": {
     "prompt": {
-     "en": "Write a function months_to_save(goal, per_month) that uses a while loop to count how many months it takes for the savings to reach the goal.",
-     "te": "months_to_save(goal, per_month) function రాయండి. పొదుపు goal చేరడానికి ఎన్ని నెలలు పడుతుందో while loop తో లెక్కించాలి.",
-     "hi": "months_to_save(goal, per_month) function लिखिए जो while loop से गिने कि बचत को goal तक पहुँचने में कितने महीने लगेंगे।"
+     "en": "Read a savings goal and how much is saved each month. Use a while loop to count how many months it takes for the savings to reach the goal, and print that number.",
+     "te": "పొదుపు లక్ష్యం, ప్రతి నెల దాచే మొత్తం చదవండి. పొదుపు లక్ష్యాన్ని చేరడానికి ఎన్ని నెలలు పడుతుందో while loop తో లెక్కించి print చేయండి.",
+     "hi": "बचत का लक्ष्य और हर महीने की बचत पढ़िए। बचत को लक्ष्य तक पहुँचने में कितने महीने लगेंगे, while loop से गिनकर print कीजिए।"
     },
-    "starter": "def months_to_save(goal, per_month):\n    saved = 0\n    months = 0\n    # use a while loop\n    return months\n",
+    "starter": "goal = int(input())\nper_month = int(input())\nsaved = 0\nmonths = 0\n# while saved is less than goal: save once more and count the month\n# then print months\n",
     "tests": [
      {
-      "name": "months_to_save(10000, 2500)",
-      "call": "months_to_save(10000, 2500)",
-      "expected": "4"
+      "name": "goal 1000, 300 a month",
+      "stdin": "1000\n300",
+      "output": "4"
      },
      {
-      "name": "months_to_save(5000, 2000)",
-      "call": "months_to_save(5000, 2000)",
-      "expected": "3"
+      "name": "goal 500, 500 a month",
+      "stdin": "500\n500",
+      "output": "1"
      },
      {
-      "name": "goal already met",
-      "call": "months_to_save(0, 500)",
-      "expected": "0",
+      "name": "hidden: goal 0",
+      "stdin": "0\n100",
+      "output": "0",
+      "hidden": true
+     },
+     {
+      "name": "hidden: goal 1200, 100 a month",
+      "stdin": "1200\n100",
+      "output": "12",
+      "hidden": true
+     },
+     {
+      "name": "hidden: goal 101, 100 a month",
+      "stdin": "101\n100",
+      "output": "2",
       "hidden": true
      }
     ],
     "hints": [
      {
-      "en": "Loop while saved < goal.",
-      "te": "saved < goal ఉన్నంత వరకు loop చేయండి.",
-      "hi": "जब तक saved < goal, loop कीजिए।"
+      "en": "while saved < goal: keeps going until the goal is reached.",
+      "te": "while saved < goal: లక్ష్యం చేరే వరకు నడుస్తుంది.",
+      "hi": "while saved < goal: लक्ष्य तक पहुँचने तक चलता है।"
      },
      {
-      "en": "Each round: add per_month to saved and 1 to months.",
-      "te": "ప్రతి round: saved కి per_month, months కి 1 కలపండి.",
-      "hi": "हर round: saved में per_month और months में 1 जोड़िए।"
+      "en": "Inside: saved = saved + per_month and months = months + 1",
+      "te": "లోపల: saved = saved + per_month, months = months + 1",
+      "hi": "अंदर: saved = saved + per_month और months = months + 1"
      },
      {
-      "en": "while saved < goal:\n    saved = saved + per_month\n    months = months + 1",
-      "te": "while saved < goal:\n    saved = saved + per_month\n    months = months + 1",
-      "hi": "while saved < goal:\n    saved = saved + per_month\n    months = months + 1"
+      "en": "print(months) after the loop.",
+      "te": "Loop తర్వాత print(months).",
+      "hi": "Loop के बाद print(months)।"
      }
     ],
-    "solution": "def months_to_save(goal, per_month):\n    saved = 0\n    months = 0\n    while saved < goal:\n        saved = saved + per_month\n        months = months + 1\n    return months"
+    "solution": "goal = int(input())\nper_month = int(input())\nsaved = 0\nmonths = 0\nwhile saved < goal:\n    saved = saved + per_month\n    months = months + 1\nprint(months)"
    },
    "cheat": {
     "en": [
@@ -1138,47 +1168,59 @@
    ],
    "task": {
     "prompt": {
-     "en": "Write a function first_big(prices, limit) that returns the first price greater than limit, using a loop with break. If none is greater, return None.",
-     "te": "first_big(prices, limit) function రాయండి: limit కంటే ఎక్కువైన మొదటి price ని break ఉన్న loop తో return చేయాలి. ఏదీ ఎక్కువ కాకపోతే None return.",
-     "hi": "first_big(prices, limit) function लिखिए जो break वाले loop से limit से बड़ा पहला price return करे। कोई बड़ा न हो तो None return करे।"
+     "en": "Read a price limit, then the number of prices, then each price on its own line. Print the first price greater than the limit and stop looking (use break). If no price is greater, print \"None above\".",
+     "te": "Price limit, prices సంఖ్య, తర్వాత ప్రతి price ఒక్కో లైన్‌లో చదవండి. limit కంటే ఎక్కువ ఉన్న మొదటి price print చేసి వెతకడం ఆపండి (break వాడండి). ఏదీ ఎక్కువ కాకపోతే \"None above\" print చేయండి.",
+     "hi": "Price limit, prices की गिनती, फिर हर price अलग लाइन में पढ़िए। limit से बड़ी पहली price print करके ढूँढना रोकिए (break से)। कोई बड़ी न हो तो \"None above\" print कीजिए।"
     },
-    "starter": "def first_big(prices, limit):\n    found = None\n    for p in prices:\n        pass\n    return found\n",
+    "starter": "limit = int(input())\ncount = int(input())\nfound = False\n# loop over the prices; print the first one above limit, set found and break\n# after the loop, if nothing was found print \"None above\"\n",
     "tests": [
      {
-      "name": "first_big([40, 90, 120, 300], 100)",
-      "call": "first_big([40, 90, 120, 300], 100)",
-      "expected": "120"
+      "name": "limit 100: 80, 120, 150",
+      "stdin": "100\n3\n80\n120\n150",
+      "output": "120"
      },
      {
-      "name": "none above",
-      "call": "first_big([10, 20], 50)",
-      "expected": "None"
+      "name": "limit 500: 100, 200",
+      "stdin": "500\n2\n100\n200",
+      "output": "None above"
      },
      {
-      "name": "first one",
-      "call": "first_big([500, 600], 100)",
-      "expected": "500",
+      "name": "hidden: equal is not greater",
+      "stdin": "100\n2\n100\n101",
+      "output": "101",
+      "hidden": true
+     },
+     {
+      "name": "hidden: first is above",
+      "stdin": "10\n3\n50\n60\n70",
+      "output": "50",
+      "hidden": true
+     },
+     {
+      "name": "hidden: no prices",
+      "stdin": "10\n0",
+      "output": "None above",
       "hidden": true
      }
     ],
     "hints": [
      {
-      "en": "Inside the loop, check if p > limit.",
-      "te": "Loop లోపల p > limit అని చూడండి.",
-      "hi": "Loop के अंदर देखिए कि p > limit है या नहीं।"
+      "en": "for i in range(count): price = int(input())",
+      "te": "for i in range(count): price = int(input())",
+      "hi": "for i in range(count): price = int(input())"
      },
      {
-      "en": "When it is, save it in found and break.",
-      "te": "అయితే, found లో పెట్టి break చేయండి.",
-      "hi": "हो तो found में रखिए और break कीजिए।"
+      "en": "if price > limit: print it, set found = True, then break.",
+      "te": "if price > limit: print చేసి, found = True పెట్టి, break.",
+      "hi": "if price > limit: print कीजिए, found = True कीजिए, फिर break।"
      },
      {
-      "en": "if p > limit:\n            found = p\n            break",
-      "te": "if p > limit:\n            found = p\n            break",
-      "hi": "if p > limit:\n            found = p\n            break"
+      "en": "After the loop: if not found: print(\"None above\")",
+      "te": "Loop తర్వాత: if not found: print(\"None above\")",
+      "hi": "Loop के बाद: if not found: print(\"None above\")"
      }
     ],
-    "solution": "def first_big(prices, limit):\n    found = None\n    for p in prices:\n        if p > limit:\n            found = p\n            break\n    return found"
+    "solution": "limit = int(input())\ncount = int(input())\nfound = False\nfor i in range(count):\n    price = int(input())\n    if price > limit:\n        print(price)\n        found = True\n        break\nif not found:\n    print(\"None above\")"
    },
    "cheat": {
     "en": [
@@ -1357,52 +1399,58 @@
    "hi": "कक्षा के नतीजे"
   },
   "prompt": {
-   "en": "Write a function grade_all(marks) that returns a list with \"Distinction\" for 75 or more, \"Pass\" for 35 or more, and \"Try again\" otherwise, one result per mark, in order. Skip any negative mark (it is a data error) using continue.",
-   "te": "grade_all(marks) function రాయండి: ప్రతి mark కి, క్రమంలో, 75 లేదా ఎక్కువైతే \"Distinction\", 35 లేదా ఎక్కువైతే \"Pass\", లేకపోతే \"Try again\" ఉన్న list return చేయాలి. Negative mark (data తప్పు) ఉంటే continue తో దాటేయండి.",
-   "hi": "grade_all(marks) function लिखिए जो हर mark के लिए क्रम से 75 या ज़्यादा पर \"Distinction\", 35 या ज़्यादा पर \"Pass\", वरना \"Try again\" वाली list return करे। Negative mark (data की गलती) को continue से छोड़ दीजिए।"
+   "en": "Read the number of students, then each mark on its own line. For each mark, in order, print \"Distinction\" for 75 or more, \"Pass\" for 35 or more, and \"Try again\" otherwise. Skip any negative mark (it is a data error) using continue.",
+   "te": "విద్యార్థుల సంఖ్య, తర్వాత ప్రతి mark ఒక్కో లైన్‌లో చదవండి. ప్రతి mark కి, క్రమంలో, 75 లేదా ఎక్కువైతే \"Distinction\", 35 లేదా ఎక్కువైతే \"Pass\", లేకపోతే \"Try again\" print చేయండి. Negative mark (data తప్పు) ఉంటే continue తో దాటేయండి.",
+   "hi": "छात्रों की गिनती, फिर हर mark अलग लाइन में पढ़िए। हर mark के लिए, क्रम से, 75 या ज़्यादा पर \"Distinction\", 35 या ज़्यादा पर \"Pass\", वरना \"Try again\" print कीजिए। Negative mark (data की गलती) को continue से छोड़ दीजिए।"
   },
-  "starter": "def grade_all(marks):\n    results = []\n    # loop over marks; skip negatives; append a grade for each\n    return results\n",
+  "starter": "count = int(input())\n# for each mark: skip negatives with continue, then print its grade\n",
   "tests": [
    {
-    "name": "grade_all([80, 40, 10])",
-    "call": "grade_all([80, 40, 10])",
-    "expected": "['Distinction', 'Pass', 'Try again']"
+    "name": "80, 40, 10",
+    "stdin": "3\n80\n40\n10",
+    "output": "Distinction\nPass\nTry again"
    },
    {
     "name": "skips a negative mark",
-    "call": "grade_all([90, -5, 35])",
-    "expected": "['Distinction', 'Pass']"
+    "stdin": "3\n90\n-5\n35",
+    "output": "Distinction\nPass"
    },
    {
-    "name": "empty list",
-    "call": "grade_all([])",
-    "expected": "[]",
+    "name": "hidden: no students",
+    "stdin": "0",
+    "output": "",
     "hidden": true
    },
    {
-    "name": "edge at 75",
-    "call": "grade_all([75, 74])",
-    "expected": "['Distinction', 'Pass']",
+    "name": "hidden: edges at 75 and 35",
+    "stdin": "4\n75\n74\n35\n34",
+    "output": "Distinction\nPass\nPass\nTry again",
+    "hidden": true
+   },
+   {
+    "name": "hidden: all negative",
+    "stdin": "2\n-1\n-2",
+    "output": "",
     "hidden": true
    }
   ],
   "hints": [
    {
-    "en": "Use for m in marks:",
-    "te": "for m in marks: వాడండి",
-    "hi": "for m in marks: लिखिए"
+    "en": "for i in range(count): mark = int(input())",
+    "te": "for i in range(count): mark = int(input())",
+    "hi": "for i in range(count): mark = int(input())"
    },
    {
-    "en": "if m < 0: continue",
-    "te": "if m < 0: continue",
-    "hi": "if m < 0: continue"
+    "en": "if mark < 0: continue skips to the next mark.",
+    "te": "if mark < 0: continue తర్వాతి mark కి వెళ్తుంది.",
+    "hi": "if mark < 0: continue अगले mark पर ले जाता है।"
    },
    {
-    "en": "Then if / elif / else with results.append(...)",
-    "te": "తర్వాత results.append(...) తో if / elif / else",
-    "hi": "फिर results.append(...) के साथ if / elif / else"
+    "en": "Then if mark >= 75 / elif mark >= 35 / else, each with one print.",
+    "te": "తర్వాత if mark >= 75 / elif mark >= 35 / else, ఒక్కోదానిలో ఒక print.",
+    "hi": "फिर if mark >= 75 / elif mark >= 35 / else, हर एक में एक print।"
    }
   ],
-  "solution": "def grade_all(marks):\n    results = []\n    for m in marks:\n        if m < 0:\n            continue\n        if m >= 75:\n            results.append(\"Distinction\")\n        elif m >= 35:\n            results.append(\"Pass\")\n        else:\n            results.append(\"Try again\")\n    return results"
+  "solution": "count = int(input())\nfor i in range(count):\n    mark = int(input())\n    if mark < 0:\n        continue\n    if mark >= 75:\n        print(\"Distinction\")\n    elif mark >= 35:\n        print(\"Pass\")\n    else:\n        print(\"Try again\")"
  }
 }
