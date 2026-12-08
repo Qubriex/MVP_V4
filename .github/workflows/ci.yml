@@ -23,6 +23,8 @@ jobs:
       - run: npm ci
       # Closed core: no secure-config, rubric, mutant or prompt content in this repo.
       - run: npm run check:secrets
+      # No passwords, keys or connection strings in the tree (QBX-035).
+      - run: node scripts/secret-scan.js
       # Structural guarantees run first and fail the build on their own.
       - run: npm run test:structural
       - run: npm run test:rest

@@ -64,3 +64,20 @@ describe('QBX-035 — credentials come from the secret store for remote database
     expect(out).toMatch(/No secrets found/);
   });
 });
+
+describe('QBX-035 — published values disabled on the production database', () => {
+  it('replaces every test secret on a database marked production, and only there', async () => {
+    const dal = await import('../../core/db/dal.js');
+    const { up } = await import('../../migrations/0014_disable_published_test_credentials.js');
+    const before = await dal.one("SELECT password_hash FROM admin_users WHERE is_test = 1");
+    await up(); // this test database is not marked production: nothing changes
+    expect((await dal.one("SELECT password_hash FROM admin_users WHERE is_test = 1")).password_hash).toBe(before.password_hash);
+    await dal.run("INSERT INTO qbx_database_role (id, role, marked_at) VALUES (1, 'production', ?) ON CONFLICT (id) DO UPDATE SET role = 'production'", dal.nowIso());
+    await up();
+    expect(await logins.admin().then(r => r.status)).toBe(401);
+    expect(await logins.staff().then(r => r.status)).toBe(401);
+    expect(await logins.employer().then(r => r.status)).toBe(401);
+    expect(await logins.learner().then(r => r.status)).not.toBe(200);
+    await dal.run('DELETE FROM qbx_database_role');
+  });
+});
