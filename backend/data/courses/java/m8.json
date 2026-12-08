@@ -144,7 +144,8 @@
      "options": [
       "5",
       "10",
-      "25"
+      "25",
+      "7"
      ],
      "answer": 1,
      "why": {
@@ -169,6 +170,16 @@
        "en": "all numbers",
        "te": "అన్ని numbers",
        "hi": "सारे numbers"
+      },
+      {
+       "en": "positive numbers",
+       "te": "positive numbers",
+       "hi": "positive numbers"
+      },
+      {
+       "en": "the first number only",
+       "te": "మొదటి number మాత్రమే",
+       "hi": "सिर्फ़ पहली number"
       }
      ],
      "answer": 0,
@@ -194,6 +205,16 @@
        "en": "a field",
        "te": "Field",
        "hi": "field"
+      },
+      {
+       "en": "a call that runs length now",
+       "te": "length ని ఇప్పుడే నడిపే call",
+       "hi": "length को अभी चलाने वाली call"
+      },
+      {
+       "en": "a new String",
+       "te": "ఒక కొత్త String",
+       "hi": "एक नया String"
       }
      ],
      "answer": 0,
@@ -459,6 +480,16 @@
        "en": "the first 10 items",
        "te": "మొదటి 10 items",
        "hi": "पहले 10 items"
+      },
+      {
+       "en": "items up to 10",
+       "te": "10 వరకు items",
+       "hi": "10 तक के items"
+      },
+      {
+       "en": "every item, sorted",
+       "te": "అన్ని items, క్రమంలో",
+       "hi": "सारे items, क्रम से"
       }
      ],
      "answer": 0,
@@ -484,6 +515,16 @@
        "en": "upper case",
        "te": "Upper case",
        "hi": "upper case में"
+      },
+      {
+       "en": "names longer than 5",
+       "te": "5 కంటే పొడవైన పేర్లు",
+       "hi": "5 से लंबे नाम"
+      },
+      {
+       "en": "a count of names",
+       "te": "పేర్ల సంఖ్య",
+       "hi": "नामों की गिनती"
       }
      ],
      "answer": 0,
@@ -509,6 +550,16 @@
        "en": "No",
        "te": "లేదు",
        "hi": "नहीं"
+      },
+      {
+       "en": "Only map changes it",
+       "te": "map మాత్రమే మారుస్తుంది",
+       "hi": "सिर्फ़ map बदलता है"
+      },
+      {
+       "en": "Only if you call collect",
+       "te": "collect call చేస్తేనే",
+       "hi": "सिर्फ़ collect call करने पर"
       }
      ],
      "answer": 1,

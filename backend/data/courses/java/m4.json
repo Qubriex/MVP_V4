@@ -152,7 +152,8 @@
      "options": [
       "5",
       "9",
-      "2"
+      "2",
+      "an error"
      ],
      "answer": 1,
      "why": {
@@ -170,7 +171,8 @@
      "options": [
       "10",
       "9",
-      "11"
+      "11",
+      "-1"
      ],
      "answer": 1,
      "why": {
@@ -195,6 +197,16 @@
        "en": "No",
        "te": "లేదు",
        "hi": "नहीं"
+      },
+      {
+       "en": "Yes, with add()",
+       "te": "అవును, add() తో",
+       "hi": "हाँ, add() से"
+      },
+      {
+       "en": "Only if it is empty",
+       "te": "ఖాళీగా ఉంటేనే",
+       "hi": "सिर्फ़ खाली हो तो"
       }
      ],
      "answer": 1,
@@ -440,7 +452,8 @@
      "options": [
       "7",
       "10",
-      "25"
+      "25",
+      "2"
      ],
      "answer": 1,
      "why": {
@@ -465,6 +478,16 @@
        "en": "rows",
        "te": "Rows",
        "hi": "rows"
+      },
+      {
+       "en": "all the cells",
+       "te": "అన్ని cells",
+       "hi": "सारी cells"
+      },
+      {
+       "en": "the first value",
+       "te": "మొదటి value",
+       "hi": "पहली value"
       }
      ],
      "answer": 0,
@@ -490,6 +513,16 @@
        "en": "one loop",
        "te": "ఒక loop",
        "hi": "एक loop"
+      },
+      {
+       "en": "a single while loop",
+       "te": "ఒక్క while loop",
+       "hi": "एक अकेला while loop"
+      },
+      {
+       "en": "recursion only",
+       "te": "recursion మాత్రమే",
+       "hi": "सिर्फ़ recursion"
       }
      ],
      "answer": 0,
@@ -738,7 +771,8 @@
      "options": [
       "3",
       "4",
-      "5"
+      "5",
+      "\"Java\""
      ],
      "answer": 1,
      "why": {
@@ -756,7 +790,8 @@
      "options": [
       "\"He\"",
       "\"el\"",
-      "\"ell\""
+      "\"ell\"",
+      "\"ll\""
      ],
      "answer": 1,
      "why": {
@@ -773,7 +808,9 @@
      },
      "options": [
       "String +",
-      "StringBuilder"
+      "StringBuilder",
+      "char[] +",
+      "String.join each time"
      ],
      "answer": 1,
      "why": {

@@ -152,7 +152,8 @@
      "options": [
       "length",
       "size()",
-      "count()"
+      "count()",
+      "length()"
      ],
      "answer": 1,
      "why": {
@@ -169,7 +170,9 @@
      },
      "options": [
       "ArrayList<int>",
-      "ArrayList<Integer>"
+      "ArrayList<Integer>",
+      "int[] list",
+      "ArrayList<Number>"
      ],
      "answer": 1,
      "why": {
@@ -194,6 +197,16 @@
        "en": "No",
        "te": "లేదు",
        "hi": "नहीं"
+      },
+      {
+       "en": "No, its size is fixed",
+       "te": "లేదు, size మారదు",
+       "hi": "नहीं, size तय है"
+      },
+      {
+       "en": "Only up to 10 items",
+       "te": "10 items వరకే",
+       "hi": "सिर्फ़ 10 items तक"
       }
      ],
      "answer": 0,
@@ -444,6 +457,16 @@
        "en": "adds a second copy",
        "te": "రెండో copy జోడిస్తుంది",
        "hi": "दूसरी copy जोड़ता है"
+      },
+      {
+       "en": "throws an error",
+       "te": "error ఇస్తుంది",
+       "hi": "error देता है"
+      },
+      {
+       "en": "keeps the old value",
+       "te": "పాత value నే ఉంచుతుంది",
+       "hi": "पुरानी value ही रखता है"
       }
      ],
      "answer": 0,
@@ -461,7 +484,9 @@
      },
      "options": [
       "get",
-      "getOrDefault"
+      "getOrDefault",
+      "containsKey only",
+      "getValue"
      ],
      "answer": 1,
      "why": {
@@ -478,7 +503,9 @@
      },
      "options": [
       "HashMap",
-      "TreeMap"
+      "TreeMap",
+      "ArrayList",
+      "HashSet"
      ],
      "answer": 1,
      "why": {
@@ -730,7 +757,9 @@
      },
      "options": [
       "1",
-      "2"
+      "2",
+      "0",
+      "an error"
      ],
      "answer": 0,
      "why": {
@@ -748,7 +777,8 @@
      "options": [
       "contains",
       "get",
-      "indexOf"
+      "indexOf",
+      "find"
      ],
      "answer": 0,
      "why": {
@@ -773,6 +803,16 @@
        "en": "all values",
        "te": "అన్ని values",
        "hi": "सारी values"
+      },
+      {
+       "en": "values in either set",
+       "te": "ఏదో ఒక set లోని values",
+       "hi": "किसी भी एक set की values"
+      },
+      {
+       "en": "values only in the first set",
+       "te": "మొదటి set లో మాత్రమే ఉన్న values",
+       "hi": "सिर्फ़ पहले set की values"
       }
      ],
      "answer": 0,
@@ -1029,6 +1069,16 @@
        "en": "a variable holding text",
        "te": "Text ఉంచే variable",
        "hi": "text रखने वाला variable"
+      },
+      {
+       "en": "the class's only field",
+       "te": "class యొక్క ఒకే field",
+       "hi": "class का अकेला field"
+      },
+      {
+       "en": "a method that returns text",
+       "te": "text return చేసే method",
+       "hi": "text return करने वाला method"
       }
      ],
      "answer": 0,
@@ -1046,7 +1096,9 @@
      },
      "options": [
       "ArrayList<int>",
-      "ArrayList<Integer>"
+      "ArrayList<Integer>",
+      "int[] list",
+      "ArrayList<Number>"
      ],
      "answer": 1,
      "why": {
@@ -1071,6 +1123,16 @@
        "en": "\"5\"",
        "te": "\"5\"",
        "hi": "\"5\""
+      },
+      {
+       "en": "the number 5 in the list",
+       "te": "list లో 5 అనే సంఖ్య",
+       "hi": "list में संख्या 5"
+      },
+      {
+       "en": "an error only when the program runs",
+       "te": "program నడిచేటప్పుడు మాత్రమే error",
+       "hi": "program चलते समय ही error"
       }
      ],
      "answer": 0,

@@ -164,6 +164,11 @@
        "en": "A loop",
        "te": "ఒక loop",
        "hi": "एक loop"
+      },
+      {
+       "en": "The parent class",
+       "te": "parent class",
+       "hi": "parent class"
       }
      ],
      "answer": 1,
@@ -194,6 +199,11 @@
        "en": "Never",
        "te": "ఎప్పుడూ కాదు",
        "hi": "कभी नहीं"
+      },
+      {
+       "en": "Each time a method is called",
+       "te": "ప్రతి method call కి",
+       "hi": "हर method call पर"
       }
      ],
      "answer": 0,
@@ -212,7 +222,8 @@
      "options": [
       "s[\"name\"]",
       "s.name",
-      "name(s)"
+      "name(s)",
+      "s.get(name)"
      ],
      "answer": 1,
      "why": {
@@ -455,7 +466,9 @@
      },
      "options": [
       "A",
-      "B"
+      "B",
+      "both",
+      "neither"
      ],
      "answer": 0,
      "why": {
@@ -485,6 +498,11 @@
        "en": "The child's method",
        "te": "Child method",
        "hi": "Child का method"
+      },
+      {
+       "en": "The same method again",
+       "te": "అదే method మళ్లీ",
+       "hi": "वही method दोबारा"
       }
      ],
      "answer": 0,
@@ -503,7 +521,8 @@
      "options": [
       "overriding",
       "importing",
-      "looping"
+      "looping",
+      "overloading"
      ],
      "answer": 0,
      "why": {
@@ -756,6 +775,16 @@
        "en": "run faster",
        "te": "వేగంగా నడుస్తుంది",
        "hi": "तेज़ चलता है"
+      },
+      {
+       "en": "only call methods with different names",
+       "te": "వేరే పేర్ల methods మాత్రమే call చేయడం",
+       "hi": "सिर्फ़ अलग नामों के methods call करना"
+      },
+      {
+       "en": "make every object belong to one class",
+       "te": "ప్రతి object ని ఒకే class కి చెందేలా చేయడం",
+       "hi": "हर object को एक ही class का बनाना"
       }
      ],
      "answer": 0,
@@ -781,6 +810,16 @@
        "en": "only needs the method to exist",
        "te": "Method ఉంటే చాలు",
        "hi": "बस method होना चाहिए"
+      },
+      {
+       "en": "converts objects to ducks",
+       "te": "objects ని ducks గా మారుస్తుంది",
+       "hi": "objects को ducks में बदलता है"
+      },
+      {
+       "en": "needs every class to inherit from one parent",
+       "te": "ప్రతి class ఒకే parent నుంచి రావాలి",
+       "hi": "हर class का एक ही parent होना चाहिए"
       }
      ],
      "answer": 1,
@@ -799,7 +838,8 @@
      "options": [
       "obj.__str__()",
       "obj.print()",
-      "str.print(obj)"
+      "str.print(obj)",
+      "obj.__init__()"
      ],
      "answer": 0,
      "why": {
@@ -1064,6 +1104,16 @@
        "en": "a global variable",
        "te": "Global variable",
        "hi": "global variable"
+      },
+      {
+       "en": "the value can never change",
+       "te": "value ఎప్పటికీ మారదు",
+       "hi": "value कभी नहीं बदल सकती"
+      },
+      {
+       "en": "Python hides it completely from everyone",
+       "te": "Python దాన్ని అందరి నుంచీ పూర్తిగా దాచేస్తుంది",
+       "hi": "Python उसे सबसे पूरी तरह छिपा देता है"
       }
      ],
      "answer": 0,
@@ -1089,6 +1139,16 @@
        "en": "It is shorter",
        "te": "చిన్నది",
        "hi": "छोटा है"
+      },
+      {
+       "en": "Python does not allow changing fields directly",
+       "te": "fields ని నేరుగా మార్చడం Python అనుమతించదు",
+       "hi": "Python fields सीधे बदलने नहीं देता"
+      },
+      {
+       "en": "Methods run faster than fields",
+       "te": "fields కంటే methods వేగంగా నడుస్తాయి",
+       "hi": "fields से methods तेज़ चलते हैं"
       }
      ],
      "answer": 0,
@@ -1114,6 +1174,16 @@
        "en": "delete the object",
        "te": "Object ని తొలగించనిస్తుంది",
        "hi": "object हटाने देता है"
+      },
+      {
+       "en": "change any private value directly",
+       "te": "ఏ private value అయినా నేరుగా మార్చడం",
+       "hi": "कोई भी private value सीधे बदलना"
+      },
+      {
+       "en": "call a method without brackets that prints",
+       "te": "brackets లేకుండా print చేసే method call",
+       "hi": "बिना brackets print करने वाला method call करना"
       }
      ],
      "answer": 0,

@@ -152,7 +152,8 @@
      "options": [
       "NumberFormatException",
       "NullPointerException",
-      "IOException"
+      "IOException",
+      "ArithmeticException"
      ],
      "answer": 0,
      "why": {
@@ -177,6 +178,16 @@
        "en": "only on error",
        "te": "Error అప్పుడే",
        "hi": "सिर्फ़ error पर"
+      },
+      {
+       "en": "only when there is no error",
+       "te": "error లేనప్పుడు మాత్రమే",
+       "hi": "सिर्फ़ जब error न हो"
+      },
+      {
+       "en": "only if catch is empty",
+       "te": "catch ఖాళీగా ఉంటేనే",
+       "hi": "सिर्फ़ जब catch खाली हो"
       }
      ],
      "answer": 0,
@@ -195,7 +206,8 @@
      "options": [
       "catch",
       "throw",
-      "finally"
+      "finally",
+      "try"
      ],
      "answer": 1,
      "why": {
@@ -440,7 +452,8 @@
      "options": [
       "Files.readAllLines(p)",
       "Files.write(p)",
-      "Path.of(p)"
+      "Path.of(p)",
+      "Files.readLine(p)"
      ],
      "answer": 0,
      "why": {
@@ -457,7 +470,9 @@
      },
      "options": [
       "IOException",
-      "ArithmeticException"
+      "ArithmeticException",
+      "NumberFormatException",
+      "FileError"
      ],
      "answer": 0,
      "why": {
@@ -482,6 +497,16 @@
        "en": "adds to it",
        "te": "దానికి జోడిస్తుంది",
        "hi": "उसमें जोड़ता है"
+      },
+      {
+       "en": "throws an error",
+       "te": "error ఇస్తుంది",
+       "hi": "error देता है"
+      },
+      {
+       "en": "asks before writing",
+       "te": "రాసే ముందు అడుగుతుంది",
+       "hi": "लिखने से पहले पूछता है"
       }
      ],
      "answer": 0,

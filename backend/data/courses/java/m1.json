@@ -152,7 +152,8 @@
      "options": [
       "class",
       "main",
-      "println"
+      "println",
+      "static"
      ],
      "answer": 1,
      "why": {
@@ -170,7 +171,8 @@
      "options": [
       "main.java",
       "Main.java",
-      "Main.txt"
+      "Main.txt",
+      "Main.class"
      ],
      "answer": 1,
      "why": {
@@ -187,7 +189,9 @@
      },
      "options": [
       "System.out.print",
-      "System.out.println"
+      "System.out.println",
+      "System.out.printf",
+      "System.print.line"
      ],
      "answer": 1,
      "why": {
@@ -441,7 +445,8 @@
      "options": [
       "int",
       "double",
-      "boolean"
+      "boolean",
+      "char"
      ],
      "answer": 1,
      "why": {
@@ -459,7 +464,8 @@
      "options": [
       "String",
       "boolean",
-      "char"
+      "char",
+      "int"
      ],
      "answer": 1,
      "why": {
@@ -476,7 +482,9 @@
      },
      "options": [
       "'single quotes'",
-      "\"double quotes\""
+      "\"double quotes\"",
+      "`backticks`",
+      "(brackets)"
      ],
      "answer": 1,
      "why": {
@@ -731,7 +739,8 @@
      "options": [
       "3",
       "2",
-      "3.4"
+      "3.4",
+      "0"
      ],
      "answer": 1,
      "why": {
@@ -749,7 +758,8 @@
      "options": [
       "4",
       "4.5",
-      "5"
+      "5",
+      "4.0"
      ],
      "answer": 0,
      "why": {
@@ -766,7 +776,9 @@
      },
      "options": [
       "true",
-      "false"
+      "false",
+      "an error",
+      "1"
      ],
      "answer": 1,
      "why": {
@@ -1028,7 +1040,8 @@
      "options": [
       "sc.nextLine()",
       "sc.nextInt()",
-      "sc.read()"
+      "sc.read()",
+      "sc.nextNumber()"
      ],
      "answer": 1,
      "why": {
@@ -1046,7 +1059,8 @@
      "options": [
       "3.5",
       "3.50",
-      "4"
+      "4",
+      "3.500"
      ],
      "answer": 1,
      "why": {
@@ -1063,7 +1077,9 @@
      },
      "options": [
       "print",
-      "println"
+      "println",
+      "printline",
+      "newline"
      ],
      "answer": 0,
      "why": {

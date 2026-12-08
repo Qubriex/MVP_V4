@@ -160,7 +160,8 @@
      "options": [
       "\"w\"",
       "\"a\"",
-      "\"r\""
+      "\"r\"",
+      "\"x\""
      ],
      "answer": 1,
      "why": {
@@ -190,6 +191,11 @@
        "en": "It makes a new folder",
        "te": "కొత్త folder చేస్తుంది",
        "hi": "नया folder बनाता है"
+      },
+      {
+       "en": "It reads the whole file at once",
+       "te": "file మొత్తం ఒక్కసారే చదువుతుంది",
+       "hi": "पूरी file एक बार में पढ़ता है"
       }
      ],
      "answer": 1,
@@ -212,7 +218,8 @@
        "en": "nothing",
        "te": "ఏమీ లేదు",
        "hi": "कुछ नहीं"
-      }
+      },
+      "\";\""
      ],
      "answer": 0,
      "why": {
@@ -459,7 +466,8 @@
      "options": [
       "ValueError",
       "TypeError",
-      "KeyError"
+      "KeyError",
+      "IndexError"
      ],
      "answer": 0,
      "why": {
@@ -489,6 +497,11 @@
        "en": "Never",
        "te": "ఎప్పుడూ కాదు",
        "hi": "कभी नहीं"
+      },
+      {
+       "en": "Only when there is no error",
+       "te": "error లేనప్పుడు మాత్రమే",
+       "hi": "सिर्फ़ जब error न हो"
       }
      ],
      "answer": 1,
@@ -507,7 +520,8 @@
      "options": [
       "FileNotFoundError",
       "ValueError",
-      "IndexError"
+      "IndexError",
+      "KeyError"
      ],
      "answer": 0,
      "why": {

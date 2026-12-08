@@ -152,7 +152,8 @@
      "options": [
       "pi",
       "math.pi",
-      "math(pi)"
+      "math(pi)",
+      "import pi"
      ],
      "answer": 1,
      "why": {
@@ -170,7 +171,8 @@
      "options": [
       "0",
       "3",
-      "4"
+      "4",
+      "3.5"
      ],
      "answer": 1,
      "why": {
@@ -188,7 +190,8 @@
      "options": [
       "2",
       "3",
-      "2.1"
+      "2.1",
+      "2.0"
      ],
      "answer": 1,
      "why": {
@@ -434,6 +437,16 @@
        "en": "Inside a .py file",
        "te": ".py file లో",
        "hi": ".py file के अंदर"
+      },
+      {
+       "en": "In the browser address bar",
+       "te": "browser address bar లో",
+       "hi": "browser की address bar में"
+      },
+      {
+       "en": "Inside the Python prompt >>>",
+       "te": "Python prompt >>> లోపల",
+       "hi": "Python prompt >>> के अंदर"
       }
      ],
      "answer": 0,
@@ -452,7 +465,8 @@
      "options": [
       "1",
       "2",
-      "3"
+      "3",
+      "\"aa\""
      ],
      "answer": 1,
      "why": {
@@ -470,7 +484,8 @@
      "options": [
       "2",
       "34.33",
-      "100"
+      "100",
+      "1"
      ],
      "answer": 0,
      "why": {
@@ -726,7 +741,8 @@
      "options": [
       "[3, 6]",
       "[1, 2, 1, 2, 1, 2]",
-      "error"
+      "error",
+      "[1, 2, 3]"
      ],
      "answer": 0,
      "why": {
@@ -751,6 +767,16 @@
        "en": "a single number",
        "te": "ఒక్క number",
        "hi": "एक number"
+      },
+      {
+       "en": "a list of single letters",
+       "te": "ఒక్కో అక్షరం ఉన్న list",
+       "hi": "अकेले अक्षरों की list"
+      },
+      {
+       "en": "a Python loop",
+       "te": "ఒక Python loop",
+       "hi": "एक Python loop"
       }
      ],
      "answer": 0,
@@ -769,7 +795,8 @@
      "options": [
       "pip install numpy pandas",
       "import install numpy",
-      "python numpy"
+      "python numpy",
+      "numpy.install()"
      ],
      "answer": 0,
      "why": {

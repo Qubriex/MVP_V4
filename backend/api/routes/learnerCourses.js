@@ -17,6 +17,7 @@
 //   GET  /modules/:id/project  POST /modules/:id/project  the module project
 //   GET  /learning-language  PUT /learning-language   { value }
 //   GET  /features                         learner switches: { learner_jobs }
+import crypto from 'crypto';
 import express from 'express';
 import * as dal from '../../core/db/dal.js';
 import { ulid } from '../../core/db/ulid.js';
@@ -35,6 +36,15 @@ import { visibleTests } from '../../core/runner/grade.js';
 import { compileAndRun, javaAvailable } from '../../core/runner/java.js';
 
 const router = express.Router();
+
+// The same learner always sees the same order; different learners see different ones.
+export function shuffledQuickForTest(q, learnerId, lessonId) { return shuffledQuick(q, learnerId, lessonId); }
+function shuffledQuick(q, learnerId, lessonId) {
+  const seed = crypto.createHash('sha256').update(`${learnerId}:${lessonId}:${q.i}`).digest();
+  const order = q.options.map((text, key) => ({ key, text, r: seed[key % seed.length] * 256 + seed[(key + 7) % seed.length] }));
+  order.sort((a, b) => a.r - b.r || a.key - b.key);
+  return { i: q.i, q: q.q, options: order.map(({ key, text }) => ({ key, text })) };
+}
 router.use(authenticateToken, requireRole('learner'), requireActiveLearner);
 
 const wrap = (fn) => async (req, res) => {
@@ -92,14 +102,27 @@ router.get('/lessons/:id', wrap(async (req, res) => {
   // Suggested, never locked: the lesson before this one, if it is not done yet.
   const prev = all[i - 1];
   const prevDone = prev ? (await dal.one("SELECT 1 FROM lesson_progress WHERE learner_id = ? AND lesson_id = ? AND status IN ('done','known')", req.user.id, prev.id)) : true;
+  const view = lessonView(lesson, l);
+  // QBX-026: quiz options come in an order of their own for each learner,
+  // and the answer stays on the server (POST /lessons/:id/quick checks it).
+  if (view.parts?.quick) view.parts.quick = view.parts.quick.map(q => shuffledQuick(q, req.user.id, lesson.id));
   res.json({
-    ...lessonView(lesson, l), parts_order: LESSON_PARTS,
+    ...view, parts_order: LESSON_PARTS,
     progress: { step: progress.step, status: progress.status, practice_passed: !!progress.practice_passed, practice_tries: progress.practice_tries, hints_used: progress.hints_used },
     label: await lessonLabel(req.user.id, lesson.id),
     prev: prev ? { id: prev.id, title: prev.title.en, done: !!prevDone } : null,
     next: all[i + 1] ? { id: all[i + 1].id } : null,
     reviewed_by: await lessonReviewBadge(req.user.institution_id || (await dal.one('SELECT institution_id FROM learners WHERE id = ?', req.user.id))?.institution_id, lesson.id)
   });
+}));
+// A quick-quiz answer: { i, key } → right or not, the right key and why.
+router.post('/lessons/:id/quick', wrap(async (req, res) => {
+  const lesson = lessonById(req.params.id);
+  const i = Number(req.body?.i); const key = Number(req.body?.key);
+  const view = lesson && lessonView(lesson, await lang(req));
+  const q = view?.parts?.quick?.[i];
+  if (!q || !Number.isInteger(key)) return res.status(400).json({ error: 'Choose an answer.' });
+  res.json({ right: key === q.answer, answer_key: q.answer, why: q.why });
 }));
 router.post('/lessons/:id/step', wrap(async (req, res) => { const p = await setStep(req.user.id, req.params.id, String(req.body?.step || '')); res.json({ step: p.step, status: p.status }); }));
 router.post('/lessons/:id/ask', wrap(async (req, res) => {

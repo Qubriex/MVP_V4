@@ -152,7 +152,8 @@
      "options": [
       "places",
       "student",
-      "an"
+      "an",
+      "a"
      ],
      "answer": 1,
      "why": {
@@ -169,7 +170,9 @@
      },
      "options": [
       "fields",
-      "methods"
+      "methods",
+      "classes",
+      "packages"
      ],
      "answer": 1,
      "why": {
@@ -194,6 +197,16 @@
        "en": "every job",
        "te": "అన్ని పనులు",
        "hi": "सारे काम"
+      },
+      {
+       "en": "as many fields as possible",
+       "te": "వీలైనన్ని ఎక్కువ fields",
+       "hi": "जितने हो सके उतने fields"
+      },
+      {
+       "en": "only static methods",
+       "te": "static methods మాత్రమే",
+       "hi": "सिर्फ़ static methods"
       }
      ],
      "answer": 0,
@@ -449,7 +462,8 @@
      "options": [
       "@Override",
       "@Test",
-      "@Main"
+      "@Main",
+      "@Check"
      ],
      "answer": 1,
      "why": {
@@ -466,7 +480,9 @@
      },
      "options": [
       "(expected, actual)",
-      "(actual, expected)"
+      "(actual, expected)",
+      "(message only)",
+      "(actual)"
      ],
      "answer": 0,
      "why": {
@@ -484,7 +500,8 @@
      "options": [
       "80",
       "35 and 34",
-      "100"
+      "100",
+      "0 and 100"
      ],
      "answer": 1,
      "why": {

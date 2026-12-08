@@ -142,7 +142,8 @@
      "options": [
       "show(\"Hello\")",
       "print(\"Hello\")",
-      "Print(Hello)"
+      "Print(Hello)",
+      "echo \"Hello\""
      ],
      "answer": 1,
      "why": {
@@ -160,7 +161,8 @@
      "options": [
       "4 + 4",
       "8",
-      "44"
+      "44",
+      "\"8\""
      ],
      "answer": 1,
      "why": {
@@ -190,6 +192,11 @@
        "en": "Random",
        "te": "ఏ క్రమమైనా",
        "hi": "कोई भी क्रम"
+      },
+      {
+       "en": "Shortest line first",
+       "te": "చిన్న line ముందు",
+       "hi": "सबसे छोटी line पहले"
       }
      ],
      "answer": 0,
@@ -437,7 +444,8 @@
      "options": [
       "int",
       "float",
-      "str"
+      "str",
+      "bool"
      ],
      "answer": 1,
      "why": {
@@ -455,7 +463,8 @@
      "options": [
       "int",
       "str",
-      "bool"
+      "bool",
+      "float"
      ],
      "answer": 1,
      "why": {
@@ -473,7 +482,8 @@
      "options": [
       "5",
       "9",
-      "14"
+      "14",
+      "an error"
      ],
      "answer": 1,
      "why": {
@@ -726,7 +736,8 @@
      "options": [
       "3",
       "1",
-      "0"
+      "0",
+      "3.33"
      ],
      "answer": 1,
      "why": {
@@ -744,7 +755,8 @@
      "options": [
       "5",
       "True",
-      "False"
+      "False",
+      "None"
      ],
      "answer": 1,
      "why": {
@@ -762,7 +774,8 @@
      "options": [
       "True",
       "False",
-      "Error"
+      "Error",
+      "None"
      ],
      "answer": 1,
      "why": {
@@ -1023,7 +1036,8 @@
      "options": [
       "int",
       "str",
-      "float"
+      "float",
+      "bool"
      ],
      "answer": 1,
      "why": {
@@ -1041,7 +1055,8 @@
      "options": [
       "n = input()",
       "n = int(input())",
-      "n = print()"
+      "n = print()",
+      "n = input(int)"
      ],
      "answer": 1,
      "why": {
@@ -1059,7 +1074,8 @@
      "options": [
       "HiRavi",
       "Hi Ravi",
-      "\"Hi\" \"Ravi\""
+      "\"Hi\" \"Ravi\"",
+      "Hi,Ravi"
      ],
      "answer": 1,
      "why": {

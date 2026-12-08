@@ -160,7 +160,8 @@
      "options": [
       "=",
       "==",
-      "equals"
+      "equals",
+      "=>"
      ],
      "answer": 1,
      "why": {
@@ -185,6 +186,16 @@
        "en": "both are true",
        "te": "రెండూ true",
        "hi": "दोनों true"
+      },
+      {
+       "en": "only age >= 18 is true",
+       "te": "age >= 18 మాత్రమే true అయినప్పుడు",
+       "hi": "सिर्फ़ age >= 18 true हो तब"
+      },
+      {
+       "en": "neither is true",
+       "te": "రెండూ true కానప్పుడు",
+       "hi": "दोनों में से कोई true न हो तब"
       }
      ],
      "answer": 1,
@@ -202,7 +213,9 @@
      },
      "options": [
       "a == b",
-      "a.equals(b)"
+      "a.equals(b)",
+      "a.compare(b)",
+      "a = b"
      ],
      "answer": 1,
      "why": {
@@ -445,7 +458,8 @@
      "options": [
       "2",
       "3",
-      "4"
+      "4",
+      "infinite"
      ],
      "answer": 1,
      "why": {
@@ -463,7 +477,8 @@
      "options": [
       "i = i + 2",
       "i = 2",
-      "i = i * 2"
+      "i = i * 2",
+      "i = 2 + 2"
      ],
      "answer": 0,
      "why": {
@@ -488,6 +503,16 @@
        "en": "a while loop",
        "te": "While loop",
        "hi": "while loop"
+      },
+      {
+       "en": "a do-while loop",
+       "te": "do-while loop",
+       "hi": "do-while loop"
+      },
+      {
+       "en": "a method call",
+       "te": "ఒక method call",
+       "hi": "एक method call"
       }
      ],
      "answer": 0,
@@ -736,6 +761,16 @@
        "en": "you repeat until something changes",
        "te": "ఏదైనా మారే వరకు",
        "hi": "कुछ बदलने तक दोहराना हो"
+      },
+      {
+       "en": "the loop must run exactly once",
+       "te": "loop ఖచ్చితంగా ఒక్కసారే నడవాలి అన్నప్పుడు",
+       "hi": "loop ठीक एक बार चलना हो तब"
+      },
+      {
+       "en": "you need to stop the program at once",
+       "te": "program ని వెంటనే ఆపాలి అన్నప్పుడు",
+       "hi": "program को तुरंत रोकना हो तब"
       }
      ],
      "answer": 1,
@@ -761,6 +796,16 @@
        "en": "once",
        "te": "ఒకసారి",
        "hi": "एक बार"
+      },
+      {
+       "en": "twice",
+       "te": "రెండుసార్లు",
+       "hi": "दो बार"
+      },
+      {
+       "en": "as many times as the condition is false",
+       "te": "condition false అయినన్ని సార్లు",
+       "hi": "जितनी बार condition false हो"
       }
      ],
      "answer": 1,
@@ -779,7 +824,8 @@
      "options": [
       "continue",
       "break",
-      "return 0"
+      "return 0",
+      "exit loop"
      ],
      "answer": 1,
      "why": {

@@ -115,23 +115,33 @@ function TestResults({ results, tr }) {
   );
 }
 
-function Quick({ items }) {
+function Quick({ items, lessonId }) {
   const { t } = useUiLang();
   const [picked, setPicked] = useState({});
+  // QBX-026: the server checks the answer; it is never in the page beforehand.
+  const choose = async (i, key) => {
+    setPicked(p => ({ ...p, [i]: { key } }));
+    try { const r = (await api.post(`/learner/lessons/${lessonId}/quick`, { i, key })).data; setPicked(p => ({ ...p, [i]: { key, ...r } })); } catch { /* the choice stays shown */ }
+  };
   return (
     <section className="ln-card ln-col" style={{ gap: 12 }} aria-label={t('lj.lesson.quick')} data-quick>
       <b>{t('lj.lesson.quick')}</b>
-      {items.map(q => (
-        <div key={q.i} className="ln-col" style={{ gap: 6 }}>
-          <pre className="lj-q">{q.q}</pre>
-          <div className="ln-row ln-wrap" style={{ gap: 6 }}>
-            {q.options.map((o, k) => (
-              <button key={k} type="button" className={`ln-btn ln-btn-sm lj-opt ${picked[q.i] === k ? (k === q.answer ? 'is-right' : 'is-wrong') : ''}`} onClick={() => setPicked(p => ({ ...p, [q.i]: k }))}>{o}</button>
-            ))}
+      {items.map(q => {
+        const p = picked[q.i];
+        return (
+          <div key={q.i} className="ln-col" style={{ gap: 6 }}>
+            <pre className="lj-q">{q.q}</pre>
+            <div className="ln-row ln-wrap" style={{ gap: 6 }}>
+              {q.options.map(o => {
+                const opt = typeof o === 'object' && o !== null ? o : { key: null, text: o };
+                const state = p && p.right != null ? (opt.key === p.answer_key ? 'is-right' : p.key === opt.key ? 'is-wrong' : '') : '';
+                return <button key={opt.key} type="button" className={`ln-btn ln-btn-sm lj-opt ${state}`} data-quick-option={opt.key} onClick={() => choose(q.i, opt.key)} disabled={p?.right != null}>{opt.text}</button>;
+              })}
+            </div>
+            {p?.right != null && <span className="ln-small" role="status" data-quick-result={p.right ? 'right' : 'wrong'}>{p.right ? '✓ ' : '✗ '}{p.why}</span>}
           </div>
-          {picked[q.i] != null && <span className="ln-small" role="status">{picked[q.i] === q.answer ? '✓ ' : '✗ '}{q.why}</span>}
-        </div>
-      ))}
+        );
+      })}
     </section>
   );
 }
@@ -412,7 +422,7 @@ export default function Lesson() {
 
           {step === 'practise' && (
             <section className="ln-col" style={{ gap: 14 }} data-step-panel="practise">
-              <Quick items={P.quick} />
+              <Quick items={P.quick} lessonId={lessonId} />
               <div className="ln-card ln-col" style={{ gap: 10 }} data-task>
                 <b>{t('lj.lesson.tryIt')}</b>
                 <p className="ln-small" style={{ margin: 0 }}>{P.task.prompt}</p>
