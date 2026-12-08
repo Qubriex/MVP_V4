@@ -20,7 +20,15 @@
       "destination": "/api/index"
     },
     {
-      "source": "/(.*)",
+      "source": "/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/(admin|colleges|demo|dev|developers|employer|employers|institution|learn|learner-invite|learner-login|learners|legal|login|pricing|signin|topics|verify)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/(admin|colleges|demo|dev|developers|employer|employers|institution|learn|learner-invite|learner-login|learners|legal|login|pricing|signin|topics|verify)/(.*)",
       "destination": "/index.html"
     }
   ],

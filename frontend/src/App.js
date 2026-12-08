@@ -14,6 +14,7 @@ import Pricing from './pages/public/Pricing';
 import PublicTopics, { TopicSample } from './pages/public/Topics';
 import Demo from './pages/public/Demo';
 import Audience from './pages/public/Audience';
+import NotFound from './pages/public/NotFound';
 import SignIn from './pages/public/SignIn';
 import Legal from './pages/public/Legal';
 import LearnerLogin from './pages/LearnerLogin';
@@ -258,7 +259,7 @@ export default function App() {
                 </ProtectedRoute>
               } />
 
-              <Route path="*" element={<Navigate to="/" replace />} />
+              <Route path="*" element={<NotFound />} />
             </Routes>
           </PageTransition>
           <DevBar />
