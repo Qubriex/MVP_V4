@@ -11,7 +11,8 @@ describe('migrations', () => {
 
   it('are recorded and idempotent', async () => {
     const ids = (await dal.all('SELECT id FROM schema_migrations ORDER BY id')).map(r => r.id);
-    expect(ids).toEqual(['0001_schema', '0002_reference_data', '0003_system_secrets', '0004_speed_devices_graduation', '0005_shared_kit', '0006_college_and_employer_loops', '0007_test_tenant_and_dev_audit', '0008_demo_sandboxes', '0009_learner_journey', '0010_courses_and_voice', '0011_instance_texts', '0012_ai_key_health']);
+    expect(ids).toEqual(['0001_schema', '0002_reference_data', '0003_system_secrets', '0004_speed_devices_graduation', '0005_shared_kit', '0006_college_and_employer_loops', '0007_test_tenant_and_dev_audit', '0008_demo_sandboxes', '0009_learner_journey', '0010_courses_and_voice', '0011_instance_texts', '0012_ai_key_health',
+      '0013_database_role']);
     expect(await migrate()).toEqual([]);
   });
 
