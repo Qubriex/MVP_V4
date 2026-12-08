@@ -61,6 +61,8 @@ router.get('/courses', wrap(async (req, res) => {
   const courses = [];
   for (const c of allCourses()) {
     const o = courseOutline(c, l);
+    // QBX-003: drafts are listed as "Coming soon" only: no lessons, no progress, no link.
+    if (o.status === 'draft') { courses.push({ id: o.id, title: o.title, title_en: o.title_en, summary: o.summary, level: o.level, hours: o.hours, status: 'draft', coming_soon: true, language: o.language, modules: 0, lessons: 0, added: false, pct: 0, next_lesson_id: null }); continue; }
     const p = await courseProgress(req.user.id, c.id);
     courses.push({ id: o.id, title: o.title, title_en: o.title_en, summary: o.summary, level: o.level, hours: o.hours, status: o.status, language: o.language,
       modules: o.modules.length, lessons: o.modules.reduce((a, m) => a + m.lessons.length, 0), added: p.added, pct: p.pct, next_lesson_id: p.next_lesson_id });
@@ -71,6 +73,7 @@ router.get('/courses/mine', wrap(async (req, res) => res.json({ courses: await m
 router.get('/courses/:id', wrap(async (req, res) => {
   const c = courseById(req.params.id);
   if (!c) return res.status(404).json({ error: 'No such course.' });
+  if (c.status === 'draft') return res.status(404).json({ error: 'This course is coming soon.', coming_soon: true });
   const l = await lang(req);
   res.json({ ...courseOutline(c, l), language_setting: l, progress: await courseProgress(req.user.id, c.id) });
 }));

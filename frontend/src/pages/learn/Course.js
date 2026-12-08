@@ -28,6 +28,7 @@ export default function CoursePage() {
   const [open, setOpen] = useState(null);
   const [msg, setMsg] = useState('');
   usePageCrumbs(c ? [{ key: 'nav.courses', to: '/learn/courses' }, { label: c.title }] : null);
+  if (error && !c && error.response?.data?.coming_soon) return <div className="ln-note" data-coming-soon>{t('lj.courses.comingSoonPage')}</div>;
   if (error && !c) return <div className="ln-error">{errMsg(error)}</div>;
   if (!c) return <LoadingRows rows={5} />;
   const p = c.progress;

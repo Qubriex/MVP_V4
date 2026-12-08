@@ -367,7 +367,7 @@ try {
   await me.goto(`${BASE}/learn/courses`); await settle(me);
   check('My topics shows Python', !!(await me.$('[data-course="python"]')));
   await me.goto(`${BASE}/learn/courses/javascript`); await settle(me);
-  check('Draft topics say they need faculty review', /faculty review/i.test(await me.textContent('main').catch(() => '')));
+  check('A draft topic is "Coming soon" and does not open (QBX-003)', !!(await me.$('[data-coming-soon]')));
   await me.goto(`${BASE}/learn/courses/java`); await settle(me);
   check('Java opens with 9 modules', (await me.$$('[data-module]')).length === 9);
   // Lesson answers share the learner's per-minute AI limit (30); the lessons above used much of it.

@@ -52,6 +52,8 @@ export async function setLearningLanguage(learnerId, value) {
 // ─── My topics ─────────────────────────────────────────────────────────────────
 export async function addCourse(learnerId, courseId, source = 'self') {
   if (!courseById(courseId)) throw err(404, 'No such course.');
+  // QBX-003: a draft course is "Coming soon"; it cannot be added or assigned.
+  if (courseById(courseId).status === 'draft') throw err(409, 'This course is coming soon.');
   await dal.run('INSERT INTO learner_courses (learner_id, course_id, source, added_at) VALUES (?, ?, ?, ?) ON CONFLICT (learner_id, course_id) DO NOTHING', learnerId, courseId, source, dal.nowIso());
 }
 export async function removeCourse(learnerId, courseId) {
@@ -126,7 +128,7 @@ export async function myCourses(learnerId) {
   const rows = await dal.all('SELECT course_id, source, added_at, last_lesson_id, last_at FROM learner_courses WHERE learner_id = ? ORDER BY COALESCE(last_at, added_at) DESC', learnerId);
   const out = [];
   for (const r of rows) {
-    if (!courseById(r.course_id)) continue;
+    if (!courseById(r.course_id) || courseById(r.course_id).status === 'draft') continue;
     const p = await courseProgress(learnerId, r.course_id);
     // Continue always opens the first lesson not done yet (QBX-016), the same
     // lesson the course page offers.
