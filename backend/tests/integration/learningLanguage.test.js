@@ -7,10 +7,11 @@ import * as dal from '../../core/db/dal.js';
 import { freshDb, makeApp, login } from '../helpers/setup.js';
 import { seedTestData } from '../../scripts/testData.js';
 import { withStyle } from '../../core/ai/gateway.js';
+import { LOCAL_TEST_PIN } from '../../scripts/testCredentials.js';
 
 let app; let me;
 const before = process.env.AI_ADAPTER;
-const PIN = '410585';
+const PIN = LOCAL_TEST_PIN;
 const TELUGU = /[ఀ-౿]/;
 const HINDI = /[ऀ-ॿ]/;
 const put = (p, b) => me.agent.put(`/api/learner${p}`).set('X-CSRF-Token', me.csrf).send(b);

@@ -2,17 +2,22 @@
 // `npm run seed:test` (scripts/seed-test-data.js) and, on a Vercel test
 // deployment, QBX_SEED_TEST_DATA=1 (vercel/autoConfig.js). Safe to run again:
 // rows use fixed IDs, and passwords and the PIN are reset each time.
-// The credentials are public in this repository — never seed a real deployment.
+// The password and PIN come from scripts/testCredentials.js: local-only values
+// for PGlite, the secret store (QBX_TEST_PASSWORD, QBX_TEST_PIN) for any remote
+// database. Never seed the production database.
 import bcrypt from 'bcryptjs';
+import { testCredentials } from './testCredentials.js';
+// Password and PIN: from the secret store on a remote database, local-only values otherwise (QBX-035).
+const creds = () => testCredentials();
 import crypto from 'crypto';
 import { getDb } from '../db/init.js';
 import { mapPathway } from '../core/graph/coverage.js';
 import { produceEngagementMasteryLogs } from '../core/masteryLog.js';
 import { eachSeq } from '../core/util/seq.js';
 
-const INSTITUTION = { id: 'test-inst-0001', name: 'Qubirex Test Institution', email: 'test.institution@qubirex.local', password: 'QubirexTest2026!' };
+const INSTITUTION = { id: 'test-inst-0001', name: 'Qubirex Test Institution', email: 'test.institution@qubirex.local' };
 const ENGAGEMENT_ID = '4a4c13c4-989e-4c03-b636-3bdba7fd1025';
-const LEARNER = { id: 'test-learner-0001', name: 'Arun Kumar', ref: 'TEST-LRNR-001', pin: '410585', language: 'telugu' };
+const LEARNER = { id: 'test-learner-0001', name: 'Arun Kumar', ref: 'TEST-LRNR-001', language: 'telugu' };
 const CT_ID = 'test-ct-0001';
 const EL_ID = 'test-el-0001';
 const JOIN_CODE = 'QX-FSD-T01';
@@ -153,7 +158,7 @@ export async function seedTestData({ log = console.log } = {}) {
   db = getDb();
   const seed = db.transaction(async () => {
     // ── Institution (password reset on every run) ────────────────────────────
-    const pwHash = bcrypt.hashSync(INSTITUTION.password, 10);
+    const pwHash = bcrypt.hashSync(creds().password, 10);
     await db.prepare(`
       INSERT INTO institutions (id, name, type, contact_name, contact_email, city, password_hash)
       VALUES (?, ?, 'coding_bootcamp', 'Test Coordinator', ?, 'Hyderabad', ?)
@@ -205,7 +210,7 @@ export async function seedTestData({ log = console.log } = {}) {
     `).run(INSTITUTION.id, INSTITUTION.email, pwHash);
 
     // ── Learner (PIN reset on every run) ─────────────────────────────────────
-    const pinHash = bcrypt.hashSync(LEARNER.pin, 10);
+    const pinHash = bcrypt.hashSync(creds().pin, 10);
     await db.prepare(`
       INSERT INTO learners (id, institution_id, name, email, learner_ref, pin_hash, language, profile_type)
       VALUES (?, ?, ?, 'test.learner@qubirex.local', ?, ?, ?, 'college_student')
@@ -319,12 +324,12 @@ export async function seedTestData({ log = console.log } = {}) {
   // ── Admin (Qubirex platform staff; password reset on every run) ───────────
   // A test admin sees only the test tenant (core/testTenant.js testScope).
   await db.prepare(`INSERT INTO admin_users (id, email, password_hash, name, is_test) VALUES ('test-admin-0001', 'test.admin@qubirex.local', ?, 'Test Admin', 1)
-    ON CONFLICT(email) DO UPDATE SET password_hash = excluded.password_hash, is_test = 1`).run(bcrypt.hashSync(INSTITUTION.password, 10));
+    ON CONFLICT(email) DO UPDATE SET password_hash = excluded.password_hash, is_test = 1`).run(bcrypt.hashSync(creds().password, 10));
 
   // ── Employers (password reset on every run): one pending, one verified ───
   // Every run puts them back in those states, so "pending" stays testable.
   const now = new Date().toISOString();
-  const empHash = bcrypt.hashSync(INSTITUTION.password, 10);
+  const empHash = bcrypt.hashSync(creds().password, 10);
   await eachSeq([[EMPLOYER, 'pending'], [EMPLOYER_VERIFIED, 'verified']], async ([emp, kyb]) => {
     await db.prepare(`INSERT OR IGNORE INTO employers (id, name, domain, kyb_status, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)`)
       .run(emp.id, emp.name, emp.domain, kyb, now, now);
@@ -357,21 +362,21 @@ export async function seedTestData({ log = console.log } = {}) {
   log('\nTest accounts ready.\n');
   log('  Institution  http://localhost:3000/login');
   log(`    Email:     ${INSTITUTION.email}`);
-  log(`    Password:  ${INSTITUTION.password}\n`);
+  log(`    Password:  ${creds().local ? creds().password : '(QBX_TEST_PASSWORD from the secret store)'}\n`);
   log('  Professor    http://localhost:3000/login');
   log(`    Email:     ${PROFESSOR.email}`);
-  log(`    Password:  ${INSTITUTION.password}\n`);
+  log(`    Password:  ${creds().local ? creds().password : '(QBX_TEST_PASSWORD from the secret store)'}\n`);
   log('  Employer     http://localhost:3000/employer/login');
   log(`    Email:     ${EMPLOYER.email}`);
-  log(`    Password:  ${INSTITUTION.password}   (company verification pending)`);
+  log(`    Password:  ${creds().local ? creds().password : '(QBX_TEST_PASSWORD from the secret store)'}   (company verification pending)`);
   log(`    Verified:  ${EMPLOYER_VERIFIED.email} (same password)\n`);
   log('  Admin        http://localhost:3000/admin/login');
   log(`    Email:     test.admin@qubirex.local`);
-  log(`    Password:  ${INSTITUTION.password}\n`);
+  log(`    Password:  ${creds().local ? creds().password : '(QBX_TEST_PASSWORD from the secret store)'}\n`);
   log('  Learner      http://localhost:3000/learner-login');
   log(`    Learner reference: ${LEARNER.ref}`);
   log(`    Join code:         ${JOIN_CODE}   (or Engagement ID ${ENGAGEMENT_ID})`);
-  log(`    PIN:               ${LEARNER.pin}`);
+  log(`    PIN:               ${creds().local ? creds().pin : '(QBX_TEST_PIN from the secret store)'}`);
   log(`    Also: ${HINDI.ref} (Hindi, join code ${HINDI.joinCode}) and ${FIRST_TIME.ref} (first time, ${JOIN_CODE}), same PIN`);
   log(`    Journey stages S0–S12: TEST-J-S1 … TEST-J-S12 (Telugu, ${JOIN_CODE}), TEST-J-S1-HI, -S3-HI, -S7-HI (Hindi, ${HINDI.joinCode}), same PIN\n`);
 }

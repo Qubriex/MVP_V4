@@ -11,13 +11,14 @@
 // --quick: English and Telugu at 1440 px only.
 import { createRequire } from 'module';
 import path from 'path';
+import { LOCAL_TEST_PASSWORD, LOCAL_TEST_PIN } from '../../backend/scripts/testCredentials.js';
 
 const require = createRequire(import.meta.url);
 let chromium;
 try { ({ chromium } = require('playwright')); } catch { ({ chromium } = require(path.join(process.env.NODE_PATH || '/opt/node22/lib/node_modules', 'playwright'))); }
 const BASE = process.env.BASE || 'http://localhost:3000';
 const BYPASS = process.env.VERCEL_BYPASS ? { extraHTTPHeaders: { 'x-vercel-protection-bypass': process.env.VERCEL_BYPASS, 'x-vercel-set-bypass-cookie': 'true' } } : {};
-const PASSWORD = 'QubirexTest2026!';
+const PASSWORD = process.env.QBX_TEST_PASSWORD || LOCAL_TEST_PASSWORD;
 const QUICK = process.argv.includes('--quick');
 const LANGS = QUICK ? ['english', 'telugu'] : ['english', 'telugu', 'hindi'];
 const WIDTHS = QUICK ? [1440] : [1440, 390];
@@ -26,7 +27,7 @@ const LESSONS = ['py-m1-l1', 'py-m1-l2', 'py-m1-l4', 'py-m4-l5', 'py-m6-l1', 'jv
 const SIDES = {
   public: { routes: ['/', '/pricing', '/learners', '/colleges', '/employers', '/demo', '/signin', '/topics', '/legal/privacy', '/legal/terms', '/developers', '/login', '/learner-login', '/employer/login', '/admin/login', '/verify', '/verify/QBX-DEMO-0000'] },
   learner: {
-    login: async (p) => { await p.goto(`${BASE}/learner-login`); await p.fill('#lref', 'TEST-LRNR-001'); await p.fill('#leng', 'QX-FSD-T01'); await p.fill('#lpin', '410585'); await p.click('form button[type=submit]'); await p.waitForURL(/\/learn\//); },
+    login: async (p) => { await p.goto(`${BASE}/learner-login`); await p.fill('#lref', 'TEST-LRNR-001'); await p.fill('#leng', 'QX-FSD-T01'); await p.fill('#lpin', (process.env.QBX_TEST_PIN || LOCAL_TEST_PIN)); await p.click('form button[type=submit]'); await p.waitForURL(/\/learn\//); },
     routes: ['/learn/dashboard', '/learn/record', '/learn/history', '/learn/reviews', '/learn/assigned', '/learn/passport', '/learn/readiness', '/learn/jobs', '/learn/courses', '/learn/courses/python', '/learn/courses/java',
       ...LESSONS.map(l => `/learn/lesson/${l}`), ...LESSONS.slice(0, 4).map(l => `/learn/lesson/${l}#code`), '/learn/modules/py-m3/test', '/learn/modules/py-m3/project', '/learn/profile', '/learn/resume', '/learn/settings', '/learn/notifications', '/learn/session']
   },

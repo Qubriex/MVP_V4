@@ -256,14 +256,21 @@ npm run seed:test      # safe to re-run; resets the passwords and PIN below
 
 | Login | URL | Credentials |
 |---|---|---|
-| Institution admin | http://localhost:3000/login | Email `test.institution@qubirex.local` · Password `QubirexTest2026!` |
-| Professor (sees only the test cohort) | http://localhost:3000/login | Email `test.professor@qubirex.local` · Password `QubirexTest2026!` |
-| Learner | http://localhost:3000/learner-login | Learner reference `TEST-LRNR-001` · Join code `QX-FSD-T01` (the old Engagement ID `4a4c13c4-989e-4c03-b636-3bdba7fd1025` also works) · PIN `410585` |
-| Learner (Hindi cohort) | http://localhost:3000/learner-login | `TEST-LRNR-HI1` · Join code `QX-FSD-T02` · PIN `410585` |
-| Learner, first time (sees the welcome steps) | http://localhost:3000/learner-login | `TEST-LRNR-NEW` · Join code `QX-FSD-T01` · PIN `410585` |
-| Employer owner (company verification pending) | http://localhost:3000/employer/login | Email `test.employer@qubirex.local` · Password `QubirexTest2026!` |
-| Employer recruiter (company already verified) | http://localhost:3000/employer/login | Email `test.employer.verified@qubirex.local` · Password `QubirexTest2026!` |
-| Qubirex admin (employer KYB, skills ontology, evaluator quality) | http://localhost:3000/admin/login | Email `test.admin@qubirex.local` · Password `QubirexTest2026!` |
+| Institution admin | http://localhost:3000/login | Email `test.institution@qubirex.local` · Password: see below |
+| Professor (sees only the test cohort) | http://localhost:3000/login | Email `test.professor@qubirex.local` · Password: see below |
+| Learner | http://localhost:3000/learner-login | Learner reference `TEST-LRNR-001` · Join code `QX-FSD-T01` (the old Engagement ID `4a4c13c4-989e-4c03-b636-3bdba7fd1025` also works) · PIN: see below |
+| Learner (Hindi cohort) | http://localhost:3000/learner-login | `TEST-LRNR-HI1` · Join code `QX-FSD-T02` · PIN: see below |
+| Learner, first time (sees the welcome steps) | http://localhost:3000/learner-login | `TEST-LRNR-NEW` · Join code `QX-FSD-T01` · PIN: see below |
+| Employer owner (company verification pending) | http://localhost:3000/employer/login | Email `test.employer@qubirex.local` · Password: see below |
+| Employer recruiter (company already verified) | http://localhost:3000/employer/login | Email `test.employer.verified@qubirex.local` · Password: see below |
+| Qubirex admin (employer KYB, skills ontology, evaluator quality) | http://localhost:3000/admin/login | Email `test.admin@qubirex.local` · Password: see below |
+
+**Password and PIN.** On your own computer (local database, no `DATABASE_URL`)
+`npm run seed:test` uses the local-only values in `backend/scripts/testCredentials.js`
+and prints them. On staging they come from the secret store (`QBX_TEST_PASSWORD`,
+`QBX_TEST_PIN`): **ask the tech lead**. They are never written in the docs, and the
+local values are refused for any remote database. Test-tenant accounts cannot sign in
+on the production site (QBX-035).
 
 All of these are the **test tenant**: they never appear to real employers,
 colleges or admins, and real data never appears to them. The fastest way in

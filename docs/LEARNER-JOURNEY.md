@@ -23,7 +23,7 @@ every time.
 | S11 | Hired | TEST-J-S11 |
 | S12 | Skills going stale | TEST-J-S12 |
 
-Join codes: QX-FSD-T01 (Telugu), QX-FSD-T02 (Hindi). PIN 410585.
+Join codes: QX-FSD-T01 (Telugu), QX-FSD-T02 (Hindi). PIN: the local-only value from `backend/scripts/testCredentials.js` on your computer; on staging, ask the tech lead.
 The stage always comes from the learner's own data; Home's "Start here" shows it.
 
 ## By hand

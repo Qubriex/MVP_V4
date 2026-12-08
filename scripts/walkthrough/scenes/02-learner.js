@@ -9,7 +9,7 @@ export default [
       { say: { en: 'A learner signs in with their roll number, their college code and a PIN. No email or password to remember.', te: 'విద్యార్థి roll number, college code, PIN తో sign in చేస్తారు. Email, password గుర్తుపెట్టుకోవాల్సిన పని లేదు.', hi: 'छात्र अपना roll number, college code और PIN डालकर sign in करते हैं। Email या password याद रखने की ज़रूरत नहीं।' } },
       { type: '#lref', text: 'TEST-J-S1' },
       { type: '#leng', text: 'QX-FSD-T01' },
-      { type: '#lpin', text: '410585' },
+      { type: '#lpin', text: process.env.QBX_TEST_PIN || '730514' /* local-only PIN, backend/scripts/testCredentials.js */ },
       { click: 'form button[type=submit]:has-text("Sign in")', waitUrl: '**/learn/welcome', waitFor: 'h1:has-text("Welcome")' },
       { waitNarration: true },
       { label: 'Welcome: three short steps' },

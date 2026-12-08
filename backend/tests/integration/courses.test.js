@@ -8,11 +8,12 @@ import * as dal from '../../core/db/dal.js';
 import { freshDb, makeApp, login } from '../helpers/setup.js';
 import { seedTestData } from '../../scripts/testData.js';
 import { lessonById, moduleById, missingParts } from '../../core/courses/catalog.js';
+import { LOCAL_TEST_PASSWORD, LOCAL_TEST_PIN } from '../../scripts/testCredentials.js';
 
 let app;
 let me;
 const before = process.env.AI_ADAPTER;
-const PIN = '410585';
+const PIN = LOCAL_TEST_PIN;
 const post = (p, b = {}) => me.agent.post(`/api/learner${p}`).set('X-CSRF-Token', me.csrf).send(b);
 const put = (p, b = {}) => me.agent.put(`/api/learner${p}`).set('X-CSRF-Token', me.csrf).send(b);
 const get = (p) => me.agent.get(`/api/learner${p}`);
@@ -131,7 +132,7 @@ describe('a lesson, taught first, in the learning language', () => {
 describe('topics for the college', () => {
   let prof;
   beforeAll(async () => {
-    prof = await login(app, '/api/auth/institution/login', { email: 'test.professor@qubirex.local', password: 'QubirexTest2026!' });
+    prof = await login(app, '/api/auth/institution/login', { email: 'test.professor@qubirex.local', password: LOCAL_TEST_PASSWORD });
   });
 
   it('lists the catalog with review state per language, and drafts marked draft', async () => {
