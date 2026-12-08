@@ -4185,5 +4185,19 @@
   "adm.voice.result": "नतीजा",
   "adm.voice.reason": "Google का कारण",
   "adm.voice.whatToDo": "क्या करें",
-  "adm.voice.ok": "चलता है · {ms} ms"
+  "adm.voice.ok": "चलता है · {ms} ms",
+  "notFound.title": "यह पेज नहीं है",
+  "notFound.text": "पता गलत टाइप हुआ होगा, या पेज कहीं और चला गया है।",
+  "notFound.home": "होम पेज पर जाइए",
+  "title.adm.voice": "वॉइस",
+  "title.inst.uploadTarget": "प्रोग्राम अपलोड",
+  "title.learn.baseline": "शुरुआती जाँच",
+  "title.learn.skill": "कौशल",
+  "title.learn.history": "कोशिशों का इतिहास",
+  "title.learn.readiness": "नौकरी की तैयारी",
+  "title.learn.assigned": "मेरे कॉलेज ने दिए",
+  "title.learn.dayone": "Day-One काम",
+  "title.learn.apply": "आवेदन",
+  "title.learn.request": "अनुरोध",
+  "title.learn.notifications": "सूचनाएँ"
 }

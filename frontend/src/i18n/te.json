@@ -4185,5 +4185,19 @@
   "adm.voice.result": "ఫలితం",
   "adm.voice.reason": "Google కారణం",
   "adm.voice.whatToDo": "ఏం చేయాలి",
-  "adm.voice.ok": "పనిచేస్తుంది · {ms} ms"
+  "adm.voice.ok": "పనిచేస్తుంది · {ms} ms",
+  "notFound.title": "ఈ పేజీ లేదు",
+  "notFound.text": "చిరునామా తప్పుగా టైప్ అయి ఉండవచ్చు, లేదా పేజీ వేరే చోటికి మారి ఉండవచ్చు.",
+  "notFound.home": "హోమ్ పేజీకి వెళ్లండి",
+  "title.adm.voice": "వాయిస్",
+  "title.inst.uploadTarget": "ప్రోగ్రామ్ అప్‌లోడ్",
+  "title.learn.baseline": "మొదటి పరీక్ష",
+  "title.learn.skill": "నైపుణ్యం",
+  "title.learn.history": "ప్రయత్నాల చరిత్ర",
+  "title.learn.readiness": "ఉద్యోగ సన్నద్ధత",
+  "title.learn.assigned": "నా కళాశాల ఇచ్చినవి",
+  "title.learn.dayone": "Day-One పని",
+  "title.learn.apply": "దరఖాస్తు",
+  "title.learn.request": "అభ్యర్థన",
+  "title.learn.notifications": "నోటిఫికేషన్‌లు"
 }

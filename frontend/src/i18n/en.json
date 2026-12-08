@@ -4184,5 +4184,19 @@
   "adm.voice.result": "Result",
   "adm.voice.reason": "Google's reason",
   "adm.voice.whatToDo": "What to do",
-  "adm.voice.ok": "works · {ms} ms"
+  "adm.voice.ok": "works · {ms} ms",
+  "notFound.title": "This page does not exist",
+  "notFound.text": "The address may be mistyped, or the page has moved.",
+  "notFound.home": "Go to the home page",
+  "title.adm.voice": "Voice",
+  "title.inst.uploadTarget": "Upload a programme",
+  "title.learn.baseline": "Starting check",
+  "title.learn.skill": "Skill",
+  "title.learn.history": "Attempt history",
+  "title.learn.readiness": "Job readiness",
+  "title.learn.assigned": "Assigned by my college",
+  "title.learn.dayone": "Day-One task",
+  "title.learn.apply": "Apply",
+  "title.learn.request": "Request",
+  "title.learn.notifications": "Notifications"
 }
