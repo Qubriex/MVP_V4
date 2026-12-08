@@ -10,11 +10,11 @@ import { languagePair, courseById } from './catalog.js';
 import { hasGeminiKey } from '../ai/keyPool.js';
 
 const INTENTS = [
-  ['hint', /\bhint|\bclue|stuck|సూచన|హింట్|క్లూ|संकेत|हिंट|अटक/i],
+  ['hint', /\bhint|\bclue|stuck|సూచన|హింట్|క్లూ|संकेत|हिंट|अटक|sanket/i],
   ['debug', /\berror|\bbug|wrong|not work|doesn'?t work|fails?\b|returns? (true|false|\d)|exception|తప్పు|పని చేయ|ఎర్రర్|गलत|ग़लत|काम नहीं|एरर/i],
-  ['simpler', /simpl|easy|easier|సులభ|సింపుల్|आसान|सरल/i],
+  ['simpler', /simpl|easy|easier|సులభ|సింపుల్|आसान|सरल|ardham kaa?ledu|artham kaa?ledu|samajh nahi|samjh nahi|(don'?t|do not|didn'?t) (understand|get)|అర్థం కాలే|అర్ధం కాలే|समझ नहीं/i],
   ['example', /example|another|ఉదాహరణ|उदाहरण|मिसाल/i],
-  ['slower', /slow|నెమ్మది|धीरे/i],
+  ['slower', /slow|నెమ్మది|धीरे|nemmadi|dheere/i],
   ['lang_te', /telugu|తెలుగు/i],
   ['lang_hi', /hindi|हिंदी|हिन्दी/i],
   ['lang_en', /english|ఇంగ్లీష్|अंग्रेज़ी|अंग्रेजी/i]
@@ -102,6 +102,12 @@ async function answerLesson(lesson, question, learning, { unlocked }) {
   if (kind === 'slower') return { kind, answer: (lesson.explain?.[main] || []).join(' '), rate: 0.8, source: 'lesson' };
   if (kind && kind.startsWith('lang_')) {
     const code = kind.slice(5);
+    // "for loop అంటే ఏమిటి? తెలుగులో చెప్పండి": the topic comes first, in the language asked for.
+    const t = topicOf(lesson, question, code);
+    if (t.other) {
+      const g = SAY[code] || SAY.en;
+      return { kind: 'other_lesson', language: { te: 'telugu', hi: 'hindi', en: 'english' }[code], answer: fill(g.other, { m: t.other.module_n, n: t.other.n, title: pick(t.other.title, code), here: pick(lesson.title, code) }), lesson_id: t.other.id, source: 'lesson' };
+    }
     return { kind: 'language', language: { te: 'telugu', hi: 'hindi', en: 'english' }[code], answer: (lesson.explain?.[code] || []).join(' '), source: 'lesson' };
   }
   const language = { te: 'telugu', hi: 'hindi', en: 'english' }[main];

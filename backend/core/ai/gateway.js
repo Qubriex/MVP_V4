@@ -125,10 +125,37 @@ export const AI_NOT_CONFIGURED = 'The AI tutor is not set up on this deployment 
 /** The visitor-facing reason an AI feature is unavailable. */
 export const aiUnavailableMessage = (err) => (isDemoLimit(err) ? DEMO_LIMIT_MESSAGE : AI_NOT_CONFIGURED);
 
+// ─── Spend cap ───────────────────────────────────────────────────────────────
+// Paid model calls (anything but the scripted tutor and the test mock) stop
+// for the rest of the day / month once QBX_AI_DAILY_CALL_CAP or
+// QBX_AI_MONTHLY_CALL_CAP is reached; features then show their normal
+// "not available" message. Counts come from model_calls, refreshed each minute.
+const FREE_ADAPTERS = new Set(['scripted', 'mock']);
+let spendCache = { at: 0, day: 0, month: 0 };
+export async function spendCapReached(env = process.env) {
+  const dayCap = Number(env.QBX_AI_DAILY_CALL_CAP) || 0;
+  const monthCap = Number(env.QBX_AI_MONTHLY_CALL_CAP) || 0;
+  if (!dayCap && !monthCap) return false;
+  if (Date.now() - spendCache.at > 60000) {
+    const now = new Date();
+    const day = `${now.toISOString().slice(0, 10)}T00:00:00.000Z`;
+    const month = `${now.toISOString().slice(0, 7)}-01T00:00:00.000Z`;
+    const n = await dal.one(`SELECT COUNT(*) FILTER (WHERE created_at >= ?) AS day, COUNT(*) AS month FROM model_calls
+      WHERE created_at >= ? AND adapter NOT IN ('scripted', 'mock') AND task NOT LIKE 'CLIENT.%'`, day, month);
+    spendCache = { at: Date.now(), day: Number(n?.day) || 0, month: Number(n?.month) || 0 };
+  }
+  return Boolean((dayCap && spendCache.day >= dayCap) || (monthCap && spendCache.month >= monthCap));
+}
+export const resetSpendCache = () => { spendCache = { at: 0, day: 0, month: 0 }; };
+
 export async function generate(req) {
   if (!req?.task) throw new GatewayError('unknown_task', 'generate() needs a task');
   req = withStyle(req);
   const r = route(req.task);
+  if (!FREE_ADAPTERS.has(r.adapter) && await spendCapReached()) {
+    logger.warn('ai.spend_cap_reached', { task: req.task, alert: true });
+    throw new GatewayError('spend_cap', 'The AI budget for this period is used up.');
+  }
   const sandbox = currentSandbox();
   // The scripted tutor costs nothing, so it never counts against the demo budget.
   if (sandbox && r.adapter !== 'scripted') await chargeDemoAi(sandbox, { calls: 1 }); // throws code 'demo_limit' past the demo budget
@@ -306,6 +333,8 @@ async function synthesizeOne({ text, language = 'telugu', institutionId = null, 
   const key = `${r.adapter}|${voice}|${language}|${text}`;
   const hit = fresh ? null : (ttsCache.get(key) || await storedSpeech(key));
   if (hit) { ttsCache.set(key, hit); return { ...hit, cached: true, engineName: hit.engineName || engineNameOf(hit.engine) }; }
+  // Cached audio above is free; a new clip counts against the spend cap.
+  if (!FREE_ADAPTERS.has(r.adapter) && await spendCapReached()) throw new GatewayError('spend_cap', 'The AI budget for this period is used up.');
   // About 14 spoken characters a second, for the demo's voice budget.
   const sandbox = currentSandbox();
   if (sandbox) await chargeDemoAi(sandbox, { voiceSeconds: Math.max(1, Math.ceil(String(text).length / 14)) });
