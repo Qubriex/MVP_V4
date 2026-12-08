@@ -4,8 +4,8 @@
  "skill": "java-fundamentals",
  "title": {
   "en": "Fundamentals",
-  "te": "Fundamentals",
-  "hi": "Fundamentals"
+  "te": "మూలాంశాలు (Fundamentals)",
+  "hi": "मूल बातें (Fundamentals)"
  },
  "summary": {
   "en": "Introduction, the JDK and JVM, variables and types, operators, and input and output.",
@@ -152,7 +152,8 @@
      "options": [
       "class",
       "main",
-      "println"
+      "println",
+      "static"
      ],
      "answer": 1,
      "why": {
@@ -170,7 +171,8 @@
      "options": [
       "main.java",
       "Main.java",
-      "Main.txt"
+      "Main.txt",
+      "Main.class"
      ],
      "answer": 1,
      "why": {
@@ -187,7 +189,9 @@
      },
      "options": [
       "System.out.print",
-      "System.out.println"
+      "System.out.println",
+      "System.out.printf",
+      "System.print.line"
      ],
      "answer": 1,
      "why": {
@@ -239,7 +243,8 @@
      }
     ],
     "solution": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Ravi Kumar\");\n        System.out.println(\"Govt Degree College\");\n    }\n}",
-    "output": "Ravi Kumar\nGovt Degree College"
+    "output": "Ravi Kumar\nGovt Degree College",
+    "output_check": "lines"
    },
    "cheat": {
     "en": [
@@ -299,8 +304,8 @@
    "minutes": 20,
    "title": {
     "en": "Variables and data types",
-    "te": "Variables, data types",
-    "hi": "Variables और data types"
+    "te": "వేరియబుల్స్, డేటా రకాలు (Variables, data types)",
+    "hi": "वेरिएबल और डेटा प्रकार (Variables, data types)"
    },
    "oneLine": {
     "en": "In Java every variable has a fixed type, such as int for whole numbers, double for decimals, boolean for true/false and String for text.",
@@ -440,7 +445,8 @@
      "options": [
       "int",
       "double",
-      "boolean"
+      "boolean",
+      "char"
      ],
      "answer": 1,
      "why": {
@@ -458,7 +464,8 @@
      "options": [
       "String",
       "boolean",
-      "char"
+      "char",
+      "int"
      ],
      "answer": 1,
      "why": {
@@ -475,7 +482,9 @@
      },
      "options": [
       "'single quotes'",
-      "\"double quotes\""
+      "\"double quotes\"",
+      "`backticks`",
+      "(brackets)"
      ],
      "answer": 1,
      "why": {
@@ -589,8 +598,8 @@
    "minutes": 20,
    "title": {
     "en": "Operators",
-    "te": "Operators",
-    "hi": "Operators"
+    "te": "ఆపరేటర్లు (Operators)",
+    "hi": "ऑपरेटर (Operators)"
    },
    "oneLine": {
     "en": "Operators do the work on values: + - * / % for maths, == != < > for comparing, and && || ! for joining conditions.",
@@ -638,13 +647,13 @@
    },
    "anotherExample": {
     "en": [
-     "A leap-year check: (year % 4 == 0 && year % 100 != 0) || year % 400 == 0."
+     "A ticket-price rule: age < 12 || age >= 60 gets the concession, and marks >= 35 && attendance >= 75 means a student may sit the exam."
     ],
     "te": [
-     "Leap year check: (year % 4 == 0 && year % 100 != 0) || year % 400 == 0."
+     "టికెట్ రాయితీ నియమం: age < 12 || age >= 60 అయితే రాయితీ; marks >= 35 && attendance >= 75 అయితేనే విద్యార్థి పరీక్ష రాయవచ్చు."
     ],
     "hi": [
-     "Leap year जाँच: (year % 4 == 0 && year % 100 != 0) || year % 400 == 0।"
+     "टिकट छूट का नियम: age < 12 || age >= 60 हो तो छूट; marks >= 35 && attendance >= 75 हो तभी छात्र परीक्षा दे सकता है।"
     ]
    },
    "picture": "flowchart LR\n  A[\"1000 / 3\"] --> B[\"333\"]\n  C[\"1000 % 3\"] --> D[\"1\"]\n  E[\"total > 500 && member\"] --> F[\"true / false\"]",
@@ -730,7 +739,8 @@
      "options": [
       "3",
       "2",
-      "3.4"
+      "3.4",
+      "0"
      ],
      "answer": 1,
      "why": {
@@ -748,7 +758,8 @@
      "options": [
       "4",
       "4.5",
-      "5"
+      "5",
+      "4.0"
      ],
      "answer": 0,
      "why": {
@@ -765,7 +776,9 @@
      },
      "options": [
       "true",
-      "false"
+      "false",
+      "an error",
+      "1"
      ],
      "answer": 1,
      "why": {
@@ -886,8 +899,8 @@
    "minutes": 20,
    "title": {
     "en": "Input and output (Scanner)",
-    "te": "Input, output (Scanner)",
-    "hi": "Input और output (Scanner)"
+    "te": "ఇన్‌పుట్, అవుట్‌పుట్ (Scanner)",
+    "hi": "इनपुट और आउटपुट (Scanner)"
    },
    "oneLine": {
     "en": "System.out prints to the screen, and a Scanner reads what the user types: numbers with nextInt or nextDouble, text with nextLine.",
@@ -946,7 +959,7 @@
    },
    "picture": "flowchart LR\n  K[\"keyboard: 6\"] --> S[\"sc.nextInt()\"] --> M[\"months = 6\"] --> C[\"fee = months * 1500.0\"] --> O[\"printf: Fee: 9000.00\"]",
    "code": {
-    "source": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(\"6\\nRavi Kumar\");\n        int months = sc.nextInt();\n        sc.nextLine();\n        String name = sc.nextLine();\n        double fee = months * 1500.0;\n        System.out.print(\"Hello \" + name + \". \");\n        System.out.printf(\"Fee: %.2f%n\", fee);\n    }\n}",
+    "source": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int months = sc.nextInt();\n        sc.nextLine();\n        String name = sc.nextLine();\n        double fee = months * 1500.0;\n        System.out.print(\"Hello \" + name + \". \");\n        System.out.printf(\"Fee: %.2f%n\", fee);\n    }\n}",
     "output": "Hello Ravi Kumar. Fee: 9000.00",
     "notes": [
      {
@@ -997,7 +1010,8 @@
        "hi": "printf दो decimals दिखाता है; %n नई line है।"
       }
      }
-    ]
+    ],
+    "stdin": "6\nRavi Kumar"
    },
    "mistakes": [
     {
@@ -1027,7 +1041,8 @@
      "options": [
       "sc.nextLine()",
       "sc.nextInt()",
-      "sc.read()"
+      "sc.read()",
+      "sc.nextNumber()"
      ],
      "answer": 1,
      "why": {
@@ -1045,7 +1060,8 @@
      "options": [
       "3.5",
       "3.50",
-      "4"
+      "4",
+      "3.500"
      ],
      "answer": 1,
      "why": {
@@ -1062,7 +1078,9 @@
      },
      "options": [
       "print",
-      "println"
+      "println",
+      "printline",
+      "newline"
      ],
      "answer": 0,
      "why": {

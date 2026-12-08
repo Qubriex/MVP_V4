@@ -8,8 +8,8 @@
  "icon": "code",
  "title": {
   "en": "React",
-  "te": "React",
-  "hi": "React"
+  "te": "రియాక్ట్ (React)",
+  "hi": "रिएक्ट (React)"
  },
  "summary": {
   "en": "Build modern web apps with React: components, props, state, effects, routing and forms.",

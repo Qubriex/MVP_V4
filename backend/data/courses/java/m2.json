@@ -4,8 +4,8 @@
  "skill": "java-control-flow",
  "title": {
   "en": "Control Flow",
-  "te": "Control Flow",
-  "hi": "Control Flow"
+  "te": "నిర్ణయాలు, లూప్‌లు (Control Flow)",
+  "hi": "निर्णय और लूप (Control Flow)"
  },
  "summary": {
   "en": "Make decisions with if, else and switch, and repeat work with for, while and do-while.",
@@ -19,8 +19,8 @@
    "minutes": 20,
    "title": {
     "en": "If / else and switch",
-    "te": "If / else, switch",
-    "hi": "If / else और switch"
+    "te": "if / else, switch నిర్ణయాలు",
+    "hi": "if / else और switch निर्णय"
    },
    "oneLine": {
     "en": "if and else choose which code runs based on a condition; switch picks one case from many values.",
@@ -38,21 +38,24 @@
      "if (condition) { ... } runs the block only when it is true. The condition sits in round brackets.",
      "else if checks another condition; else runs when none matched.",
      "Compare with == != < > <= >=. Join with && (and), || (or), ! (not).",
-     "switch (day) { case 1 -> ...; default -> ...; } is neat when one value has many fixed choices."
+     "switch (day) { case 1 -> ...; default -> ...; } is neat when one value has many fixed choices.",
+     "Older code and many lab exams use the classic form: switch (day) { case 6: name = \"Weekend\"; break; default: name = \"Weekday\"; } — without break, the next case also runs."
     ],
     "te": [
      "Condition అంటే true లేదా false జవాబు ఉన్న ప్రశ్న, age < 12 లాగా.",
      "if (condition) { ... } అది true అయినప్పుడే block నడుపుతుంది. Condition round brackets లో ఉంటుంది.",
      "else if మరో condition చూస్తుంది; ఏదీ సరిపోకపోతే else నడుస్తుంది.",
      "== != < > <= >= తో పోల్చండి. && (మరియు), || (లేదా), ! (కాదు) తో కలపండి.",
-     "ఒక value కి చాలా స్థిర ఎంపికలు ఉంటే switch (day) { case 1 -> ...; default -> ...; } చక్కగా ఉంటుంది."
+     "ఒక value కి చాలా స్థిర ఎంపికలు ఉంటే switch (day) { case 1 -> ...; default -> ...; } చక్కగా ఉంటుంది.",
+     "పాత code లో, చాలా lab పరీక్షల్లో classic రూపం వస్తుంది: switch (day) { case 6: name = \"Weekend\"; break; default: name = \"Weekday\"; } — break లేకపోతే తర్వాతి case కూడా నడుస్తుంది."
     ],
     "hi": [
      "Condition एक सवाल है जिसका जवाब true या false हो, जैसे age < 12।",
      "if (condition) { ... } block तभी चलाता है जब वह true हो। Condition round brackets में होती है।",
      "else if दूसरी condition जाँचता है; कोई न मिले तो else चलता है।",
      "== != < > <= >= से तुलना कीजिए। && (और), || (या), ! (नहीं) से जोड़िए।",
-     "जब एक value के कई तय विकल्प हों तो switch (day) { case 1 -> ...; default -> ...; } साफ़ रहता है।"
+     "जब एक value के कई तय विकल्प हों तो switch (day) { case 1 -> ...; default -> ...; } साफ़ रहता है।",
+     "पुराने code और कई lab परीक्षाओं में classic रूप आता है: switch (day) { case 6: name = \"Weekend\"; break; default: name = \"Weekday\"; } — break न हो तो अगला case भी चलता है।"
     ]
    },
    "simpler": {
@@ -160,7 +163,8 @@
      "options": [
       "=",
       "==",
-      "equals"
+      "equals",
+      "=>"
      ],
      "answer": 1,
      "why": {
@@ -185,6 +189,16 @@
        "en": "both are true",
        "te": "రెండూ true",
        "hi": "दोनों true"
+      },
+      {
+       "en": "only age >= 18 is true",
+       "te": "age >= 18 మాత్రమే true అయినప్పుడు",
+       "hi": "सिर्फ़ age >= 18 true हो तब"
+      },
+      {
+       "en": "neither is true",
+       "te": "రెండూ true కానప్పుడు",
+       "hi": "दोनों में से कोई true न हो तब"
       }
      ],
      "answer": 1,
@@ -202,7 +216,9 @@
      },
      "options": [
       "a == b",
-      "a.equals(b)"
+      "a.equals(b)",
+      "a.compare(b)",
+      "a = b"
      ],
      "answer": 1,
      "why": {
@@ -320,8 +336,8 @@
    "minutes": 20,
    "title": {
     "en": "For loops",
-    "te": "For loops",
-    "hi": "For loops"
+    "te": "for లూప్‌లు (For loops)",
+    "hi": "for लूप (For loops)"
    },
    "oneLine": {
     "en": "A for loop repeats code a set number of times, counting with a variable you control.",
@@ -445,7 +461,8 @@
      "options": [
       "2",
       "3",
-      "4"
+      "4",
+      "infinite"
      ],
      "answer": 1,
      "why": {
@@ -463,7 +480,8 @@
      "options": [
       "i = i + 2",
       "i = 2",
-      "i = i * 2"
+      "i = i * 2",
+      "i = 2 + 2"
      ],
      "answer": 0,
      "why": {
@@ -488,6 +506,16 @@
        "en": "a while loop",
        "te": "While loop",
        "hi": "while loop"
+      },
+      {
+       "en": "a do-while loop",
+       "te": "do-while loop",
+       "hi": "do-while loop"
+      },
+      {
+       "en": "a method call",
+       "te": "ఒక method call",
+       "hi": "एक method call"
       }
      ],
      "answer": 0,
@@ -604,8 +632,8 @@
    "minutes": 20,
    "title": {
     "en": "While and do-while",
-    "te": "While, do-while",
-    "hi": "While और do-while"
+    "te": "while, do-while లూప్‌లు",
+    "hi": "while और do-while लूप"
    },
    "oneLine": {
     "en": "A while loop repeats as long as a condition is true; a do-while runs the body once first and then checks.",
@@ -653,13 +681,13 @@
    },
    "anotherExample": {
     "en": [
-     "Counting digits of a number: while (n > 0) { n /= 10; digits++; }"
+     "Halving a cash pile until less than 100 is left: while (amount >= 100) { amount /= 2; steps++; }"
     ],
     "te": [
-     "ఒక number అంకెలు లెక్కించడం: while (n > 0) { n /= 10; digits++; }"
+     "100 కంటే తక్కువ మిగిలే వరకు డబ్బును సగం చేయడం: while (amount >= 100) { amount /= 2; steps++; }"
     ],
     "hi": [
-     "किसी number के अंक गिनना: while (n > 0) { n /= 10; digits++; }"
+     "100 से कम बचने तक रकम को आधा करना: while (amount >= 100) { amount /= 2; steps++; }"
     ]
    },
    "picture": "flowchart TD\n  S[\"balance = 10000\"] --> C{\"balance > 0?\"}\n  C -->|yes| P[\"pay 4000, month++\"] --> C\n  C -->|no| E[\"done\"]",
@@ -736,6 +764,16 @@
        "en": "you repeat until something changes",
        "te": "ఏదైనా మారే వరకు",
        "hi": "कुछ बदलने तक दोहराना हो"
+      },
+      {
+       "en": "the loop must run exactly once",
+       "te": "loop ఖచ్చితంగా ఒక్కసారే నడవాలి అన్నప్పుడు",
+       "hi": "loop ठीक एक बार चलना हो तब"
+      },
+      {
+       "en": "you need to stop the program at once",
+       "te": "program ని వెంటనే ఆపాలి అన్నప్పుడు",
+       "hi": "program को तुरंत रोकना हो तब"
       }
      ],
      "answer": 1,
@@ -761,6 +799,16 @@
        "en": "once",
        "te": "ఒకసారి",
        "hi": "एक बार"
+      },
+      {
+       "en": "twice",
+       "te": "రెండుసార్లు",
+       "hi": "दो बार"
+      },
+      {
+       "en": "as many times as the condition is false",
+       "te": "condition false అయినన్ని సార్లు",
+       "hi": "जितनी बार condition false हो"
       }
      ],
      "answer": 1,
@@ -779,7 +827,8 @@
      "options": [
       "continue",
       "break",
-      "return 0"
+      "return 0",
+      "exit loop"
      ],
      "answer": 1,
      "why": {

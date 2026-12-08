@@ -14,22 +14,11 @@ import { useUiLang, LANG_CODE } from '../context/UiLangContext';
 
 import { LABEL, FRESH, freshBand } from '../components/learn/evidenceText';
 import { CodeTag } from '../components/shared/Popover';
+// The sample Passport: one record for the Home page card and /verify (QBX-002).
+import { DEMO_ID, DEMO } from '../utils/demoPassport';
 
 // Dates in the interface language (te-IN, hi-IN, en-IN).
 const useFmtDate = () => { const { lang } = useUiLang(); return (iso) => (iso ? new Date(iso).toLocaleDateString(`${LANG_CODE[lang] || 'en'}-IN`, { day: 'numeric', month: 'short', year: 'numeric' }) : '—'); };
-
-// The sample Passport from the Home page and the live demo (never on the server).
-const DEMO_ID = 'QBX-DEMO-0000';
-const DEMO = {
-  status: 'valid', sample: true, evidence_id: DEMO_ID, issuer: 'did:web:qubirex.in', version: 2, valid_until: '2028-03-14T00:00:00Z', label_function: 'qep:label_v2',
-  target: { title: 'Python + SQL for Data Roles', version: 2, language: 'telugu', commissionedBy: 'Sample college' },
-  skills_public: true,
-  skills: [
-    { skill_id: 'd1', name: 'SQL joins', nameKey: 'home.s1', label: 'Confirmed', evidence: 'L2', assurance: 'A3', freshness: 0.95, last_demonstrated: '2026-09-21', theta: 0.75 },
-    { skill_id: 'd2', name: 'SQL aggregation', nameKey: 'home.s2', label: 'Confirmed', evidence: 'L2', assurance: 'A2', freshness: 0.9, last_demonstrated: '2026-09-24', theta: 0.75 },
-    { skill_id: 'd3', name: 'Python functions', nameKey: 'home.s3', label: 'Partial', evidence: 'L2', assurance: 'A2', freshness: 0.55, last_demonstrated: '2026-06-26', theta: 0.7 }
-  ]
-};
 
 function Limits() {
   const { t } = useUiLang();
@@ -140,10 +129,24 @@ export default function Verify() {
                 <span className="ln-small">{t('verify.demoBannerText')}</span>
               </div>
             )}
+            {result.sample && (
+              <div className="dm-verify-banner" role="alert" data-sample-credential>
+                <strong>{t('verify.sampleBanner')}</strong>
+                <span className="ln-small">{t('verify.sampleBannerText')}</span>
+              </div>
+            )}
+            {result.test && !result.demo && (
+              <div className="dm-verify-banner" role="alert" data-test-credential>
+                <strong>{t('verify.testBanner')}</strong>
+                <span className="ln-small">{t('verify.testBannerText')}</span>
+              </div>
+            )}
             <section className="ln-card" style={{ gap: 10 }}>
               <div className="ln-between ln-wrap" style={{ gap: 10 }}>
-                <strong className="ln-row" style={{ gap: 8, fontSize: 'var(--fs-h3)' }}><ShieldCheck size={20} aria-hidden="true" color="var(--status-success)" />{t('verify.authentic')}</strong>
-                <span className="ln-tag ln-tag-lg ln-tag-success">{t('verify.validUntil', { date: fmtDate(result.valid_until) })}</span>
+                {result.sample
+                  ? <strong className="ln-row" style={{ gap: 8, fontSize: 'var(--fs-h3)' }}>{t('verify.sampleBanner')}</strong>
+                  : <strong className="ln-row" style={{ gap: 8, fontSize: 'var(--fs-h3)' }}><ShieldCheck size={20} aria-hidden="true" color="var(--status-success)" />{t('verify.authentic')}</strong>}
+                {!result.sample && <span className="ln-tag ln-tag-lg ln-tag-success">{t('verify.validUntil', { date: fmtDate(result.valid_until) })}</span>}
               </div>
               <span className="ln-small ln-muted">{t('verify.authenticNote')}</span>
               <dl className="ln-grid ln-g-2" style={{ gap: 8, margin: 0 }}>

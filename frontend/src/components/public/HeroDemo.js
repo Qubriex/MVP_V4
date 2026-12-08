@@ -8,6 +8,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Play, Pause, RotateCcw, Loader2 } from 'lucide-react';
 import { useUiLang } from '../../context/UiLangContext';
+import { DEMO } from '../../utils/demoPassport';
 import { CodeTag } from '../shared/Popover';
 import { demoSpeak, demoStop } from '../../utils/demoVoice';
 
@@ -25,7 +26,11 @@ const LESSON = {
     ['अब आप ख़ुद एक लिखिए।', 'Now write one yourself.']
   ] }
 };
-const SKILLS = [['home.s1', 'A3', true], ['home.s2', 'A2', true], ['home.s3', 'A2', false]];
+// The card is the sample Passport record itself (QBX-002): at rest it shows
+// exactly what /verify/QBX-DEMO-0000 shows. While the lesson plays, the
+// Confirmed skills are shown being practised, then confirmed again.
+const SKILLS = DEMO.skills.map(s => [s.nameKey, s.assurance, s.label === 'Confirmed', s.evidence]);
+const CONFIRMED = SKILLS.filter(s => s[2]).length;
 const reduced = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 // Which caption is showing at a point in the audio, by each line's share of the text.
 const lineAt = (lines, frac) => {
@@ -41,7 +46,7 @@ export default function HeroDemo() {
   const { lines, bcp47 } = LESSON[language];
   const [state, setState] = useState('idle'); // idle | loading | playing | paused | done
   const [line, setLine] = useState(-1);
-  const [confirmed, setConfirmed] = useState(0);
+  const [confirmed, setConfirmed] = useState(CONFIRMED);
   const [note, setNote] = useState('');
   const audio = useRef(null);
   const timers = useRef([]);
@@ -53,9 +58,8 @@ export default function HeroDemo() {
 
   const finish = () => {
     clear(); setState('done'); setLine(lines.length - 1);
-    const toConfirm = SKILLS.filter(s => s[2]).length;
-    if (reduced()) { setConfirmed(toConfirm); return; }
-    for (let i = 1; i <= toConfirm; i += 1) timers.current.push(setTimeout(() => setConfirmed(i), i * 600));
+    if (reduced()) { setConfirmed(CONFIRMED); return; }
+    for (let i = 1; i <= CONFIRMED; i += 1) timers.current.push(setTimeout(() => setConfirmed(i), i * 600));
   };
 
   // Last resort: the browser's own voice, else captions on a steady beat.
@@ -127,13 +131,13 @@ export default function HeroDemo() {
       {note && <span className="ln-xs ln-muted" role="status">{note}</span>}
       <hr className="pb-rule" />
       <b style={{ fontSize: 'var(--fs-h3)' }}>{t('home.sampleProgramme')}</b>
-      {SKILLS.map(([k, a], i) => {
-        const ok = i < confirmed;
+      {SKILLS.map(([k, a, isConfirmed, level], i) => {
+        const ok = isConfirmed && SKILLS.slice(0, i + 1).filter(x => x[2]).length <= confirmed;
         return (
           <div key={k} className="ln-between ln-small ln-wrap" style={{ gap: 6 }}><span>{t(k)}</span>
             <span className="ln-row ln-wrap" style={{ gap: 4, justifyContent: 'flex-end' }}>
-              <span className={`ln-tag ${ok ? 'ln-tag-success pb-pop' : 'ln-tag-info'}`}>{ok ? t('label.confirmed') : t('label.partial')}</span>
-              <CodeTag code="L2" label={t('level.L2')} /><CodeTag code={a} label={t(`assure.${a}`)} />
+              <span className={`ln-tag ${ok ? 'ln-tag-success pb-pop' : 'ln-tag-info'}`} data-sample-label={ok ? 'Confirmed' : 'Partial'}>{ok ? t('label.confirmed') : t('label.partial')}</span>
+              <CodeTag code={level} label={t(`level.${level}`)} /><CodeTag code={a} label={t(`assure.${a}`)} />
             </span>
           </div>
         );

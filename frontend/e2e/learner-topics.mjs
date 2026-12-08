@@ -80,8 +80,8 @@ async function setLearning(page, value) {
 
 async function setLearningApi(page, value) {
   await page.evaluate(async (v) => {
-    const token = localStorage.getItem('qubirex_token');
-    await fetch('/api/learner/learning-language', { method: 'PUT', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify({ value: v }) });
+    const csrf = decodeURIComponent((document.cookie.match(/(?:^|;\s*)qbx_csrf=([^;]+)/) || [])[1] || '');
+    await fetch('/api/learner/learning-language', { method: 'PUT', headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrf }, body: JSON.stringify({ value: v }) });
   }, value);
 }
 
@@ -124,6 +124,16 @@ async function teachFirst(page, lessonId, script, label) {
   await page.click('[data-run-tests]');
   await page.waitForFunction(() => document.querySelector('[data-practice-result]')?.getAttribute('data-practice-result') === 'pass', null, { timeout: 120000 }).catch(() => {});
   check(`${label}: the right answer passes every test`, (await page.getAttribute('[data-practice-result]', 'data-practice-result')) === 'pass');
+  // QBX-018: offline, Run ends within 15 s with a plain message and Try again.
+  await page.context().setOffline(true);
+  const t0 = Date.now();
+  await page.click('[data-run-tests]');
+  const failed = await page.waitForSelector('[data-run-failed]', { timeout: 15000 }).then(() => true).catch(() => false);
+  check(`${label}: offline, Run says it could not run and offers Try again (${Date.now() - t0} ms)`, failed && !!(await page.$('[data-run-retry]')));
+  await page.context().setOffline(false);
+  await page.click('[data-run-retry]');
+  await page.waitForFunction(() => document.querySelector('[data-practice-result]')?.getAttribute('data-practice-result') === 'pass', null, { timeout: 120000 }).catch(() => {});
+  check(`${label}: Try again runs it once back online`, (await page.getAttribute('[data-practice-result]', 'data-practice-result').catch(() => '')) === 'pass');
   await page.locator('[data-next-step]').last().click();
   await page.click('[data-start-check]');
   const q = await page.waitForSelector('[data-check-question]', { timeout: 15000 }).then(e => e.textContent()).catch(() => '');
@@ -283,7 +293,7 @@ try {
     await vp.waitForTimeout(4000);
     const typed = await vp.$('textarea, input[type=text]');
     if (typed) { await typed.fill('I am ready for the check'); await typed.press('Enter').catch(() => {}); await vp.waitForTimeout(3000); }
-    const out = { url: new URL(vp.url()).pathname, token: await vp.evaluate(() => !!localStorage.getItem('qubirex_token')) };
+    const out = { url: new URL(vp.url()).pathname, token: await vp.evaluate(() => !!localStorage.getItem('qubirex_signed_in')) };
     check('Voice session: opening and using it never signs out', out.url.startsWith('/learn/') && out.token, JSON.stringify(out));
     await vp.goto(`${BASE}/learn/dashboard`); await settle(vp);
     check('Voice session: still signed in afterwards', new URL(vp.url()).pathname === '/learn/dashboard');
@@ -367,7 +377,7 @@ try {
   await me.goto(`${BASE}/learn/courses`); await settle(me);
   check('My topics shows Python', !!(await me.$('[data-course="python"]')));
   await me.goto(`${BASE}/learn/courses/javascript`); await settle(me);
-  check('Draft topics say they need faculty review', /faculty review/i.test(await me.textContent('main').catch(() => '')));
+  check('A draft topic is "Coming soon" and does not open (QBX-003)', !!(await me.$('[data-coming-soon]')));
   await me.goto(`${BASE}/learn/courses/java`); await settle(me);
   check('Java opens with 9 modules', (await me.$$('[data-module]')).length === 9);
   // Lesson answers share the learner's per-minute AI limit (30); the lessons above used much of it.
@@ -387,14 +397,17 @@ try {
   // The rest of Java Module 1, then its test and project, through the same API the pages use.
   const m1 = JSON.parse(fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), '../../backend/data/courses/java/m1.json'), 'utf8'));
   const api = (method, url, body) => me.evaluate(async ([m, u, b]) => {
-    const token = localStorage.getItem('qubirex_token');
-    const r = await fetch(`/api/learner${u}`, { method: m, headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) }, body: b ? JSON.stringify(b) : undefined });
+    const csrf = decodeURIComponent((document.cookie.match(/(?:^|;\s*)qbx_csrf=([^;]+)/) || [])[1] || '');
+    const r = await fetch(`/api/learner${u}`, { method: m, headers: { 'Content-Type': 'application/json', ...(csrf ? { 'X-CSRF-Token': csrf } : {}) }, body: b ? JSON.stringify(b) : undefined });
     return { status: r.status, body: await r.json().catch(() => null) };
   }, [method, url, body]);
   for (const l of m1.lessons.slice(1)) await api('POST', `/lessons/${l.id}/testout`, { answers: ['#pass', '#pass'] });
   const t = await api('POST', '/modules/jv-m1/test', { answers: m1.test.questions.map(q => q.answer) });
   const proj = await api('GET', '/modules/jv-m1/project');
-  const done = await api('POST', '/modules/jv-m1/project', { results: (proj.body?.runner_tests || []).map(x => ({ name: x.name, passed: true })) });
+  // The project is graded on the server (QBX-024/033): send the real code.
+  const forged = await api('POST', '/modules/jv-m1/project', { results: (proj.body?.runner_tests || []).map(x => ({ name: x.name, passed: true })), code: m1.project.starter });
+  check('A forged "all passed" Java project does not pass', forged.body?.passed === false, JSON.stringify(forged.body || {}).slice(0, 120));
+  const done = await api('POST', '/modules/jv-m1/project', { code: m1.project.solution });
   check('Java Module 1 test and project pass', t.body?.passed === true && done.body?.module?.completed === true, JSON.stringify(done.body?.module || t.body).slice(0, 120));
   await me.goto(`${BASE}/learn/passport`); await settle(me);
   const javaGroup = await me.waitForSelector('[data-passport-group="java"]', { timeout: 15000 }).then(e => e.textContent()).catch(() => '');

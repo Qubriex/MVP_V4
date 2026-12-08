@@ -22,3 +22,6 @@ frontend/public/vendor/
 
 # Walkthrough videos (scripts/walkthrough); never committed
 artifacts/walkthrough/
+
+# Java runtime for the Java grader, made at build time (scripts/build-java-runtime.js)
+backend/runtime/

@@ -53,11 +53,30 @@ async function scoreRole(el, map, mastered, minutesById, skills) {
   return { readiness, band: bandOf(readiness), band_label: BAND_LABEL[bandOf(readiness)], skills: rows };
 }
 
-export async function readinessView(user, { roleId = null } = {}) {
+async function learnerContext(user) {
   const el = await dal.one(`SELECT el.id AS el_id, e.capability_target_id FROM engagement_learners el JOIN engagements e ON e.id = el.engagement_id WHERE el.id = ?`, user.el_id);
   const map = await pathwayMap(el.capability_target_id);
   const mastered = new Set((await dal.all('SELECT skill_node_id FROM node_mastery WHERE engagement_learner_id = ? AND advanced_at IS NOT NULL', el.el_id)).map(r => r.skill_node_id));
   const minutesById = new Map((await dal.all(`SELECT sn.id, sn.estimated_minutes FROM skill_nodes sn JOIN skill_clusters sc ON sc.id = sn.cluster_id WHERE sc.capability_target_id = ?`, el.capability_target_id)).map(r => [r.id, r.estimated_minutes || 20]));
+  return { el, map, mastered, minutesById };
+}
+
+/**
+ * QBX-004: the one readiness function. Every page that shows how ready a
+ * learner is for a job or role (Readiness, Jobs, a job's page) calls this,
+ * so the same job shows the same number everywhere.
+ * @returns {Promise<(skills: object[]) => Promise<{ readiness: number, band: string, band_label: string, hours_to_close: number, skills: object[] }>>}
+ */
+export async function readinessScorer(user) {
+  const { el, map, mastered, minutesById } = await learnerContext(user);
+  return async (skills) => {
+    const r = await scoreRole(el, map, mastered, minutesById, (skills || []).map(s => ({ key: s.key, name: s.name, required: s.required !== false, hours: s.hours })));
+    return { ...r, hours_to_close: Math.round(r.skills.reduce((a, x) => a + x.hours_to_close, 0) * 10) / 10 };
+  };
+}
+
+export async function readinessView(user, { roleId = null } = {}) {
+  const { el, map, mastered, minutesById } = await learnerContext(user);
   const roles = await roleList(user);
   const scored = await mapSeq(roles, async (r) => ({ ...r, ...(await scoreRole(el, map, mastered, minutesById, await roleSkills(r.id) || [])) }));
   const profile = await dal.one('SELECT target_roles FROM learner_profiles WHERE learner_id = ?', user.id);

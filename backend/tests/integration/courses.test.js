@@ -8,11 +8,12 @@ import * as dal from '../../core/db/dal.js';
 import { freshDb, makeApp, login } from '../helpers/setup.js';
 import { seedTestData } from '../../scripts/testData.js';
 import { lessonById, moduleById, missingParts } from '../../core/courses/catalog.js';
+import { LOCAL_TEST_PASSWORD, LOCAL_TEST_PIN } from '../../scripts/testCredentials.js';
 
 let app;
 let me;
 const before = process.env.AI_ADAPTER;
-const PIN = '410585';
+const PIN = LOCAL_TEST_PIN;
 const post = (p, b = {}) => me.agent.post(`/api/learner${p}`).set('X-CSRF-Token', me.csrf).send(b);
 const put = (p, b = {}) => me.agent.put(`/api/learner${p}`).set('X-CSRF-Token', me.csrf).send(b);
 const get = (p) => me.agent.get(`/api/learner${p}`);
@@ -80,12 +81,15 @@ describe('a lesson, taught first, in the learning language', () => {
     const h1 = await post('/lessons/py-m3-l3/hint');
     expect(h1.body).toMatchObject({ n: 1, of: 3 });
     expect((await post('/lessons/py-m3-l3/hint', { solution: true })).status).toBe(409);
-    const tests = (await get('/lessons/py-m3-l3/practice/tests')).body.tests;
-    expect(tests.some(t => t.hidden)).toBe(true);
-    const bad = await post('/lessons/py-m3-l3/practice', { results: tests.map((t, i) => ({ name: t.name, passed: i === 0 })), code: 'print(a*b)' });
-    expect(bad.body.passed).toBe(false);
-    const good = await post('/lessons/py-m3-l3/practice', { results: allPass(tests), code: 'return a*b' });
+    const shown = (await get('/lessons/py-m3-l3/practice/tests')).body;
+    expect(shown.tests.some(t => t.hidden)).toBe(false); // hidden tests stay on the server (QBX-033)
+    expect(shown.hidden_tests).toBeGreaterThan(0);
+    const task = lessonById('py-m3-l3').task;
+    const bad = await post('/lessons/py-m3-l3/practice', { results: allPass(task.tests), code: task.starter });
+    expect(bad.body).toMatchObject({ graded: true, passed: false });
+    const good = await post('/lessons/py-m3-l3/practice', { code: task.solution });
     expect(good.body).toMatchObject({ passed: true, practice_passed: true });
+    expect(good.body.results.filter(r => r.hidden).every(r => Object.keys(r).sort().join() === 'hidden,passed')).toBe(true);
     expect((await dal.one("SELECT COUNT(*) AS n FROM course_evidence WHERE learner_id = 'test-j-s3' AND lesson_id = 'py-m3-l3' AND kind = 'practice'")).n).toBe(1);
   });
 
@@ -121,7 +125,8 @@ describe('a lesson, taught first, in the learning language', () => {
     const test = await post('/modules/py-m3/test', { answers });
     expect(test.body).toMatchObject({ passed: true });
     const proj = (await get('/modules/py-m3/project')).body;
-    const done = await post('/modules/py-m3/project', { results: allPass(proj.runner_tests) });
+    expect(proj.runner_tests.some(t => t.hidden)).toBe(false);
+    const done = await post('/modules/py-m3/project', { code: moduleById('py-m3').project.solution });
     expect(done.body.module).toMatchObject({ test_passed: true, project_passed: true, completed: true });
     const passport = (await get('/passport')).body;
     expect(passport.skills.some(s => s.skill_id === 'course:py-m3' && s.course === 'python')).toBe(true);
@@ -131,7 +136,7 @@ describe('a lesson, taught first, in the learning language', () => {
 describe('topics for the college', () => {
   let prof;
   beforeAll(async () => {
-    prof = await login(app, '/api/auth/institution/login', { email: 'test.professor@qubirex.local', password: 'QubirexTest2026!' });
+    prof = await login(app, '/api/auth/institution/login', { email: 'test.professor@qubirex.local', password: LOCAL_TEST_PASSWORD });
   });
 
   it('lists the catalog with review state per language, and drafts marked draft', async () => {

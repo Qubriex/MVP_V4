@@ -22,6 +22,9 @@ const NAV = [
 ];
 const MISSING_LABEL = { personal: 'learn.profile.missingLabel.yourDetails', education: 'learn.dashboard.sectionNames.education', projects: 'learn.profile.missingLabel.projects', skills: 'learn.dashboard.sectionNames.skills', goals: 'learn.profile.missingLabel.goals' };
 
+// Cities are shown capitalised ("hyderabad" → "Hyderabad"), QBX-010.
+const titleCase = (s) => String(s || '').replace(/\b\p{L}/gu, c => c.toUpperCase());
+
 
 export default function Profile() {
   const { t } = useUiLang();
@@ -46,7 +49,7 @@ export default function Profile() {
         <div className="ln-col" style={{ gap: 4, flex: '1 1 260px' }}>
           <h1 className="ln-title" style={{ fontSize: 'var(--fs-h1)' }}>{draft.name}</h1>
           {draft.headline && <span style={{ fontSize: 'var(--fs-body)' }}>{draft.headline}</span>}
-          <span className="ln-small ln-muted">{[draft.learner_ref, draft.engagement_title, draft.city].filter(Boolean).join(' · ')}</span>
+          <span className="ln-small ln-muted">{[draft.learner_ref, draft.engagement_title, titleCase(draft.city)].filter(Boolean).join(' · ')}</span>
         </div>
         <div className="ln-col" style={{ width: 260, gap: 8 }}>
           <div className="ln-between" style={{ fontSize: 'var(--fs-body)' }}><span style={{ fontWeight: 600 }}>{t('learn.profile.profileStrength')}</span><b>{c.pct}%</b></div>

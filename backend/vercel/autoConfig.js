@@ -19,6 +19,8 @@ import crypto from 'crypto';
 import * as dal from '../core/db/dal.js';
 import { migrate } from '../core/db/migrate.js';
 import { ensureSigningKey } from '../core/return/signing.js';
+import { guardDatabase, isProductionDeploy } from '../core/deployEnv.js';
+import { testCredentials } from '../scripts/testCredentials.js';
 
 const GENERATED = ['JWT_SECRET', 'SUBJECT_SECRET', 'ITEM_SEED_SECRET', 'CRON_SECRET'];
 
@@ -44,7 +46,11 @@ export async function autoConfigure(env = process.env) {
   // then see each visitor's own IP instead of the platform's.
   if (env.VERCEL && env.TRUST_PROXY === undefined) env.TRUST_PROXY = '1';
 
-  const host = env.VERCEL_PROJECT_PRODUCTION_URL || env.VERCEL_URL;
+  // QBX-015: production uses the production address; a preview or development
+  // deployment uses its own, so its links and issuer never claim to be production.
+  const host = env.VERCEL_ENV && env.VERCEL_ENV !== 'production'
+    ? (env.VERCEL_BRANCH_URL || env.VERCEL_URL)
+    : (env.VERCEL_PROJECT_PRODUCTION_URL || env.VERCEL_URL);
   if (host) {
     if (!env.PUBLIC_HOST) env.PUBLIC_HOST = host;
     if (!env.PUBLIC_URL) env.PUBLIC_URL = `https://${host}`;
@@ -52,6 +58,9 @@ export async function autoConfigure(env = process.env) {
   }
 
   if (!url) return { secrets: 'none', generated: [] }; // the startup check reports the missing database
+  // QBX-034: never migrate or seed the wrong database. A preview that is not
+  // on the staging database, or finds the production mark, stops here.
+  await guardDatabase(env, url);
   await migrate();
   if (env.QBX_REQUIRE_SECRETS === '1') return { secrets: 'environment', generated: [] };
 
@@ -70,14 +79,19 @@ export async function autoConfigure(env = process.env) {
   // QBX_SEED_TEST_DATA=1 (test deployments only): create the public test
   // accounts once. The marker row and the seed share one transaction, so a
   // second instance starting at the same time waits, then skips.
-  if (env.QBX_SEED_TEST_DATA === '1') {
+  // Never on production (QBX-035), and only with the secret-store password and
+  // PIN (scripts/testCredentials.js): otherwise skipped with a warning.
+  let seedable = env.QBX_SEED_TEST_DATA === '1' && !isProductionDeploy(env);
+  if (env.QBX_SEED_TEST_DATA === '1' && isProductionDeploy(env)) console.warn('[qubirex] QBX_SEED_TEST_DATA is ignored on production (QBX-035).');
+  if (seedable) { try { testCredentials(env); } catch (e) { seedable = false; console.warn(`[qubirex] Test accounts not seeded: ${e.message}`); } }
+  if (seedable) {
     await dal.tx(async () => {
       const first = await dal.run("INSERT INTO system_secrets (name, value, created_at) VALUES ('test_data_seeded', ?, ?) ON CONFLICT (name) DO NOTHING",
         dal.nowIso(), dal.nowIso());
       if (!first.changes) return;
       const { seedTestData } = await import('../scripts/testData.js');
       await seedTestData({ log: () => {} });
-      console.warn('[qubirex] QBX_SEED_TEST_DATA=1: test accounts created (public credentials — test deployments only).');
+      console.warn('[qubirex] QBX_SEED_TEST_DATA=1: test accounts created (password and PIN from the secret store; test deployments only).');
     });
   }
   return { secrets: env.QBX_SECRETS_SOURCE, generated };

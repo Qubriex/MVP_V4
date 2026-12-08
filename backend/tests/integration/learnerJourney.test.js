@@ -9,8 +9,9 @@ import { freshDb, makeApp, login } from '../helpers/setup.js';
 import { seedTestData } from '../../scripts/testData.js';
 import { JOURNEY } from '../../core/journey/accounts.js';
 import { stageOf, journeyFacts } from '../../core/journey/stage.js';
+import { LOCAL_TEST_PASSWORD, LOCAL_TEST_PIN } from '../../scripts/testCredentials.js';
 
-const PIN = '410585';
+const PIN = LOCAL_TEST_PIN;
 const JOIN = { telugu: 'QX-FSD-T01', hindi: 'QX-FSD-T02' };
 const typed = { mode: 'typed', pasted_chars: 0, paste_events: 0, largest_paste: 0 };
 let app;
@@ -143,7 +144,7 @@ describe('readiness, requests, apply, Day-One', () => {
     const ok = await s8.post('/requests/test-j-s8-pipe/decide', { decision: 'approve', items: ['skills', 'labels'], expires_days: 30 });
     expect(ok.body.stage).toBe('access_granted');
     expect(ok.body.decisions.map(x => x.decision)).toEqual(['approved', 'question']);
-    const emp = await login(app, '/api/auth/employer/login', { email: 'test.employer.verified@qubirex.local', password: 'QubirexTest2026!' });
+    const emp = await login(app, '/api/auth/employer/login', { email: 'test.employer.verified@qubirex.local', password: LOCAL_TEST_PASSWORD });
     const c = await emp.agent.get('/api/employer/candidates/test-j-s8-pipe');
     expect(c.body.name).toBeNull();
     expect(c.body.contact).toBeNull();
@@ -158,7 +159,7 @@ describe('readiness, requests, apply, Day-One', () => {
     expect((await s7.post('/apply/test-role-0002', {})).status).toBe(400);
     const sent = await s7.post('/apply/test-role-0002', { confirm: true });
     expect(sent.body.stage).toBe('applied');
-    const emp = await login(app, '/api/auth/employer/login', { email: 'test.employer.verified@qubirex.local', password: 'QubirexTest2026!' });
+    const emp = await login(app, '/api/auth/employer/login', { email: 'test.employer.verified@qubirex.local', password: LOCAL_TEST_PASSWORD });
     const pipe = await emp.agent.get('/api/employer/pipeline');
     const row = pipe.body.rows.find(r => r.id === sent.body.id);
     expect(row).toMatchObject({ stage: 'applied', name: 'Lakshmi Durga' });
@@ -221,7 +222,7 @@ describe('settings and records', () => {
 });
 
 describe('the journey on the college and employer side', () => {
-  const college = () => login(app, '/api/auth/institution/login', { email: 'test.institution@qubirex.local', password: 'QubirexTest2026!' });
+  const college = () => login(app, '/api/auth/institution/login', { email: 'test.institution@qubirex.local', password: LOCAL_TEST_PASSWORD });
 
   it('Students shows each journey stage; hiring stages stay the student\'s own and read as Ready', async () => {
     const c = await college();
@@ -259,7 +260,7 @@ describe('the journey on the college and employer side', () => {
   });
 
   it('the employer sees how skills were shown and whose answer it was, never failed tries', async () => {
-    const emp = await login(app, '/api/auth/employer/login', { email: 'test.employer.verified@qubirex.local', password: 'QubirexTest2026!' });
+    const emp = await login(app, '/api/auth/employer/login', { email: 'test.employer.verified@qubirex.local', password: LOCAL_TEST_PASSWORD });
     const c = (await emp.agent.get('/api/employer/candidates/test-j-s8-pipe')).body;
     expect(c.evidence_summary.kinds.length).toBeGreaterThan(0);
     expect(c.evidence_summary.kinds.every(k => k.count > 0)).toBe(true);

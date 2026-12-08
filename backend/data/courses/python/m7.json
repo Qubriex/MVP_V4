@@ -4,8 +4,8 @@
  "skill": "python-libraries",
  "title": {
   "en": "Modules & Libraries",
-  "te": "Modules & Libraries",
-  "hi": "Modules & Libraries"
+  "te": "మాడ్యూల్స్, లైబ్రరీలు (Modules & Libraries)",
+  "hi": "मॉड्यूल और लाइब्रेरी (Modules & Libraries)"
  },
  "summary": {
   "en": "Use ready-made code: import, your own modules, pip packages, and a first look at NumPy and pandas.",
@@ -152,7 +152,8 @@
      "options": [
       "pi",
       "math.pi",
-      "math(pi)"
+      "math(pi)",
+      "import pi"
      ],
      "answer": 1,
      "why": {
@@ -170,7 +171,8 @@
      "options": [
       "0",
       "3",
-      "4"
+      "4",
+      "3.5"
      ],
      "answer": 1,
      "why": {
@@ -188,7 +190,8 @@
      "options": [
       "2",
       "3",
-      "2.1"
+      "2.1",
+      "2.0"
      ],
      "answer": 1,
      "why": {
@@ -235,9 +238,9 @@
       "hi": "math.ceil ऊपर round करता है।"
      },
      {
-      "en": "return math.ceil(students / seats)",
-      "te": "return math.ceil(students / seats)",
-      "hi": "return math.ceil(students / seats)"
+      "en": "Divide students by seats and round up with math.ceil(...).",
+      "te": "Students ని seats తో భాగించి math.ceil(...) తో పైకి round చేయండి.",
+      "hi": "Students को seats से भाग देकर math.ceil(...) से ऊपर round कीजिए।"
      }
     ],
     "solution": "import math\n\ndef buses_needed(students, seats):\n    return math.ceil(students / seats)"
@@ -302,8 +305,8 @@
    "minutes": 20,
    "title": {
     "en": "pip and packages",
-    "te": "pip, packages",
-    "hi": "pip और packages"
+    "te": "pip, ప్యాకేజీలు",
+    "hi": "pip और पैकेज"
    },
    "oneLine": {
     "en": "pip installs packages that other people wrote, and the standard library already has many ready tools such as collections and statistics.",
@@ -434,6 +437,16 @@
        "en": "Inside a .py file",
        "te": ".py file లో",
        "hi": ".py file के अंदर"
+      },
+      {
+       "en": "In the browser address bar",
+       "te": "browser address bar లో",
+       "hi": "browser की address bar में"
+      },
+      {
+       "en": "Inside the Python prompt >>>",
+       "te": "Python prompt >>> లోపల",
+       "hi": "Python prompt >>> के अंदर"
       }
      ],
      "answer": 0,
@@ -452,7 +465,8 @@
      "options": [
       "1",
       "2",
-      "3"
+      "3",
+      "\"aa\""
      ],
      "answer": 1,
      "why": {
@@ -470,7 +484,8 @@
      "options": [
       "2",
       "34.33",
-      "100"
+      "100",
+      "1"
      ],
      "answer": 0,
      "why": {
@@ -517,9 +532,9 @@
       "hi": "Counter(words).most_common(1) देता है [(word, count)]।"
      },
      {
-      "en": "return Counter(text.lower().split()).most_common(1)[0][0]",
-      "te": "return Counter(text.lower().split()).most_common(1)[0][0]",
-      "hi": "return Counter(text.lower().split()).most_common(1)[0][0]"
+      "en": "Lower-case and split the text, count with Counter, then most_common(1) gives the top word and its count.",
+      "te": "Text ని lower case చేసి split చేయండి, Counter తో లెక్కించండి; most_common(1) మొదటి పదం, దాని లెక్క ఇస్తుంది.",
+      "hi": "Text को lower case करके split कीजिए, Counter से गिनिए; most_common(1) सबसे ऊपर का शब्द और उसकी गिनती देता है।"
      }
     ],
     "solution": "from collections import Counter\n\ndef top_word(text):\n    return Counter(text.lower().split()).most_common(1)[0][0]"
@@ -726,7 +741,8 @@
      "options": [
       "[3, 6]",
       "[1, 2, 1, 2, 1, 2]",
-      "error"
+      "error",
+      "[1, 2, 3]"
      ],
      "answer": 0,
      "why": {
@@ -751,6 +767,16 @@
        "en": "a single number",
        "te": "ఒక్క number",
        "hi": "एक number"
+      },
+      {
+       "en": "a list of single letters",
+       "te": "ఒక్కో అక్షరం ఉన్న list",
+       "hi": "अकेले अक्षरों की list"
+      },
+      {
+       "en": "a Python loop",
+       "te": "ఒక Python loop",
+       "hi": "एक Python loop"
       }
      ],
      "answer": 0,
@@ -769,7 +795,8 @@
      "options": [
       "pip install numpy pandas",
       "import install numpy",
-      "python numpy"
+      "python numpy",
+      "numpy.install()"
      ],
      "answer": 0,
      "why": {

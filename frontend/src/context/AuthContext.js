@@ -10,7 +10,16 @@ const AuthContext = createContext(null);
 // (components/DevBar.js) can show them. There is no client-side bypass:
 // every token here was issued by the server.
 const DEV_KEY = 'qubirex_dev';
-const SESSION_KEYS = ['qubirex_token', 'qubirex_user', 'qubirex_role', 'qubirex_session_only', DEV_KEY];
+// QBX-014: the session token lives only in the httpOnly qbx_session cookie the
+// server sets; scripts never see it. The page keeps a plain "signed in" mark,
+// the user's display details, the role, and whether it is a demo session.
+const SIGNED_IN = 'qubirex_signed_in';
+const SESSION_KEYS = [SIGNED_IN, 'qubirex_token', 'qubirex_user', 'qubirex_role', 'qubirex_session_only', 'qubirex_demo_session', DEV_KEY];
+
+// Whether a token is a demo session, read once at sign-in (its payload is not secret).
+function isDemoToken(t) {
+  try { return !!JSON.parse(atob(String(t).split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).demo; } catch { return false; }
+}
 
 function readDev() {
   try { return JSON.parse(localStorage.getItem(DEV_KEY) || 'null'); } catch { return null; }
@@ -25,7 +34,9 @@ function loadInitialSession() {
   if (localStorage.getItem('qubirex_session_only') && !sessionStorage.getItem('qubirex_alive')) {
     SESSION_KEYS.forEach(k => localStorage.removeItem(k));
   }
-  const t = localStorage.getItem('qubirex_token');
+  // A token left by an older version of the site is removed, never used.
+  localStorage.removeItem('qubirex_token');
+  const t = localStorage.getItem(SIGNED_IN);
   const u = localStorage.getItem('qubirex_user');
   const r = localStorage.getItem('qubirex_role');
   if (t && u) return { token: t, user: JSON.parse(u), role: r, dev: readDev() };
@@ -37,9 +48,10 @@ export function AuthProvider({ children }) {
 
   // dev: { account_key, expires_at } for a developer session, else null.
   const login = (tokenVal, userData, roleVal, { persist = true, dev = null } = {}) => {
-    setSession({ token: tokenVal, user: userData, role: roleVal, dev });
+    setSession({ token: SIGNED_IN, user: userData, role: roleVal, dev });
     if (dev) localStorage.setItem(DEV_KEY, JSON.stringify(dev)); else localStorage.removeItem(DEV_KEY);
-    localStorage.setItem('qubirex_token', tokenVal);
+    localStorage.setItem(SIGNED_IN, '1');
+    if (isDemoToken(tokenVal)) localStorage.setItem('qubirex_demo_session', '1'); else localStorage.removeItem('qubirex_demo_session');
     localStorage.setItem('qubirex_user', JSON.stringify(userData));
     localStorage.setItem('qubirex_role', roleVal);
     if (persist) localStorage.removeItem('qubirex_session_only');
@@ -48,13 +60,8 @@ export function AuthProvider({ children }) {
 
   // quiet: the server has already ended the session (a demo switch or exit).
   const logout = ({ quiet = false } = {}) => {
-    // End the session on the server too, so the token stops working at once.
-    // The header is passed explicitly: localStorage is cleared below before
-    // the request interceptor runs.
-    const current = localStorage.getItem('qubirex_token');
-    if (current && !quiet) {
-      api.post('/auth/logout', null, { headers: { Authorization: `Bearer ${current}` } }).catch(() => {});
-    }
+    // End the session on the server too (the cookie goes with the request).
+    if (localStorage.getItem(SIGNED_IN) && !quiet) api.post('/auth/logout', null).catch(() => {});
     setSession({ token: null, user: null, role: null, dev: null });
     SESSION_KEYS.forEach(k => localStorage.removeItem(k));
   };

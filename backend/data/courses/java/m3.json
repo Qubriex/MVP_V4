@@ -4,8 +4,8 @@
  "skill": "java-methods",
  "title": {
   "en": "Methods",
-  "te": "Methods",
-  "hi": "Methods"
+  "te": "మెథడ్‌లు (Methods)",
+  "hi": "मेथड (Methods)"
  },
  "summary": {
   "en": "Define methods, pass parameters, return values, overload names and use recursion.",
@@ -151,6 +151,16 @@
        "en": "is empty",
        "te": "ఖాళీ",
        "hi": "ख़ाली है"
+      },
+      {
+       "en": "it can only print text",
+       "te": "అది text మాత్రమే print చేయగలదు",
+       "hi": "वह सिर्फ़ text print कर सकता है"
+      },
+      {
+       "en": "it takes no parameters",
+       "te": "అది parameters తీసుకోదు",
+       "hi": "वह parameters नहीं लेता"
       }
      ],
      "answer": 0,
@@ -176,6 +186,16 @@
        "en": "inside main",
        "te": "main లోపల",
        "hi": "main के अंदर"
+      },
+      {
+       "en": "in a separate file only",
+       "te": "వేరే file లో మాత్రమే",
+       "hi": "सिर्फ़ अलग file में"
+      },
+      {
+       "en": "before the class line",
+       "te": "class line కంటే ముందు",
+       "hi": "class line से पहले"
       }
      ],
      "answer": 0,
@@ -194,7 +214,8 @@
      "options": [
       "showMenu;",
       "showMenu();",
-      "call showMenu"
+      "call showMenu",
+      "showMenu.run()"
      ],
      "answer": 1,
      "why": {
@@ -308,8 +329,8 @@
    "minutes": 20,
    "title": {
     "en": "Parameters",
-    "te": "Parameters",
-    "hi": "Parameters"
+    "te": "పారామీటర్లు (Parameters)",
+    "hi": "पैरामीटर (Parameters)"
    },
    "oneLine": {
     "en": "A method is a named block of code you can call again and again, giving it different values through parameters.",
@@ -434,27 +455,21 @@
    "quick": [
     {
      "q": {
-      "en": "void means the method…",
-      "te": "void అంటే method…",
-      "hi": "void मतलब method…"
+      "en": "static int area(int w, int h): how many parameters?",
+      "te": "static int area(int w, int h): ఎన్ని parameters?",
+      "hi": "static int area(int w, int h): कितने parameters?"
      },
      "options": [
-      {
-       "en": "returns nothing",
-       "te": "ఏమీ return చేయదు",
-       "hi": "कुछ return नहीं करता"
-      },
-      {
-       "en": "is empty",
-       "te": "ఖాళీ",
-       "hi": "ख़ाली है"
-      }
+      "1",
+      "2",
+      "3",
+      "0"
      ],
-     "answer": 0,
+     "answer": 1,
      "why": {
-      "en": "No return value.",
-      "te": "Return value లేదు.",
-      "hi": "कोई return value नहीं।"
+      "en": "w and h: two parameters, separated by a comma.",
+      "te": "w, h: comma తో వేరైన రెండు parameters.",
+      "hi": "w और h: comma से अलग दो parameters।"
      }
     },
     {
@@ -466,7 +481,8 @@
      "options": [
       "parameter",
       "argument",
-      "method"
+      "method",
+      "return value"
      ],
      "answer": 1,
      "why": {
@@ -491,6 +507,16 @@
        "en": "To make code slower",
        "te": "Code నెమ్మది చేయడానికి",
        "hi": "code धीमा करने"
+      },
+      {
+       "en": "So every program has more files to manage",
+       "te": "ప్రతి program కి మరిన్ని files ఉండాలని",
+       "hi": "ताकि हर program में और files संभालनी पड़ें"
+      },
+      {
+       "en": "Because Java does not allow long main methods",
+       "te": "పొడవైన main ని Java అనుమతించదు కాబట్టి",
+       "hi": "क्योंकि Java लंबा main नहीं चलने देता"
       }
      ],
      "answer": 0,
@@ -602,8 +628,8 @@
    "minutes": 20,
    "title": {
     "en": "Return values",
-    "te": "Return values",
-    "hi": "Return values"
+    "te": "తిరిగి ఇచ్చే విలువలు (Return values)",
+    "hi": "लौटाए गए मान (Return values)"
    },
    "oneLine": {
     "en": "A method can send a result back with return; you write the result's type before the name instead of void.",
@@ -735,7 +761,8 @@
      "options": [
       "an int",
       "nothing",
-      "a String"
+      "a String",
+      "a boolean"
      ],
      "answer": 0,
      "why": {
@@ -760,6 +787,16 @@
        "en": "continues",
        "te": "కొనసాగుతుంది",
        "hi": "चलता रहता है"
+      },
+      {
+       "en": "goes back to the first line",
+       "te": "మొదటి line కి తిరిగి వెళ్తుంది",
+       "hi": "पहली line पर लौट जाता है"
+      },
+      {
+       "en": "waits for the next call to finish",
+       "te": "తర్వాతి call పూర్తయ్యే వరకు ఆగుతుంది",
+       "hi": "अगली call पूरी होने तक रुकता है"
       }
      ],
      "answer": 0,
@@ -785,6 +822,16 @@
        "en": "It is faster to type",
        "te": "Type చేయడం వేగం",
        "hi": "लिखना तेज़ है"
+      },
+      {
+       "en": "println also sends the value back to the caller",
+       "te": "println కూడా value ని caller కి పంపుతుంది",
+       "hi": "println भी value caller को लौटाता है"
+      },
+      {
+       "en": "return prints the value in a nicer format",
+       "te": "return value ని మంచి format లో print చేస్తుంది",
+       "hi": "return value को बेहतर format में print करता है"
       }
      ],
      "answer": 0,
@@ -901,8 +948,8 @@
    "minutes": 20,
    "title": {
     "en": "Overloading and recursion",
-    "te": "Overloading, recursion",
-    "hi": "Overloading और recursion"
+    "te": "ఓవర్‌లోడింగ్, రికర్షన్ (Overloading, recursion)",
+    "hi": "ओवरलोडिंग और रिकर्शन (Overloading, recursion)"
    },
    "oneLine": {
     "en": "Overloading lets several methods share a name when their parameters differ; recursion is a method that calls itself on a smaller problem until it reaches a simple case.",
@@ -1041,6 +1088,16 @@
        "en": "a method that is too long",
        "te": "చాలా పొడవైన method",
        "hi": "बहुत लंबा method"
+      },
+      {
+       "en": "two methods with the same name and the same parameters",
+       "te": "ఒకే పేరు, ఒకే parameters ఉన్న రెండు methods",
+       "hi": "एक ही नाम और एक ही parameters वाले दो methods"
+      },
+      {
+       "en": "a child class replacing a parent method",
+       "te": "parent method ని child class మార్చడం",
+       "hi": "child class का parent method बदलना"
       }
      ],
      "answer": 0,
@@ -1066,6 +1123,16 @@
        "en": "a loop",
        "te": "Loop",
        "hi": "loop"
+      },
+      {
+       "en": "a global variable",
+       "te": "ఒక global variable",
+       "hi": "एक global variable"
+      },
+      {
+       "en": "a return type of void",
+       "te": "void return type",
+       "hi": "void return type"
       }
      ],
      "answer": 0,
@@ -1084,7 +1151,8 @@
      "options": [
       "3",
       "6",
-      "9"
+      "9",
+      "1"
      ],
      "answer": 1,
      "why": {

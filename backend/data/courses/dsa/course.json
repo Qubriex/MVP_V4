@@ -8,8 +8,8 @@
  "icon": "tree",
  "title": {
   "en": "Data Structures & Algorithms",
-  "te": "Data Structures & Algorithms",
-  "hi": "Data Structures & Algorithms"
+  "te": "డేటా నిర్మాణాలు, అల్గోరిథమ్‌లు (DSA)",
+  "hi": "डेटा संरचनाएँ और एल्गोरिद्म (DSA)"
  },
  "summary": {
   "en": "Solve problems efficiently: complexity, arrays, linked lists, stacks, queues, trees, graphs, sorting and searching.",

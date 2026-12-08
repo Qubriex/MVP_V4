@@ -1,0 +1,21 @@
+# Keeps the production API and its database awake during Indian college hours
+# (QBX-019): the free database pauses when idle and its first answers are slow.
+# 09:00-18:00 IST, Monday to Saturday, every 10 minutes: about 55 compute-hours
+# a month, inside the free plan's 100.
+name: Warm-up
+
+on:
+  schedule:
+    - cron: '*/10 3-12 * * 1-6'
+  workflow_dispatch:
+
+jobs:
+  warm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Wake the API and the database
+        run: |
+          for i in 1 2; do
+            curl -fsS -o /dev/null -w "health %{http_code} %{time_total}s\n" "https://mvp-v4.vercel.app/api/health?deep=1" && break || sleep 5
+          done

@@ -1,0 +1,75 @@
+{
+ "name": "student-reel-1-te",
+ "pass": true,
+ "checks": [
+  {
+   "name": "voice: no style text read aloud",
+   "ok": true,
+   "detail": "none heard"
+  },
+  {
+   "name": "voice: numbers match facts.json",
+   "ok": true,
+   "detail": "2 numbers heard, all in the facts"
+  },
+  {
+   "name": "voice: \"Qubirex\" said one way",
+   "ok": true,
+   "detail": "0 mentions at —; not spliced; the transcript wrote it as: cubirex"
+  },
+  {
+   "name": "text: one title at a time",
+   "ok": true,
+   "detail": "no frame with two titles"
+  },
+  {
+   "name": "text: read time held",
+   "ok": true,
+   "detail": "18 text layers checked"
+  },
+  {
+   "name": "code: the snippet runs (bug fails, fix passes)",
+   "ok": true,
+   "detail": "add(a, b): \"a * b\" fails the test, \"a + b\" passes"
+  },
+  {
+   "name": "loudness: -14 LUFS ±1, true peak ≤ −1 dBTP",
+   "ok": true,
+   "detail": "-14.1 LUFS, true peak -2.8 dBTP"
+  },
+  {
+   "name": "format: size, 30 fps, length",
+   "ok": true,
+   "detail": "1080×1920, 30 fps, 38.4 s (max 40 s)"
+  },
+  {
+   "name": "sound: no sound effects (no >5 kHz noise > 0.5 s without speech)",
+   "ok": true,
+   "detail": "none found"
+  },
+  {
+   "name": "sound: no silence > 1.5 s mid-video",
+   "ok": true,
+   "detail": "longest pause 1.25 s (code card/timer hold 6.4 s, declared)"
+  },
+  {
+   "name": "picture: product shots inside the safe area",
+   "ok": true,
+   "detail": "161 frames with a product shot, all inside"
+  },
+  {
+   "name": "picture: no blue (≤ 2% of pixels, screenshots excluded)",
+   "ok": true,
+   "detail": "worst frame 0.00% at 0.0 s"
+  }
+ ],
+ "lufs": -14.1,
+ "truePeak": -2.8,
+ "duration": 38.4,
+ "sfx": "none",
+ "longestSilence": 1.25,
+ "longestHold": 6.4,
+ "sheet": "video/qa/student-reel-1-te-sheet.jpg",
+ "brand": [],
+ "at": "2026-11-18T12:14:29.463Z"
+}

@@ -1,0 +1,26 @@
+1
+00:00:00,300 --> 00:00:04,050
+This code has ONE mistake.
+Find it in 5 seconds.
+
+2
+00:00:09,650 --> 00:00:16,152
+The function is called add, so it should add
+two numbers. But star means multiply.
+
+3
+00:00:16,202 --> 00:00:17,590
+It should be plus.
+
+4
+00:00:18,250 --> 00:00:21,754
+Every line explained in your
+language. Then you practise,
+
+5
+00:00:21,804 --> 00:00:23,500
+and a fresh check proves it.
+
+6
+00:00:23,900 --> 00:00:26,111
+Practise free on Qubirex.

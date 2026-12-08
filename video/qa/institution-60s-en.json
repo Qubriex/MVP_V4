@@ -1,0 +1,115 @@
+{
+ "name": "institution-60s-en",
+ "pass": true,
+ "checks": [
+  {
+   "name": "voice: no style text read aloud",
+   "ok": true,
+   "detail": "none heard"
+  },
+  {
+   "name": "voice: numbers match the script and facts.json",
+   "ok": true,
+   "detail": "all 0 fact numbers heard, no others"
+  },
+  {
+   "name": "voice: \"Qubirex\" said one way",
+   "ok": true,
+   "detail": "2 mentions at 6.0 s, 47.2 s; every mention is the same recorded clip; the transcript wrote it as: qbdex"
+  },
+  {
+   "name": "text: one title at a time",
+   "ok": true,
+   "detail": "no frame with two titles"
+  },
+  {
+   "name": "text: read time held",
+   "ok": true,
+   "detail": "19 text layers checked"
+  },
+  {
+   "name": "loudness: -16 LUFS ±1, true peak ≤ −1 dBTP",
+   "ok": true,
+   "detail": "-16 LUFS, true peak -2.7 dBTP"
+  },
+  {
+   "name": "format: size, 30 fps, length",
+   "ok": true,
+   "detail": "1920×1080, 30 fps, 52.53 s (max 60 s)"
+  },
+  {
+   "name": "sound: no sound effects (no >5 kHz noise > 0.5 s without speech)",
+   "ok": true,
+   "detail": "none found"
+  },
+  {
+   "name": "sound: no silence > 1.5 s mid-video",
+   "ok": true,
+   "detail": "longest pause 1.35 s"
+  },
+  {
+   "name": "picture: product shots inside the safe area",
+   "ok": true,
+   "detail": "984 frames with a product shot, all inside"
+  },
+  {
+   "name": "picture: no blue (≤ 2% of pixels, screenshots excluded)",
+   "ok": true,
+   "detail": "worst frame 0.00% at 0.0 s"
+  },
+  {
+   "name": "brand: every mention heard as one word",
+   "ok": true,
+   "detail": "5.98 s \"Qubirex\"; 47.16 s \"Qubirex\""
+  },
+  {
+   "name": "product shots: each ≥ 4 s, callout ≥ 3 s",
+   "ok": true,
+   "detail": "4 shots; shortest 6.9 s, shortest callout 6.3 s"
+  },
+  {
+   "name": "callouts: no edge through a word, not empty (≤ 70% flat)",
+   "ok": true,
+   "detail": "PASS: 4 callouts, no word cut, emptiest 56% flat tiles, 1.73–1.92× the page"
+  },
+  {
+   "name": "captions never over a callout",
+   "ok": true,
+   "detail": "no overlap"
+  },
+  {
+   "name": "sound: no clicks or pops (isolated bursts)",
+   "ok": true,
+   "detail": "none"
+  },
+  {
+   "name": "sound: closing music after the last line < −20 LUFS",
+   "ok": true,
+   "detail": "-30.4 LUFS over the last 3.0 s"
+  }
+ ],
+ "lufs": -16,
+ "truePeak": -2.7,
+ "duration": 52.53,
+ "sfx": "none",
+ "longestSilence": 1.35,
+ "longestHold": 1.35,
+ "shortestShot": 6.88,
+ "shortestCallout": 6.28,
+ "calloutResult": "PASS: 4 callouts, no word cut, emptiest 56% flat tiles, 1.73–1.92× the page",
+ "tailLufs": -30.4,
+ "sheet": "video/qa/institution-60s-en-sheet.jpg",
+ "brand": [
+  {
+   "line": 1,
+   "t": 5.98,
+   "dur": 0.81
+  },
+  {
+   "line": 6,
+   "t": 47.16,
+   "dur": 0.81
+  }
+ ],
+ "at": "2026-11-19T09:38:45.882Z"
+}

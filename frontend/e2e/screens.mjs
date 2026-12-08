@@ -4,13 +4,14 @@
 import { createRequire } from 'module';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { LOCAL_TEST_PASSWORD, LOCAL_TEST_PIN } from '../../backend/scripts/testCredentials.js';
 
 const require = createRequire(import.meta.url);
 let chromium;
 try { ({ chromium } = require('playwright')); } catch { ({ chromium } = require(path.join(process.env.NODE_PATH || '/opt/node22/lib/node_modules', 'playwright'))); }
 const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'public', 'screens');
 const BASE = process.env.BASE || 'http://localhost:3000';
-const PASSWORD = 'QubirexTest2026!';
+const PASSWORD = process.env.QBX_TEST_PASSWORD || LOCAL_TEST_PASSWORD;
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined });
 async function shoot(login, route, file) {
@@ -22,7 +23,7 @@ async function shoot(login, route, file) {
   await p.screenshot({ path: path.join(OUT, `${file}.png`) });
   await ctx.close();
 }
-const learner = async (p) => { await p.goto(`${BASE}/learner-login`); await p.fill('#lref', 'TEST-LRNR-001'); await p.fill('#leng', 'QX-FSD-T01'); await p.fill('#lpin', '410585'); await p.click('form button[type=submit]'); await p.waitForURL(/\/learn\/(?!.*login)/); };
+const learner = async (p) => { await p.goto(`${BASE}/learner-login`); await p.fill('#lref', 'TEST-LRNR-001'); await p.fill('#leng', 'QX-FSD-T01'); await p.fill('#lpin', (process.env.QBX_TEST_PIN || LOCAL_TEST_PIN)); await p.click('form button[type=submit]'); await p.waitForURL(/\/learn\/(?!.*login)/); };
 const staff = async (p) => { await p.goto(`${BASE}/login`); await p.fill('#em', 'test.institution@qubirex.local'); await p.fill('#pw', PASSWORD); await p.click('form button[type=submit]'); await p.waitForURL(/\/institution\/home/); };
 const employer = async (p) => { await p.goto(`${BASE}/employer/login`); await p.fill('#em', 'test.employer@qubirex.local'); await p.fill('#pw', PASSWORD); await p.click('form button[type=submit]'); await p.waitForURL(/\/employer\/(home|company)/); };
 await shoot(learner, '/learn/dashboard', 'learner-home');

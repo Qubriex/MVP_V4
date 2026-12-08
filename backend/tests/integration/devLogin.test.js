@@ -10,6 +10,7 @@ import { seedTestData } from '../../scripts/testData.js';
 import { benchmarks } from '../../core/benchmarks.js';
 import { devLoginConfigError } from '../../core/devLogin.js';
 import { freshDb, makeApp, seedInstitution, seedAdmin, login, PIN, PASSWORD } from '../helpers/setup.js';
+import { LOCAL_TEST_PASSWORD } from '../../scripts/testCredentials.js';
 
 const SECRET = 'a-test-passcode-that-is-long-enough-0123456789';
 const ROUTES = [['get', '/api/dev/status'], ['post', '/api/dev/unlock'], ['get', '/api/dev/accounts'], ['post', '/api/dev/login'],
@@ -244,7 +245,7 @@ describe('the test tenant stays apart from real data', () => {
     const realEmployers = (await request(app).get('/api/admin/employers').set(bearer(admin.token))).body.employers;
     expect(realEmployers.every(e => !e.id.startsWith('test-'))).toBe(true);
 
-    const testAdmin = await login(app, '/api/auth/admin/login', { email: 'test.admin@qubirex.local', password: 'QubirexTest2026!' });
+    const testAdmin = await login(app, '/api/auth/admin/login', { email: 'test.admin@qubirex.local', password: LOCAL_TEST_PASSWORD });
     const testInst = (await request(app).get('/api/admin/institutions').set(bearer(testAdmin.token))).body;
     expect(testInst.every(i => i.id.startsWith('test-'))).toBe(true);
     expect(testInst).toHaveLength(4);

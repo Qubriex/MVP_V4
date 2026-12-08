@@ -20,7 +20,7 @@ import { runCode } from '../../utils/codeRunner';
 import { useSpeechOutput, useLineWalk } from '../../utils/voice';
 import { codeSpeech } from '../../utils/codeSpeech';
 import { learningSpeechTag } from '../../utils/learningLanguage';
-import { useUiLang } from '../../context/UiLangContext';
+import { translate, useUiLang } from '../../context/UiLangContext';
 import { LoadingRows } from '../../components/shared/EmptyState';
 import { usePageCrumbs } from '../../components/learn/BackBar';
 import LearningLangPicker, { LEARNING_LABEL } from '../../components/learn/LearningLangPicker';
@@ -91,8 +91,9 @@ function CodePanel({ code, active, onLine }) {
 }
 
 // Plain words for a test result: what it checked, what it expected, what came back.
-function TestResults({ results }) {
-  const { t } = useUiLang();
+function TestResults({ results, tr }) {
+  const ui = useUiLang();
+  const t = tr || ui.t;
   if (!results) return null;
   let hiddenN = 0;
   return (
@@ -114,23 +115,33 @@ function TestResults({ results }) {
   );
 }
 
-function Quick({ items }) {
+function Quick({ items, lessonId }) {
   const { t } = useUiLang();
   const [picked, setPicked] = useState({});
+  // QBX-026: the server checks the answer; it is never in the page beforehand.
+  const choose = async (i, key) => {
+    setPicked(p => ({ ...p, [i]: { key } }));
+    try { const r = (await api.post(`/learner/lessons/${lessonId}/quick`, { i, key })).data; setPicked(p => ({ ...p, [i]: { key, ...r } })); } catch { /* the choice stays shown */ }
+  };
   return (
     <section className="ln-card ln-col" style={{ gap: 12 }} aria-label={t('lj.lesson.quick')} data-quick>
       <b>{t('lj.lesson.quick')}</b>
-      {items.map(q => (
-        <div key={q.i} className="ln-col" style={{ gap: 6 }}>
-          <pre className="lj-q">{q.q}</pre>
-          <div className="ln-row ln-wrap" style={{ gap: 6 }}>
-            {q.options.map((o, k) => (
-              <button key={k} type="button" className={`ln-btn ln-btn-sm lj-opt ${picked[q.i] === k ? (k === q.answer ? 'is-right' : 'is-wrong') : ''}`} onClick={() => setPicked(p => ({ ...p, [q.i]: k }))}>{o}</button>
-            ))}
+      {items.map(q => {
+        const p = picked[q.i];
+        return (
+          <div key={q.i} className="ln-col" style={{ gap: 6 }}>
+            <pre className="lj-q">{q.q}</pre>
+            <div className="ln-row ln-wrap" style={{ gap: 6 }}>
+              {q.options.map(o => {
+                const opt = typeof o === 'object' && o !== null ? o : { key: null, text: o };
+                const state = p && p.right != null ? (opt.key === p.answer_key ? 'is-right' : p.key === opt.key ? 'is-wrong' : '') : '';
+                return <button key={opt.key} type="button" className={`ln-btn ln-btn-sm lj-opt ${state}`} data-quick-option={opt.key} onClick={() => choose(q.i, opt.key)} disabled={p?.right != null}>{opt.text}</button>;
+              })}
+            </div>
+            {p?.right != null && <span className="ln-small" role="status" data-quick-result={p.right ? 'right' : 'wrong'}>{p.right ? '✓ ' : '✗ '}{p.why}</span>}
           </div>
-          {picked[q.i] != null && <span className="ln-small" role="status">{picked[q.i] === q.answer ? '✓ ' : '✗ '}{q.why}</span>}
-        </div>
-      ))}
+        );
+      })}
     </section>
   );
 }
@@ -151,7 +162,6 @@ export default function Lesson() {
   const [run, setRun] = useState(null);
   const [running, setRunning] = useState(false);
   const [draft, setDraft] = useState('');
-  const [tests, setTests] = useState(null);
   const [practice, setPractice] = useState(null);
   const [hints, setHints] = useState([]);
   const [solution, setSolution] = useState('');
@@ -175,8 +185,12 @@ export default function Lesson() {
     } catch (e) { setError(errMsg(e)); }
   }, [lessonId]);
   useEffect(() => { setD(null); setResult(null); setCheck(null); setRun(null); setPractice(null); setHints([]); setSolution(''); setAsks([]); setDraft(''); setStepState('learn'); load(); }, [load]);
+  // The top bar's one-tap "show lessons in తెలుగు + English" (QBX-020) reloads the lesson.
+  useEffect(() => { window.addEventListener('qbx:learning-language', load); return () => window.removeEventListener('qbx:learning-language', load); }, [load]);
 
   const lang = d?.language || 'telugu';
+  // Practice results speak the learning language, whatever the screen language (QBX-037).
+  const tl = (key, vars) => translate(String(lang).replace(/_en$/, ''), key, vars);
   const speech = useSpeechOutput({ lang: learningSpeechTag(lang), rate });
   const walk = useLineWalk({ lang: learningSpeechTag(lang), rate });
   useEffect(() => () => speech.stop(), []);
@@ -205,20 +219,25 @@ export default function Lesson() {
 
   const runExample = async () => {
     setRunning(true); setRun(null);
-    const r = await runCode({ language: codeLang, code: P.code.source, setup: P.code.setup, expectedOutput: P.code.output });
+    // Java runs on the server (QBX-024); the other languages in the browser.
+    const r = codeLang === 'java'
+      ? await api.post(`/learner/lessons/${lessonId}/example/run`).then(x => x.data).catch(e => ({ ok: false, output: '', error: errMsg(e) }))
+      : await runCode({ language: codeLang, code: P.code.source, setup: P.code.setup, expectedOutput: P.code.output });
     setRun(r); setRunning(false);
   };
 
   const runPractice = async () => {
     setBusy(true); setPractice(null);
+    // QBX-018: offline or a dropped request ends in a plain message and Try again, never "Running…" forever.
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) { setPractice({ netError: true }); setBusy(false); return; }
     try {
-      const tt = tests || (await api.get(`/learner/lessons/${lessonId}/practice/tests`)).data;
-      if (!tests) setTests(tt);
-      const r = await runCode({ language: tt.language, code: draft, tests: tt.tests, setup: tt.setup });
-      const saved = (await api.post(`/learner/lessons/${lessonId}/practice`, { results: r.results, hints_used: hints.length, code: draft })).data;
-      setPractice({ ...r, ...saved });
+      // The server runs the code against every test, hidden ones too (QBX-033).
+      const saved = (await api.post(`/learner/lessons/${lessonId}/practice`, { hints_used: hints.length, code: draft }, { timeout: 60000 })).data;
+      setPractice(saved);
       if (saved.practice_passed) setReached(s => (STEPS.indexOf(s) < STEPS.indexOf('check') ? 'check' : s));
-    } catch (e) { setError(errMsg(e)); }
+    } catch (e) {
+      if (!e.response) setPractice({ netError: true }); else setError(errMsg(e));
+    }
     setBusy(false);
   };
   const hint = async () => {
@@ -256,7 +275,7 @@ export default function Lesson() {
       const r = (await api.post(`/learner/lessons/${lessonId}/ask`, { question: q })).data;
       setAsks(a => [...a, { q, ...r }]);
       if (r.rate) setRate(r.rate);
-      speech.speak(r.answer, `ask-${asks.length}`, r.language ? { lang: learningSpeechTag(r.language) } : {});
+      // Spoken only when the learner presses play (QBX-038: no voice calls nobody asked for).
     } catch (err) { setError(errMsg(err)); }
   };
 
@@ -390,7 +409,6 @@ export default function Lesson() {
                   <div className="lj-output" data-output>
                     <span className="ln-xs ln-muted">{t('lj.lesson.output')}</span>
                     <pre>{run.timedOut ? t('lj.lesson.timedOut') : run.error ? run.error : (run.output || '')}</pre>
-                    {run.runner === 'java-structure' && <span className="ln-xs ln-muted">{t('lj.lesson.javaPending')}</span>}
                   </div>
                 )}
                 <details className="ln-small"><summary>{t('lj.lesson.allNotes')}</summary>
@@ -404,13 +422,13 @@ export default function Lesson() {
 
           {step === 'practise' && (
             <section className="ln-col" style={{ gap: 14 }} data-step-panel="practise">
-              <Quick items={P.quick} />
+              <Quick items={P.quick} lessonId={lessonId} />
               <div className="ln-card ln-col" style={{ gap: 10 }} data-task>
                 <b>{t('lj.lesson.tryIt')}</b>
                 <p className="ln-small" style={{ margin: 0 }}>{P.task.prompt}</p>
                 {showEn && P.task.prompt_en && <p className="ln-xs ln-muted" lang="en">{P.task.prompt_en}</p>}
                 <textarea className="lj-editor" value={draft} spellCheck={false} aria-label={t('lj.lesson.editor')} data-editor rows={Math.max(6, draft.split('\n').length + 1)}
-                  onChange={e => setDraft(e.target.value)}
+                  onChange={e => { setDraft(e.target.value); if (!e.target.value.trim()) setPractice(null); }}
                   onKeyDown={e => {
                     if (e.key === 'Tab') {
                       e.preventDefault();
@@ -419,19 +437,29 @@ export default function Lesson() {
                       setDraft(next); requestAnimationFrame(() => { el.selectionStart = el.selectionEnd = s + 4; });
                     }
                   }} />
-                <span className="ln-xs ln-muted">{t('lj.lesson.testsInfo', { shown: P.task.tests.length, hidden: P.task.hidden_tests })}</span>
+                <span className="ln-xs ln-muted">{t('lj.lesson.testsShown', { count: P.task.tests.length })}, {t('lj.lesson.testsHidden', { count: P.task.hidden_tests })}</span>
+                {!draft.trim() && <span className="ln-xs" data-write-first>{tl('lj.lesson.writeFirst')}</span>}
                 <div className="ln-row ln-wrap" style={{ gap: 8 }}>
                   <button type="button" className="ln-btn ln-btn-primary" onClick={runPractice} disabled={busy || !draft.trim()} data-run-tests><Play size={16} aria-hidden="true" />{busy ? t('lj.lesson.running') : t('lj.lesson.runTests')}</button>
                   <button type="button" className="ln-btn" onClick={hint} disabled={hints.length >= P.task.hint_count} data-hint><Lightbulb size={16} aria-hidden="true" />{t('lj.lesson.hint', { n: Math.min(hints.length + 1, P.task.hint_count) })}</button>
                   <button type="button" className="ln-btn ln-btn-ghost" onClick={showSolution} disabled={!practice?.solution_available && hints.length < P.task.hint_count} data-solution><Eye size={16} aria-hidden="true" />{t('lj.lesson.solution')}</button>
                 </div>
                 {hints.map((h, i) => <p key={i} className="lj-hint" data-hint-text={i + 1}><b>{t('lj.lesson.hintN', { n: i + 1 })}</b> {h}</p>)}
-                {practice && (
+                {practice?.netError && (
+                  <div className="ln-col" style={{ gap: 6 }} role="alert" data-run-failed>
+                    <span className="ln-error">{tl('lj.lesson.runFailed')}</span>
+                    <button type="button" className="ln-btn ln-btn-sm" style={{ alignSelf: 'flex-start' }} onClick={runPractice} data-run-retry>{tl('lj.lesson.tryAgain')}</button>
+                  </div>
+                )}
+                {practice && !practice.netError && (
                   <div className="ln-col" style={{ gap: 6 }} role="status">
-                    {practice.timedOut && <span className="ln-error">{t('lj.lesson.timedOut')}</span>}
-                    {practice.error && !practice.timedOut && <span className="ln-small lj-runerror">{t('lj.lesson.codeError', { error: practice.error })}</span>}
-                    <TestResults results={practice.results} />
-                    <b className="ln-small" data-practice-result={practice.passed ? 'pass' : 'fail'}>{practice.passed ? t('lj.lesson.allPassed') : t('lj.lesson.notYet')}</b>
+                    {practice.timedOut && <span className="ln-error">{tl('lj.lesson.timedOut')}</span>}
+                    {practice.error && !practice.timedOut && <span className="ln-small lj-runerror">{tl('lj.lesson.codeError', { error: practice.error })}</span>}
+                    {practice.graded === false && <span className="ln-tag ln-tag-warning" style={{ alignSelf: 'flex-start' }} data-not-graded>{tl('lj.lesson.notGraded')}</span>}
+                    <TestResults results={practice.results} tr={tl} />
+                    {practice.error_help && <span className="ln-small" data-error-help>{practice.error_help}</span>}
+                    <b className="ln-small" data-practice-result={practice.passed ? 'pass' : practice.graded === false ? 'practice' : 'fail'}>
+                      {practice.passed ? tl('lj.lesson.allPassed') : practice.graded === false ? tl('lj.lesson.notGradedNow') : tl('lj.lesson.notYet')}</b>
                   </div>
                 )}
                 {solution && <pre className="lj-code-small" data-solution-text><code>{solution}</code></pre>}
@@ -491,6 +519,11 @@ export default function Lesson() {
               <div key={i} className="ln-col" style={{ gap: 2 }} data-ask-answer={i}>
                 <span className="ln-xs ln-muted">{a.q}</span>
                 <span className="ln-small">{a.answer}</span>
+                {a.lesson_id && <Link className="ln-xs" to={`/learn/lesson/${a.lesson_id}`} data-ask-lesson-link>{t('lj.lesson.openThatLesson')}</Link>}
+                <button type="button" className="ln-btn ln-btn-ghost ln-btn-sm" style={{ alignSelf: 'flex-start' }} data-ask-listen={i}
+                  onClick={() => (speech.speakingId === `ask-${i}` ? speech.stop() : speech.speak(a.answer, `ask-${i}`, a.language ? { lang: learningSpeechTag(a.language) } : {}))}>
+                  {speech.speakingId === `ask-${i}` ? <Square size={14} aria-hidden="true" /> : <Headphones size={14} aria-hidden="true" />}{speech.speakingId === `ask-${i}` ? t('lj.lesson.stop') : t('lj.lesson.listen')}
+                </button>
               </div>
             ))}
             <form className="ln-row" style={{ gap: 6 }} onSubmit={ask}>
@@ -512,7 +545,7 @@ export default function Lesson() {
             </label>
           ))}
           <button type="button" className="ln-btn ln-btn-primary" style={{ alignSelf: 'flex-start' }} onClick={sendTestout} disabled={busy || testout.answers.some(a => !a.trim())} data-testout-send>{t('lj.lesson.testoutSend')}</button>
-          {testout.result && <span className="ln-small" role="status" data-testout-result={testout.result.known ? 'known' : 'learn'}>{testout.result.known ? t('lj.lesson.testoutKnown') : t('lj.lesson.testoutLearn')}</span>}
+          {testout.result && <span className="ln-small" role="status" data-testout-result={testout.result.known ? 'known' : 'learn'}>{testout.result.known ? t('lj.lesson.testoutKnown') : `${t('lj.lesson.testoutNotYet')} ${testout.result.feedback_parts?.missing || ''}`.trim()}</span>}
         </div>
       )}
     </div>

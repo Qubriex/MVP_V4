@@ -4,8 +4,8 @@
  "skill": "python-files-errors",
  "title": {
   "en": "Files & Errors",
-  "te": "Files & Errors",
-  "hi": "Files & Errors"
+  "te": "ఫైళ్లు, ఎర్రర్‌లు (Files & Errors)",
+  "hi": "फ़ाइलें और एरर (Files & Errors)"
  },
  "summary": {
   "en": "Save and read data in files, and handle errors so programs do not crash.",
@@ -160,7 +160,8 @@
      "options": [
       "\"w\"",
       "\"a\"",
-      "\"r\""
+      "\"r\"",
+      "\"x\""
      ],
      "answer": 1,
      "why": {
@@ -190,6 +191,11 @@
        "en": "It makes a new folder",
        "te": "కొత్త folder చేస్తుంది",
        "hi": "नया folder बनाता है"
+      },
+      {
+       "en": "It reads the whole file at once",
+       "te": "file మొత్తం ఒక్కసారే చదువుతుంది",
+       "hi": "पूरी file एक बार में पढ़ता है"
       }
      ],
      "answer": 1,
@@ -212,7 +218,8 @@
        "en": "nothing",
        "te": "ఏమీ లేదు",
        "hi": "कुछ नहीं"
-      }
+      },
+      "\";\""
      ],
      "answer": 0,
      "why": {
@@ -334,8 +341,8 @@
    "minutes": 20,
    "title": {
     "en": "Exceptions (try / except)",
-    "te": "Exceptions (try / except)",
-    "hi": "Exceptions (try / except)"
+    "te": "ఎక్సెప్షన్‌లు (try / except) (Exceptions (try / except))",
+    "hi": "एक्सेप्शन (try / except) (Exceptions (try / except))"
    },
    "oneLine": {
     "en": "try and except catch an error, so the program can explain the problem and carry on instead of crashing.",
@@ -459,7 +466,8 @@
      "options": [
       "ValueError",
       "TypeError",
-      "KeyError"
+      "KeyError",
+      "IndexError"
      ],
      "answer": 0,
      "why": {
@@ -489,6 +497,11 @@
        "en": "Never",
        "te": "ఎప్పుడూ కాదు",
        "hi": "कभी नहीं"
+      },
+      {
+       "en": "Only when there is no error",
+       "te": "error లేనప్పుడు మాత్రమే",
+       "hi": "सिर्फ़ जब error न हो"
       }
      ],
      "answer": 1,
@@ -507,7 +520,8 @@
      "options": [
       "FileNotFoundError",
       "ValueError",
-      "IndexError"
+      "IndexError",
+      "KeyError"
      ],
      "answer": 0,
      "why": {
@@ -554,9 +568,9 @@
       "hi": "ZeroDivisionError पकड़िए।"
      },
      {
-      "en": "except ZeroDivisionError:\n    return \"cannot divide by zero\"",
-      "te": "except ZeroDivisionError:\n    return \"cannot divide by zero\"",
-      "hi": "except ZeroDivisionError:\n    return \"cannot divide by zero\""
+      "en": "Catch ZeroDivisionError with except, and return the message the task asks for.",
+      "te": "except తో ZeroDivisionError ని పట్టుకుని, task అడిగిన message return చేయండి.",
+      "hi": "except से ZeroDivisionError पकड़िए, और task में माँगा गया message return कीजिए।"
      }
     ],
     "solution": "def safe_divide(a, b):\n    try:\n        return a / b\n    except ZeroDivisionError:\n        return \"cannot divide by zero\""

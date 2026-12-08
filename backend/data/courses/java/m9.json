@@ -4,8 +4,8 @@
  "skill": "java-project",
  "title": {
   "en": "Project",
-  "te": "Project",
-  "hi": "Project"
+  "te": "ప్రాజెక్ట్ (Project)",
+  "hi": "प्रोजेक्ट (Project)"
  },
  "summary": {
   "en": "Design a program with classes, test it, and build a complete small app.",
@@ -152,7 +152,8 @@
      "options": [
       "places",
       "student",
-      "an"
+      "an",
+      "a"
      ],
      "answer": 1,
      "why": {
@@ -169,7 +170,9 @@
      },
      "options": [
       "fields",
-      "methods"
+      "methods",
+      "classes",
+      "packages"
      ],
      "answer": 1,
      "why": {
@@ -194,6 +197,16 @@
        "en": "every job",
        "te": "అన్ని పనులు",
        "hi": "सारे काम"
+      },
+      {
+       "en": "as many fields as possible",
+       "te": "వీలైనన్ని ఎక్కువ fields",
+       "hi": "जितने हो सके उतने fields"
+      },
+      {
+       "en": "only static methods",
+       "te": "static methods మాత్రమే",
+       "hi": "सिर्फ़ static methods"
       }
      ],
      "answer": 0,
@@ -206,9 +219,9 @@
    ],
    "task": {
     "prompt": {
-     "en": "Add a class Coupon with a private int percent, a constructor, and int apply(int amount) that returns the amount after the discount (integer maths). In main, apply a 10% coupon to a bill of 85 and print \"Pay: Rs 77\".",
-     "te": "Private int percent, constructor, తగ్గింపు తర్వాత amount (integer లెక్క) return చేసే int apply(int amount) ఉన్న Coupon class జోడించండి. main లో 85 bill కి 10% coupon వర్తింపజేసి \"Pay: Rs 77\" print చేయండి.",
-     "hi": "Coupon class जोड़िए जिसमें private int percent, constructor, और int apply(int amount) हो जो छूट के बाद की रक़म (integer गणित) return करे। main में 85 के bill पर 10% coupon लगाकर \"Pay: Rs 77\" print कीजिए।"
+     "en": "Add a class Coupon with a private int percent, a constructor, and int apply(int amount) that returns amount - amount * percent / 100 in integer maths (for 85 and 10%: 85 - 8 = 77). In main, apply a 10% coupon to a bill of 85 and print \"Pay: Rs 77\".",
+     "te": "Private int percent, constructor, తగ్గింపు తర్వాత amount (integer లెక్క) return చేసే int apply(int amount) ఉన్న Coupon class జోడించండి. main లో 85 bill కి 10% coupon వర్తింపజేసి \"Pay: Rs 77\" print చేయండి. (లెక్క: amount - amount * percent / 100, పూర్ణ సంఖ్యల్లో; 85, 10% కి: 85 - 8 = 77.)",
+     "hi": "Coupon class जोड़िए जिसमें private int percent, constructor, और int apply(int amount) हो जो छूट के बाद की रक़म (integer गणित) return करे। main में 85 के bill पर 10% coupon लगाकर \"Pay: Rs 77\" print कीजिए। (हिसाब: amount - amount * percent / 100, पूरे अंकों में; 85 और 10% के लिए: 85 - 8 = 77।)"
     },
     "starter": "public class Main {\n    public static void main(String[] args) {\n        int bill = 85;\n        System.out.println(\"Pay: Rs \" + bill);\n    }\n}\n",
     "tests": [
@@ -449,7 +462,8 @@
      "options": [
       "@Override",
       "@Test",
-      "@Main"
+      "@Main",
+      "@Check"
      ],
      "answer": 1,
      "why": {
@@ -466,7 +480,9 @@
      },
      "options": [
       "(expected, actual)",
-      "(actual, expected)"
+      "(actual, expected)",
+      "(message only)",
+      "(actual)"
      ],
      "answer": 0,
      "why": {
@@ -484,7 +500,8 @@
      "options": [
       "80",
       "35 and 34",
-      "100"
+      "100",
+      "0 and 100"
      ],
      "answer": 1,
      "why": {

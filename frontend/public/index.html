@@ -25,19 +25,7 @@
   <link rel="preload" href="/fonts/anek-latin-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/outfit-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/fonts/fonts.css" />
-  <script>
-    // Applied before paint: no light-mode flash on a saved dark session, and
-    // the page language matches the saved interface language.
-    try {
-      var t = localStorage.getItem('qubirex_theme');
-      document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
-      var l = localStorage.getItem('qubirex_ui_lang');
-      document.documentElement.setAttribute('lang', l === 'telugu' ? 'te' : l === 'hindi' ? 'hi' : 'en');
-      // Preload the script font for the saved language so Telugu/Hindi never flash as broken glyphs.
-      var f = l === 'telugu' ? 'anek-telugu-telugu-400-normal' : l === 'hindi' ? 'anek-devanagari-devanagari-400-normal' : null;
-      if (f) { var k = document.createElement('link'); k.rel = 'preload'; k.as = 'font'; k.type = 'font/woff2'; k.crossOrigin = ''; k.href = '/fonts/' + f + '.woff2'; document.head.appendChild(k); }
-    } catch (e) {}
-  </script>
+  <script src="/theme-init.js"></script>
 </head>
 <body>
   <noscript>Qubirex needs JavaScript to run.</noscript>

@@ -8,6 +8,7 @@ import AskQubirex from './AskQubirex';
 import HelpPanel from './HelpPanel';
 import LangSwitch from './LangSwitch';
 import { BellButton, NotificationsPanel, useNotifications } from './Notifications';
+import LessonLanguageOffer from '../learn/LessonLanguageOffer';
 
 const SHORT = [['english', 'EN', 'en'], ['telugu', 'తె', 'te'], ['hindi', 'हि', 'hi']];
 
@@ -25,6 +26,7 @@ export default function TopActions({ side = 'learner', settingsHref }) {
         <button type="button" className="sk-iconbtn" onClick={() => setPanel('help')} aria-label={t('top.help')}><HelpCircle size={18} aria-hidden="true" /></button>
         <BellButton unread={notes.unread} onClick={() => setPanel('notes')} />
       </div>
+      {side === 'learner' && <LessonLanguageOffer />}
       {panel === 'ask' && <AskQubirex side={side} initialLang={askLang} onClose={() => setPanel(null)} />}
       {panel === 'help' && <HelpPanel side={side} onClose={() => setPanel(null)} />}
       {panel === 'notes' && <NotificationsPanel data={notes} settingsHref={settingsHref} onClose={() => { setPanel(null); notes.reload(); }} />}

@@ -58,7 +58,7 @@ const WORDS = {
   data: ['డేటా', 'डेटा'], file: ['ఫైల్', 'फ़ाइल'], files: ['ఫైళ్లు', 'फ़ाइलें'],
   code: ['కోడ్', 'कोड'], program: ['ప్రోగ్రామ్', 'प्रोग्राम'], programs: ['ప్రోగ్రామ్‌లు', 'प्रोग्राम'],
   app: ['యాప్', 'ऐप'], array: ['అర్రే', 'ऐरे'], arrays: ['అర్రేలు', 'ऐरे'],
-  call: ['కాల్', 'कॉल'], case: ['సందర్భం', 'केस'], cases: ['సందర్భాలు', 'केस'],
+  call: ['కాల్', 'कॉल'], case: ['కేస్', 'केस'], cases: ['కేస్‌లు', 'केस'],
   test: ['పరీక్ష', 'टेस्ट'], tests: ['పరీక్షలు', 'टेस्ट'],
   key: ['కీ', 'कुंजी'], keys: ['కీలు', 'कुंजियाँ'],
   parent: ['పేరెంట్', 'पैरेंट'], child: ['చైల్డ్', 'चाइल्ड'],
@@ -121,6 +121,17 @@ function joinTelugu(word, suffix) {
   return word + suffix;
 }
 
+// Code written in a sentence, without backticks.
+const ID = '[A-Za-z_][\\w.]*(?:\\([^()]*\\)|\\[[^\\]]*\\])?';
+const VAL = `(?:${ID}|\\d+(?:\\.\\d+)?|"[^"]*"|'[^']*')`;
+const CODE_PARTS = [
+  `\\b(?:for|while|if|elif)\\s+${ID}(?:\\s+(?:in|not in|==|!=|<=|>=|<|>|and|or|is)\\s+${VAL})+`,
+  `${ID}\\s*(?:\\+=|-=|\\*=|\\/=|\\/\\/=|%=|==|!=|<=|>=)\\s*${VAL}(?:\\s*[-+*/%]\\s*${VAL})*`,
+  `${ID}\\s=\\s${VAL}(?:\\s*[-+*/%]\\s*${VAL})*`
+];
+const CODE_RUN = new RegExp(`(${CODE_PARTS.join('|')})`, 'g');
+const CODE_RUN_ONE = new RegExp(`^(?:${CODE_PARTS.join('|')})$`);
+
 /**
  * The full Telugu / Hindi form of a mix-style text.
  * @param {string} text
@@ -130,9 +141,10 @@ function joinTelugu(word, suffix) {
 export function native(text, code, keep = new Set()) {
   if (typeof text !== 'string' || !SCRIPT[code]?.test(text)) return text;
   const k = code === 'te' ? 0 : 1;
-  // Code in backticks stays exactly as it is.
-  return text.split(/(`[^`]*`)/).map((seg) => {
-    if (seg.startsWith('`')) return seg;
+  // Code stays exactly as it is (QBX-036): in backticks, and code written
+  // inside a sentence ("for name in names", "total += price", "x == y").
+  return text.split(/(`[^`]*`)/).flatMap((seg) => (seg.startsWith('`') ? [seg] : seg.split(CODE_RUN))).map((seg, i) => {
+    if (seg.startsWith('`') || (seg && CODE_RUN_ONE.test(seg))) return seg;
     let out = seg.replace(/(?<![\w.(`'"/{-])([A-Za-z][a-z]+)(?![\w(`'"/=}-]|\.\w)/g, (m, w, off, all) => {
       if (keep.has(w)) return m;
       const say = WORDS[w.toLowerCase()];

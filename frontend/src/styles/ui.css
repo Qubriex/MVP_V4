@@ -430,3 +430,8 @@ body.has-demobar .ln-savebar { bottom: var(--dm-bar-h); }
   body.has-devbar .ln-shell:has(.ln-tabbar) .ln-savebar { bottom: calc(62px + var(--dx-bar-h) + env(safe-area-inset-bottom)); }
   body.has-demobar .ln-shell:has(.ln-tabbar) .ln-savebar { bottom: calc(62px + var(--dm-bar-h) + env(safe-area-inset-bottom)); }
 }
+
+/* QBX-013: every control is at least 24 px tall (WCAG 2.2, 2.5.8 Target size).
+   Links inside a sentence are exempt by the rule and keep the line height. */
+button, [role="button"], a.ln-btn, .ln-link, summary, select, .in-crumbs a, .in-crumbs button { min-height: 24px; }
+button.ln-link, .in-crumbs a { display: inline-flex; align-items: center; }

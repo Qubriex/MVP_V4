@@ -79,7 +79,7 @@ check('2 Header logo without tagline', /notag/.test(headerLogo), headerLogo);
 check('3 Footer tagline readable', /Your Language\. Your Skills\. Your Future\./.test(footerTag), footerTag);
 
 // 8 — Talk to us with a stale sign-in in the browser: stays put, says thanks, message is stored.
-await page.evaluate(() => { localStorage.setItem('qubirex_token', 'stale-token'); localStorage.setItem('qubirex_role', 'employer'); });
+await page.evaluate(() => { localStorage.setItem('qubirex_signed_in', '1'); localStorage.setItem('qubirex_user', '{}'); localStorage.setItem('qubirex_role', 'employer'); });
 await page.reload();
 await page.locator('button:has-text("Talk to us"):visible').first().click();
 await page.fill('#tk-name', 'Placement Officer');

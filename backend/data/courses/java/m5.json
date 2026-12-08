@@ -4,8 +4,8 @@
  "skill": "java-oop",
  "title": {
   "en": "Object-Oriented Programming",
-  "te": "Object-Oriented Programming",
-  "hi": "Object-Oriented Programming"
+  "te": "ఆబ్జెక్ట్-ఓరియెంటెడ్ ప్రోగ్రామింగ్ (Object-Oriented Programming)",
+  "hi": "ऑब्जेक्ट-ओरिएंटेड प्रोग्रामिंग (Object-Oriented Programming)"
  },
  "summary": {
   "en": "Model real things with classes, constructors, inheritance, polymorphism, abstraction and interfaces, and encapsulation.",
@@ -19,8 +19,8 @@
    "minutes": 20,
    "title": {
     "en": "Classes and objects",
-    "te": "Classes, objects",
-    "hi": "Classes और objects"
+    "te": "క్లాసులు, ఆబ్జెక్టులు (Classes, objects)",
+    "hi": "क्लास और ऑब्जेक्ट (Classes, objects)"
    },
    "oneLine": {
     "en": "A class describes a kind of thing with fields (data) and methods (actions); new makes an object from it.",
@@ -160,7 +160,8 @@
      "options": [
       "class Room",
       "new Room()",
-      "Room.make()"
+      "Room.make()",
+      "Room r;"
      ],
      "answer": 1,
      "why": {
@@ -185,6 +186,16 @@
        "en": "loops",
        "te": "loops",
        "hi": "loops"
+      },
+      {
+       "en": "the methods of the class",
+       "te": "class లోని methods",
+       "hi": "class के methods"
+      },
+      {
+       "en": "the class name",
+       "te": "class పేరు",
+       "hi": "class का नाम"
       }
      ],
      "answer": 0,
@@ -210,6 +221,16 @@
        "en": "No, each has its own",
        "te": "లేదు, ప్రతి దానికీ సొంతం",
        "hi": "नहीं, हर एक की अपनी"
+      },
+      {
+       "en": "Yes, all objects of a class share them",
+       "te": "అవును, ఒక class objects అన్నీ పంచుకుంటాయి",
+       "hi": "हाँ, एक class के सारे objects बाँटते हैं"
+      },
+      {
+       "en": "Only after they are printed",
+       "te": "print చేశాకే",
+       "hi": "print करने के बाद ही"
       }
      ],
      "answer": 1,
@@ -323,8 +344,8 @@
    "minutes": 20,
    "title": {
     "en": "Constructors",
-    "te": "Constructors",
-    "hi": "Constructors"
+    "te": "కన్‌స్ట్రక్టర్లు (Constructors)",
+    "hi": "कंस्ट्रक्टर (Constructors)"
    },
    "oneLine": {
     "en": "A constructor is a special method that runs when you write new, and sets up the object's fields in one step.",
@@ -463,6 +484,16 @@
        "en": "init",
        "te": "init",
        "hi": "init"
+      },
+      {
+       "en": "constructor",
+       "te": "constructor",
+       "hi": "constructor"
+      },
+      {
+       "en": "any name ending in Init",
+       "te": "Init తో ముగిసే ఏ పేరైనా",
+       "hi": "Init पर ख़त्म होने वाला कोई भी नाम"
       }
      ],
      "answer": 0,
@@ -488,6 +519,16 @@
        "en": "when main ends",
        "te": "main ముగిసినప్పుడు",
        "hi": "main ख़त्म होने पर"
+      },
+      {
+       "en": "when a method is called",
+       "te": "ఒక method call అయినప్పుడు",
+       "hi": "जब कोई method call हो"
+      },
+      {
+       "en": "when the class is compiled",
+       "te": "class compile అయినప్పుడు",
+       "hi": "जब class compile हो"
       }
      ],
      "answer": 0,
@@ -513,6 +554,16 @@
        "en": "makes a new class",
        "te": "కొత్త class చేస్తుంది",
        "hi": "नई class बनाता है"
+      },
+      {
+       "en": "calls the parent constructor",
+       "te": "parent constructor ని call చేస్తుంది",
+       "hi": "parent constructor को call करता है"
+      },
+      {
+       "en": "creates a second object",
+       "te": "రెండో object తయారు చేస్తుంది",
+       "hi": "दूसरा object बनाता है"
       }
      ],
      "answer": 0,
@@ -629,8 +680,8 @@
    "minutes": 20,
    "title": {
     "en": "Inheritance",
-    "te": "Inheritance",
-    "hi": "Inheritance"
+    "te": "వారసత్వం (Inheritance)",
+    "hi": "इनहेरिटेंस (Inheritance)"
    },
    "oneLine": {
     "en": "With extends, a child class gets the fields and methods of a parent class and can override methods to behave differently.",
@@ -769,7 +820,9 @@
      },
      "options": [
       "parent",
-      "child"
+      "child",
+      "grandparent",
+      "interface"
      ],
      "answer": 1,
      "why": {
@@ -794,6 +847,16 @@
        "en": "this is a new class",
        "te": "ఇది కొత్త class",
        "hi": "यह नई class है"
+      },
+      {
+       "en": "this method can never be changed",
+       "te": "ఈ method ని ఎప్పటికీ మార్చలేం",
+       "hi": "यह method कभी नहीं बदल सकता"
+      },
+      {
+       "en": "this method runs before main",
+       "te": "ఈ method main కంటే ముందు నడుస్తుంది",
+       "hi": "यह method main से पहले चलता है"
       }
      ],
      "answer": 0,
@@ -819,6 +882,16 @@
        "en": "the main method",
        "te": "main method",
        "hi": "main method"
+      },
+      {
+       "en": "the child's own constructor again",
+       "te": "child constructor నే మళ్లీ",
+       "hi": "child का अपना constructor दोबारा"
+      },
+      {
+       "en": "a static method named Bus",
+       "te": "Bus అనే static method",
+       "hi": "Bus नाम का static method"
       }
      ],
      "answer": 0,
@@ -936,8 +1009,8 @@
    "minutes": 20,
    "title": {
     "en": "Polymorphism",
-    "te": "Polymorphism",
-    "hi": "Polymorphism"
+    "te": "పాలిమార్ఫిజం (Polymorphism)",
+    "hi": "पॉलीमॉर्फ़िज़्म (Polymorphism)"
    },
    "oneLine": {
     "en": "Polymorphism means one parent-type variable can hold different child objects, and calling a method runs each child's own version.",
@@ -1068,6 +1141,16 @@
        "en": "Notifier's send",
        "te": "Notifier send",
        "hi": "Notifier का send"
+      },
+      {
+       "en": "both send methods, one after the other",
+       "te": "రెండు send methods, ఒకదాని తర్వాత ఒకటి",
+       "hi": "दोनों send methods, एक के बाद एक"
+      },
+      {
+       "en": "nothing, it is a compile error",
+       "te": "ఏమీ కాదు, compile error",
+       "hi": "कुछ नहीं, compile error"
       }
      ],
      "answer": 0,
@@ -1093,6 +1176,16 @@
        "en": "only when compiling",
        "te": "Compile సమయంలో మాత్రమే",
        "hi": "सिर्फ़ compile पर"
+      },
+      {
+       "en": "when the class is first saved",
+       "te": "class మొదటిసారి save అయినప్పుడు",
+       "hi": "जब class पहली बार save हो"
+      },
+      {
+       "en": "by the order the methods are written",
+       "te": "methods రాసిన క్రమం బట్టి",
+       "hi": "methods लिखने के क्रम से"
       }
      ],
      "answer": 0,
@@ -1110,7 +1203,9 @@
      },
      "options": [
       "Notifier n = new Sms();",
-      "Sms s = new Notifier();"
+      "Sms s = new Notifier();",
+      "Notifier n = Sms();",
+      "Sms s = (Notifier) new Sms();"
      ],
      "answer": 0,
      "why": {
@@ -1229,8 +1324,8 @@
    "minutes": 20,
    "title": {
     "en": "Abstraction and interfaces",
-    "te": "Abstraction, interfaces",
-    "hi": "Abstraction और interfaces"
+    "te": "అబ్‌స్ట్రాక్షన్, ఇంటర్‌ఫేస్‌లు (Abstraction, interfaces)",
+    "hi": "एब्स्ट्रैक्शन और इंटरफ़ेस (Abstraction, interfaces)"
    },
    "oneLine": {
     "en": "An interface lists methods a class promises to have; polymorphism lets one piece of code work with any class that keeps that promise.",
@@ -1278,13 +1373,13 @@
    },
    "anotherExample": {
     "en": [
-     "interface Shape { double area(); } — Circle and Square both implement area, and a loop adds up the area of any shapes."
+     "interface Payable { double amountDue(); } — a FeeBill and an ElectricityBill both implement amountDue, and one method can total any list of Payable bills."
     ],
     "te": [
-     "interface Shape { double area(); } — Circle, Square రెండూ area implement చేస్తాయి; ఒక loop ఏ shapes area నైనా కలుపుతుంది."
+     "interface Payable { double amountDue(); } — FeeBill, ElectricityBill రెండూ amountDue ని implement చేస్తాయి; ఒకే method ఏ Payable bills జాబితా మొత్తాన్నైనా కలుపుతుంది."
     ],
     "hi": [
-     "interface Shape { double area(); } — Circle और Square दोनों area implement करते हैं, और एक loop किसी भी shapes का area जोड़ता है।"
+     "interface Payable { double amountDue(); } — FeeBill और ElectricityBill दोनों amountDue implement करते हैं; एक ही method किसी भी Payable bills की सूची का कुल जोड़ सकता है।"
     ]
    },
    "picture": "flowchart TD\n  P[\"interface Payment: pay(amount)\"] --> U[\"Upi\"]\n  P --> C[\"Card\"]\n  K[\"checkout(Payment p)\"] -->|\"p.pay(500)\"| P",
@@ -1370,7 +1465,8 @@
      "options": [
       "extends",
       "implements",
-      "super"
+      "super",
+      "inherits"
      ],
      "answer": 1,
      "why": {
@@ -1395,6 +1491,16 @@
        "en": "No",
        "te": "లేదు",
        "hi": "नहीं"
+      },
+      {
+       "en": "Yes, if it has no methods",
+       "te": "methods లేకపోతే అవును",
+       "hi": "methods न हों तो हाँ"
+      },
+      {
+       "en": "Only inside main",
+       "te": "main లోపల మాత్రమే",
+       "hi": "सिर्फ़ main के अंदर"
       }
      ],
      "answer": 1,
@@ -1420,6 +1526,16 @@
        "en": "many main methods",
        "te": "చాలా main methods",
        "hi": "कई main methods"
+      },
+      {
+       "en": "one class with many constructors",
+       "te": "చాలా constructors ఉన్న ఒక class",
+       "hi": "कई constructors वाली एक class"
+      },
+      {
+       "en": "hiding fields with private",
+       "te": "private తో fields దాచడం",
+       "hi": "private से fields छिपाना"
       }
      ],
      "answer": 0,
@@ -1540,8 +1656,8 @@
    "minutes": 20,
    "title": {
     "en": "Encapsulation",
-    "te": "Encapsulation",
-    "hi": "Encapsulation"
+    "te": "ఎన్‌క్యాప్సులేషన్ (Encapsulation)",
+    "hi": "एनकैप्सुलेशन (Encapsulation)"
    },
    "oneLine": {
     "en": "A constructor sets up a new object in one step, and private fields with getters and methods keep its data safe.",
@@ -1674,27 +1790,37 @@
    "quick": [
     {
      "q": {
-      "en": "A constructor's name is…",
-      "te": "Constructor పేరు…",
-      "hi": "Constructor का नाम…"
+      "en": "Encapsulation means…",
+      "te": "Encapsulation అంటే…",
+      "hi": "Encapsulation का मतलब…"
      },
      "options": [
       {
-       "en": "the class name",
-       "te": "Class పేరు",
-       "hi": "class का नाम"
+       "en": "fields are private and changed only through methods",
+       "te": "fields private గా ఉండి methods ద్వారానే మారతాయి",
+       "hi": "fields private रहते हैं और methods से ही बदलते हैं"
       },
       {
-       "en": "init",
-       "te": "init",
-       "hi": "init"
+       "en": "every field is public",
+       "te": "ప్రతి field public",
+       "hi": "हर field public"
+      },
+      {
+       "en": "a class has only one method",
+       "te": "class కి ఒకే method",
+       "hi": "class में एक ही method"
+      },
+      {
+       "en": "fields cannot be read at all",
+       "te": "fields ని అసలు చదవలేం",
+       "hi": "fields को बिल्कुल पढ़ नहीं सकते"
       }
      ],
      "answer": 0,
      "why": {
-      "en": "Same as the class.",
-      "te": "Class పేరే.",
-      "hi": "Class जैसा।"
+      "en": "Private fields plus methods that check the change: that is encapsulation.",
+      "te": "Private fields, మార్పును చెక్ చేసే methods: అదే encapsulation.",
+      "hi": "Private fields और बदलाव जाँचने वाले methods: यही encapsulation है।"
      }
     },
     {
@@ -1713,6 +1839,16 @@
        "en": "only their own class",
        "te": "తమ class మాత్రమే",
        "hi": "सिर्फ़ अपनी class"
+      },
+      {
+       "en": "classes in the same file",
+       "te": "ఒకే file లోని classes",
+       "hi": "एक ही file की classes"
+      },
+      {
+       "en": "child classes only",
+       "te": "child classes మాత్రమే",
+       "hi": "सिर्फ़ child classes"
       }
      ],
      "answer": 1,
@@ -1738,6 +1874,16 @@
        "en": "the parameter",
        "te": "Parameter",
        "hi": "parameter"
+      },
+      {
+       "en": "the class's static field",
+       "te": "class యొక్క static field",
+       "hi": "class का static field"
+      },
+      {
+       "en": "a new local variable",
+       "te": "కొత్త local variable",
+       "hi": "एक नया local variable"
       }
      ],
      "answer": 0,

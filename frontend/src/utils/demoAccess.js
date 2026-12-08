@@ -82,10 +82,7 @@ export async function exitDemo({ logout, navigate }) {
 }
 export const forgetDemo = () => writeDemo(null);
 
-/** True when the signed-in session is a demo session (its token says so). */
+/** True when the signed-in session is a demo session (noted at sign-in). */
 export function isDemoSession() {
-  try {
-    const t = localStorage.getItem('qubirex_token');
-    return !!t && !!JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).demo;
-  } catch { return false; }
+  try { return !!localStorage.getItem('qubirex_signed_in') && localStorage.getItem('qubirex_demo_session') === '1'; } catch { return false; }
 }

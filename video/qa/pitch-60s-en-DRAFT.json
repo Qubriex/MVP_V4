@@ -1,0 +1,63 @@
+{
+ "name": "pitch-60s-en-DRAFT",
+ "pass": true,
+ "checks": [
+  {
+   "name": "voice: no style text read aloud",
+   "ok": true,
+   "detail": "none heard"
+  },
+  {
+   "name": "voice: numbers match the script and facts.json",
+   "ok": true,
+   "detail": "all 4 fact numbers heard, no others"
+  },
+  {
+   "name": "voice: \"Qubirex\" said one way",
+   "ok": true,
+   "detail": "3 mentions at 13.4 s, 19.9 s, 46.9 s; every mention is the same recorded clip; the transcript wrote it as: qubrix"
+  },
+  {
+   "name": "text: one title at a time",
+   "ok": true,
+   "detail": "no frame with two titles"
+  },
+  {
+   "name": "text: read time held",
+   "ok": true,
+   "detail": "52 text layers checked"
+  },
+  {
+   "name": "loudness: -16 LUFS ±1, true peak ≤ −1 dBTP",
+   "ok": true,
+   "detail": "-16.1 LUFS, true peak -2.3 dBTP"
+  },
+  {
+   "name": "format: size, 30 fps, length",
+   "ok": true,
+   "detail": "1920×1080, 30 fps, 53.04 s (allowed 30–55 s)"
+  }
+ ],
+ "lufs": -16.1,
+ "truePeak": -2.3,
+ "duration": 53.04,
+ "sheet": "video/qa/pitch-60s-en-DRAFT-sheet.jpg",
+ "brand": [
+  {
+   "line": 3,
+   "t": 13.39,
+   "dur": 0.54
+  },
+  {
+   "line": 4,
+   "t": 19.93,
+   "dur": 0.54
+  },
+  {
+   "line": 8,
+   "t": 46.89,
+   "dur": 0.54
+  }
+ ],
+ "at": "2026-11-18T05:22:32.044Z"
+}

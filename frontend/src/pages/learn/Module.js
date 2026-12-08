@@ -7,7 +7,6 @@ import { Link, useParams } from 'react-router-dom';
 import { Play, ShieldCheck } from 'lucide-react';
 import api from '../../utils/api';
 import { errMsg } from '../../utils/errors';
-import { runCode } from '../../utils/codeRunner';
 import { useUiLang } from '../../context/UiLangContext';
 import { LoadingRows } from '../../components/shared/EmptyState';
 import { useCachedGet } from '../../utils/cachedGet';
@@ -94,10 +93,11 @@ export function ModuleProject() {
   const submit = async () => {
     setBusy(true);
     try {
-      const r = await runCode({ language: d.language, code, tests: d.runner_tests, setup: d.setup, expectedOutput: d.expected_output });
-      setRun(r);
-      setState((await api.post(`/learner/modules/${moduleId}/project`, { results: r.results, code })).data);
-    } catch (e) { setError(errMsg(e)); }
+      // Graded on the server, hidden tests included (QBX-033).
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) throw Object.assign(new Error('offline'), { offline: true });
+      const out = (await api.post(`/learner/modules/${moduleId}/project`, { code }, { timeout: 60000 })).data;
+      setRun(out); setState(out);
+    } catch (e) { setError(e.offline || !e.response ? t('lj.lesson.runFailed') : errMsg(e)); }
     setBusy(false);
   };
   return (
@@ -108,7 +108,7 @@ export function ModuleProject() {
       <section className="ln-card ln-col" style={{ gap: 10 }} data-project>
         <p className="ln-small" style={{ margin: 0 }}>{d.prompt}</p>
         <textarea className="lj-editor" value={code} onChange={e => setCode(e.target.value)} spellCheck={false} rows={Math.max(10, code.split('\n').length + 1)} aria-label={t('lj.lesson.editor')} data-editor />
-        <span className="ln-xs ln-muted">{t('lj.lesson.testsInfo', { shown: d.tests.length, hidden: d.hidden_tests })}{d.language === 'java' ? ` · ${t('lj.lesson.javaPending')}` : ''}</span>
+        <span className="ln-xs ln-muted">{t('lj.lesson.testsShown', { count: d.tests.length })}, {t('lj.lesson.testsHidden', { count: d.hidden_tests })}{d.language === 'java' ? ` · ${t('lj.lesson.notGraded')}` : ''}</span>
         <div className="ln-row ln-wrap" style={{ gap: 8 }}>
           <button type="button" className="ln-btn ln-btn-primary" onClick={submit} disabled={busy} data-run-project><Play size={16} aria-hidden="true" />{busy ? t('lj.lesson.running') : t('lj.module.runProject')}</button>
           {d.hints.length > 0 && <button type="button" className="ln-btn" onClick={() => setHints(h => Math.min(h + 1, d.hints.length))} disabled={hints >= d.hints.length}>{t('lj.lesson.hint', { n: Math.min(hints + 1, d.hints.length) })}</button>}
@@ -116,12 +116,13 @@ export function ModuleProject() {
         {d.hints.slice(0, hints).map((h, i) => <p key={i} className="lj-hint"><b>{t('lj.lesson.hintN', { n: i + 1 })}</b> {h}</p>)}
         {run && (
           <ul className="lj-tests">{run.results.map((r, i) => (
-            <li key={i} className={r.passed ? 'is-pass' : 'is-fail'} data-passed={r.passed ? 'yes' : 'no'}>{r.passed ? '✓' : '✗'} <span className="ln-small">{r.hidden ? t('lj.lesson.hiddenTest', { n: i + 1 }) : r.name}{!r.passed && !r.hidden ? ` — ${t('lj.lesson.expectedGot', { expected: r.expected, got: r.got ?? '—' })}` : ''}</span></li>
+            <li key={i} className={r.passed ? 'is-pass' : 'is-fail'} data-passed={r.passed ? 'yes' : 'no'}>{r.passed ? '✓' : '✗'} <span className="ln-small">{r.hidden ? t('lj.lesson.hiddenTest', { n: run.results.slice(0, i + 1).filter(x => x.hidden).length }) : r.name}{!r.passed && !r.hidden ? ` — ${t('lj.lesson.expectedGot', { expected: r.expected, got: r.got ?? '—' })}` : ''}</span></li>
           ))}</ul>
         )}
         {run?.error && <span className="ln-small lj-runerror">{run.timedOut ? t('lj.lesson.timedOut') : t('lj.lesson.codeError', { error: run.error })}</span>}
+        {run?.error_help && <span className="ln-small" data-error-help>{run.error_help}</span>}
       </section>
-      {state && <div className="ln-note" role="status" data-project-result={state.passed ? 'pass' : 'fail'}>{state.passed ? t('lj.module.projectPassed') : t('lj.module.projectNotYet')}</div>}
+      {state && <div className="ln-note" role="status" data-project-result={state.passed ? 'pass' : 'fail'}>{state.passed ? t('lj.module.projectPassed') : state.graded === false ? t('lj.lesson.notGraded') : t('lj.module.projectNotYet')}</div>}
       {state && <Done module={state.module} courseId={courseId} />}
     </>
   );
