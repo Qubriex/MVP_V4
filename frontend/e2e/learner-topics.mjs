@@ -124,6 +124,16 @@ async function teachFirst(page, lessonId, script, label) {
   await page.click('[data-run-tests]');
   await page.waitForFunction(() => document.querySelector('[data-practice-result]')?.getAttribute('data-practice-result') === 'pass', null, { timeout: 120000 }).catch(() => {});
   check(`${label}: the right answer passes every test`, (await page.getAttribute('[data-practice-result]', 'data-practice-result')) === 'pass');
+  // QBX-018: offline, Run ends within 15 s with a plain message and Try again.
+  await page.context().setOffline(true);
+  const t0 = Date.now();
+  await page.click('[data-run-tests]');
+  const failed = await page.waitForSelector('[data-run-failed]', { timeout: 15000 }).then(() => true).catch(() => false);
+  check(`${label}: offline, Run says it could not run and offers Try again (${Date.now() - t0} ms)`, failed && !!(await page.$('[data-run-retry]')));
+  await page.context().setOffline(false);
+  await page.click('[data-run-retry]');
+  await page.waitForFunction(() => document.querySelector('[data-practice-result]')?.getAttribute('data-practice-result') === 'pass', null, { timeout: 120000 }).catch(() => {});
+  check(`${label}: Try again runs it once back online`, (await page.getAttribute('[data-practice-result]', 'data-practice-result').catch(() => '')) === 'pass');
   await page.locator('[data-next-step]').last().click();
   await page.click('[data-start-check]');
   const q = await page.waitForSelector('[data-check-question]', { timeout: 15000 }).then(e => e.textContent()).catch(() => '');

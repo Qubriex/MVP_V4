@@ -4008,6 +4008,8 @@
   "lj.lesson.output": "Output",
   "lj.lesson.timedOut": "Code बहुत देर चला, इसलिए रोक दिया। कोई ऐसा loop देखिए जो कभी ख़त्म न हो।",
   "lj.lesson.notGradedNow": "अभी practice grade नहीं हो पाई। एक मिनट बाद फिर कोशिश कीजिए।",
+  "lj.lesson.runFailed": "आपका code नहीं चला पाए। Internet देखिए और फिर कोशिश कीजिए।",
+  "lj.lesson.tryAgain": "फिर कोशिश कीजिए",
   "lj.lesson.notGraded": "Practice — अंक नहीं",
   "lj.lesson.allNotes": "सभी line notes",
   "lj.lesson.toPractise": "आगे: अभ्यास",

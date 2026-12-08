@@ -218,12 +218,16 @@ export default function Lesson() {
 
   const runPractice = async () => {
     setBusy(true); setPractice(null);
+    // QBX-018: offline or a dropped request ends in a plain message and Try again, never "Running…" forever.
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) { setPractice({ netError: true }); setBusy(false); return; }
     try {
       // The server runs the code against every test, hidden ones too (QBX-033).
-      const saved = (await api.post(`/learner/lessons/${lessonId}/practice`, { hints_used: hints.length, code: draft })).data;
+      const saved = (await api.post(`/learner/lessons/${lessonId}/practice`, { hints_used: hints.length, code: draft }, { timeout: 60000 })).data;
       setPractice(saved);
       if (saved.practice_passed) setReached(s => (STEPS.indexOf(s) < STEPS.indexOf('check') ? 'check' : s));
-    } catch (e) { setError(errMsg(e)); }
+    } catch (e) {
+      if (!e.response) setPractice({ netError: true }); else setError(errMsg(e));
+    }
     setBusy(false);
   };
   const hint = async () => {
@@ -430,7 +434,13 @@ export default function Lesson() {
                   <button type="button" className="ln-btn ln-btn-ghost" onClick={showSolution} disabled={!practice?.solution_available && hints.length < P.task.hint_count} data-solution><Eye size={16} aria-hidden="true" />{t('lj.lesson.solution')}</button>
                 </div>
                 {hints.map((h, i) => <p key={i} className="lj-hint" data-hint-text={i + 1}><b>{t('lj.lesson.hintN', { n: i + 1 })}</b> {h}</p>)}
-                {practice && (
+                {practice?.netError && (
+                  <div className="ln-col" style={{ gap: 6 }} role="alert" data-run-failed>
+                    <span className="ln-error">{tl('lj.lesson.runFailed')}</span>
+                    <button type="button" className="ln-btn ln-btn-sm" style={{ alignSelf: 'flex-start' }} onClick={runPractice} data-run-retry>{tl('lj.lesson.tryAgain')}</button>
+                  </div>
+                )}
+                {practice && !practice.netError && (
                   <div className="ln-col" style={{ gap: 6 }} role="status">
                     {practice.timedOut && <span className="ln-error">{tl('lj.lesson.timedOut')}</span>}
                     {practice.error && !practice.timedOut && <span className="ln-small lj-runerror">{tl('lj.lesson.codeError', { error: practice.error })}</span>}

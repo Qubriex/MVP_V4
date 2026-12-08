@@ -94,9 +94,10 @@ export function ModuleProject() {
     setBusy(true);
     try {
       // Graded on the server, hidden tests included (QBX-033).
-      const out = (await api.post(`/learner/modules/${moduleId}/project`, { code })).data;
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) throw Object.assign(new Error('offline'), { offline: true });
+      const out = (await api.post(`/learner/modules/${moduleId}/project`, { code }, { timeout: 60000 })).data;
       setRun(out); setState(out);
-    } catch (e) { setError(errMsg(e)); }
+    } catch (e) { setError(e.offline || !e.response ? t('lj.lesson.runFailed') : errMsg(e)); }
     setBusy(false);
   };
   return (

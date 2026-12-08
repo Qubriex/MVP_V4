@@ -4007,6 +4007,8 @@
   "lj.lesson.output": "Output",
   "lj.lesson.timedOut": "The code ran too long and was stopped. Look for a loop that never ends.",
   "lj.lesson.notGradedNow": "Practice could not be graded just now. Please try again in a minute.",
+  "lj.lesson.runFailed": "Could not run your code. Check your internet and try again.",
+  "lj.lesson.tryAgain": "Try again",
   "lj.lesson.notGraded": "Practice — not graded",
   "lj.lesson.allNotes": "All line notes",
   "lj.lesson.toPractise": "Next: practise",
