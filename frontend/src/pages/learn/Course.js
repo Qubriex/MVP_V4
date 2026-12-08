@@ -31,7 +31,7 @@ export default function CoursePage() {
   if (!c) return <LoadingRows rows={5} />;
   const p = c.progress;
   const firstModule = c.modules[0];
-  const nextId = p.last_lesson_id && p.lessons[p.last_lesson_id]?.status === 'in_progress' ? p.last_lesson_id : p.next_lesson_id;
+  const nextId = p.next_lesson_id; // the first lesson not done yet (QBX-016)
   const openId = open || c.modules.find(m => m.lessons.some(l => l.id === nextId))?.id || firstModule?.id;
   const add = async () => {
     try { await api.post(`/learner/courses/${c.id}/add`); dropCached('/learner/courses'); reload(); setMsg(t('lj.course.added')); } catch (e) { setMsg(errMsg(e)); }
