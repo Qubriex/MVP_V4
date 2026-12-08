@@ -237,6 +237,18 @@ export async function attemptHistory(elId, { nodeId = null, limit = 200 } = {}) 
   const challenges = await dal.all(`SELECT x.id, x.node_id, sn.node_label, x.passed, x.mode, x.answered_at AS created_at
     FROM check_challenges x JOIN skill_nodes sn ON sn.id = x.node_id WHERE x.el_id = ? ${nf} AND x.answered_at IS NOT NULL ORDER BY x.answered_at DESC LIMIT ${limit}`, ...args);
   const dayone = nodeId ? [] : await dal.all("SELECT id, role_title, status, score, passed, scored_at AS created_at FROM dayone_runs WHERE el_id = ? AND status = 'scored'", elId);
+  // QBX-001: every demonstration the Passport counts is listed here too. Most
+  // have an evidence record above; one without (a recorded review or renewal)
+  // is listed from the demonstration itself, so the Passport's "last shown"
+  // date is always the latest entry in History.
+  const listed = new Set(evidence.map(e => e.id));
+  const demos = (await dal.all(`SELECT d.id, d.node_id, sn.node_label, d.kind, d.passed, d.score, d.level, d.assurance, d.date AS created_at, d.evidence_id
+    FROM demonstrations d JOIN skill_nodes sn ON sn.id = d.node_id WHERE d.el_id = ? ${nf.replace('x.', 'd.')} ORDER BY d.date DESC LIMIT ${limit}`, ...args))
+    .filter(d => !d.evidence_id || !listed.has(d.evidence_id));
+  // The Passport's skill name for each step (History shows the same name).
+  const names = new Map((await dal.all(`SELECT m.node_id, s.name FROM node_skill_map m JOIN skills s ON s.skill_id = m.skill_id
+    JOIN skill_nodes sn ON sn.id = m.node_id JOIN skill_clusters sc ON sc.id = sn.cluster_id
+    WHERE sc.capability_target_id = (SELECT e.capability_target_id FROM engagement_learners el JOIN engagements e ON e.id = el.engagement_id WHERE el.id = ?) ORDER BY m.weight DESC`, elId)).reverse().map(r => [r.node_id, r.name]));
   const KIND = { check: 'check', review: 'review', renewal: 'renewal', testout: 'check', practical: 'practice', dayone: 'dayone' };
   const rows = [
     ...evidence.map(e => ({ id: e.id, kind: KIND[e.purpose] || 'check', node_id: e.node_id, skill: e.node_label, date: e.created_at, result: band(!!e.passed, e.r_c),
@@ -244,8 +256,17 @@ export async function attemptHistory(elId, { nodeId = null, limit = 200 } = {}) 
     ...practice.map(p => ({ id: p.id, kind: p.kind === 'task' ? 'task' : 'practice', node_id: p.node_id, skill: p.node_label, date: p.created_at, result: band(!!p.passed, p.score),
       evidence: p.level || 'L1', authorship: p.assurance || 'A1', feedback: json(p.feedback_json, null), marker: null })),
     ...challenges.map(c => ({ id: c.id, kind: 'challenge', node_id: c.node_id, skill: c.node_label, date: c.created_at, result: c.passed ? 'pass' : 'fail', evidence: 'L1', authorship: 'A2', feedback: null, marker: null, mode: c.mode })),
-    ...dayone.map(d => ({ id: d.id, kind: 'dayone', node_id: null, skill: d.role_title, date: d.created_at, result: d.passed ? 'pass' : 'fail', evidence: 'L3', authorship: 'A3', feedback: null, marker: null }))
+    ...dayone.map(d => ({ id: d.id, kind: 'dayone', node_id: null, skill: d.role_title, date: d.created_at, result: d.passed ? 'pass' : 'fail', evidence: 'L3', authorship: 'A3', feedback: null, marker: null })),
   ];
+  // A demonstration already shown by its own row (same step, same moment) is not listed twice.
+  const second = (x) => String(x || '').slice(0, 19);
+  const seen = new Set(rows.filter(r => r.node_id).map(r => `${r.node_id}|${second(r.date)}`));
+  for (const d of demos) {
+    if (seen.has(`${d.node_id}|${second(d.created_at)}`)) continue;
+    rows.push({ id: d.id, kind: { mastery: 'check', practical: 'practice' }[d.kind] || d.kind, node_id: d.node_id, skill: d.node_label, date: d.created_at, result: band(!!d.passed, d.score),
+      evidence: d.level || 'L1', authorship: d.assurance || 'A1', feedback: null, marker: null });
+  }
+  for (const r of rows) if (r.node_id && names.has(r.node_id)) { r.step = r.skill; r.skill = names.get(r.node_id); }
   return rows.sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, limit);
 }
 

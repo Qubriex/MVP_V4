@@ -32,7 +32,7 @@ export default function History() {
         {shown.map(a => (
           <li key={`${a.kind}-${a.id}`} className="ln-card ln-col" style={{ gap: 6 }} data-kind={a.kind}>
             <div className="ln-between ln-wrap" style={{ gap: 8 }}>
-              <b>{a.node_id ? <Link className="ln-link" to={`/learn/skill/${a.node_id}?tab=progress`}>{a.skill}</Link> : a.skill}</b>
+              <b>{a.node_id ? <Link className="ln-link" to={`/learn/skill/${a.node_id}?tab=progress`}>{a.skill}</Link> : a.skill}{a.step && a.step !== a.skill && <span className="ln-xs ln-muted" style={{ fontWeight: 400 }}> · {a.step}</span>}</b>
               <span className={`ln-tag ${a.result === 'pass' ? 'ln-tag-success' : a.result === 'partial' ? 'ln-tag-warning' : 'ln-tag-neutral'}`}>{t(`lj.result.${a.result}`)}</span>
             </div>
             <span className="ln-small ln-muted ln-row ln-wrap" style={{ gap: 8 }}>
