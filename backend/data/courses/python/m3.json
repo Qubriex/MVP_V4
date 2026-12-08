@@ -4,8 +4,8 @@
  "skill": "python-functions",
  "title": {
   "en": "Functions",
-  "te": "Functions",
-  "hi": "Functions"
+  "te": "ఫంక్షన్‌లు (Functions)",
+  "hi": "फ़ंक्शन (Functions)"
  },
  "summary": {
   "en": "Write code once and use it many times: define functions, pass values in, get values back, and let a function call itself.",
@@ -614,8 +614,8 @@
    "minutes": 25,
    "title": {
     "en": "Return values",
-    "te": "Return values",
-    "hi": "Return values"
+    "te": "తిరిగి ఇచ్చే విలువలు (Return values)",
+    "hi": "लौटाए गए मान (Return values)"
    },
    "oneLine": {
     "en": "A return statement sends a value back from a function, so the code that called it can use that value.",

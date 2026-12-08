@@ -4,8 +4,8 @@
  "skill": "java-fundamentals",
  "title": {
   "en": "Fundamentals",
-  "te": "Fundamentals",
-  "hi": "Fundamentals"
+  "te": "మూలాంశాలు (Fundamentals)",
+  "hi": "मूल बातें (Fundamentals)"
  },
  "summary": {
   "en": "Introduction, the JDK and JVM, variables and types, operators, and input and output.",
@@ -300,8 +300,8 @@
    "minutes": 20,
    "title": {
     "en": "Variables and data types",
-    "te": "Variables, data types",
-    "hi": "Variables और data types"
+    "te": "వేరియబుల్స్, డేటా రకాలు (Variables, data types)",
+    "hi": "वेरिएबल और डेटा प्रकार (Variables, data types)"
    },
    "oneLine": {
     "en": "In Java every variable has a fixed type, such as int for whole numbers, double for decimals, boolean for true/false and String for text.",
@@ -590,8 +590,8 @@
    "minutes": 20,
    "title": {
     "en": "Operators",
-    "te": "Operators",
-    "hi": "Operators"
+    "te": "ఆపరేటర్లు (Operators)",
+    "hi": "ऑपरेटर (Operators)"
    },
    "oneLine": {
     "en": "Operators do the work on values: + - * / % for maths, == != < > for comparing, and && || ! for joining conditions.",
@@ -887,8 +887,8 @@
    "minutes": 20,
    "title": {
     "en": "Input and output (Scanner)",
-    "te": "Input, output (Scanner)",
-    "hi": "Input और output (Scanner)"
+    "te": "ఇన్‌పుట్, అవుట్‌పుట్ (Scanner)",
+    "hi": "इनपुट और आउटपुट (Scanner)"
    },
    "oneLine": {
     "en": "System.out prints to the screen, and a Scanner reads what the user types: numbers with nextInt or nextDouble, text with nextLine.",

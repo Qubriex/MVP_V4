@@ -4,8 +4,8 @@
  "skill": "java-collections",
  "title": {
   "en": "Collections and Generics",
-  "te": "Collections, Generics",
-  "hi": "Collections और Generics"
+  "te": "కలెక్షన్‌లు, జెనరిక్స్ (Collections, Generics)",
+  "hi": "कलेक्शन और जेनेरिक्स (Collections, Generics)"
  },
  "summary": {
   "en": "Grow lists with ArrayList, look things up with HashMap, keep unique values with HashSet, and write type-safe code with generics.",
@@ -19,8 +19,8 @@
    "minutes": 20,
    "title": {
     "en": "ArrayList",
-    "te": "ArrayList",
-    "hi": "ArrayList"
+    "te": "ArrayList జాబితా",
+    "hi": "ArrayList सूची"
    },
    "oneLine": {
     "en": "An ArrayList is a list that grows and shrinks as you add and remove items, unlike a fixed-size array.",
@@ -312,8 +312,8 @@
    "minutes": 20,
    "title": {
     "en": "HashMap",
-    "te": "HashMap",
-    "hi": "HashMap"
+    "te": "HashMap (key-value పట్టిక)",
+    "hi": "HashMap (key-value तालिका)"
    },
    "oneLine": {
     "en": "A HashMap stores key–value pairs, so you look a value up quickly by its key, like a price by an item name.",
@@ -598,8 +598,8 @@
    "minutes": 20,
    "title": {
     "en": "HashSet",
-    "te": "HashSet",
-    "hi": "HashSet"
+    "te": "HashSet (పునరావృతం లేని సమితి)",
+    "hi": "HashSet (बिना दोहराव का समूह)"
    },
    "oneLine": {
     "en": "A HashSet keeps unique values with no duplicates and answers \"is this in it?\" very fast.",
@@ -889,8 +889,8 @@
    "minutes": 20,
    "title": {
     "en": "Generics",
-    "te": "Generics",
-    "hi": "Generics"
+    "te": "జెనరిక్స్ (Generics)",
+    "hi": "जेनेरिक्स (Generics)"
    },
    "oneLine": {
     "en": "Generics let a class or method work with any type you name in angle brackets, like ArrayList<String>, and Java checks the type for you.",

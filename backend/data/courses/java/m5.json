@@ -4,8 +4,8 @@
  "skill": "java-oop",
  "title": {
   "en": "Object-Oriented Programming",
-  "te": "Object-Oriented Programming",
-  "hi": "Object-Oriented Programming"
+  "te": "ఆబ్జెక్ట్-ఓరియెంటెడ్ ప్రోగ్రామింగ్ (Object-Oriented Programming)",
+  "hi": "ऑब्जेक्ट-ओरिएंटेड प्रोग्रामिंग (Object-Oriented Programming)"
  },
  "summary": {
   "en": "Model real things with classes, constructors, inheritance, polymorphism, abstraction and interfaces, and encapsulation.",
@@ -19,8 +19,8 @@
    "minutes": 20,
    "title": {
     "en": "Classes and objects",
-    "te": "Classes, objects",
-    "hi": "Classes और objects"
+    "te": "క్లాసులు, ఆబ్జెక్టులు (Classes, objects)",
+    "hi": "क्लास और ऑब्जेक्ट (Classes, objects)"
    },
    "oneLine": {
     "en": "A class describes a kind of thing with fields (data) and methods (actions); new makes an object from it.",
@@ -323,8 +323,8 @@
    "minutes": 20,
    "title": {
     "en": "Constructors",
-    "te": "Constructors",
-    "hi": "Constructors"
+    "te": "కన్‌స్ట్రక్టర్లు (Constructors)",
+    "hi": "कंस्ट्रक्टर (Constructors)"
    },
    "oneLine": {
     "en": "A constructor is a special method that runs when you write new, and sets up the object's fields in one step.",
@@ -629,8 +629,8 @@
    "minutes": 20,
    "title": {
     "en": "Inheritance",
-    "te": "Inheritance",
-    "hi": "Inheritance"
+    "te": "వారసత్వం (Inheritance)",
+    "hi": "इनहेरिटेंस (Inheritance)"
    },
    "oneLine": {
     "en": "With extends, a child class gets the fields and methods of a parent class and can override methods to behave differently.",
@@ -936,8 +936,8 @@
    "minutes": 20,
    "title": {
     "en": "Polymorphism",
-    "te": "Polymorphism",
-    "hi": "Polymorphism"
+    "te": "పాలిమార్ఫిజం (Polymorphism)",
+    "hi": "पॉलीमॉर्फ़िज़्म (Polymorphism)"
    },
    "oneLine": {
     "en": "Polymorphism means one parent-type variable can hold different child objects, and calling a method runs each child's own version.",
@@ -1229,8 +1229,8 @@
    "minutes": 20,
    "title": {
     "en": "Abstraction and interfaces",
-    "te": "Abstraction, interfaces",
-    "hi": "Abstraction और interfaces"
+    "te": "అబ్‌స్ట్రాక్షన్, ఇంటర్‌ఫేస్‌లు (Abstraction, interfaces)",
+    "hi": "एब्स्ट्रैक्शन और इंटरफ़ेस (Abstraction, interfaces)"
    },
    "oneLine": {
     "en": "An interface lists methods a class promises to have; polymorphism lets one piece of code work with any class that keeps that promise.",
@@ -1540,8 +1540,8 @@
    "minutes": 20,
    "title": {
     "en": "Encapsulation",
-    "te": "Encapsulation",
-    "hi": "Encapsulation"
+    "te": "ఎన్‌క్యాప్సులేషన్ (Encapsulation)",
+    "hi": "एनकैप्सुलेशन (Encapsulation)"
    },
    "oneLine": {
     "en": "A constructor sets up a new object in one step, and private fields with getters and methods keep its data safe.",

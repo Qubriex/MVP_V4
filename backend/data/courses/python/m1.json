@@ -606,8 +606,8 @@
    "minutes": 20,
    "title": {
     "en": "Operators",
-    "te": "Operators",
-    "hi": "Operators"
+    "te": "ఆపరేటర్లు (Operators)",
+    "hi": "ऑपरेटर (Operators)"
    },
    "oneLine": {
     "en": "Operators are the symbols that do work on values: + - * / for sums, == and < to compare, and and/or/not to combine conditions.",

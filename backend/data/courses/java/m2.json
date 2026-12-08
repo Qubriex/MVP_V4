@@ -4,8 +4,8 @@
  "skill": "java-control-flow",
  "title": {
   "en": "Control Flow",
-  "te": "Control Flow",
-  "hi": "Control Flow"
+  "te": "నిర్ణయాలు, లూప్‌లు (Control Flow)",
+  "hi": "निर्णय और लूप (Control Flow)"
  },
  "summary": {
   "en": "Make decisions with if, else and switch, and repeat work with for, while and do-while.",
@@ -19,8 +19,8 @@
    "minutes": 20,
    "title": {
     "en": "If / else and switch",
-    "te": "If / else, switch",
-    "hi": "If / else और switch"
+    "te": "if / else, switch నిర్ణయాలు",
+    "hi": "if / else और switch निर्णय"
    },
    "oneLine": {
     "en": "if and else choose which code runs based on a condition; switch picks one case from many values.",
@@ -320,8 +320,8 @@
    "minutes": 20,
    "title": {
     "en": "For loops",
-    "te": "For loops",
-    "hi": "For loops"
+    "te": "for లూప్‌లు (For loops)",
+    "hi": "for लूप (For loops)"
    },
    "oneLine": {
     "en": "A for loop repeats code a set number of times, counting with a variable you control.",
@@ -604,8 +604,8 @@
    "minutes": 20,
    "title": {
     "en": "While and do-while",
-    "te": "While, do-while",
-    "hi": "While और do-while"
+    "te": "while, do-while లూప్‌లు",
+    "hi": "while और do-while लूप"
    },
    "oneLine": {
     "en": "A while loop repeats as long as a condition is true; a do-while runs the body once first and then checks.",

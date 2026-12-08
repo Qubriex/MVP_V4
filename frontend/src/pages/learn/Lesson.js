@@ -20,7 +20,7 @@ import { runCode } from '../../utils/codeRunner';
 import { useSpeechOutput, useLineWalk } from '../../utils/voice';
 import { codeSpeech } from '../../utils/codeSpeech';
 import { learningSpeechTag } from '../../utils/learningLanguage';
-import { useUiLang } from '../../context/UiLangContext';
+import { translate, useUiLang } from '../../context/UiLangContext';
 import { LoadingRows } from '../../components/shared/EmptyState';
 import { usePageCrumbs } from '../../components/learn/BackBar';
 import LearningLangPicker, { LEARNING_LABEL } from '../../components/learn/LearningLangPicker';
@@ -91,8 +91,9 @@ function CodePanel({ code, active, onLine }) {
 }
 
 // Plain words for a test result: what it checked, what it expected, what came back.
-function TestResults({ results }) {
-  const { t } = useUiLang();
+function TestResults({ results, tr }) {
+  const ui = useUiLang();
+  const t = tr || ui.t;
   if (!results) return null;
   let hiddenN = 0;
   return (
@@ -178,6 +179,8 @@ export default function Lesson() {
   useEffect(() => { window.addEventListener('qbx:learning-language', load); return () => window.removeEventListener('qbx:learning-language', load); }, [load]);
 
   const lang = d?.language || 'telugu';
+  // Practice results speak the learning language, whatever the screen language (QBX-037).
+  const tl = (key, vars) => translate(String(lang).replace(/_en$/, ''), key, vars);
   const speech = useSpeechOutput({ lang: learningSpeechTag(lang), rate });
   const walk = useLineWalk({ lang: learningSpeechTag(lang), rate });
   useEffect(() => () => speech.stop(), []);
@@ -429,12 +432,13 @@ export default function Lesson() {
                 {hints.map((h, i) => <p key={i} className="lj-hint" data-hint-text={i + 1}><b>{t('lj.lesson.hintN', { n: i + 1 })}</b> {h}</p>)}
                 {practice && (
                   <div className="ln-col" style={{ gap: 6 }} role="status">
-                    {practice.timedOut && <span className="ln-error">{t('lj.lesson.timedOut')}</span>}
-                    {practice.error && !practice.timedOut && <span className="ln-small lj-runerror">{t('lj.lesson.codeError', { error: practice.error })}</span>}
-                    {practice.graded === false && <span className="ln-tag ln-tag-warning" style={{ alignSelf: 'flex-start' }} data-not-graded>{t('lj.lesson.notGraded')}</span>}
-                    <TestResults results={practice.results} />
+                    {practice.timedOut && <span className="ln-error">{tl('lj.lesson.timedOut')}</span>}
+                    {practice.error && !practice.timedOut && <span className="ln-small lj-runerror">{tl('lj.lesson.codeError', { error: practice.error })}</span>}
+                    {practice.graded === false && <span className="ln-tag ln-tag-warning" style={{ alignSelf: 'flex-start' }} data-not-graded>{tl('lj.lesson.notGraded')}</span>}
+                    <TestResults results={practice.results} tr={tl} />
+                    {practice.error_help && <span className="ln-small" data-error-help>{practice.error_help}</span>}
                     <b className="ln-small" data-practice-result={practice.passed ? 'pass' : practice.graded === false ? 'practice' : 'fail'}>
-                      {practice.passed ? t('lj.lesson.allPassed') : practice.graded === false ? t('lj.lesson.notGradedNow') : t('lj.lesson.notYet')}</b>
+                      {practice.passed ? tl('lj.lesson.allPassed') : practice.graded === false ? tl('lj.lesson.notGradedNow') : tl('lj.lesson.notYet')}</b>
                   </div>
                 )}
                 {solution && <pre className="lj-code-small" data-solution-text><code>{solution}</code></pre>}

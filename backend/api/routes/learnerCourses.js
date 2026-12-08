@@ -21,7 +21,8 @@ import express from 'express';
 import * as dal from '../../core/db/dal.js';
 import { ulid } from '../../core/db/ulid.js';
 import { authenticateToken, requireRole, requireActiveLearner } from '../middleware/auth.js';
-import { courseById, lessonById, courseOutline, lessonView, LESSON_PARTS } from '../../core/courses/catalog.js';
+import { courseById, lessonById, courseOutline, lessonView, LESSON_PARTS, languagePair } from '../../core/courses/catalog.js';
+import { errorHelp } from '../../core/runner/errorHelp.js';
 import {
   allCourses, learningLanguage, learningLanguageWithSource, setLearningLanguage, addCourse, removeCourse, courseProgress, myCourses, openLesson, setStep,
   recordPractice, nextHint, startCheck, answerCheck, answerChallenge, testOut, testOutQuestions,
@@ -112,7 +113,12 @@ router.post('/lessons/:id/ask', wrap(async (req, res) => {
 }));
 router.post('/lessons/:id/hint', wrap(async (req, res) => res.json(await nextHint(req.user.id, req.params.id, { language: await lang(req), solution: req.body?.solution === true }))));
 // The server grades the code (QBX-033); any results the browser sends are ignored.
-router.post('/lessons/:id/practice', wrap(async (req, res) => res.json(await recordPractice(req.user.id, req.params.id, { hintsUsed: req.body?.hints_used, code: String(req.body?.code || '').slice(0, 20000) }))));
+router.post('/lessons/:id/practice', wrap(async (req, res) => {
+  const out = await recordPractice(req.user.id, req.params.id, { hintsUsed: req.body?.hints_used, code: String(req.body?.code || '').slice(0, 20000) });
+  // QBX-037: the error explained in the learning language.
+  const { main } = languagePair(await lang(req));
+  res.json({ ...out, error_help: errorHelp(out.timedOut ? 'timeout' : out.error, main), learning_language: await lang(req) });
+}));
 // The browser may run the visible tests for quick feedback. Hidden tests stay on the server.
 router.get('/lessons/:id/practice/tests', wrap(async (req, res) => {
   const lesson = lessonById(req.params.id);
@@ -163,7 +169,8 @@ router.get('/modules/:id/project', wrap(async (req, res) => {
 router.post('/modules/:id/project', wrap(async (req, res) => {
   const out = await submitProject(req.user.id, req.params.id, { code: String(req.body?.code || '').slice(0, 40000) });
   if (out.module.completed_now) await refreshPassport(req);
-  res.json(out);
+  const { main } = languagePair(await lang(req));
+  res.json({ ...out, error_help: errorHelp(out.timedOut ? 'timeout' : out.error, main), learning_language: await lang(req) });
 }));
 
 export default router;

@@ -4,8 +4,8 @@
  "skill": "python-files-errors",
  "title": {
   "en": "Files & Errors",
-  "te": "Files & Errors",
-  "hi": "Files & Errors"
+  "te": "ఫైళ్లు, ఎర్రర్‌లు (Files & Errors)",
+  "hi": "फ़ाइलें और एरर (Files & Errors)"
  },
  "summary": {
   "en": "Save and read data in files, and handle errors so programs do not crash.",
@@ -334,8 +334,8 @@
    "minutes": 20,
    "title": {
     "en": "Exceptions (try / except)",
-    "te": "Exceptions (try / except)",
-    "hi": "Exceptions (try / except)"
+    "te": "ఎక్సెప్షన్‌లు (try / except) (Exceptions (try / except))",
+    "hi": "एक्सेप्शन (try / except) (Exceptions (try / except))"
    },
    "oneLine": {
     "en": "try and except catch an error, so the program can explain the problem and carry on instead of crashing.",

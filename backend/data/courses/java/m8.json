@@ -4,8 +4,8 @@
  "skill": "java-lambdas-streams",
  "title": {
   "en": "Lambdas & Streams",
-  "te": "Lambdas & Streams",
-  "hi": "Lambdas & Streams"
+  "te": "లాంబ్డాలు, స్ట్రీమ్‌లు (Lambdas & Streams)",
+  "hi": "लैम्ब्डा और स्ट्रीम (Lambdas & Streams)"
  },
  "summary": {
   "en": "Write short functions with lambdas and process collections with filter, map and collect.",
@@ -19,8 +19,8 @@
    "minutes": 20,
    "title": {
     "en": "Lambdas",
-    "te": "Lambdas",
-    "hi": "Lambdas"
+    "te": "లాంబ్డాలు (Lambdas)",
+    "hi": "लैम्ब्डा (Lambdas)"
    },
    "oneLine": {
     "en": "A lambda is a short, nameless function such as x -> x * 2 that you can pass to methods like forEach, removeIf and sort.",
@@ -311,8 +311,8 @@
    "minutes": 20,
    "title": {
     "en": "Streams",
-    "te": "Streams",
-    "hi": "Streams"
+    "te": "స్ట్రీమ్‌లు (Streams)",
+    "hi": "स्ट्रीम (Streams)"
    },
    "oneLine": {
     "en": "A stream processes a collection step by step: filter keeps some items, map changes each one, and collect, sum or count gives the result.",

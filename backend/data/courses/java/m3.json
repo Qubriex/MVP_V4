@@ -4,8 +4,8 @@
  "skill": "java-methods",
  "title": {
   "en": "Methods",
-  "te": "Methods",
-  "hi": "Methods"
+  "te": "మెథడ్‌లు (Methods)",
+  "hi": "मेथड (Methods)"
  },
  "summary": {
   "en": "Define methods, pass parameters, return values, overload names and use recursion.",
@@ -308,8 +308,8 @@
    "minutes": 20,
    "title": {
     "en": "Parameters",
-    "te": "Parameters",
-    "hi": "Parameters"
+    "te": "పారామీటర్లు (Parameters)",
+    "hi": "पैरामीटर (Parameters)"
    },
    "oneLine": {
     "en": "A method is a named block of code you can call again and again, giving it different values through parameters.",
@@ -602,8 +602,8 @@
    "minutes": 20,
    "title": {
     "en": "Return values",
-    "te": "Return values",
-    "hi": "Return values"
+    "te": "తిరిగి ఇచ్చే విలువలు (Return values)",
+    "hi": "लौटाए गए मान (Return values)"
    },
    "oneLine": {
     "en": "A method can send a result back with return; you write the result's type before the name instead of void.",
@@ -901,8 +901,8 @@
    "minutes": 20,
    "title": {
     "en": "Overloading and recursion",
-    "te": "Overloading, recursion",
-    "hi": "Overloading और recursion"
+    "te": "ఓవర్‌లోడింగ్, రికర్షన్ (Overloading, recursion)",
+    "hi": "ओवरलोडिंग और रिकर्शन (Overloading, recursion)"
    },
    "oneLine": {
     "en": "Overloading lets several methods share a name when their parameters differ; recursion is a method that calls itself on a smaller problem until it reaches a simple case.",

@@ -4,8 +4,8 @@
  "skill": "python-project",
  "title": {
   "en": "Project",
-  "te": "Project",
-  "hi": "Project"
+  "te": "ప్రాజెక్ట్ (Project)",
+  "hi": "प्रोजेक्ट (Project)"
  },
  "summary": {
   "en": "Plan, build and test a complete small app that uses everything from this course.",

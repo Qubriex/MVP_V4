@@ -4,8 +4,8 @@
  "skill": "python-data-structures",
  "title": {
   "en": "Data Structures",
-  "te": "Data Structures",
-  "hi": "Data Structures"
+  "te": "డేటా నిర్మాణాలు (Data Structures)",
+  "hi": "डेटा संरचनाएँ (Data Structures)"
  },
  "summary": {
   "en": "Keep many values together: lists, tuples, sets, dictionaries, and working with text.",
@@ -19,8 +19,8 @@
    "minutes": 20,
    "title": {
     "en": "Lists",
-    "te": "Lists",
-    "hi": "Lists"
+    "te": "జాబితాలు (lists) (Lists)",
+    "hi": "सूचियाँ (lists) (Lists)"
    },
    "oneLine": {
     "en": "A list keeps many values in order, in square brackets, and you can add, change or remove items.",
@@ -309,8 +309,8 @@
    "minutes": 20,
    "title": {
     "en": "Tuples",
-    "te": "Tuples",
-    "hi": "Tuples"
+    "te": "ట్యూపుల్స్ (Tuples)",
+    "hi": "टपल (Tuples)"
    },
    "oneLine": {
     "en": "A tuple is like a list in round brackets that cannot be changed after it is made.",
@@ -596,8 +596,8 @@
    "minutes": 20,
    "title": {
     "en": "Sets",
-    "te": "Sets",
-    "hi": "Sets"
+    "te": "సమితులు (sets) (Sets)",
+    "hi": "समूह (sets) (Sets)"
    },
    "oneLine": {
     "en": "A set holds unique values with no order, so duplicates disappear and checking \"is this in it?\" is fast.",
@@ -884,8 +884,8 @@
    "minutes": 20,
    "title": {
     "en": "Dictionaries",
-    "te": "Dictionaries",
-    "hi": "Dictionaries"
+    "te": "డిక్షనరీలు (Dictionaries)",
+    "hi": "डिक्शनरी (Dictionaries)"
    },
    "oneLine": {
     "en": "A dictionary stores key: value pairs, so you look a value up by its key, like a phone number by a name.",

@@ -4,8 +4,8 @@
  "skill": "python-libraries",
  "title": {
   "en": "Modules & Libraries",
-  "te": "Modules & Libraries",
-  "hi": "Modules & Libraries"
+  "te": "మాడ్యూల్స్, లైబ్రరీలు (Modules & Libraries)",
+  "hi": "मॉड्यूल और लाइब्रेरी (Modules & Libraries)"
  },
  "summary": {
   "en": "Use ready-made code: import, your own modules, pip packages, and a first look at NumPy and pandas.",
@@ -302,8 +302,8 @@
    "minutes": 20,
    "title": {
     "en": "pip and packages",
-    "te": "pip, packages",
-    "hi": "pip और packages"
+    "te": "pip, ప్యాకేజీలు",
+    "hi": "pip और पैकेज"
    },
    "oneLine": {
     "en": "pip installs packages that other people wrote, and the standard library already has many ready tools such as collections and statistics.",

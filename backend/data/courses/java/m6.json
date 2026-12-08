@@ -4,8 +4,8 @@
  "skill": "java-exceptions-files",
  "title": {
   "en": "Exceptions & Files",
-  "te": "Exceptions & Files",
-  "hi": "Exceptions & Files"
+  "te": "ఎక్సెప్షన్‌లు, ఫైళ్లు (Exceptions & Files)",
+  "hi": "एक्सेप्शन और फ़ाइलें (Exceptions & Files)"
  },
  "summary": {
   "en": "Handle errors with try, catch and throw, and save and read data in files.",
@@ -19,8 +19,8 @@
    "minutes": 20,
    "title": {
     "en": "Exceptions",
-    "te": "Exceptions",
-    "hi": "Exceptions"
+    "te": "ఎక్సెప్షన్‌లు (Exceptions)",
+    "hi": "एक्सेप्शन (Exceptions)"
    },
    "oneLine": {
     "en": "try and catch handle an exception so the program explains the problem instead of crashing; throw reports a problem from your own code.",

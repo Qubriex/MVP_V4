@@ -4,8 +4,8 @@
  "skill": "python-oop",
  "title": {
   "en": "Object-Oriented Programming",
-  "te": "Object-Oriented Programming",
-  "hi": "Object-Oriented Programming"
+  "te": "ఆబ్జెక్ట్-ఓరియెంటెడ్ ప్రోగ్రామింగ్ (Object-Oriented Programming)",
+  "hi": "ऑब्जेक्ट-ओरिएंटेड प्रोग्रामिंग (Object-Oriented Programming)"
  },
  "summary": {
   "en": "Model real things with classes and objects: data, methods, inheritance and special methods.",
@@ -19,8 +19,8 @@
    "minutes": 20,
    "title": {
     "en": "Classes and objects",
-    "te": "Classes, objects",
-    "hi": "Classes और objects"
+    "te": "క్లాసులు, ఆబ్జెక్టులు (Classes, objects)",
+    "hi": "क्लास और ऑब्जेक्ट (Classes, objects)"
    },
    "oneLine": {
     "en": "A class is a design for a kind of thing; each object made from it holds its own data.",
@@ -323,8 +323,8 @@
    "minutes": 20,
    "title": {
     "en": "Inheritance",
-    "te": "Inheritance",
-    "hi": "Inheritance"
+    "te": "వారసత్వం (Inheritance)",
+    "hi": "इनहेरिटेंस (Inheritance)"
    },
    "oneLine": {
     "en": "Inheritance lets a new class reuse everything from an existing class and add or change only what is different.",
@@ -616,8 +616,8 @@
    "minutes": 20,
    "title": {
     "en": "Polymorphism",
-    "te": "Polymorphism",
-    "hi": "Polymorphism"
+    "te": "పాలిమార్ఫిజం (Polymorphism)",
+    "hi": "पॉलीमॉर्फ़िज़्म (Polymorphism)"
    },
    "oneLine": {
     "en": "Polymorphism means different classes have a method with the same name, so one piece of code can work with all of them.",
@@ -924,8 +924,8 @@
    "minutes": 20,
    "title": {
     "en": "Encapsulation",
-    "te": "Encapsulation",
-    "hi": "Encapsulation"
+    "te": "ఎన్‌క్యాప్సులేషన్ (Encapsulation)",
+    "hi": "एनकैप्सुलेशन (Encapsulation)"
    },
    "oneLine": {
     "en": "Encapsulation keeps an object's data inside it and lets the outside change it only through methods that check the values.",

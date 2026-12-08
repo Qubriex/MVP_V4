@@ -119,6 +119,7 @@ export function ModuleProject() {
           ))}</ul>
         )}
         {run?.error && <span className="ln-small lj-runerror">{run.timedOut ? t('lj.lesson.timedOut') : t('lj.lesson.codeError', { error: run.error })}</span>}
+        {run?.error_help && <span className="ln-small" data-error-help>{run.error_help}</span>}
       </section>
       {state && <div className="ln-note" role="status" data-project-result={state.passed ? 'pass' : 'fail'}>{state.passed ? t('lj.module.projectPassed') : state.graded === false ? t('lj.lesson.notGraded') : t('lj.module.projectNotYet')}</div>}
       {state && <Done module={state.module} courseId={courseId} />}
