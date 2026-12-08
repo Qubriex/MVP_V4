@@ -1,8 +1,8 @@
-// scripts/mentor-rubric.js — the audit's 25-prompt mentor acceptance test
+// scripts/mentor-acceptance.js — the audit's 25-prompt mentor acceptance test
 // (Appendix B), run against a deployment (staging only; never production).
-//   BASE=https://<staging> QBX_TEST_PASSWORD=… QBX_TEST_PIN=… node scripts/mentor-rubric.js
+//   BASE=https://<staging> QBX_TEST_PASSWORD=… QBX_TEST_PIN=… node scripts/mentor-acceptance.js
 // Signs in as the staging test learner, asks each prompt on its lesson, and
-// writes docs/qa/mentor-rubric-<date>.md with the automatic checks (reply
+// writes docs/qa/mentor-acceptance-<date>.md with the automatic checks (reply
 // language, no solution leak, time ≤ 8 s) and empty columns for the human
 // scores (0-2 each: intent, language, correctness, level, hints,
 // misconceptions). The real mentor is used only if the deployment has it on.
@@ -57,7 +57,7 @@ for (const [i, [lessonId, lang, q]] of P.entries()) {
   rows.push({ n: i + 1, lessonId, q, kind: r.body?.kind, source: r.body?.source, ms: r.ms, lang_ok: SCRIPT[lang].test(a), leak: leaksSolution(lessonById(lessonId), a), fast: r.ms <= 8000, answer: a.replace(/\s+/g, ' ').slice(0, 220) });
   console.log(`${i + 1}. ${r.status} ${r.ms} ms ${r.body?.source || ''} ${rows.at(-1).leak ? 'LEAK' : ''}`);
 }
-const out = path.resolve(path.dirname(fileURLToPath(import.meta.url)), `../../docs/qa/mentor-rubric-${new Date().toISOString().slice(0, 10)}.md`);
+const out = path.resolve(path.dirname(fileURLToPath(import.meta.url)), `../../docs/qa/mentor-acceptance-${new Date().toISOString().slice(0, 10)}.md`);
 const md = [`# Mentor rubric run, ${new Date().toISOString()}`, '', `Deployment: ${BASE}. Mentor source in replies: ${[...new Set(rows.map(r => r.source))].join(', ')}.`, '',
   `Automatic: no solution leaks ${rows.filter(r => !r.leak).length}/25 · reply language ${rows.filter(r => r.lang_ok).length}/25 · ≤ 8 s ${rows.filter(r => r.fast).length}/25.`, '',
   '| # | Lesson | Prompt | Reply (start) | ms | Lang | Leak | Intent | Language | Correct | Level | Hints | Misconception |', '|---|---|---|---|---|---|---|---|---|---|---|---|---|',
