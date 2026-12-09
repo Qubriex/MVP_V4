@@ -2,60 +2,60 @@
 
 Base: http://localhost:3000
 
-225/225 pages clean (6 personas × 3 languages) in 102 s
+225/225 pages clean (6 personas × 3 languages) in 100 s
 
 No problems.
 
 ## Pages
 
-- ✓ lakshmi · hindi · `/learn/dashboard`
 - ✓ lakshmi · telugu · `/learn/dashboard`
 - ✓ lakshmi · english · `/learn/dashboard`
-- ✓ lakshmi · hindi · `/learn/record`
-- ✓ lakshmi · english · `/learn/record`
+- ✓ lakshmi · hindi · `/learn/dashboard`
 - ✓ lakshmi · telugu · `/learn/record`
-- ✓ lakshmi · hindi · `/learn/courses`
-- ✓ lakshmi · english · `/learn/courses`
+- ✓ lakshmi · english · `/learn/record`
+- ✓ lakshmi · hindi · `/learn/record`
 - ✓ lakshmi · telugu · `/learn/courses`
-- ✓ lakshmi · hindi · `/learn/session`
-- ✓ lakshmi · english · `/learn/session`
+- ✓ lakshmi · english · `/learn/courses`
+- ✓ lakshmi · hindi · `/learn/courses`
 - ✓ lakshmi · telugu · `/learn/session`
-- ✓ lakshmi · hindi · `/learn/reviews`
-- ✓ lakshmi · english · `/learn/reviews`
+- ✓ lakshmi · english · `/learn/session`
+- ✓ lakshmi · hindi · `/learn/session`
 - ✓ lakshmi · telugu · `/learn/reviews`
-- ✓ lakshmi · hindi · `/learn/assigned`
-- ✓ lakshmi · english · `/learn/assigned`
+- ✓ lakshmi · english · `/learn/reviews`
+- ✓ lakshmi · hindi · `/learn/reviews`
 - ✓ lakshmi · telugu · `/learn/assigned`
-- ✓ lakshmi · hindi · `/learn/history`
-- ✓ lakshmi · english · `/learn/history`
+- ✓ lakshmi · english · `/learn/assigned`
+- ✓ lakshmi · hindi · `/learn/assigned`
 - ✓ lakshmi · telugu · `/learn/history`
-- ✓ lakshmi · hindi · `/learn/passport`
-- ✓ lakshmi · english · `/learn/passport`
+- ✓ lakshmi · english · `/learn/history`
+- ✓ lakshmi · hindi · `/learn/history`
 - ✓ lakshmi · telugu · `/learn/passport`
-- ✓ lakshmi · hindi · `/learn/jobs`
-- ✓ lakshmi · english · `/learn/jobs`
+- ✓ lakshmi · english · `/learn/passport`
+- ✓ lakshmi · hindi · `/learn/passport`
 - ✓ lakshmi · telugu · `/learn/jobs`
-- ✓ lakshmi · hindi · `/learn/readiness`
-- ✓ lakshmi · english · `/learn/readiness`
+- ✓ lakshmi · english · `/learn/jobs`
+- ✓ lakshmi · hindi · `/learn/jobs`
 - ✓ lakshmi · telugu · `/learn/readiness`
-- ✓ lakshmi · hindi · `/learn/profile`
-- ✓ lakshmi · english · `/learn/profile`
+- ✓ lakshmi · english · `/learn/readiness`
+- ✓ lakshmi · hindi · `/learn/readiness`
 - ✓ lakshmi · telugu · `/learn/profile`
-- ✓ lakshmi · hindi · `/learn/resume`
-- ✓ lakshmi · english · `/learn/resume`
+- ✓ lakshmi · english · `/learn/profile`
+- ✓ lakshmi · hindi · `/learn/profile`
 - ✓ lakshmi · telugu · `/learn/resume`
-- ✓ lakshmi · hindi · `/learn/notifications`
-- ✓ lakshmi · english · `/learn/notifications`
+- ✓ lakshmi · english · `/learn/resume`
+- ✓ lakshmi · hindi · `/learn/resume`
 - ✓ lakshmi · telugu · `/learn/notifications`
-- ✓ lakshmi · hindi · `/learn/settings`
-- ✓ lakshmi · english · `/learn/settings`
+- ✓ lakshmi · english · `/learn/notifications`
+- ✓ lakshmi · hindi · `/learn/notifications`
 - ✓ lakshmi · telugu · `/learn/settings`
-- ✓ lakshmi · hindi · `/learn/courses/java`
-- ✓ lakshmi · english · `/learn/courses/java`
+- ✓ lakshmi · english · `/learn/settings`
+- ✓ lakshmi · hindi · `/learn/settings`
 - ✓ lakshmi · telugu · `/learn/courses/java`
-- ✓ lakshmi · hindi · `/learn/lesson/jv-m1-l3`
-- ✓ lakshmi · english · `/learn/lesson/jv-m1-l3`
+- ✓ lakshmi · english · `/learn/courses/java`
+- ✓ lakshmi · hindi · `/learn/courses/java`
 - ✓ lakshmi · telugu · `/learn/lesson/jv-m1-l3`
+- ✓ lakshmi · english · `/learn/lesson/jv-m1-l3`
+- ✓ lakshmi · hindi · `/learn/lesson/jv-m1-l3`
 - ✓ arjun · english · `/learn/welcome`
 - ✓ arjun · telugu · `/learn/welcome`
 - ✓ arjun · hindi · `/learn/welcome`
@@ -209,9 +209,9 @@ No problems.
 - ✓ recruiter · english · `/verify`
 - ✓ recruiter · telugu · `/verify`
 - ✓ recruiter · hindi · `/verify`
-- ✓ verifier · english · `/verify/QBX-093WBSB5S1YT`
-- ✓ verifier · telugu · `/verify/QBX-CSN6VG10E8Q2`
-- ✓ verifier · hindi · `/verify/QBX-JS9A71DZPKE2`
+- ✓ verifier · english · `/verify/QBX-1551V5F1G77X`
+- ✓ verifier · telugu · `/verify/QBX-G0YKZK6JGV2Z`
+- ✓ verifier · hindi · `/verify/QBX-X9V6GYCHCJ0D`
 - ✓ verifier · english · `/learners`
 - ✓ verifier · telugu · `/learners`
 - ✓ verifier · hindi · `/learners`
