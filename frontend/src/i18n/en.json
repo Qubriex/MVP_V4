@@ -4242,5 +4242,7 @@
   "inst.card.requests.title_one": "{count} skill request",
   "inst.card.requests.body": "Students asked you to add skills employers want.",
   "inst.card.requests.why": "Requested from the job market and emerging-topics pages.",
-  "inst.card.requests.cta": "See requests"
+  "inst.card.requests.cta": "See requests",
+  "adm.overview.facultyReviewed": "Lessons reviewed by faculty (Telugu)",
+  "adm.overview.reviewedOf": "{n} / {total}"
 }

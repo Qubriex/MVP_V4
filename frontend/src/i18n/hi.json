@@ -4243,5 +4243,7 @@
   "inst.card.requests.title_one": "{count} कौशल अनुरोध",
   "inst.card.requests.body": "छात्रों ने कंपनियों के माँगे कौशल जोड़ने को कहा है।",
   "inst.card.requests.why": "नौकरी बाज़ार और नए विषयों के पेज से आए अनुरोध।",
-  "inst.card.requests.cta": "अनुरोध देखें"
+  "inst.card.requests.cta": "अनुरोध देखें",
+  "adm.overview.facultyReviewed": "शिक्षकों द्वारा समीक्षित पाठ (तेलुगु)",
+  "adm.overview.reviewedOf": "{n} / {total}"
 }

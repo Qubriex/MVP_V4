@@ -4243,5 +4243,7 @@
   "inst.card.requests.title_one": "{count} నైపుణ్య అభ్యర్థన",
   "inst.card.requests.body": "కంపెనీలు కోరే నైపుణ్యాలను జోడించమని విద్యార్థులు అడిగారు.",
   "inst.card.requests.why": "ఉద్యోగ మార్కెట్, కొత్త అంశాల పేజీల నుండి వచ్చిన అభ్యర్థనలు.",
-  "inst.card.requests.cta": "అభ్యర్థనలు చూడండి"
+  "inst.card.requests.cta": "అభ్యర్థనలు చూడండి",
+  "adm.overview.facultyReviewed": "అధ్యాపకులు సమీక్షించిన పాఠాలు (తెలుగు)",
+  "adm.overview.reviewedOf": "{n} / {total}"
 }

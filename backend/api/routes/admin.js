@@ -9,6 +9,7 @@ import { listSkills, addAlias, createSkill, getSkill, addPrereq } from '../../co
 import { mapPathway } from '../../core/graph/coverage.js';
 import { eachSeq, mapSeq, reduceSeq } from '../../core/util/seq.js';
 import { testScope } from '../../core/testTenant.js';
+import { catalog } from '../../core/courses/catalog.js';
 import crypto from 'crypto';
 import { deployEnv, databaseHost, databaseRole } from '../../core/deployEnv.js';
 import { devLoginEnabled } from '../../core/devLogin.js';
@@ -63,6 +64,19 @@ router.get('/env-check', async (req, res) => {
     commit: (process.env.VERCEL_GIT_COMMIT_SHA || '').slice(0, 7) || null,
     checked_at: new Date().toISOString()
   });
+});
+
+// ─── QBX-028: faculty review progress ("Reviewed: x / 58") ─────────────────
+// A lesson counts once a faculty member of a real college (not test, not a
+// demo sandbox) has marked its Telugu version Reviewed. Read-only.
+router.get('/content-review', async (req, res) => {
+  const lessons = catalog().courses.filter(c => !c.draft).flatMap(c => (c.modules || []).flatMap(m => (m.lessons || []).map(l => l.id)));
+  const rows = await dal.all(`SELECT cr.lesson_id, cr.language FROM content_reviews cr JOIN institutions i ON i.id = cr.institution_id
+    WHERE cr.status = 'reviewed' AND COALESCE(i.is_test, 0) = 0 AND i.sandbox_id IS NULL`);
+  const byLang = (lang) => new Set(rows.filter(r => r.language === lang).map(r => r.lesson_id));
+  const te = byLang('telugu'); const en = byLang('english'); const hi = byLang('hindi');
+  res.json({ total: lessons.length, reviewed_telugu: lessons.filter(id => te.has(id)).length, reviewed_english: lessons.filter(id => en.has(id)).length, reviewed_hindi: lessons.filter(id => hi.has(id)).length,
+    pack: 'docs/qa/review-pack/README.md' });
 });
 
 // ─── Dashboard stats ──────────────────────────────────────────────────────────

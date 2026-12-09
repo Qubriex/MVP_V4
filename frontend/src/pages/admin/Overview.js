@@ -10,10 +10,12 @@ export default function AdminOverview() {
   const { t } = useUiLang();
   const [stats, setStats] = useState(null);
   const [insts, setInsts] = useState([]);
+  const [review, setReview] = useState(null);
   const [error, setError] = useState('');
   useEffect(() => {
     api.get('/admin/stats').then(r => setStats(r.data)).catch(e => setError(errMsg(e)));
     api.get('/admin/institutions').then(r => setInsts(r.data)).catch(() => {});
+    api.get('/admin/content-review').then(r => setReview(r.data)).catch(() => {});
   }, []);
   return (
     <>
@@ -23,6 +25,7 @@ export default function AdminOverview() {
         {STATS.map(([k, label]) => (
           <div key={k} className="ln-card ln-card-sm"><span className="ln-xs ln-muted">{t(label)}</span><b style={{ fontSize: 'var(--fs-h1)' }}>{stats ? stats[k] ?? 0 : '…'}</b></div>
         ))}
+        <div className="ln-card ln-card-sm" data-review-progress><span className="ln-xs ln-muted">{t('adm.overview.facultyReviewed')}</span><b style={{ fontSize: 'var(--fs-h1)' }}>{review ? t('adm.overview.reviewedOf', { n: review.reviewed_telugu, total: review.total }) : '…'}</b></div>
         <div className="ln-card ln-card-sm"><span className="ln-xs ln-muted">{t('adm.overview.averageMastery')}</span><b style={{ fontSize: 'var(--fs-h1)' }}>{stats?.avg_mastery != null ? `${Math.round(stats.avg_mastery * 100)}%` : '—'}</b></div>
       </div>
       <div className="ln-tablewrap">
