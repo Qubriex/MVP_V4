@@ -13,6 +13,60 @@ faculty member signs them off** (QBX-028). No lesson has been marked reviewed.
 Branches: Phase 0 in PR [#25](https://github.com/Qubriex/MVP_V4/pull/25)
 (`claude/qa-phase-0-isolation`); everything after it on `claude/qa-phase-1-demo`.
 
+## Round 2 (regression test of 9 Dec 2026)
+
+Tester's result on the 9 Dec build: 24 fixed and verified, 9 partly fixed, 1 not fixed, 6 not
+tested, 4 new. Evidence videos: `docs/qa/regression-2026-12-09/`. Branch: `claude/qa-round-2`.
+Release notes and the retest list: `docs/qa/RELEASE_2026-12-09.md`. Things the founder can
+check without the tester: `docs/qa/VERIFY_PACK.md`.
+
+### Fixed this round
+
+| ID | Status | Test | What changed |
+|---|---|---|---|
+| QBX-043 (P1, new) | Fixed | `qbx-043.readiness.test.js`, e2e `page-smoke.mjs` | Readiness for a role answered 500 for the demo learner. **Root cause:** `learner_profiles.target_roles` is NULL for demo learners; `JSON.parse(null)` gives null and `.map` threw. The bug was already there before round 1 (the same test fails on the 8 Dec code); round 2 was the first time the page was opened as Lakshmi. Now any NULL or non-list value is an empty list; the page has an empty state, a translated error screen with Try again, and every server error carries a short **error ID** that matches the server log. |
+| QBX-024 (P0) | Fixed | `qbx-024-041.integrity.test.js` | Java method tasks are graded by **calling the learner's method from a hidden grader class**; the learner's `main` is never run for them, so printing the expected text cannot pass. The grader swaps `System.out` before any learner code runs and only its own code base may write the real output (JVM policy); a one-time nonce tags its result lines. Program tasks run with several inputs. |
+| QBX-041 (P1, new) | Fixed | same | Correct solutions no longer depend on the output format of `main`. Regex checks (`uses % 100`) are **tips only**, never blocking: `!(year % 100 == 0)` passes. Every Java task has ≥ 5 tests (≥ 3 visible, ≥ 2 hidden; `isLeap`: 1900, 2000, 2023, 2024, 2100, 1600). One result line per test (`isLeap(1900) → false`). Task text in en/te/hi says what is graded. |
+| QBX-042 (new) | Fixed | `qbx-042.readiness-consistency.test.js` | **One rule for a verified skill** (mastered nodes cover ≥ 60% of it) on the learner page, college grid and home, recruiter search and job matches; before, the college and recruiter counted 30%. The same student and role now show the same number on all three portals; the college's totals equal the sum of its students. Every count says what it counts (“ready (80+) for their best-fitting role”, “at your target for this role”), with a How-it's-counted note on both portals. |
+| QBX-037 | Fixed, needs sign-off | `qbx-037.te-plural-endings.test.js` | “విలువలుపై” came from the full-Telugu converter; plurals now take the oblique form before every case ending (విలువలపై). Scan of all 2,283 Telugu lesson strings: no other slip. |
+| QBX-023 | Fixed | `npm run i18n:check`, e2e `page-smoke.mjs` | Demo inbox, module test/project, cheat sheet, editor, band names, college home cards, benchmark and passport notes in Telugu and Hindi. The i18n check now fails when a te/hi value is still the English text. |
+| QBX-032 | Improved; AI part waits for billing | `qbx-032.check-grading.test.js`, `docs/qa/CHECK_ANSWER_SET.md` | Rule grader `rules_v3`: a denied meaning and a bare list of words are not explanations. 40-answer set per Check (58 × 40): correct passed 94%, keyword-rich wrong failed 72% (was 60%). Meanings swapped between ideas in plain words need the AI rubric. |
+| QBX-028 | Tooling done; review open | `qbx-028.review-progress.test.js` | Review pack `docs/qa/review-pack/` (58 lessons, EN / TE+EN / full Telugu side by side, the 12 corrected lessons first, glossary, checklist) and the founder's counter “Lessons reviewed by faculty (Telugu): x / 58” on the admin overview. Nothing is marked reviewed. |
+| QBX-034 | Verifiable | `qbx-034.env-check.test.js` | Admin-only `/api/admin/env-check`: environment, database role, a hash of the database host, test/dev/demo switches, AI caps. Preview and production show different hashes. |
+| QBX-035 | Verifiable | `scripts/verify-old-credentials.js` | A script the founder runs with the old published values (from his own notes, never stored) that expects every sign-in to be refused. Secret scan: files clean; git history still holds the old test password in 5 commits (rotated and useless; rewrite optional). |
+
+### Exercise-integrity suite (all 75 tasks: 58 lessons + 17 projects)
+
+For every Python and Java task, with the real server grader: the reference passes; three different
+correct answers pass (other logic, reformatted, a different `main` or extra code); small
+mutations of the reference fail (Java 68 of 70 caught, Python 47 of 50; the rest change nothing);
+a “print the expected text” cheat fails; the unchanged starter fails. **75 / 75 pass.** Python tasks
+now also have ≥ 3 visible and ≥ 2 hidden tests. The suite found two real test gaps, now fixed:
+jv-m9-project did not test the 0, 35 and 100 boundaries.
+
+### Stop-regression checks added
+
+- `e2e/page-smoke.mjs` (in CI): 6 demo personas × 3 languages × every menu page: no 5xx, no
+  “Something went wrong”, no raw {placeholder}, no English sentence in Telugu/Hindi.
+  **225 / 225 pages clean**; screenshots in `docs/qa/smoke/2026-12-09/` and as a CI artifact.
+- Integrity suite, cross-portal readiness test, Telugu plural scan, i18n “still English” rule.
+- Round-2 verified items are guarded by the round-1 tests: hidden tests never sent and
+  server re-grading (`qbx-033`), Continue opens M1-L1 (`qbx-016`), the తెలుగు prompt (`qbx-020`,
+  e2e learner-topics), code identifiers (`qbx-036`), Passport = /verify (`qbx-001`, `qbx-002`).
+
+### Still open after round 2
+
+| What | Who acts |
+|---|---|
+| Faculty review of 58 lessons (QBX-028) | Founder names a Telugu-medium lecturer; lecturer uses the review pack |
+| Real Gemini mentor and AI Check rubric (QBX-038, QBX-032) | Founder confirms billing and the daily/monthly call caps |
+| QBX-044 (the fourth new issue) | Founder sends the written report: only the videos were attached |
+| More practice per lesson, trace tables, placement sets (QBX-029) | Content writing plus faculty review |
+| p75 < 800 ms from India (QBX-019) | Move database and functions to Singapore (plan below) |
+| qubriex.com shows the site | Founder adds the DNS records at the registrar |
+
+## Round 1 (audit of 8 Dec 2026)
+
 ## P0
 
 | ID | Status | Test | What changed |
