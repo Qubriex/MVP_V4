@@ -9,7 +9,7 @@
 import * as dal from '../db/dal.js';
 import { ulid } from '../db/ulid.js';
 import * as market from '../market/sampleMarket.js';
-import { pathwayMap, coverageOf, coverageStatus, nodesForSkill } from '../graph/coverage.js';
+import { pathwayMap, coverageOf, isVerifiedCoverage, nodesForSkill } from '../graph/coverage.js';
 import { jobMatch } from '../insights.js';
 import { matchedRoles } from '../hiringLoop.js';
 import { bandOf, BAND_LABEL } from '../readiness/cohort.js';
@@ -42,11 +42,11 @@ async function scoreRole(el, map, mastered, minutesById, skills) {
     const course = Math.round(Math.min(1, await coverageOf(s.key, map, { memo })) * 100);
     const mine = Math.min(1, await coverageOf(s.key, map, { onlyNodes: mastered, memo: mineMemo }));
     const you = Math.round(mine * 100);
-    // QBX-042: "verified" means the same here as on the college and recruiter
-    // portals (core/insights.js verifiedSkill): the mastered nodes cover the
-    // skill at least partly. Before, this page asked for 60% and showed a
-    // lower number than the recruiter saw for the same role.
-    const verified = coverageStatus(mine) !== 'missing';
+    // QBX-042: "verified" is one rule on every page (graph/coverage.js
+    // isVerifiedCoverage, 60%). Before, the college and recruiter portals
+    // counted any partial coverage (30%), so they showed higher numbers than
+    // this page for the same student and role.
+    const verified = isVerifiedCoverage(mine);
     const teach = [...await nodesForSkill(s.key, map)];
     const left = teach.filter(n => !mastered.has(n));
     const courseHours = left.reduce((a, n) => a + (minutesById.get(n) || 20), 0) / 60;

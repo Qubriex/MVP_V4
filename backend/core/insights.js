@@ -18,7 +18,7 @@
 // benchmarks come from sampleMarket.js and are labelled sample in the UI.
 // ─────────────────────────────────────────────────────────────────────────────
 import * as market from './market/sampleMarket.js';
-import { pathwayMap, coverageOf, coverageStatus, nodesForSkill } from './graph/coverage.js';
+import { pathwayMap, coverageOf, coverageStatus, nodesForSkill, isVerifiedCoverage } from './graph/coverage.js';
 import { filterSeq, mapSeq } from './util/seq.js';
 
 const skillOf = (key) => ({ key, ...market.SKILLS[key] });
@@ -136,7 +136,7 @@ async function curriculumCoverage(db, { capabilityTargetId, engagementId = null 
 // ─── Where we stand ────────────────────────────────────────────────────────────
 // A learner has verified a skill when their mastered nodes cover it at least
 // 'partly' in the Capability Graph.
-const verifiedSkill = async (key, map, masteredIds, memo = new Map()) => coverageStatus(await coverageOf(key, map, { onlyNodes: masteredIds, memo })) !== 'missing';
+const verifiedSkill = async (key, map, masteredIds, memo = new Map()) => isVerifiedCoverage(await coverageOf(key, map, { onlyNodes: masteredIds, memo }));
 
 function jobMatch(job, isVerified) {
   let earned = 0; let possible = 0;

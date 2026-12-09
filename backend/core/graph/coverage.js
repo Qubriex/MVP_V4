@@ -87,6 +87,14 @@ export async function coverageOf(skillId, map, { onlyNodes = null, memo = new Ma
   return c;
 }
 
+/**
+ * QBX-042: the one rule for "this skill is verified" on every page (learner
+ * Readiness, college grid and home, recruiter search, job matches): the
+ * learner's mastered nodes cover at least 60% of the skill.
+ */
+export const VERIFIED_COVERAGE = 0.6;
+export const isVerifiedCoverage = (c) => Number(c) >= VERIFIED_COVERAGE - 1e-9;
+
 export function coverageStatus(c) {
   if (c >= params.get('graph.coverage.covered')) return 'covered';
   if (c >= params.get('graph.coverage.partly')) return 'partly';
