@@ -116,7 +116,9 @@ const SCRIPT = { te: /[ఀ-౿]/, hi: /[ऀ-ॿ]/ };
 
 function joinTelugu(word, suffix) {
   // మార్కులు + లో → మార్కులలో, + ని → మార్కులను; ఫంక్షన్ + ని → ఫంక్షన్‌ని
-  if (/లు$/.test(word) && /^(లో|ని|ను|కి|కు|తో)$/.test(suffix)) return word.replace(/ు$/, '') + (suffix === 'ని' ? 'ను' : suffix);
+  // QBX-037: the plural takes its oblique form before every case ending:
+  // విలువలు + పై → విలువలపై (not విలువలుపై).
+  if (/లు$/.test(word) && /^(లో|ని|ను|కి|కు|తో|పై)$/.test(suffix)) return word.replace(/ు$/, '') + (suffix === 'ని' ? 'ను' : suffix === 'కి' ? 'కు' : suffix);
   if (/్$/.test(word)) return `${word}‌${suffix}`;
   return word + suffix;
 }

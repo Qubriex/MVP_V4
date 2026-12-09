@@ -227,12 +227,35 @@
    ],
    "task": {
     "prompt": {
-     "en": "Write static List<String> tidy(List<String> names) that returns a new list without empty names, sorted by length (shortest first), using removeIf and sort with lambdas.",
-     "te": "removeIf, sort, lambdas వాడి ఖాళీ పేర్లు లేని, పొడవు బట్టి (చిన్నది ముందు) sort అయిన కొత్త list return చేసే static List<String> tidy(List<String> names) రాయండి.",
-     "hi": "removeIf और sort को lambdas के साथ इस्तेमाल करके static List<String> tidy(List<String> names) लिखिए जो ख़ाली नामों के बिना, लंबाई से (सबसे छोटा पहले) sort की हुई नई list return करे।"
+     "en": "Write static List<String> tidy(List<String> names) that returns a new list without empty names, sorted by length (shortest first), using removeIf and sort with lambdas. Only what the task names is graded: we call it with several values (some are shown under Tests, some are hidden). Your main is just for trying it out.",
+     "te": "removeIf, sort, lambdas వాడి ఖాళీ పేర్లు లేని, పొడవు బట్టి (చిన్నది ముందు) sort అయిన కొత్త list return చేసే static List<String> tidy(List<String> names) రాయండి. Task లో చెప్పినదాన్ని మాత్రమే grade చేస్తాం: దాన్ని వేర్వేరు విలువలతో call చేస్తాం (కొన్ని Tests కింద కనిపిస్తాయి, కొన్ని దాచి ఉంటాయి). మీ main మీరు ప్రయత్నించి చూడటానికి మాత్రమే.",
+     "hi": "removeIf और sort को lambdas के साथ इस्तेमाल करके static List<String> tidy(List<String> names) लिखिए जो ख़ाली नामों के बिना, लंबाई से (सबसे छोटा पहले) sort की हुई नई list return करे। सिर्फ़ वही grade होता है जो task में लिखा है: हम उसे कई values के साथ call करते हैं (कुछ Tests में दिखते हैं, कुछ छिपे हैं)। आपका main सिर्फ़ आज़माने के लिए है।"
     },
     "starter": "import java.util.ArrayList;\nimport java.util.List;\n\npublic class Main {\n    static List<String> tidy(List<String> names) {\n        return names;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(tidy(List.of(\"Sita\", \"\", \"Anu\", \"Ravindra\")));\n    }\n}\n",
     "tests": [
+     {
+      "call": "tidy(List.of(\"Sita\", \"\", \"Anu\", \"Ravindra\"))",
+      "expected": "[Anu, Sita, Ravindra]"
+     },
+     {
+      "call": "tidy(List.of(\"\", \"\"))",
+      "expected": "[]"
+     },
+     {
+      "call": "tidy(List.of(\"Bob\", \"Al\"))",
+      "expected": "[Al, Bob]"
+     },
+     {
+      "call": "tidy(List.of(\"Kiran\", \"\", \"Jo\", \"Ram\"))",
+      "expected": "[Jo, Ram, Kiran]",
+      "hidden": true
+     },
+     {
+      "name": "does not change the original list",
+      "run": "List<String> in = new ArrayList<>(List.of(\"bb\", \"\", \"a\")); Main.tidy(in); return in;",
+      "expected": "[bb, , a]",
+      "hidden": true
+     },
      {
       "name": "copies the list",
       "pattern": "new\\s+ArrayList\\s*<\\s*>?\\s*\\(\\s*names\\s*\\)"
@@ -572,12 +595,34 @@
    ],
    "task": {
     "prompt": {
-     "en": "Write static double averageOfPassed(List<Integer> marks) that returns the average of marks that are 35 or more, using a stream (filter, mapToInt, average). Return 0 if none passed.",
-     "te": "35 లేదా ఎక్కువ ఉన్న marks సగటును stream (filter, mapToInt, average) తో return చేసే static double averageOfPassed(List<Integer> marks) రాయండి. ఎవరూ pass కాకపోతే 0 return చేయండి.",
-     "hi": "static double averageOfPassed(List<Integer> marks) लिखिए जो stream (filter, mapToInt, average) से 35 या ज़्यादा वाले marks का औसत return करे। कोई पास न हो तो 0 return कीजिए।"
+     "en": "Write static double averageOfPassed(List<Integer> marks) that returns the average of marks that are 35 or more, using a stream (filter, mapToInt, average). Return 0 if none passed. Only what the task names is graded: we call it with several values (some are shown under Tests, some are hidden). Your main is just for trying it out.",
+     "te": "35 లేదా ఎక్కువ ఉన్న marks సగటును stream (filter, mapToInt, average) తో return చేసే static double averageOfPassed(List<Integer> marks) రాయండి. ఎవరూ pass కాకపోతే 0 return చేయండి. Task లో చెప్పినదాన్ని మాత్రమే grade చేస్తాం: దాన్ని వేర్వేరు విలువలతో call చేస్తాం (కొన్ని Tests కింద కనిపిస్తాయి, కొన్ని దాచి ఉంటాయి). మీ main మీరు ప్రయత్నించి చూడటానికి మాత్రమే.",
+     "hi": "static double averageOfPassed(List<Integer> marks) लिखिए जो stream (filter, mapToInt, average) से 35 या ज़्यादा वाले marks का औसत return करे। कोई पास न हो तो 0 return कीजिए। सिर्फ़ वही grade होता है जो task में लिखा है: हम उसे कई values के साथ call करते हैं (कुछ Tests में दिखते हैं, कुछ छिपे हैं)। आपका main सिर्फ़ आज़माने के लिए है।"
     },
     "starter": "import java.util.List;\n\npublic class Main {\n    static double averageOfPassed(List<Integer> marks) {\n        return 0;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(averageOfPassed(List.of(20, 60, 80, 30)));\n    }\n}\n",
     "tests": [
+     {
+      "call": "averageOfPassed(List.of(20, 60, 80, 30))",
+      "expected": "70.0"
+     },
+     {
+      "call": "averageOfPassed(List.of(10))",
+      "expected": "0.0"
+     },
+     {
+      "call": "averageOfPassed(List.of(35))",
+      "expected": "35.0"
+     },
+     {
+      "call": "averageOfPassed(List.of())",
+      "expected": "0.0",
+      "hidden": true
+     },
+     {
+      "call": "averageOfPassed(List.of(35, 36, 34))",
+      "expected": "35.5",
+      "hidden": true
+     },
      {
       "name": "uses a stream",
       "pattern": "\\.stream\\s*\\(\\s*\\)"
@@ -783,12 +828,34 @@
    "hi": "Placement shortlist"
   },
   "prompt": {
-   "en": "Given record Candidate(String name, String branch, int score), write static List<String> shortlist(List<Candidate> all, String branch, int minScore) that returns the names of candidates from that branch with score at least minScore, highest score first, using one stream (filter, sorted, map, collect).",
-   "te": "record Candidate(String name, String branch, int score) ఇచ్చాం; ఆ branch నుంచి కనీసం minScore ఉన్న candidates పేర్లను, ఎక్కువ score ముందు, ఒక్క stream (filter, sorted, map, collect) తో return చేసే static List<String> shortlist(List<Candidate> all, String branch, int minScore) రాయండి.",
-   "hi": "record Candidate(String name, String branch, int score) दिया है; static List<String> shortlist(List<Candidate> all, String branch, int minScore) लिखिए जो उस branch के कम से कम minScore वाले candidates के नाम, सबसे ज़्यादा score पहले, एक stream (filter, sorted, map, collect) से return करे।"
+   "en": "Given record Candidate(String name, String branch, int score), write static List<String> shortlist(List<Candidate> all, String branch, int minScore) that returns the names of candidates from that branch with score at least minScore, highest score first, using one stream (filter, sorted, map, collect). Only what the task names is graded: we call it with several values (some are shown under Tests, some are hidden). Your main is just for trying it out.",
+   "te": "record Candidate(String name, String branch, int score) ఇచ్చాం; ఆ branch నుంచి కనీసం minScore ఉన్న candidates పేర్లను, ఎక్కువ score ముందు, ఒక్క stream (filter, sorted, map, collect) తో return చేసే static List<String> shortlist(List<Candidate> all, String branch, int minScore) రాయండి. Task లో చెప్పినదాన్ని మాత్రమే grade చేస్తాం: దాన్ని వేర్వేరు విలువలతో call చేస్తాం (కొన్ని Tests కింద కనిపిస్తాయి, కొన్ని దాచి ఉంటాయి). మీ main మీరు ప్రయత్నించి చూడటానికి మాత్రమే.",
+   "hi": "record Candidate(String name, String branch, int score) दिया है; static List<String> shortlist(List<Candidate> all, String branch, int minScore) लिखिए जो उस branch के कम से कम minScore वाले candidates के नाम, सबसे ज़्यादा score पहले, एक stream (filter, sorted, map, collect) से return करे। सिर्फ़ वही grade होता है जो task में लिखा है: हम उसे कई values के साथ call करते हैं (कुछ Tests में दिखते हैं, कुछ छिपे हैं)। आपका main सिर्फ़ आज़माने के लिए है।"
   },
   "starter": "import java.util.List;\n\nrecord Candidate(String name, String branch, int score) { }\n\npublic class Main {\n    static List<String> shortlist(List<Candidate> all, String branch, int minScore) {\n        return List.of();\n    }\n\n    public static void main(String[] args) {\n        List<Candidate> all = List.of(\n            new Candidate(\"Ravi\", \"CSE\", 78),\n            new Candidate(\"Sita\", \"CSE\", 91),\n            new Candidate(\"Anu\", \"ECE\", 88),\n            new Candidate(\"Kiran\", \"CSE\", 55));\n        System.out.println(shortlist(all, \"CSE\", 60));\n    }\n}\n",
   "tests": [
+   {
+    "call": "shortlist(List.of(new Candidate(\"Ravi\", \"CSE\", 78), new Candidate(\"Sita\", \"CSE\", 91), new Candidate(\"Anu\", \"ECE\", 88), new Candidate(\"Kiran\", \"CSE\", 55)), \"CSE\", 60)",
+    "expected": "[Sita, Ravi]"
+   },
+   {
+    "call": "shortlist(List.of(new Candidate(\"Anu\", \"ECE\", 88)), \"CSE\", 0)",
+    "expected": "[]"
+   },
+   {
+    "call": "shortlist(List.of(new Candidate(\"Anu\", \"ECE\", 88), new Candidate(\"Bala\", \"ECE\", 90)), \"ECE\", 88)",
+    "expected": "[Bala, Anu]"
+   },
+   {
+    "call": "shortlist(List.of(new Candidate(\"A\", \"CSE\", 60)), \"CSE\", 60)",
+    "expected": "[A]",
+    "hidden": true
+   },
+   {
+    "call": "shortlist(List.of(new Candidate(\"A\", \"CSE\", 59), new Candidate(\"B\", \"cse\", 99)), \"CSE\", 50)",
+    "expected": "[A]",
+    "hidden": true
+   },
    {
     "name": "uses a stream",
     "pattern": "all\\.stream\\s*\\(\\s*\\)"

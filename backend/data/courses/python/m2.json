@@ -582,6 +582,11 @@
       "stdin": "3\n0\n0\n9",
       "output": "9",
       "hidden": true
+     },
+     {
+      "name": "input 2, 5, 5",
+      "stdin": "2\n5\n5",
+      "output": "10"
      }
     ],
     "hints": [
@@ -911,6 +916,11 @@
       "stdin": "101\n100",
       "output": "2",
       "hidden": true
+     },
+     {
+      "name": "input 250, 100",
+      "stdin": "250\n100",
+      "output": "3"
      }
     ],
     "hints": [
@@ -1233,6 +1243,11 @@
       "stdin": "10\n0",
       "output": "None above",
       "hidden": true
+     },
+     {
+      "name": "input 50, 1, 51",
+      "stdin": "50\n1\n51",
+      "output": "51"
      }
     ],
     "hints": [
@@ -1464,6 +1479,11 @@
     "stdin": "2\n-1\n-2",
     "output": "",
     "hidden": true
+   },
+   {
+    "name": "input 1, 75",
+    "stdin": "1\n75",
+    "output": "Distinction"
    }
   ],
   "hints": [

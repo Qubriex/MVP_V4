@@ -14,6 +14,8 @@ import fs from 'fs';
 import os from 'os';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import crypto from 'crypto';
+import { harnessSource, parseHarness, HARNESS_CLASS } from './javaHarness.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const BUNDLED = path.resolve(HERE, '../../runtime/jre');
@@ -101,6 +103,55 @@ export async function compileAndRun(code, inputs = ['']) {
       runs.push({ stdin, out: r.out, err: r.timedOut ? 'Took too long (an endless loop?)' : (r.code !== 0 ? cleanErr(r.err, dir) || `Exited with code ${r.code}` : null), timedOut: r.timedOut });
     }
     return { compiled: true, error: null, runs };
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+    fs.rmSync(policy, { force: true });
+  }
+}
+
+const CALL_MS = Number(process.env.QBX_JAVA_CALL_MS) || 2500;
+
+/**
+ * QBX-024 / QBX-041: compile the learner's code with the hidden grader class
+ * and call their methods directly (core/runner/javaHarness.js). The learner's
+ * main is never run. Class files live in folders the learner's code cannot
+ * write; the learner's code may only touch its own work folder.
+ * @returns {Promise<{ compiled: boolean, error: string|null, graderError?: string, results: ({status, kind, value}|null)[], timedOut: boolean }>}
+ */
+export async function compileAndCall(code, tests) {
+  const src = String(code || '');
+  const name = (/public\s+(?:final\s+)?class\s+(\w+)/.exec(src) || [])[1] || 'Main';
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'qbx-javac-'));
+  const srcDir = path.join(dir, 'src'); const learner = path.join(dir, 'learner'); const grader = path.join(dir, 'grader'); const work = path.join(dir, 'work');
+  for (const d of [srcDir, learner, grader, work]) fs.mkdirSync(d);
+  const policy = `${dir}.policy`;
+  try {
+    fs.writeFileSync(path.join(srcDir, `${name}.java`), src);
+    fs.writeFileSync(path.join(srcDir, `${HARNESS_CLASS}.java`), harnessSource(tests, name));
+    const c = await exec(['-Xmx256m', '-Xshare:auto', '-m', 'jdk.compiler/com.sun.tools.javac.Main', '-nowarn', '-encoding', 'UTF-8', '-d', learner,
+      path.join(srcDir, `${name}.java`), path.join(srcDir, `${HARNESS_CLASS}.java`)], { cwd: dir, timeoutMs: COMPILE_MS });
+    if (c.code !== 0) {
+      const msg = cleanErr(c.err || c.out, srcDir);
+      // Errors only in the grader's file: the learner's code compiles, but a
+      // method or class the task names is missing or has other parameters.
+      const learnerErrors = msg.split('\n').some(l => l.startsWith(`${name}.java`) || (!l.startsWith(`${HARNESS_CLASS}.java`) && /error:/.test(l) && !l.includes(HARNESS_CLASS)));
+      if (!c.timedOut && !learnerErrors && msg.includes(`${HARNESS_CLASS}.java`)) {
+        const what = (/error: (cannot find symbol|.*cannot be applied.*|incompatible types.*|.*is not abstract.*|.*has private access.*)/.exec(msg) || [])[1] || '';
+        const sym = (/symbol:\s+(?:method|class|variable)\s+(.+)/.exec(msg) || [])[1] || '';
+        return { compiled: false, error: null, graderError: `${what}${sym ? `: ${sym.trim()}` : ''}`.trim() || 'mismatch', results: [], timedOut: false };
+      }
+      return { compiled: false, error: c.timedOut ? 'Compiling took too long.' : msg || 'It did not compile.', results: [], timedOut: false };
+    }
+    // Only the grader's own class file goes to the grader's code base.
+    fs.renameSync(path.join(learner, `${HARNESS_CLASS}.class`), path.join(grader, `${HARNESS_CLASS}.class`));
+    const url = (d) => `file:${d}${path.sep}`;
+    fs.writeFileSync(policy, `grant codeBase ${JSON.stringify(url(grader))} {\n  permission java.lang.RuntimePermission "setIO";\n};\n`
+      + `grant {\n  permission java.io.FilePermission ${JSON.stringify(`${work}${path.sep}-`)}, "read,write,delete";\n  permission java.io.FilePermission ${JSON.stringify(work)}, "read";\n};\n`);
+    const nonce = crypto.randomBytes(12).toString('hex');
+    const totalMs = Math.max(RUN_MS, tests.length * CALL_MS + 3000);
+    const r = await exec(['-Xmx64m', '-Xss1m', '-XX:+UseSerialGC', '-XX:TieredStopAtLevel=1', '-Xshare:auto', '-Djava.security.manager', `-Djava.security.policy==${policy}`,
+      '-Dfile.encoding=UTF-8', `-Duser.dir=${work}`, '-cp', `${grader}${path.delimiter}${learner}`, HARNESS_CLASS], { stdin: `${nonce}\n${CALL_MS}\n`, cwd: work, timeoutMs: totalMs });
+    return { compiled: true, error: null, results: parseHarness(r.out, nonce, tests.length), timedOut: r.timedOut, crashed: r.code !== 0 && !r.timedOut ? cleanErr(r.err, dir).split('\n')[0] : null };
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
     fs.rmSync(policy, { force: true });

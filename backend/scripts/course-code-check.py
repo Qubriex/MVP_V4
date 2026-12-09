@@ -91,9 +91,12 @@ def check_java():
             if out is None or out.strip() != l['code'].get('output', '').strip():
                 bad += 1; print('java: example', l['id'], repr(out), err)
         for name, task in [(l['id'], l['task']) for l in m['lessons']] + [(m['id'] + '-project', m['project'])]:
-            fails = [t['name'] for t in task['tests'] if not passes(task['solution'], t)]
-            if fails: bad += 1; print('java: solution fails', name, fails)
-            if all(passes(task['starter'], t) for t in task['tests']): bad += 1; print('java: starter passes', name)
+            # Graded tests (calls, runs) are checked by the real grader in
+            # tests/qa/qbx-024-041.integrity.test.js. Here: the reference meets
+            # its own style hints (hints never block a learner's answer).
+            hints = [t for t in task['tests'] if 'pattern' in t or 'absent' in t]
+            fails = [t['name'] for t in hints if not passes(task['solution'], t)]
+            if fails: bad += 1; print('java: solution misses its own hints', name, fails)
             out, err = compile_run(task['solution'], task.get('stdin', ''))
             if out is None: bad += 1; print('java: solution does not compile', name, err)
             elif task.get('output') is not None and out.strip() != task['output'].strip(): bad += 1; print('java: solution output', name, repr(out))

@@ -36,13 +36,13 @@ function ReviewCard({ item, onDone, canDecide }) {
   return (
     <article className="ln-card" style={{ gap: 12 }}>
       <div className="ln-between ln-wrap"><span className="ln-kicker">{item.cluster} · {item.node}</span><span className="ln-xs ln-muted">{item.purpose} · {new Date(item.created_at).toLocaleDateString(uiLocale())}</span></div>
-      <div className="ln-col" style={{ gap: 4 }}><span className="ln-xs ln-muted">{t('inst.review.question')}</span><p style={{ margin: 0, lineHeight: 1.6 }}>{item.question || '—'}</p></div>
+      <div className="ln-col" style={{ gap: 4 }}><span className="ln-xs ln-muted">{t('inst.review.question')}</span><p style={{ margin: 0, lineHeight: 1.6 }} data-content>{item.question || '—'}</p></div>
       <div className="ln-col" style={{ gap: 4 }}><span className="ln-xs ln-muted">{t('inst.review.studentAnswerStudentHidden')}</span>
-        <blockquote style={{ margin: 0, padding: '10px 14px', background: 'var(--color-surface-2)', borderRadius: 10, whiteSpace: 'pre-wrap', lineHeight: 1.6 }}>{item.answer || '—'}</blockquote></div>
+        <blockquote data-content style={{ margin: 0, padding: '10px 14px', background: 'var(--color-surface-2)', borderRadius: 10, whiteSpace: 'pre-wrap', lineHeight: 1.6 }}>{item.answer || '—'}</blockquote></div>
       <details><summary className="ln-small" style={{ cursor: 'pointer' }}>{t('inst.review.rubric')}</summary>
         <div className="ln-grid ln-g-2" style={{ gap: 10, marginTop: 8 }}>
-          <div><b className="ln-small">{t('inst.review.passingCriteria')}</b><ul className="ln-small" style={{ margin: '4px 0 0', paddingLeft: 18 }}>{item.rubric.passing.map(c => <li key={c}>{c}</li>)}</ul></div>
-          <div><b className="ln-small">{t('inst.review.failingIndicators')}</b><ul className="ln-small" style={{ margin: '4px 0 0', paddingLeft: 18 }}>{item.rubric.failing.map(c => <li key={c}>{c}</li>)}</ul></div>
+          <div><b className="ln-small">{t('inst.review.passingCriteria')}</b><ul className="ln-small" data-content style={{ margin: '4px 0 0', paddingLeft: 18 }}>{item.rubric.passing.map(c => <li key={c}>{c}</li>)}</ul></div>
+          <div><b className="ln-small">{t('inst.review.failingIndicators')}</b><ul className="ln-small" data-content style={{ margin: '4px 0 0', paddingLeft: 18 }}>{item.rubric.failing.map(c => <li key={c}>{c}</li>)}</ul></div>
         </div>
       </details>
       {canDecide ? (

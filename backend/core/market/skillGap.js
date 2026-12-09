@@ -23,7 +23,7 @@ const CREDIT = { mastered: 1, in_progress: 0.6, declared: 0.5, in_path: 0.4, req
 
 function parseJSON(text, fallback) {
   if (!text) return fallback;
-  try { return JSON.parse(text); } catch { return fallback; }
+  try { return JSON.parse(text) ?? fallback; } catch { return fallback; }
 }
 
 // Everything about the learner that gap scoring needs, in one read. Skills

@@ -9,6 +9,10 @@ import { listSkills, addAlias, createSkill, getSkill, addPrereq } from '../../co
 import { mapPathway } from '../../core/graph/coverage.js';
 import { eachSeq, mapSeq, reduceSeq } from '../../core/util/seq.js';
 import { testScope } from '../../core/testTenant.js';
+import { catalog } from '../../core/courses/catalog.js';
+import crypto from 'crypto';
+import { deployEnv, databaseHost, databaseRole } from '../../core/deployEnv.js';
+import { devLoginEnabled } from '../../core/devLogin.js';
 
 const router = express.Router();
 
@@ -38,6 +42,42 @@ const HELP_SIDE = `(CASE WHEN COALESCE((SELECT is_test FROM institutions WHERE i
   AND NOT EXISTS (SELECT 1 FROM institutions di WHERE di.id = h.institution_id AND di.sandbox_id IS NOT NULL)
   AND NOT EXISTS (SELECT 1 FROM employers de WHERE de.id = h.employer_id AND de.sandbox_id IS NOT NULL)`;
 const realAdminOnly = (req, res, next) => (req.side ? res.status(403).json({ error: 'Not available in a test or developer session: this changes data every college shares.' }) : next());
+
+// ─── QBX-034: which environment and database is this? (admin only) ───────────
+// Lets the founder check, without any secret, that the staging preview and
+// production use different databases: the database host is shown only as a
+// short hash. Never public; never a demo session (see the locks above).
+router.get('/env-check', async (req, res) => {
+  const url = dal.databaseUrl();
+  const host = url ? databaseHost(url) : null;
+  const hash = host ? crypto.createHash('sha256').update(host.replace('-pooler.', '.')).digest('hex').slice(0, 12) : 'local';
+  const env = deployEnv();
+  res.json({
+    environment: env,
+    database_role: await databaseRole().catch(() => null),
+    database_host_hash: hash,
+    test_accounts_can_sign_in: env !== 'production' || !!String(process.env.QBX_TEST_LOGIN_ALLOWLIST || '').trim(),
+    test_tenant_seeded: Number((await dal.one("SELECT COUNT(*) AS n FROM institutions WHERE COALESCE(is_test, 0) = 1")).n) > 0,
+    dev_login_enabled: devLoginEnabled(),
+    demo_enabled: process.env.DEMO_ENABLED === 'true',
+    ai: { adapter: process.env.AI_ADAPTER || (process.env.NODE_ENV === 'test' ? 'mock' : 'gemini'), daily_call_cap: Number(process.env.QBX_AI_DAILY_CALL_CAP) || null, monthly_call_cap: Number(process.env.QBX_AI_MONTHLY_CALL_CAP) || null },
+    commit: (process.env.VERCEL_GIT_COMMIT_SHA || '').slice(0, 7) || null,
+    checked_at: new Date().toISOString()
+  });
+});
+
+// ─── QBX-028: faculty review progress ("Reviewed: x / 58") ─────────────────
+// A lesson counts once a faculty member of a real college (not test, not a
+// demo sandbox) has marked its Telugu version Reviewed. Read-only.
+router.get('/content-review', async (req, res) => {
+  const lessons = catalog().courses.filter(c => !c.draft).flatMap(c => (c.modules || []).flatMap(m => (m.lessons || []).map(l => l.id)));
+  const rows = await dal.all(`SELECT cr.lesson_id, cr.language FROM content_reviews cr JOIN institutions i ON i.id = cr.institution_id
+    WHERE cr.status = 'reviewed' AND COALESCE(i.is_test, 0) = 0 AND i.sandbox_id IS NULL`);
+  const byLang = (lang) => new Set(rows.filter(r => r.language === lang).map(r => r.lesson_id));
+  const te = byLang('telugu'); const en = byLang('english'); const hi = byLang('hindi');
+  res.json({ total: lessons.length, reviewed_telugu: lessons.filter(id => te.has(id)).length, reviewed_english: lessons.filter(id => en.has(id)).length, reviewed_hindi: lessons.filter(id => hi.has(id)).length,
+    pack: 'docs/qa/review-pack/README.md' });
+});
 
 // ─── Dashboard stats ──────────────────────────────────────────────────────────
 router.get('/stats', async (req, res) => {

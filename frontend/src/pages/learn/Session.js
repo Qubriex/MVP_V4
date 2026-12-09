@@ -514,7 +514,7 @@ export default function Session() {
                 {mode === 'voice' && !busy && !mic.listening && phase === 'instruction' && (
                   <p className="ln-xs" style={{ color: 'var(--stage-muted)', margin: 0 }}>{t('learn.session.sayRepeatSlowerEnglish')}{handsFree ? t('learn.session.handsFreeJustStart') : ''}</p>
                 )}
-                {showEnglish && !mic.listening && lastAi?.caption_en && <p className="ln-caption-en">{lastAi.caption_en}</p>}
+                {showEnglish && !mic.listening && lastAi?.caption_en && <p className="ln-caption-en" lang="en">{lastAi.caption_en}</p>}
                 {orb !== 'listening' && <VoiceStatus speech={speech} dark />}
               </div>
             )}

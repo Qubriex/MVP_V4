@@ -826,8 +826,7 @@
      {
       "name": "hidden: 7 shared by 7",
       "stdin": "7\n7",
-      "output": "1\n0",
-      "hidden": true
+      "output": "1\n0"
      },
      {
       "name": "hidden: 5 shared by 8",
@@ -1129,6 +1128,16 @@
       "stdin": "Lakshmi\n10",
       "output": "Lakshmi booked 10 tickets",
       "hidden": true
+     },
+     {
+      "name": "input Anu, 1",
+      "stdin": "Anu\n1",
+      "output": "Anu booked 1 tickets"
+     },
+     {
+      "name": "input Kiran, 3",
+      "stdin": "Kiran\n3",
+      "output": "Kiran booked 3 tickets"
      }
     ],
     "hints": [
@@ -1330,6 +1339,23 @@
     "name": "500 for 2 months",
     "stdin": "500\n2",
     "output": "1000\nFalse",
+    "hidden": true
+   },
+   {
+    "name": "input 100, 10",
+    "stdin": "100\n10",
+    "output": "1000\nFalse"
+   },
+   {
+    "name": "input 1001, 1",
+    "stdin": "1001\n1",
+    "output": "1001\nTrue",
+    "hidden": true
+   },
+   {
+    "name": "input 0, 5",
+    "stdin": "0\n5",
+    "output": "0\nFalse",
     "hidden": true
    }
   ],

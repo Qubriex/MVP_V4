@@ -219,12 +219,34 @@
    ],
    "task": {
     "prompt": {
-     "en": "Add a class Coupon with a private int percent, a constructor, and int apply(int amount) that returns amount - amount * percent / 100 in integer maths (for 85 and 10%: 85 - 8 = 77). In main, apply a 10% coupon to a bill of 85 and print \"Pay: Rs 77\".",
-     "te": "Private int percent, constructor, తగ్గింపు తర్వాత amount (integer లెక్క) return చేసే int apply(int amount) ఉన్న Coupon class జోడించండి. main లో 85 bill కి 10% coupon వర్తింపజేసి \"Pay: Rs 77\" print చేయండి. (లెక్క: amount - amount * percent / 100, పూర్ణ సంఖ్యల్లో; 85, 10% కి: 85 - 8 = 77.)",
-     "hi": "Coupon class जोड़िए जिसमें private int percent, constructor, और int apply(int amount) हो जो छूट के बाद की रक़म (integer गणित) return करे। main में 85 के bill पर 10% coupon लगाकर \"Pay: Rs 77\" print कीजिए। (हिसाब: amount - amount * percent / 100, पूरे अंकों में; 85 और 10% के लिए: 85 - 8 = 77।)"
+     "en": "Add a class Coupon with a private int percent, a constructor, and int apply(int amount) that returns amount - amount * percent / 100 in integer maths (for 85 and 10%: 85 - 8 = 77). In main, apply a 10% coupon to a bill of 85 and print \"Pay: Rs 77\". Only what the task names is graded: we call it with several values (some are shown under Tests, some are hidden). Your main is just for trying it out.",
+     "te": "Private int percent, constructor, తగ్గింపు తర్వాత amount (integer లెక్క) return చేసే int apply(int amount) ఉన్న Coupon class జోడించండి. main లో 85 bill కి 10% coupon వర్తింపజేసి \"Pay: Rs 77\" print చేయండి. (లెక్క: amount - amount * percent / 100, పూర్ణ సంఖ్యల్లో; 85, 10% కి: 85 - 8 = 77.) Task లో చెప్పినదాన్ని మాత్రమే grade చేస్తాం: దాన్ని వేర్వేరు విలువలతో call చేస్తాం (కొన్ని Tests కింద కనిపిస్తాయి, కొన్ని దాచి ఉంటాయి). మీ main మీరు ప్రయత్నించి చూడటానికి మాత్రమే.",
+     "hi": "Coupon class जोड़िए जिसमें private int percent, constructor, और int apply(int amount) हो जो छूट के बाद की रक़म (integer गणित) return करे। main में 85 के bill पर 10% coupon लगाकर \"Pay: Rs 77\" print कीजिए। (हिसाब: amount - amount * percent / 100, पूरे अंकों में; 85 और 10% के लिए: 85 - 8 = 77।) सिर्फ़ वही grade होता है जो task में लिखा है: हम उसे कई values के साथ call करते हैं (कुछ Tests में दिखते हैं, कुछ छिपे हैं)। आपका main सिर्फ़ आज़माने के लिए है।"
     },
     "starter": "public class Main {\n    public static void main(String[] args) {\n        int bill = 85;\n        System.out.println(\"Pay: Rs \" + bill);\n    }\n}\n",
     "tests": [
+     {
+      "call": "new Coupon(10).apply(85)",
+      "expected": "77"
+     },
+     {
+      "call": "new Coupon(0).apply(500)",
+      "expected": "500"
+     },
+     {
+      "call": "new Coupon(50).apply(200)",
+      "expected": "100"
+     },
+     {
+      "call": "new Coupon(100).apply(99)",
+      "expected": "0",
+      "hidden": true
+     },
+     {
+      "call": "new Coupon(15).apply(7)",
+      "expected": "6",
+      "hidden": true
+     },
      {
       "name": "class Coupon with a private field",
       "pattern": "class\\s+Coupon\\s*\\{[\\s\\S]*private\\s+(final\\s+)?int\\s+percent\\s*;"
@@ -513,12 +535,34 @@
    ],
    "task": {
     "prompt": {
-     "en": "fee(int months) should return 1500 per month, with a 10% discount (integer maths) when months is 12 or more. The starter has a boundary bug. Fix it so fee(12) is 16200 and fee(11) is 16500; main prints both.",
-     "te": "fee(int months) నెలకు 1500 return చేయాలి, months 12 లేదా ఎక్కువ అయితే 10% తగ్గింపు (integer లెక్క). Starter లో హద్దు bug ఉంది. fee(12) 16200, fee(11) 16500 అయ్యేలా సరిచేయండి; main రెండూ print చేస్తుంది.",
-     "hi": "fee(int months) प्रति माह 1500 return करे, और months 12 या ज़्यादा हो तो 10% छूट (integer गणित)। Starter में सीमा का bug है। ठीक कीजिए ताकि fee(12) 16200 और fee(11) 16500 हो; main दोनों print करता है।"
+     "en": "fee(int months) should return 1500 per month, with a 10% discount (integer maths) when months is 12 or more. The starter has a boundary bug. Fix it so fee(12) is 16200 and fee(11) is 16500; main prints both. Only what the task names is graded: we call it with several values (some are shown under Tests, some are hidden). Your main is just for trying it out.",
+     "te": "fee(int months) నెలకు 1500 return చేయాలి, months 12 లేదా ఎక్కువ అయితే 10% తగ్గింపు (integer లెక్క). Starter లో హద్దు bug ఉంది. fee(12) 16200, fee(11) 16500 అయ్యేలా సరిచేయండి; main రెండూ print చేస్తుంది. Task లో చెప్పినదాన్ని మాత్రమే grade చేస్తాం: దాన్ని వేర్వేరు విలువలతో call చేస్తాం (కొన్ని Tests కింద కనిపిస్తాయి, కొన్ని దాచి ఉంటాయి). మీ main మీరు ప్రయత్నించి చూడటానికి మాత్రమే.",
+     "hi": "fee(int months) प्रति माह 1500 return करे, और months 12 या ज़्यादा हो तो 10% छूट (integer गणित)। Starter में सीमा का bug है। ठीक कीजिए ताकि fee(12) 16200 और fee(11) 16500 हो; main दोनों print करता है। सिर्फ़ वही grade होता है जो task में लिखा है: हम उसे कई values के साथ call करते हैं (कुछ Tests में दिखते हैं, कुछ छिपे हैं)। आपका main सिर्फ़ आज़माने के लिए है।"
     },
     "starter": "public class Main {\n    static int fee(int months) {\n        int total = months * 1500;\n        if (months > 12) {\n            total = total - total / 10;\n        }\n        return total;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(fee(12) + \" \" + fee(11));\n    }\n}\n",
     "tests": [
+     {
+      "call": "fee(12)",
+      "expected": "16200"
+     },
+     {
+      "call": "fee(11)",
+      "expected": "16500"
+     },
+     {
+      "call": "fee(1)",
+      "expected": "1500"
+     },
+     {
+      "call": "fee(13)",
+      "expected": "17550",
+      "hidden": true
+     },
+     {
+      "call": "fee(0)",
+      "expected": "0",
+      "hidden": true
+     },
      {
       "name": "uses >= 12",
       "pattern": "months\\s*>=\\s*12|12\\s*<=\\s*months"
@@ -717,12 +761,51 @@
    "hi": "Student results app"
   },
   "prompt": {
-   "en": "Build a results app. class Student has private name and a Map<String, Integer> of subject marks, addMark(subject, mark) that throws IllegalArgumentException for marks outside 0–100, average() (0 when empty) and passed() (every mark at least 35). class ResultBook keeps students by name, add(String line) parses \"name,subject,mark\" and skips bad lines, and report() returns lines \"name: avg, PASS|FAIL\" sorted by name with the average to 1 decimal. main loads the sample lines and prints the report.",
-   "te": "Results app తయారుచేయండి. class Student కి private name, subject marks Map<String, Integer>, 0–100 బయటి marks కి IllegalArgumentException ఇచ్చే addMark(subject, mark), average() (ఖాళీ అయితే 0), passed() (ప్రతి mark కనీసం 35). class ResultBook విద్యార్థులను పేరుతో ఉంచుతుంది; add(String line) \"name,subject,mark\" ని parse చేసి చెడు lines దాటవేస్తుంది; report() పేరు క్రమంలో, సగటు 1 decimal తో \"name: avg, PASS|FAIL\" lines return చేస్తుంది. main sample lines load చేసి report print చేస్తుంది.",
-   "hi": "Results app बनाइए। class Student में private name और subject marks का Map<String, Integer> हो, addMark(subject, mark) जो 0–100 के बाहर के marks पर IllegalArgumentException दे, average() (ख़ाली हो तो 0) और passed() (हर mark कम से कम 35)। class ResultBook छात्रों को नाम से रखे, add(String line) \"name,subject,mark\" parse करे और ग़लत lines छोड़े, और report() नाम के क्रम में, औसत 1 decimal के साथ \"name: avg, PASS|FAIL\" lines return करे। main sample lines load करके report print करे।"
+   "en": "Build a results app. class Student has private name and a Map<String, Integer> of subject marks, addMark(subject, mark) that throws IllegalArgumentException for marks outside 0–100, average() (0 when empty) and passed() (every mark at least 35). class ResultBook keeps students by name, add(String line) parses \"name,subject,mark\" and skips bad lines, and report() returns lines \"name: avg, PASS|FAIL\" sorted by name with the average to 1 decimal. main loads the sample lines and prints the report. Only what the task names is graded: we call it with several values (some are shown under Tests, some are hidden). Your main is just for trying it out.",
+   "te": "Results app తయారుచేయండి. class Student కి private name, subject marks Map<String, Integer>, 0–100 బయటి marks కి IllegalArgumentException ఇచ్చే addMark(subject, mark), average() (ఖాళీ అయితే 0), passed() (ప్రతి mark కనీసం 35). class ResultBook విద్యార్థులను పేరుతో ఉంచుతుంది; add(String line) \"name,subject,mark\" ని parse చేసి చెడు lines దాటవేస్తుంది; report() పేరు క్రమంలో, సగటు 1 decimal తో \"name: avg, PASS|FAIL\" lines return చేస్తుంది. main sample lines load చేసి report print చేస్తుంది. Task లో చెప్పినదాన్ని మాత్రమే grade చేస్తాం: దాన్ని వేర్వేరు విలువలతో call చేస్తాం (కొన్ని Tests కింద కనిపిస్తాయి, కొన్ని దాచి ఉంటాయి). మీ main మీరు ప్రయత్నించి చూడటానికి మాత్రమే.",
+   "hi": "Results app बनाइए। class Student में private name और subject marks का Map<String, Integer> हो, addMark(subject, mark) जो 0–100 के बाहर के marks पर IllegalArgumentException दे, average() (ख़ाली हो तो 0) और passed() (हर mark कम से कम 35)। class ResultBook छात्रों को नाम से रखे, add(String line) \"name,subject,mark\" parse करे और ग़लत lines छोड़े, और report() नाम के क्रम में, औसत 1 decimal के साथ \"name: avg, PASS|FAIL\" lines return करे। main sample lines load करके report print करे। सिर्फ़ वही grade होता है जो task में लिखा है: हम उसे कई values के साथ call करते हैं (कुछ Tests में दिखते हैं, कुछ छिपे हैं)। आपका main सिर्फ़ आज़माने के लिए है।"
   },
   "starter": "import java.util.List;\n\npublic class Main {\n    public static void main(String[] args) {\n        List<String> lines = List.of(\"Sita,Maths,30\", \"Ravi,Maths,80\", \"Ravi,Physics,71\", \"Anu,Maths,abc\", \"Anu,Physics,150\");\n        // build Student and ResultBook, then print the report\n    }\n}\n",
   "tests": [
+   {
+    "name": "the sample report",
+    "run": "ResultBook b = new ResultBook(); for (String l : List.of(\"Sita,Maths,30\", \"Ravi,Maths,80\", \"Ravi,Physics,71\", \"Anu,Maths,abc\", \"Anu,Physics,150\")) b.add(l); return b.report();",
+    "expected": "[Ravi: 75.5, PASS, Sita: 30.0, FAIL]"
+   },
+   {
+    "name": "a student with no marks has average 0",
+    "run": "return new Student(\"Anu\").average();",
+    "expected": "0.0"
+   },
+   {
+    "name": "addMark refuses 101",
+    "run": "Student s = new Student(\"A\"); try { s.addMark(\"M\", 101); return \"accepted\"; } catch (IllegalArgumentException e) { return \"refused\"; }",
+    "expected": "refused"
+   },
+   {
+    "name": "passed needs every mark ≥ 35",
+    "run": "Student s = new Student(\"A\"); s.addMark(\"M\", 35); s.addMark(\"P\", 34); return s.passed();",
+    "expected": "false",
+    "hidden": true
+   },
+   {
+    "name": "sorted by name, bad lines skipped",
+    "run": "ResultBook b = new ResultBook(); b.add(\"Zed,M,40\"); b.add(\"Amy,M,90\"); b.add(\"bad line\"); b.add(\"Amy,P,-1\"); return b.report();",
+    "expected": "[Amy: 90.0, PASS, Zed: 40.0, PASS]",
+    "hidden": true
+   },
+   {
+    "name": "35 is a pass",
+    "run": "Student s = new Student(\"A\"); s.addMark(\"M\", 35); return s.passed();",
+    "expected": "true",
+    "hidden": true
+   },
+   {
+    "name": "0 and 100 are valid marks",
+    "run": "Student s = new Student(\"A\"); s.addMark(\"M\", 0); s.addMark(\"P\", 100); return s.average();",
+    "expected": "50.0",
+    "hidden": true
+   },
    {
     "name": "Student with private fields",
     "pattern": "class\\s+Student\\s*\\{[\\s\\S]*private\\s+(final\\s+)?String\\s+name[\\s\\S]*private\\s+(final\\s+)?Map\\s*<\\s*String\\s*,\\s*Integer\\s*>"

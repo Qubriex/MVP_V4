@@ -219,12 +219,34 @@
    ],
    "task": {
     "prompt": {
-     "en": "Write static int highest(int[] marks) that returns the largest mark, using a loop (do not sort).",
-     "te": "Loop వాడి (sort చేయకుండా) అత్యధిక mark return చేసే static int highest(int[] marks) రాయండి.",
-     "hi": "Loop से (sort किए बिना) सबसे बड़ा mark return करने वाला static int highest(int[] marks) लिखिए।"
+     "en": "Write static int highest(int[] marks) that returns the largest mark, using a loop (do not sort). Only what the task names is graded: we call it with several values (some are shown under Tests, some are hidden). Your main is just for trying it out.",
+     "te": "Loop వాడి (sort చేయకుండా) అత్యధిక mark return చేసే static int highest(int[] marks) రాయండి. Task లో చెప్పినదాన్ని మాత్రమే grade చేస్తాం: దాన్ని వేర్వేరు విలువలతో call చేస్తాం (కొన్ని Tests కింద కనిపిస్తాయి, కొన్ని దాచి ఉంటాయి). మీ main మీరు ప్రయత్నించి చూడటానికి మాత్రమే.",
+     "hi": "Loop से (sort किए बिना) सबसे बड़ा mark return करने वाला static int highest(int[] marks) लिखिए। सिर्फ़ वही grade होता है जो task में लिखा है: हम उसे कई values के साथ call करते हैं (कुछ Tests में दिखते हैं, कुछ छिपे हैं)। आपका main सिर्फ़ आज़माने के लिए है।"
     },
     "starter": "public class Main {\n    static int highest(int[] marks) {\n        return marks[0];\n    }\n\n    public static void main(String[] args) {\n        System.out.println(highest(new int[]{64, 91, 78}));\n    }\n}\n",
     "tests": [
+     {
+      "call": "highest(new int[]{64, 91, 78})",
+      "expected": "91"
+     },
+     {
+      "call": "highest(new int[]{5})",
+      "expected": "5"
+     },
+     {
+      "call": "highest(new int[]{-3, -1, -7})",
+      "expected": "-1"
+     },
+     {
+      "call": "highest(new int[]{91, 64, 78})",
+      "expected": "91",
+      "hidden": true
+     },
+     {
+      "call": "highest(new int[]{10, 20, 30, 40})",
+      "expected": "40",
+      "hidden": true
+     },
      {
       "name": "loops over the array",
       "pattern": "for\\s*\\(\\s*int\\s+\\w+\\s*(:|=)"
@@ -535,12 +557,34 @@
    ],
    "task": {
     "prompt": {
-     "en": "Write static int[] rowTotals(int[][] marks) that returns the total of each row.",
-     "te": "ప్రతి row total return చేసే static int[] rowTotals(int[][] marks) రాయండి.",
-     "hi": "static int[] rowTotals(int[][] marks) लिखिए जो हर row का total return करे।"
+     "en": "Write static int[] rowTotals(int[][] marks) that returns the total of each row. Only what the task names is graded: we call it with several values (some are shown under Tests, some are hidden). Your main is just for trying it out.",
+     "te": "ప్రతి row total return చేసే static int[] rowTotals(int[][] marks) రాయండి. Task లో చెప్పినదాన్ని మాత్రమే grade చేస్తాం: దాన్ని వేర్వేరు విలువలతో call చేస్తాం (కొన్ని Tests కింద కనిపిస్తాయి, కొన్ని దాచి ఉంటాయి). మీ main మీరు ప్రయత్నించి చూడటానికి మాత్రమే.",
+     "hi": "static int[] rowTotals(int[][] marks) लिखिए जो हर row का total return करे। सिर्फ़ वही grade होता है जो task में लिखा है: हम उसे कई values के साथ call करते हैं (कुछ Tests में दिखते हैं, कुछ छिपे हैं)। आपका main सिर्फ़ आज़माने के लिए है।"
     },
     "starter": "import java.util.Arrays;\n\npublic class Main {\n    static int[] rowTotals(int[][] marks) {\n        return new int[0];\n    }\n\n    public static void main(String[] args) {\n        System.out.println(Arrays.toString(rowTotals(new int[][]{{1, 2}, {3, 4}})));\n    }\n}\n",
     "tests": [
+     {
+      "call": "rowTotals(new int[][]{{1, 2}, {3, 4}})",
+      "expected": "[3, 7]"
+     },
+     {
+      "call": "rowTotals(new int[][]{{5}})",
+      "expected": "[5]"
+     },
+     {
+      "call": "rowTotals(new int[][]{{1, 1, 1}, {0, 0, 0}})",
+      "expected": "[3, 0]"
+     },
+     {
+      "call": "rowTotals(new int[][]{{1}, {2, 3}, {4, 5, 6}})",
+      "expected": "[1, 5, 15]",
+      "hidden": true
+     },
+     {
+      "call": "rowTotals(new int[0][0])",
+      "expected": "[]",
+      "hidden": true
+     },
      {
       "name": "makes one total per row",
       "pattern": "new\\s+int\\s*\\[\\s*marks\\.length\\s*\\]"
@@ -822,12 +866,34 @@
    ],
    "task": {
     "prompt": {
-     "en": "Write static String initials(String fullName) that returns capital initials with dots, e.g. \"ravi kumar\" gives \"R.K.\". Use split and a StringBuilder.",
-     "te": "static String initials(String fullName) రాయండి: పెద్ద అక్షరాల initials చుక్కలతో return చేయాలి, ఉదా. \"ravi kumar\" కి \"R.K.\". split, StringBuilder వాడండి.",
-     "hi": "static String initials(String fullName) लिखिए जो बड़े अक्षरों के initials बिंदुओं के साथ return करे, जैसे \"ravi kumar\" से \"R.K.\"। split और StringBuilder लीजिए।"
+     "en": "Write static String initials(String fullName) that returns capital initials with dots, e.g. \"ravi kumar\" gives \"R.K.\". Use split and a StringBuilder. Only what the task names is graded: we call it with several values (some are shown under Tests, some are hidden). Your main is just for trying it out.",
+     "te": "static String initials(String fullName) రాయండి: పెద్ద అక్షరాల initials చుక్కలతో return చేయాలి, ఉదా. \"ravi kumar\" కి \"R.K.\". split, StringBuilder వాడండి. Task లో చెప్పినదాన్ని మాత్రమే grade చేస్తాం: దాన్ని వేర్వేరు విలువలతో call చేస్తాం (కొన్ని Tests కింద కనిపిస్తాయి, కొన్ని దాచి ఉంటాయి). మీ main మీరు ప్రయత్నించి చూడటానికి మాత్రమే.",
+     "hi": "static String initials(String fullName) लिखिए जो बड़े अक्षरों के initials बिंदुओं के साथ return करे, जैसे \"ravi kumar\" से \"R.K.\"। split और StringBuilder लीजिए। सिर्फ़ वही grade होता है जो task में लिखा है: हम उसे कई values के साथ call करते हैं (कुछ Tests में दिखते हैं, कुछ छिपे हैं)। आपका main सिर्फ़ आज़माने के लिए है।"
     },
     "starter": "public class Main {\n    static String initials(String fullName) {\n        return \"\";\n    }\n\n    public static void main(String[] args) {\n        System.out.println(initials(\"ravi kumar\"));\n    }\n}\n",
     "tests": [
+     {
+      "call": "initials(\"ravi kumar\")",
+      "expected": "R.K."
+     },
+     {
+      "call": "initials(\"  sita devi rao \")",
+      "expected": "S.D.R."
+     },
+     {
+      "call": "initials(\"anu\")",
+      "expected": "A."
+     },
+     {
+      "call": "initials(\"Kiran K Reddy\")",
+      "expected": "K.K.R.",
+      "hidden": true
+     },
+     {
+      "call": "initials(\"a b c d\")",
+      "expected": "A.B.C.D.",
+      "hidden": true
+     },
      {
       "name": "splits the name",
       "pattern": "\\.split\\s*\\("
@@ -1033,12 +1099,34 @@
    "hi": "Marks report"
   },
   "prompt": {
-   "en": "Given String data = \"Ravi:72,Sita:91,Anu:64\", write static String report(String data) that returns \"Top: Sita (91), Average: 75.67\". Split on \",\" then \":\", track the top student, and format the average to 2 decimals with String.format(\"%.2f\", avg).",
-   "te": "String data = \"Ravi:72,Sita:91,Anu:64\" ఇచ్చాం; \"Top: Sita (91), Average: 75.67\" return చేసే static String report(String data) రాయండి. \",\" తర్వాత \":\" పై split చేసి, top విద్యార్థిని గుర్తుంచుకుని, String.format(\"%.2f\", avg) తో సగటును 2 decimals కి format చేయండి.",
-   "hi": "String data = \"Ravi:72,Sita:91,Anu:64\" दिया है; static String report(String data) लिखिए जो \"Top: Sita (91), Average: 75.67\" return करे। \",\" फिर \":\" पर split कीजिए, top छात्र याद रखिए, और औसत को String.format(\"%.2f\", avg) से 2 decimals में format कीजिए।"
+   "en": "Given String data = \"Ravi:72,Sita:91,Anu:64\", write static String report(String data) that returns \"Top: Sita (91), Average: 75.67\". Split on \",\" then \":\", track the top student, and format the average to 2 decimals with String.format(\"%.2f\", avg). Only what the task names is graded: we call it with several values (some are shown under Tests, some are hidden). Your main is just for trying it out.",
+   "te": "String data = \"Ravi:72,Sita:91,Anu:64\" ఇచ్చాం; \"Top: Sita (91), Average: 75.67\" return చేసే static String report(String data) రాయండి. \",\" తర్వాత \":\" పై split చేసి, top విద్యార్థిని గుర్తుంచుకుని, String.format(\"%.2f\", avg) తో సగటును 2 decimals కి format చేయండి. Task లో చెప్పినదాన్ని మాత్రమే grade చేస్తాం: దాన్ని వేర్వేరు విలువలతో call చేస్తాం (కొన్ని Tests కింద కనిపిస్తాయి, కొన్ని దాచి ఉంటాయి). మీ main మీరు ప్రయత్నించి చూడటానికి మాత్రమే.",
+   "hi": "String data = \"Ravi:72,Sita:91,Anu:64\" दिया है; static String report(String data) लिखिए जो \"Top: Sita (91), Average: 75.67\" return करे। \",\" फिर \":\" पर split कीजिए, top छात्र याद रखिए, और औसत को String.format(\"%.2f\", avg) से 2 decimals में format कीजिए। सिर्फ़ वही grade होता है जो task में लिखा है: हम उसे कई values के साथ call करते हैं (कुछ Tests में दिखते हैं, कुछ छिपे हैं)। आपका main सिर्फ़ आज़माने के लिए है।"
   },
   "starter": "public class Main {\n    static String report(String data) {\n        return \"\";\n    }\n\n    public static void main(String[] args) {\n        System.out.println(report(\"Ravi:72,Sita:91,Anu:64\"));\n    }\n}\n",
   "tests": [
+   {
+    "call": "report(\"Ravi:72,Sita:91,Anu:64\")",
+    "expected": "Top: Sita (91), Average: 75.67"
+   },
+   {
+    "call": "report(\"Anu:50\")",
+    "expected": "Top: Anu (50), Average: 50.00"
+   },
+   {
+    "call": "report(\"A:10,B:20\")",
+    "expected": "Top: B (20), Average: 15.00"
+   },
+   {
+    "call": "report(\"X:99,Y:1,Z:2\")",
+    "expected": "Top: X (99), Average: 34.00",
+    "hidden": true
+   },
+   {
+    "call": "report(\"P:33,Q:34,R:34\")",
+    "expected": "Top: Q (34), Average: 33.67",
+    "hidden": true
+   },
    {
     "name": "splits records and fields",
     "pattern": "split\\s*\\(\\s*\",\"\\s*\\)[\\s\\S]*split\\s*\\(\\s*\":\"\\s*\\)"

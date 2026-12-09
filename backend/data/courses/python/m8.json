@@ -591,6 +591,18 @@
       "call": "grade(49)",
       "expected": "'F'",
       "hidden": true
+     },
+     {
+      "name": "grade(74)",
+      "call": "grade(74)",
+      "expected": "'B'",
+      "hidden": true
+     },
+     {
+      "name": "grade(0)",
+      "call": "grade(0)",
+      "expected": "'F'",
+      "hidden": true
      }
     ],
     "hints": [
@@ -830,6 +842,12 @@
     "name": "no marks",
     "call": "Student(\"X\").average()",
     "expected": "0",
+    "hidden": true
+   },
+   {
+    "name": "report(load(\"\"))",
+    "call": "report(load(\"\"))",
+    "expected": "[]",
     "hidden": true
    }
   ],

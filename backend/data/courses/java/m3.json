@@ -227,12 +227,41 @@
    ],
    "task": {
     "prompt": {
-     "en": "Write static void printLine() that prints 20 dashes, and call it before and after printing \"Results\" in main.",
-     "te": "20 dashes print చేసే static void printLine() రాసి, main లో \"Results\" print చేసే ముందు, తర్వాత call చేయండి.",
-     "hi": "static void printLine() लिखिए जो 20 dashes print करे, और main में \"Results\" print करने से पहले और बाद में call कीजिए।"
+     "en": "Write static void printLine() that prints 20 dashes, and call it before and after printing \"Results\" in main. Only what the task names is graded: we call it with several values (some are shown under Tests, some are hidden). Your main is just for trying it out.",
+     "te": "20 dashes print చేసే static void printLine() రాసి, main లో \"Results\" print చేసే ముందు, తర్వాత call చేయండి. Task లో చెప్పినదాన్ని మాత్రమే grade చేస్తాం: దాన్ని వేర్వేరు విలువలతో call చేస్తాం (కొన్ని Tests కింద కనిపిస్తాయి, కొన్ని దాచి ఉంటాయి). మీ main మీరు ప్రయత్నించి చూడటానికి మాత్రమే.",
+     "hi": "static void printLine() लिखिए जो 20 dashes print करे, और main में \"Results\" print करने से पहले और बाद में call कीजिए। सिर्फ़ वही grade होता है जो task में लिखा है: हम उसे कई values के साथ call करते हैं (कुछ Tests में दिखते हैं, कुछ छिपे हैं)। आपका main सिर्फ़ आज़माने के लिए है।"
     },
-    "starter": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Results\");\n    }\n}\n",
+    "starter": "public class Main {\n    static void printLine() {\n        // print 20 dashes\n    }\n\n    public static void main(String[] args) {\n        System.out.println(\"Results\");\n    }\n}\n",
     "tests": [
+     {
+      "call": "printLine()",
+      "expected": "--------------------",
+      "prints": true
+     },
+     {
+      "name": "printLine() twice prints two lines",
+      "run": "Main.printLine(); Main.printLine(); return null;",
+      "expected": "--------------------\n--------------------",
+      "prints": true
+     },
+     {
+      "name": "main prints the line, Results, the line",
+      "stdin": "",
+      "output": "--------------------\nResults\n--------------------"
+     },
+     {
+      "name": "printLine() prints exactly one line",
+      "run": "Main.printLine(); return null;",
+      "expected": "--------------------",
+      "hidden": true,
+      "prints": true
+     },
+     {
+      "call": "printLine()",
+      "expected": "--------------------",
+      "prints": true,
+      "hidden": true
+     },
      {
       "name": "defines printLine",
       "pattern": "static\\s+void\\s+printLine\\s*\\(\\s*\\)"
@@ -529,12 +558,39 @@
    ],
    "task": {
     "prompt": {
-     "en": "Write static void receipt(String item, int qty, double price) that prints \"<item> x<qty> = Rs <qty*price>\". Call it twice from main.",
-     "te": "static void receipt(String item, int qty, double price) రాయండి: \"<item> x<qty> = Rs <qty*price>\" print చేయాలి. main నుంచి రెండుసార్లు call చేయండి.",
-     "hi": "static void receipt(String item, int qty, double price) लिखिए जो \"<item> x<qty> = Rs <qty*price>\" print करे। main से दो बार call कीजिए।"
+     "en": "Write static void receipt(String item, int qty, double price) that prints \"<item> x<qty> = Rs <qty*price>\". Call it twice from main. Only what the task names is graded: we call it with several values (some are shown under Tests, some are hidden). Your main is just for trying it out.",
+     "te": "static void receipt(String item, int qty, double price) రాయండి: \"<item> x<qty> = Rs <qty*price>\" print చేయాలి. main నుంచి రెండుసార్లు call చేయండి. Task లో చెప్పినదాన్ని మాత్రమే grade చేస్తాం: దాన్ని వేర్వేరు విలువలతో call చేస్తాం (కొన్ని Tests కింద కనిపిస్తాయి, కొన్ని దాచి ఉంటాయి). మీ main మీరు ప్రయత్నించి చూడటానికి మాత్రమే.",
+     "hi": "static void receipt(String item, int qty, double price) लिखिए जो \"<item> x<qty> = Rs <qty*price>\" print करे। main से दो बार call कीजिए। सिर्फ़ वही grade होता है जो task में लिखा है: हम उसे कई values के साथ call करते हैं (कुछ Tests में दिखते हैं, कुछ छिपे हैं)। आपका main सिर्फ़ आज़माने के लिए है।"
     },
-    "starter": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Pen x2 = Rs 20.0\");\n    }\n}\n",
+    "starter": "public class Main {\n    static void receipt(String item, int qty, double price) {\n        // print \"<item> x<qty> = Rs <qty*price>\"\n    }\n\n    public static void main(String[] args) {\n        System.out.println(\"Pen x2 = Rs 20.0\");\n    }\n}\n",
     "tests": [
+     {
+      "call": "receipt(\"Pen\", 2, 10.0)",
+      "expected": "Pen x2 = Rs 20.0",
+      "prints": true
+     },
+     {
+      "call": "receipt(\"Book\", 1, 55.5)",
+      "expected": "Book x1 = Rs 55.5",
+      "prints": true
+     },
+     {
+      "call": "receipt(\"Tea\", 3, 12.5)",
+      "expected": "Tea x3 = Rs 37.5",
+      "prints": true
+     },
+     {
+      "call": "receipt(\"Pen\", 0, 10.0)",
+      "expected": "Pen x0 = Rs 0.0",
+      "prints": true,
+      "hidden": true
+     },
+     {
+      "call": "receipt(\"Box\", 4, 2.25)",
+      "expected": "Box x4 = Rs 9.0",
+      "prints": true,
+      "hidden": true
+     },
      {
       "name": "defines receipt with three typed parameters",
       "pattern": "static\\s+void\\s+receipt\\s*\\(\\s*String\\s+\\w+\\s*,\\s*int\\s+\\w+\\s*,\\s*double\\s+\\w+\\s*\\)"
@@ -844,12 +900,34 @@
    ],
    "task": {
     "prompt": {
-     "en": "Write static double average(int a, int b, int c) that returns the average of three marks as a double. Print average(70, 85, 90) from main.",
-     "te": "మూడు marks సగటును double గా return చేసే static double average(int a, int b, int c) రాయండి. main నుంచి average(70, 85, 90) print చేయండి.",
-     "hi": "static double average(int a, int b, int c) लिखिए जो तीन marks का औसत double में return करे। main से average(70, 85, 90) print कीजिए।"
+     "en": "Write static double average(int a, int b, int c) that returns the average of three marks as a double. Print average(70, 85, 90) from main. Only what the task names is graded: we call it with several values (some are shown under Tests, some are hidden). Your main is just for trying it out.",
+     "te": "మూడు marks సగటును double గా return చేసే static double average(int a, int b, int c) రాయండి. main నుంచి average(70, 85, 90) print చేయండి. Task లో చెప్పినదాన్ని మాత్రమే grade చేస్తాం: దాన్ని వేర్వేరు విలువలతో call చేస్తాం (కొన్ని Tests కింద కనిపిస్తాయి, కొన్ని దాచి ఉంటాయి). మీ main మీరు ప్రయత్నించి చూడటానికి మాత్రమే.",
+     "hi": "static double average(int a, int b, int c) लिखिए जो तीन marks का औसत double में return करे। main से average(70, 85, 90) print कीजिए। सिर्फ़ वही grade होता है जो task में लिखा है: हम उसे कई values के साथ call करते हैं (कुछ Tests में दिखते हैं, कुछ छिपे हैं)। आपका main सिर्फ़ आज़माने के लिए है।"
     },
     "starter": "public class Main {\n    static double average(int a, int b, int c) {\n        return (a + b + c) / 3;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(average(70, 85, 90));\n    }\n}\n",
     "tests": [
+     {
+      "call": "average(70, 85, 90)",
+      "expected": "81.66666666666667"
+     },
+     {
+      "call": "average(0, 0, 0)",
+      "expected": "0.0"
+     },
+     {
+      "call": "average(1, 2, 2)",
+      "expected": "1.6666666666666667"
+     },
+     {
+      "call": "average(100, 100, 100)",
+      "expected": "100.0",
+      "hidden": true
+     },
+     {
+      "call": "average(35, 36, 36)",
+      "expected": "35.666666666666664",
+      "hidden": true
+     },
      {
       "name": "returns a double",
       "pattern": "static\\s+double\\s+average\\s*\\(\\s*int\\s+\\w+\\s*,\\s*int\\s+\\w+\\s*,\\s*int\\s+\\w+\\s*\\)"
@@ -1164,12 +1242,39 @@
    ],
    "task": {
     "prompt": {
-     "en": "Write static int sumTo(int n) that returns 1 + 2 + … + n using recursion (sumTo(1) is 1), and an overloaded static int sumTo(int from, int to) that returns from + … + to.",
-     "te": "Recursion తో 1 + 2 + … + n return చేసే static int sumTo(int n) (sumTo(1) = 1), from + … + to return చేసే overload static int sumTo(int from, int to) రాయండి.",
-     "hi": "Recursion से 1 + 2 + … + n return करने वाला static int sumTo(int n) (sumTo(1) = 1) लिखिए, और from + … + to return करने वाला overloaded static int sumTo(int from, int to)।"
+     "en": "Write static int sumTo(int n) that returns 1 + 2 + … + n using recursion (sumTo(1) is 1), and an overloaded static int sumTo(int from, int to) that returns from + … + to. Only what the task names is graded: we call it with several values (some are shown under Tests, some are hidden). Your main is just for trying it out.",
+     "te": "Recursion తో 1 + 2 + … + n return చేసే static int sumTo(int n) (sumTo(1) = 1), from + … + to return చేసే overload static int sumTo(int from, int to) రాయండి. Task లో చెప్పినదాన్ని మాత్రమే grade చేస్తాం: దాన్ని వేర్వేరు విలువలతో call చేస్తాం (కొన్ని Tests కింద కనిపిస్తాయి, కొన్ని దాచి ఉంటాయి). మీ main మీరు ప్రయత్నించి చూడటానికి మాత్రమే.",
+     "hi": "Recursion से 1 + 2 + … + n return करने वाला static int sumTo(int n) (sumTo(1) = 1) लिखिए, और from + … + to return करने वाला overloaded static int sumTo(int from, int to)। सिर्फ़ वही grade होता है जो task में लिखा है: हम उसे कई values के साथ call करते हैं (कुछ Tests में दिखते हैं, कुछ छिपे हैं)। आपका main सिर्फ़ आज़माने के लिए है।"
     },
     "starter": "public class Main {\n    static int sumTo(int n) {\n        int total = 0;\n        for (int i = 1; i <= n; i++) {\n            total += i;\n        }\n        return total;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(sumTo(5));\n    }\n}\n",
     "tests": [
+     {
+      "call": "sumTo(5)",
+      "expected": "15"
+     },
+     {
+      "call": "sumTo(1)",
+      "expected": "1"
+     },
+     {
+      "call": "sumTo(3, 5)",
+      "expected": "12"
+     },
+     {
+      "call": "sumTo(10)",
+      "expected": "55",
+      "hidden": true
+     },
+     {
+      "call": "sumTo(4, 4)",
+      "expected": "4",
+      "hidden": true
+     },
+     {
+      "call": "sumTo(1, 10)",
+      "expected": "55",
+      "hidden": true
+     },
      {
       "name": "recursive sumTo with a base case",
       "pattern": "static\\s+int\\s+sumTo\\s*\\(\\s*int\\s+\\w+\\s*\\)\\s*\\{[\\s\\S]*?if\\s*\\([\\s\\S]*?return[\\s\\S]*?sumTo\\s*\\(\\s*\\w+\\s*-\\s*1\\s*\\)"
@@ -1388,12 +1493,43 @@
    "hi": "Mini calculator"
   },
   "prompt": {
-   "en": "Write static double calc(double a, char op, double b) that returns a + b, a - b, a * b or a / b for op '+', '-', '*', '/'. Return 0 for division by zero and for an unknown operator. In main print calc(12, '+', 3), calc(12, '/', 0) and calc(7, '*', 6).",
-   "te": "static double calc(double a, char op, double b) రాయండి: op '+', '-', '*', '/' కి a + b, a - b, a * b, a / b return చేయాలి. Zero తో భాగహారానికి, తెలియని operator కి 0 return చేయండి. main లో calc(12, '+', 3), calc(12, '/', 0), calc(7, '*', 6) print చేయండి.",
-   "hi": "static double calc(double a, char op, double b) लिखिए जो op '+', '-', '*', '/' के लिए a + b, a - b, a * b या a / b return करे। Zero से भाग और अनजान operator पर 0 return कीजिए। main में calc(12, '+', 3), calc(12, '/', 0) और calc(7, '*', 6) print कीजिए।"
+   "en": "Write static double calc(double a, char op, double b) that returns a + b, a - b, a * b or a / b for op '+', '-', '*', '/'. Return 0 for division by zero and for an unknown operator. In main print calc(12, '+', 3), calc(12, '/', 0) and calc(7, '*', 6). Only what the task names is graded: we call it with several values (some are shown under Tests, some are hidden). Your main is just for trying it out.",
+   "te": "static double calc(double a, char op, double b) రాయండి: op '+', '-', '*', '/' కి a + b, a - b, a * b, a / b return చేయాలి. Zero తో భాగహారానికి, తెలియని operator కి 0 return చేయండి. main లో calc(12, '+', 3), calc(12, '/', 0), calc(7, '*', 6) print చేయండి. Task లో చెప్పినదాన్ని మాత్రమే grade చేస్తాం: దాన్ని వేర్వేరు విలువలతో call చేస్తాం (కొన్ని Tests కింద కనిపిస్తాయి, కొన్ని దాచి ఉంటాయి). మీ main మీరు ప్రయత్నించి చూడటానికి మాత్రమే.",
+   "hi": "static double calc(double a, char op, double b) लिखिए जो op '+', '-', '*', '/' के लिए a + b, a - b, a * b या a / b return करे। Zero से भाग और अनजान operator पर 0 return कीजिए। main में calc(12, '+', 3), calc(12, '/', 0) और calc(7, '*', 6) print कीजिए। सिर्फ़ वही grade होता है जो task में लिखा है: हम उसे कई values के साथ call करते हैं (कुछ Tests में दिखते हैं, कुछ छिपे हैं)। आपका main सिर्फ़ आज़माने के लिए है।"
   },
-  "starter": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(12 + 3);\n    }\n}\n",
+  "starter": "public class Main {\n    static double calc(double a, char op, double b) {\n        return 0;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(12 + 3);\n    }\n}\n",
   "tests": [
+   {
+    "call": "calc(12, '+', 3)",
+    "expected": "15.0"
+   },
+   {
+    "call": "calc(12, '/', 0)",
+    "expected": "0.0"
+   },
+   {
+    "call": "calc(7, '*', 6)",
+    "expected": "42.0"
+   },
+   {
+    "call": "calc(10, '-', 4)",
+    "expected": "6.0"
+   },
+   {
+    "call": "calc(9, '/', 2)",
+    "expected": "4.5",
+    "hidden": true
+   },
+   {
+    "call": "calc(5, '%', 2)",
+    "expected": "0.0",
+    "hidden": true
+   },
+   {
+    "call": "calc(0, '/', 5)",
+    "expected": "0.0",
+    "hidden": true
+   },
    {
     "name": "defines calc",
     "pattern": "static\\s+double\\s+calc\\s*\\(\\s*double\\s+\\w+\\s*,\\s*char\\s+\\w+\\s*,\\s*double\\s+\\w+\\s*\\)"
