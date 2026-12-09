@@ -9,7 +9,7 @@
 import * as dal from '../db/dal.js';
 import { ulid } from '../db/ulid.js';
 import * as market from '../market/sampleMarket.js';
-import { pathwayMap, coverageOf, nodesForSkill } from '../graph/coverage.js';
+import { pathwayMap, coverageOf, coverageStatus, nodesForSkill } from '../graph/coverage.js';
 import { jobMatch } from '../insights.js';
 import { matchedRoles } from '../hiringLoop.js';
 import { bandOf, BAND_LABEL } from '../readiness/cohort.js';
@@ -40,14 +40,20 @@ async function scoreRole(el, map, mastered, minutesById, skills) {
   const memo = new Map(); const mineMemo = new Map();
   const rows = await mapSeq(skills, async (s) => {
     const course = Math.round(Math.min(1, await coverageOf(s.key, map, { memo })) * 100);
-    const you = Math.round(Math.min(1, await coverageOf(s.key, map, { onlyNodes: mastered, memo: mineMemo })) * 100);
+    const mine = Math.min(1, await coverageOf(s.key, map, { onlyNodes: mastered, memo: mineMemo }));
+    const you = Math.round(mine * 100);
+    // QBX-042: "verified" means the same here as on the college and recruiter
+    // portals (core/insights.js verifiedSkill): the mastered nodes cover the
+    // skill at least partly. Before, this page asked for 60% and showed a
+    // lower number than the recruiter saw for the same role.
+    const verified = coverageStatus(mine) !== 'missing';
     const teach = [...await nodesForSkill(s.key, map)];
     const left = teach.filter(n => !mastered.has(n));
     const courseHours = left.reduce((a, n) => a + (minutesById.get(n) || 20), 0) / 60;
     const outside = course === 0 ? (s.hours || 6) : 0;
     return {
       key: s.key, name: s.name, required: !!s.required, you, course, employers: s.required ? 100 : 50,
-      verified: you >= 60, hours_to_close: you >= 60 ? 0 : Math.round((courseHours + outside) * 10) / 10,
+      verified, hours_to_close: verified ? 0 : Math.round((courseHours + outside) * 10) / 10,
       not_in_course: course === 0, nodes_left: left.length
     };
   });
