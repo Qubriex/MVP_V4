@@ -9,6 +9,9 @@ import { listSkills, addAlias, createSkill, getSkill, addPrereq } from '../../co
 import { mapPathway } from '../../core/graph/coverage.js';
 import { eachSeq, mapSeq, reduceSeq } from '../../core/util/seq.js';
 import { testScope } from '../../core/testTenant.js';
+import crypto from 'crypto';
+import { deployEnv, databaseHost, databaseRole } from '../../core/deployEnv.js';
+import { devLoginEnabled } from '../../core/devLogin.js';
 
 const router = express.Router();
 
@@ -38,6 +41,29 @@ const HELP_SIDE = `(CASE WHEN COALESCE((SELECT is_test FROM institutions WHERE i
   AND NOT EXISTS (SELECT 1 FROM institutions di WHERE di.id = h.institution_id AND di.sandbox_id IS NOT NULL)
   AND NOT EXISTS (SELECT 1 FROM employers de WHERE de.id = h.employer_id AND de.sandbox_id IS NOT NULL)`;
 const realAdminOnly = (req, res, next) => (req.side ? res.status(403).json({ error: 'Not available in a test or developer session: this changes data every college shares.' }) : next());
+
+// ─── QBX-034: which environment and database is this? (admin only) ───────────
+// Lets the founder check, without any secret, that the staging preview and
+// production use different databases: the database host is shown only as a
+// short hash. Never public; never a demo session (see the locks above).
+router.get('/env-check', async (req, res) => {
+  const url = dal.databaseUrl();
+  const host = url ? databaseHost(url) : null;
+  const hash = host ? crypto.createHash('sha256').update(host.replace('-pooler.', '.')).digest('hex').slice(0, 12) : 'local';
+  const env = deployEnv();
+  res.json({
+    environment: env,
+    database_role: await databaseRole().catch(() => null),
+    database_host_hash: hash,
+    test_accounts_can_sign_in: env !== 'production' || !!String(process.env.QBX_TEST_LOGIN_ALLOWLIST || '').trim(),
+    test_tenant_seeded: Number((await dal.one("SELECT COUNT(*) AS n FROM institutions WHERE COALESCE(is_test, 0) = 1")).n) > 0,
+    dev_login_enabled: devLoginEnabled(),
+    demo_enabled: process.env.DEMO_ENABLED === 'true',
+    ai: { adapter: process.env.AI_ADAPTER || (process.env.NODE_ENV === 'test' ? 'mock' : 'gemini'), daily_call_cap: Number(process.env.QBX_AI_DAILY_CALL_CAP) || null, monthly_call_cap: Number(process.env.QBX_AI_MONTHLY_CALL_CAP) || null },
+    commit: (process.env.VERCEL_GIT_COMMIT_SHA || '').slice(0, 7) || null,
+    checked_at: new Date().toISOString()
+  });
+});
 
 // ─── Dashboard stats ──────────────────────────────────────────────────────────
 router.get('/stats', async (req, res) => {
