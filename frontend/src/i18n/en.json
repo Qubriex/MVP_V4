@@ -4211,5 +4211,6 @@
   "ui.load.failed": "Something went wrong while loading this page.",
   "ui.load.offline": "Could not reach the server. Check your connection.",
   "ui.load.errorId": "Error ID: {id}",
-  "lj.ready.empty": "Pick a role to see how ready you are."
+  "lj.ready.empty": "Pick a role to see how ready you are.",
+  "lj.lesson.styleTip": "Tip (does not affect passing): {tip}"
 }

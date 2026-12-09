@@ -790,12 +790,38 @@
    ],
    "task": {
     "prompt": {
-     "en": "Write static boolean isLeap(int year) that returns true for leap years: divisible by 4 and not by 100, or divisible by 400.",
-     "te": "Leap years కి true ఇచ్చే static boolean isLeap(int year) రాయండి: 4 తో భాగించగలిగి 100 తో కాకపోవడం, లేదా 400 తో భాగించగలగడం.",
-     "hi": "static boolean isLeap(int year) लिखिए जो leap years पर true दे: 4 से बँटे और 100 से नहीं, या 400 से बँटे।"
+     "en": "Write static boolean isLeap(int year) that returns true for leap years: divisible by 4 and not by 100, or divisible by 400. Only what the task names is graded: we call it with several values (some are shown under Tests, some are hidden). Your main is just for trying it out.",
+     "te": "Leap years కి true ఇచ్చే static boolean isLeap(int year) రాయండి: 4 తో భాగించగలిగి 100 తో కాకపోవడం, లేదా 400 తో భాగించగలగడం. Task లో చెప్పినదాన్ని మాత్రమే grade చేస్తాం: దాన్ని వేర్వేరు విలువలతో call చేస్తాం (కొన్ని Tests కింద కనిపిస్తాయి, కొన్ని దాచి ఉంటాయి). మీ main మీరు ప్రయత్నించి చూడటానికి మాత్రమే.",
+     "hi": "static boolean isLeap(int year) लिखिए जो leap years पर true दे: 4 से बँटे और 100 से नहीं, या 400 से बँटे। सिर्फ़ वही grade होता है जो task में लिखा है: हम उसे कई values के साथ call करते हैं (कुछ Tests में दिखते हैं, कुछ छिपे हैं)। आपका main सिर्फ़ आज़माने के लिए है।"
     },
     "starter": "public class Main {\n    static boolean isLeap(int year) {\n        return year % 4 == 0;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(isLeap(2024));\n    }\n}",
     "tests": [
+     {
+      "call": "isLeap(1900)",
+      "expected": "false"
+     },
+     {
+      "call": "isLeap(2000)",
+      "expected": "true"
+     },
+     {
+      "call": "isLeap(2023)",
+      "expected": "false"
+     },
+     {
+      "call": "isLeap(2024)",
+      "expected": "true"
+     },
+     {
+      "call": "isLeap(2100)",
+      "expected": "false",
+      "hidden": true
+     },
+     {
+      "call": "isLeap(1600)",
+      "expected": "true",
+      "hidden": true
+     },
      {
       "name": "uses % 4",
       "pattern": "year\\s*%\\s*4\\s*==\\s*0"
@@ -1092,12 +1118,39 @@
    ],
    "task": {
     "prompt": {
-     "en": "Read the number of months with a Scanner and print the total fee at Rs 1500 per month, like \"Fee: 9000\".",
-     "te": "Scanner తో నెలల సంఖ్య చదివి, నెలకు Rs 1500 చొప్పున మొత్తం fee \"Fee: 9000\" లా print చేయండి.",
-     "hi": "Scanner से महीनों की संख्या पढ़िए और Rs 1500 प्रति माह की दर से कुल fee \"Fee: 9000\" जैसे print कीजिए।"
+     "en": "Read the number of months with a Scanner and print the total fee at Rs 1500 per month, like \"Fee: 9000\". We run your program several times with different input (some runs are shown under Tests, some are hidden), so it must work for any input.",
+     "te": "Scanner తో నెలల సంఖ్య చదివి, నెలకు Rs 1500 చొప్పున మొత్తం fee \"Fee: 9000\" లా print చేయండి. మీ program ని వేర్వేరు input తో చాలాసార్లు run చేస్తాం (కొన్ని Tests కింద కనిపిస్తాయి, కొన్ని దాచి ఉంటాయి), కాబట్టి ఏ input కైనా పని చేయాలి.",
+     "hi": "Scanner से महीनों की संख्या पढ़िए और Rs 1500 प्रति माह की दर से कुल fee \"Fee: 9000\" जैसे print कीजिए। हम आपका program अलग-अलग input के साथ कई बार चलाते हैं (कुछ Tests में दिखते हैं, कुछ छिपे हैं), इसलिए उसे हर input पर चलना चाहिए।"
     },
     "starter": "public class Main {\n    public static void main(String[] args) {\n        int months = 6;\n        System.out.println(\"Fee: \" + months);\n    }\n}\n",
     "tests": [
+     {
+      "name": "6 months → Fee: 9000",
+      "stdin": "6",
+      "output": "Fee: 9000"
+     },
+     {
+      "name": "1 month → Fee: 1500",
+      "stdin": "1",
+      "output": "Fee: 1500"
+     },
+     {
+      "name": "12 months → Fee: 18000",
+      "stdin": "12",
+      "output": "Fee: 18000"
+     },
+     {
+      "name": "0 months",
+      "stdin": "0",
+      "output": "Fee: 0",
+      "hidden": true
+     },
+     {
+      "name": "7 months",
+      "stdin": "7",
+      "output": "Fee: 10500",
+      "hidden": true
+     },
      {
       "name": "imports Scanner",
       "pattern": "import\\s+java\\.util\\.(Scanner|\\*)\\s*;"
@@ -1297,12 +1350,39 @@
    "hi": "Electricity bill"
   },
   "prompt": {
-   "en": "Read the units used with a Scanner. The bill is units × 6.5 plus a fixed charge of Rs 50. Print \"Units: <units>\" and \"Bill: Rs <amount>\" on two lines.",
-   "te": "Scanner తో వాడిన units చదవండి. Bill = units × 6.5 + స్థిర charge Rs 50. \"Units: <units>\", \"Bill: Rs <amount>\" రెండు lines లో print చేయండి.",
-   "hi": "Scanner से इस्तेमाल हुई units पढ़िए। Bill = units × 6.5 + तय charge Rs 50। \"Units: <units>\" और \"Bill: Rs <amount>\" दो lines में print कीजिए।"
+   "en": "Read the units used with a Scanner. The bill is units × 6.5 plus a fixed charge of Rs 50. Print \"Units: <units>\" and \"Bill: Rs <amount>\" on two lines. We run your program several times with different input (some runs are shown under Tests, some are hidden), so it must work for any input.",
+   "te": "Scanner తో వాడిన units చదవండి. Bill = units × 6.5 + స్థిర charge Rs 50. \"Units: <units>\", \"Bill: Rs <amount>\" రెండు lines లో print చేయండి. మీ program ని వేర్వేరు input తో చాలాసార్లు run చేస్తాం (కొన్ని Tests కింద కనిపిస్తాయి, కొన్ని దాచి ఉంటాయి), కాబట్టి ఏ input కైనా పని చేయాలి.",
+   "hi": "Scanner से इस्तेमाल हुई units पढ़िए। Bill = units × 6.5 + तय charge Rs 50। \"Units: <units>\" और \"Bill: Rs <amount>\" दो lines में print कीजिए। हम आपका program अलग-अलग input के साथ कई बार चलाते हैं (कुछ Tests में दिखते हैं, कुछ छिपे हैं), इसलिए उसे हर input पर चलना चाहिए।"
   },
   "starter": "public class Main {\n    public static void main(String[] args) {\n        // read units, work out the bill, print two lines\n    }\n}\n",
   "tests": [
+   {
+    "name": "120 units",
+    "stdin": "120",
+    "output": "Units: 120\nBill: Rs 830.0"
+   },
+   {
+    "name": "0 units",
+    "stdin": "0",
+    "output": "Units: 0\nBill: Rs 50.0"
+   },
+   {
+    "name": "10 units",
+    "stdin": "10",
+    "output": "Units: 10\nBill: Rs 115.0"
+   },
+   {
+    "name": "1 unit",
+    "stdin": "1",
+    "output": "Units: 1\nBill: Rs 56.5",
+    "hidden": true
+   },
+   {
+    "name": "200 units",
+    "stdin": "200",
+    "output": "Units: 200\nBill: Rs 1350.0",
+    "hidden": true
+   },
    {
     "name": "imports Scanner",
     "pattern": "import\\s+java\\.util\\.(Scanner|\\*)\\s*;"

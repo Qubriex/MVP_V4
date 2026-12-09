@@ -230,12 +230,48 @@
    ],
    "task": {
     "prompt": {
-     "en": "Write a method static String grade(int marks) that returns \"A\" for 75 and above, \"B\" for 50 to 74, \"C\" for 35 to 49, and \"Fail\" below 35.",
-     "te": "static String grade(int marks) method రాయండి: 75 పైబడితే \"A\", 50–74 కి \"B\", 35–49 కి \"C\", 35 కంటే తక్కువ \"Fail\".",
-     "hi": "static String grade(int marks) method लिखिए जो 75 और ऊपर \"A\", 50–74 पर \"B\", 35–49 पर \"C\" और 35 से नीचे \"Fail\" return करे।"
+     "en": "Write a method static String grade(int marks) that returns \"A\" for 75 and above, \"B\" for 50 to 74, \"C\" for 35 to 49, and \"Fail\" below 35. Only what the task names is graded: we call it with several values (some are shown under Tests, some are hidden). Your main is just for trying it out.",
+     "te": "static String grade(int marks) method రాయండి: 75 పైబడితే \"A\", 50–74 కి \"B\", 35–49 కి \"C\", 35 కంటే తక్కువ \"Fail\". Task లో చెప్పినదాన్ని మాత్రమే grade చేస్తాం: దాన్ని వేర్వేరు విలువలతో call చేస్తాం (కొన్ని Tests కింద కనిపిస్తాయి, కొన్ని దాచి ఉంటాయి). మీ main మీరు ప్రయత్నించి చూడటానికి మాత్రమే.",
+     "hi": "static String grade(int marks) method लिखिए जो 75 और ऊपर \"A\", 50–74 पर \"B\", 35–49 पर \"C\" और 35 से नीचे \"Fail\" return करे। सिर्फ़ वही grade होता है जो task में लिखा है: हम उसे कई values के साथ call करते हैं (कुछ Tests में दिखते हैं, कुछ छिपे हैं)। आपका main सिर्फ़ आज़माने के लिए है।"
     },
     "starter": "public class Main {\n    static String grade(int marks) {\n        return \"Fail\";\n    }\n\n    public static void main(String[] args) {\n        System.out.println(grade(80));\n    }\n}\n",
     "tests": [
+     {
+      "call": "grade(80)",
+      "expected": "A"
+     },
+     {
+      "call": "grade(50)",
+      "expected": "B"
+     },
+     {
+      "call": "grade(35)",
+      "expected": "C"
+     },
+     {
+      "call": "grade(10)",
+      "expected": "Fail"
+     },
+     {
+      "call": "grade(75)",
+      "expected": "A",
+      "hidden": true
+     },
+     {
+      "call": "grade(74)",
+      "expected": "B",
+      "hidden": true
+     },
+     {
+      "call": "grade(49)",
+      "expected": "C",
+      "hidden": true
+     },
+     {
+      "call": "grade(34)",
+      "expected": "Fail",
+      "hidden": true
+     },
      {
       "name": "checks 75 and above",
       "pattern": "marks\\s*>=\\s*75|75\\s*<=\\s*marks"
@@ -528,12 +564,34 @@
    ],
    "task": {
     "prompt": {
-     "en": "Write static int sumEven(int n) that returns the sum of all even numbers from 1 to n using a for loop.",
-     "te": "for loop తో 1 నుంచి n వరకు అన్ని సరి సంఖ్యల మొత్తం return చేసే static int sumEven(int n) రాయండి.",
-     "hi": "for loop से 1 से n तक सभी सम संख्याओं का जोड़ return करने वाला static int sumEven(int n) लिखिए।"
+     "en": "Write static int sumEven(int n) that returns the sum of all even numbers from 1 to n using a for loop. Only what the task names is graded: we call it with several values (some are shown under Tests, some are hidden). Your main is just for trying it out.",
+     "te": "for loop తో 1 నుంచి n వరకు అన్ని సరి సంఖ్యల మొత్తం return చేసే static int sumEven(int n) రాయండి. Task లో చెప్పినదాన్ని మాత్రమే grade చేస్తాం: దాన్ని వేర్వేరు విలువలతో call చేస్తాం (కొన్ని Tests కింద కనిపిస్తాయి, కొన్ని దాచి ఉంటాయి). మీ main మీరు ప్రయత్నించి చూడటానికి మాత్రమే.",
+     "hi": "for loop से 1 से n तक सभी सम संख्याओं का जोड़ return करने वाला static int sumEven(int n) लिखिए। सिर्फ़ वही grade होता है जो task में लिखा है: हम उसे कई values के साथ call करते हैं (कुछ Tests में दिखते हैं, कुछ छिपे हैं)। आपका main सिर्फ़ आज़माने के लिए है।"
     },
     "starter": "public class Main {\n    static int sumEven(int n) {\n        int total = 0;\n        return total;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(sumEven(10));\n    }\n}\n",
     "tests": [
+     {
+      "call": "sumEven(10)",
+      "expected": "30"
+     },
+     {
+      "call": "sumEven(1)",
+      "expected": "0"
+     },
+     {
+      "call": "sumEven(2)",
+      "expected": "2"
+     },
+     {
+      "call": "sumEven(7)",
+      "expected": "12",
+      "hidden": true
+     },
+     {
+      "call": "sumEven(100)",
+      "expected": "2550",
+      "hidden": true
+     },
      {
       "name": "uses a for loop",
       "pattern": "for\\s*\\(\\s*int\\s+\\w+\\s*=.*;.*;.*\\)"
@@ -840,12 +898,34 @@
    ],
    "task": {
     "prompt": {
-     "en": "Write static int digits(int n) that returns how many digits a positive number has, using a while loop (digits(0) is 1).",
-     "te": "while loop తో ఒక positive number కి ఎన్ని అంకెలు ఉన్నాయో return చేసే static int digits(int n) రాయండి (digits(0) = 1).",
-     "hi": "while loop से एक positive number के अंकों की संख्या return करने वाला static int digits(int n) लिखिए (digits(0) = 1)।"
+     "en": "Write static int digits(int n) that returns how many digits a positive number has, using a while loop (digits(0) is 1). Only what the task names is graded: we call it with several values (some are shown under Tests, some are hidden). Your main is just for trying it out.",
+     "te": "while loop తో ఒక positive number కి ఎన్ని అంకెలు ఉన్నాయో return చేసే static int digits(int n) రాయండి (digits(0) = 1). Task లో చెప్పినదాన్ని మాత్రమే grade చేస్తాం: దాన్ని వేర్వేరు విలువలతో call చేస్తాం (కొన్ని Tests కింద కనిపిస్తాయి, కొన్ని దాచి ఉంటాయి). మీ main మీరు ప్రయత్నించి చూడటానికి మాత్రమే.",
+     "hi": "while loop से एक positive number के अंकों की संख्या return करने वाला static int digits(int n) लिखिए (digits(0) = 1)। सिर्फ़ वही grade होता है जो task में लिखा है: हम उसे कई values के साथ call करते हैं (कुछ Tests में दिखते हैं, कुछ छिपे हैं)। आपका main सिर्फ़ आज़माने के लिए है।"
     },
     "starter": "public class Main {\n    static int digits(int n) {\n        return 1;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(digits(9876));\n    }\n}\n",
     "tests": [
+     {
+      "call": "digits(9876)",
+      "expected": "4"
+     },
+     {
+      "call": "digits(0)",
+      "expected": "1"
+     },
+     {
+      "call": "digits(5)",
+      "expected": "1"
+     },
+     {
+      "call": "digits(10)",
+      "expected": "2",
+      "hidden": true
+     },
+     {
+      "call": "digits(1000000)",
+      "expected": "7",
+      "hidden": true
+     },
      {
       "name": "uses a while loop",
       "pattern": "while\\s*\\("
@@ -1061,12 +1141,39 @@
    "hi": "Number guessing game"
   },
   "prompt": {
-   "en": "The secret number is 42. Read guesses with a Scanner in a while loop. Print \"Too low\" or \"Too high\" for wrong guesses. When the guess is right, print \"Correct in N tries\" and stop.",
-   "te": "రహస్య number 42. While loop లో Scanner తో guesses చదవండి. తప్పు guesses కి \"Too low\" లేదా \"Too high\" print చేయండి. సరైనప్పుడు \"Correct in N tries\" print చేసి ఆపండి.",
-   "hi": "गुप्त number 42 है। While loop में Scanner से guesses पढ़िए। ग़लत guess पर \"Too low\" या \"Too high\" print कीजिए। सही होने पर \"Correct in N tries\" print करके रुकिए।"
+   "en": "The secret number is 42. Read guesses with a Scanner in a while loop. Print \"Too low\" or \"Too high\" for wrong guesses. When the guess is right, print \"Correct in N tries\" and stop. We run your program several times with different input (some runs are shown under Tests, some are hidden), so it must work for any input.",
+   "te": "రహస్య number 42. While loop లో Scanner తో guesses చదవండి. తప్పు guesses కి \"Too low\" లేదా \"Too high\" print చేయండి. సరైనప్పుడు \"Correct in N tries\" print చేసి ఆపండి. మీ program ని వేర్వేరు input తో చాలాసార్లు run చేస్తాం (కొన్ని Tests కింద కనిపిస్తాయి, కొన్ని దాచి ఉంటాయి), కాబట్టి ఏ input కైనా పని చేయాలి.",
+   "hi": "गुप्त number 42 है। While loop में Scanner से guesses पढ़िए। ग़लत guess पर \"Too low\" या \"Too high\" print कीजिए। सही होने पर \"Correct in N tries\" print करके रुकिए। हम आपका program अलग-अलग input के साथ कई बार चलाते हैं (कुछ Tests में दिखते हैं, कुछ छिपे हैं), इसलिए उसे हर input पर चलना चाहिए।"
   },
   "starter": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int secret = 42;\n        // keep asking until the guess is right\n    }\n}\n",
   "tests": [
+   {
+    "name": "guesses 30, 50, 42",
+    "stdin": "30\n50\n42",
+    "output": "Too low\nToo high\nCorrect in 3 tries"
+   },
+   {
+    "name": "guess 42 first time",
+    "stdin": "42",
+    "output": "Correct in 1 tries"
+   },
+   {
+    "name": "guesses 41, 43, 42",
+    "stdin": "41\n43\n42",
+    "output": "Too low\nToo high\nCorrect in 3 tries"
+   },
+   {
+    "name": "four guesses",
+    "stdin": "1\n100\n50\n42",
+    "output": "Too low\nToo high\nToo high\nCorrect in 4 tries",
+    "hidden": true
+   },
+   {
+    "name": "always too high",
+    "stdin": "45\n44\n43\n42",
+    "output": "Too high\nToo high\nToo high\nCorrect in 4 tries",
+    "hidden": true
+   },
    {
     "name": "a while loop",
     "pattern": "while\\s*\\("
