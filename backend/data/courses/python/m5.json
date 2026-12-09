@@ -252,6 +252,17 @@
       "call": "(save_names(\"t3.txt\", [\"X\", \"Y\"]), save_names(\"t3.txt\", [\"Z\"]), count_lines(\"t3.txt\"))[2]",
       "expected": "1",
       "hidden": true
+     },
+     {
+      "name": "(save_names(\"t4.txt\", []), count_lines(\"t4.txt\"))[1]",
+      "call": "(save_names(\"t4.txt\", []), count_lines(\"t4.txt\"))[1]",
+      "expected": "0"
+     },
+     {
+      "name": "(save_names(\"t5.txt\", [\"P\", \"Q\", \"R\"]), count_lines(\"t5.txt\"))[1]",
+      "call": "(save_names(\"t5.txt\", [\"P\", \"Q\", \"R\"]), count_lines(\"t5.txt\"))[1]",
+      "expected": "3",
+      "hidden": true
      }
     ],
     "hints": [
@@ -554,6 +565,23 @@
       "call": "'ZeroDivisionError' in safe_divide.__code__.co_names",
       "expected": "True",
       "hidden": true
+     },
+     {
+      "name": "safe_divide(9, 3)",
+      "call": "safe_divide(9, 3)",
+      "expected": "3.0"
+     },
+     {
+      "name": "safe_divide(0, 5)",
+      "call": "safe_divide(0, 5)",
+      "expected": "0.0",
+      "hidden": true
+     },
+     {
+      "name": "safe_divide(1, 0)",
+      "call": "safe_divide(1, 0)",
+      "expected": "'cannot divide by zero'",
+      "hidden": true
      }
     ],
     "hints": [
@@ -777,6 +805,12 @@
     "name": "ignores blank lines",
     "call": "(open(\"m3.txt\", \"w\").write(\"A,1\\n\\nB,2\\n\"), load_marks(\"m3.txt\"))[1]",
     "expected": "{'A': 1, 'B': 2}",
+    "hidden": true
+   },
+   {
+    "name": "(open(\"m4.txt\", \"w\").write(\"X,50\\nY,\\n\"), load_marks(\"m4.txt\"))[1]",
+    "call": "(open(\"m4.txt\", \"w\").write(\"X,50\\nY,\\n\"), load_marks(\"m4.txt\"))[1]",
+    "expected": "{'X': 50}",
     "hidden": true
    }
   ],
