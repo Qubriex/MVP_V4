@@ -26,6 +26,15 @@ describe('QBX-032 — meaning-based Check grading', () => {
     expect(g.passed).toBe(false);
     expect(g.misconceptions.length).toBeGreaterThan(0);
   });
+  it('round 2 (rules_v3): a denied meaning is not an explanation', () => {
+    expect(gradeAnswer(l, '// does not give the whole number, % does not give the remainder and == does not compare', q).passed).toBe(false);
+    expect(gradeAnswer(l, '== does not store a value, it compares two values. // gives the whole number of overs, 9. % gives the remainder, 2', q).passed).toBe(true);
+  });
+  it('round 2 (rules_v3): a list of the words is not an explanation', () => {
+    const m = lessonById('py-m4-l2');
+    const words = m.check.keywords.map(g => g.find(a => /^[a-z]+$/i.test(a)) || g[0]).join(' ');
+    expect(gradeAnswer(m, `the answer uses ${words}`, m.check.questions[0].en).passed).toBe(false);
+  });
   it('copying the question is not an answer', () => {
     const g = gradeAnswer(l, q, q);
     expect(g).toMatchObject({ passed: false, copied: true });
