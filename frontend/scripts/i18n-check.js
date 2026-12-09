@@ -7,7 +7,8 @@
 //   3. t() is called where no useUiLang() hook defines it;
 //   4. English text is shown without t(): a JSX text node, a string or
 //      template literal rendered as a JSX child, or a readable attribute
-//      (placeholder, title, aria-label, alt, label) with 3+ Latin letters.
+//      (placeholder, title, aria-label, alt, label) with 3+ Latin letters;
+//   5. a te/hi value is still the English text (QBX-023).
 // Product names, codes, sample data and the like are listed in ALLOW; a line
 // marked /* i18n-ignore */ is skipped.
 //   node scripts/i18n-check.js [--verbose]
@@ -43,6 +44,17 @@ for (const [k, v] of Object.entries(en)) {
     if (dict[k] === undefined) problems.push(`missing ${name}: ${k}`);
     else if (holes(dict[k]) !== holes(v)) problems.push(`placeholder mismatch ${name}: ${k}`);
   }
+}
+
+// 5. QBX-023: a Telugu or Hindi value that is still the English text (two or
+// more English words). Product names, skill names and technical samples that
+// stay in English everywhere are listed here.
+const SAME_OK = [/^home\.s\d$/, /^demo\.[lc]\.skill\d$/, /^legal\.grievance1$/, /^adm\./, /^emp\.apiKeys\./, /^emp\.tools\.jwksJson$/,
+  /^learn\.profileRecords\.degreeExample$/, /^devx\./, /^lj\.(status|kind)\.dayone$/, /^lj\.dayone\.title$/];
+for (const [k, v] of Object.entries(en)) {
+  if (typeof v !== 'string' || SAME_OK.some(r => r.test(k))) continue;
+  if ((v.replace(/\{[^}]*\}/g, '').match(/[A-Za-z]{3,}/g) || []).length < 2) continue;
+  for (const [name, dict] of [['te', te], ['hi', hi]]) if (dict[k] === v && !allowed(v)) problems.push(`still English in ${name}: ${k}: ${v.slice(0, 60)}`);
 }
 
 // 2 and 3. Walk the source.

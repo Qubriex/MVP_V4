@@ -88,7 +88,7 @@ export default function Readiness() {
         <b>{t('lj.ready.bestFit')}</b>
         {data.best_fit.map(b => (
           <button key={b.id} type="button" className="ln-link ln-between" onClick={() => setParams({ role: b.id })}>
-            <span>{b.title}{b.employer ? ` · ${b.employer}` : ''}</span><span className="ln-small">{b.readiness} · {b.band_label}</span>
+            <span>{b.title}{b.employer ? ` · ${b.employer}` : ''}</span><span className="ln-small">{b.readiness} · {b.band ? t(`band.${b.band}`) : b.band_label}</span>
           </button>
         ))}
       </section>

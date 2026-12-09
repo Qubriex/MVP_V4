@@ -95,7 +95,7 @@ export async function readinessView(user, { roleId = null } = {}) {
   const plan = await dal.all('SELECT skill_name, source, created_at FROM learner_plan WHERE learner_id = ? ORDER BY created_at', user.id);
   return {
     roles: scored.map(({ skills, ...r }) => r),
-    best_fit: [...scored].sort((a, b) => b.readiness - a.readiness).slice(0, 3).map(r => ({ id: r.id, title: r.title, employer: r.employer, readiness: r.readiness, band_label: r.band_label })),
+    best_fit: [...scored].sort((a, b) => b.readiness - a.readiness).slice(0, 3).map(r => ({ id: r.id, title: r.title, employer: r.employer, readiness: r.readiness, band: r.band, band_label: r.band_label })),
     role: pick ? {
       ...pick, short: pick.skills.filter(s => s.required && !s.verified).map(s => s.name),
       hours_to_close: Math.round(pick.skills.reduce((a, s) => a + s.hours_to_close, 0) * 10) / 10,
