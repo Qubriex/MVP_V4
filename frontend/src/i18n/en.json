@@ -4207,5 +4207,9 @@
   "title.learn.dayone": "Day-One task",
   "title.learn.apply": "Apply",
   "title.learn.request": "Request",
-  "title.learn.notifications": "Notifications"
+  "title.learn.notifications": "Notifications",
+  "ui.load.failed": "Something went wrong while loading this page.",
+  "ui.load.offline": "Could not reach the server. Check your connection.",
+  "ui.load.errorId": "Error ID: {id}",
+  "lj.ready.empty": "Pick a role to see how ready you are."
 }

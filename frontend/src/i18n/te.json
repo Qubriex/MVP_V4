@@ -4208,5 +4208,9 @@
   "title.learn.dayone": "Day-One పని",
   "title.learn.apply": "దరఖాస్తు",
   "title.learn.request": "అభ్యర్థన",
-  "title.learn.notifications": "నోటిఫికేషన్‌లు"
+  "title.learn.notifications": "నోటిఫికేషన్‌లు",
+  "ui.load.failed": "ఈ పేజీ లోడ్ అవుతున్నప్పుడు సమస్య వచ్చింది.",
+  "ui.load.offline": "సర్వర్‌ను చేరుకోలేకపోయాం. మీ ఇంటర్నెట్ కనెక్షన్ చూడండి.",
+  "ui.load.errorId": "ఎర్రర్ ID: {id}",
+  "lj.ready.empty": "మీరు ఎంత సిద్ధంగా ఉన్నారో చూడటానికి ఒక ఉద్యోగ పాత్రను ఎంచుకోండి."
 }

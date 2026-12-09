@@ -16,6 +16,8 @@ import { bandOf, BAND_LABEL } from '../readiness/cohort.js';
 import { mapSeq } from '../util/seq.js';
 
 const parse = (s, d) => { try { return JSON.parse(s); } catch { return d; } };
+// QBX-043: a NULL or non-list column parses to null; always hand back a list.
+const list = (s) => { const v = parse(s, []); return Array.isArray(v) ? v : []; };
 
 async function roleList(user) {
   const qubirex = (await matchedRoles(user)).map(r => ({ id: r.id, title: r.title, employer: r.employer, source: 'qubirex', interview_promise: r.interview_promise, stage: r.stage }));
@@ -30,7 +32,7 @@ async function roleSkills(id) {
     return j ? j.skills.map(s => ({ key: s.key, name: s.name, required: s.required, hours: s.hours })) : null;
   }
   const r = await dal.one('SELECT skills_json FROM employer_roles WHERE id = ?', id);
-  return r ? parse(r.skills_json, []).map(s => ({ key: s.key, name: s.name, required: s.required !== false, hours: market.SKILLS[s.key]?.hours || 6 })) : null;
+  return r ? list(r.skills_json).map(s => ({ key: s.key, name: s.name, required: s.required !== false, hours: market.SKILLS[s.key]?.hours || 6 })) : null;
 }
 
 /** Score one role for a learner: readiness, band and the three bars per skill. */
@@ -80,9 +82,9 @@ export async function readinessView(user, { roleId = null } = {}) {
   const roles = await roleList(user);
   const scored = await mapSeq(roles, async (r) => ({ ...r, ...(await scoreRole(el, map, mastered, minutesById, await roleSkills(r.id) || [])) }));
   const profile = await dal.one('SELECT target_roles FROM learner_profiles WHERE learner_id = ?', user.id);
-  const wanted = parse(profile?.target_roles, []).map(x => String(x).toLowerCase());
+  const wanted = list(profile?.target_roles).map(x => String(x).toLowerCase()).filter(Boolean);
   const pick = (roleId && scored.find(r => r.id === roleId))
-    || scored.find(r => wanted.some(w => r.title.toLowerCase().includes(w.replace(/s$/, ''))))
+    || scored.find(r => wanted.some(w => String(r.title || '').toLowerCase().includes(w.replace(/s$/, ''))))
     || [...scored].sort((a, b) => b.readiness - a.readiness)[0] || null;
   const plan = await dal.all('SELECT skill_name, source, created_at FROM learner_plan WHERE learner_id = ? ORDER BY created_at', user.id);
   return {

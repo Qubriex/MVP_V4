@@ -14,19 +14,21 @@ import { PageHeader, Skeleton, Select, BandPill } from '../../components/shared/
 import { WhyThis } from '../../components/shared/Popover';
 import { ReadinessWords } from '../../components/learn/journey';
 import { GroupedBars } from '../../components/shared/Charts';
+import LoadError from '../../components/shared/LoadError';
 
 export default function Readiness() {
   const { t } = useUiLang();
   const [params, setParams] = useSearchParams();
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
+  const [loadError, setLoadError] = useState(null);
   const role = params.get('role');
-  const load = useCallback(() => api.get('/learner/readiness', { params: role ? { role } : {} }).then(r => setData(r.data)).catch(e => setError(errMsg(e))), [role]);
+  const load = useCallback(() => { setLoadError(null); return api.get('/learner/readiness', { params: role ? { role } : {} }).then(r => setData(r.data)).catch(e => setLoadError(e)); }, [role]);
   useEffect(() => { load(); }, [load]);
   const add = async (skill) => { try { const r = await api.post('/learner/plan', { skill, source: 'readiness' }); setData(d => ({ ...d, plan: r.data.plan })); } catch (e) { setError(errMsg(e)); } };
   const inPlan = (name) => (data?.plan || []).some(p => p.skill_name === name);
 
-  if (!data) return error ? <div className="ln-error" role="alert">{error}</div> : <Skeleton lines={6} card />;
+  if (!data) return loadError ? <LoadError error={loadError} onRetry={load} /> : <Skeleton lines={6} card />;
   const r = data.role;
   return (
     <>
@@ -35,6 +37,7 @@ export default function Readiness() {
           {data.roles.map(x => <option key={x.id} value={x.id}>{x.title}{x.employer ? ` · ${x.employer}` : ''}</option>)}
         </Select>} />
       {error && <div className="ln-error" role="alert">{error}</div>}
+      {!r && <div className="ln-note" data-ready-empty>{t('lj.ready.empty')}</div>}
       {r && (
         <>
           <section className="ln-card ln-col" style={{ gap: 8 }}>

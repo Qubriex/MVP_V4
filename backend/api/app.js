@@ -100,6 +100,15 @@ export function createApp({ drainOutbox = null } = {}) {
     req.id = req.headers['x-request-id'] && /^[\w-]{1,64}$/.test(req.headers['x-request-id']) ? req.headers['x-request-id'] : crypto.randomUUID();
     req.log = logger.child({ reqId: req.id });
     res.set('X-Request-Id', req.id);
+    // QBX-043: every server error carries a short error ID that matches the
+    // server log line (reqId), so a tester can quote it. No stack traces.
+    const json = res.json.bind(res);
+    res.json = (body) => {
+      if (res.statusCode >= 500 && body && typeof body === 'object' && !Array.isArray(body) && !body.error_id) {
+        body = { ...body, error_id: String(req.id).slice(0, 8) };
+      }
+      return json(body);
+    };
     const started = Date.now();
     res.on('finish', () => req.log.info('http.request', { method: req.method, path: req.path, status: res.statusCode, ms: Date.now() - started }));
     next();

@@ -14,7 +14,7 @@ import { forcedResult } from './forced.js';
 
 const DAY = 86400000;
 const err = (status, message) => Object.assign(new Error(message), { status });
-const parse = (s, d) => { try { return JSON.parse(s); } catch { return d; } };
+const parse = (s, d) => { try { const v = JSON.parse(s); return v ?? d; } catch { return d; } };
 const sha = (s) => crypto.createHash('sha256').update(String(s)).digest('hex');
 
 // ─── Day-One Simulation ────────────────────────────────────────────────────────
