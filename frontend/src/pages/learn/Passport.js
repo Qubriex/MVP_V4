@@ -296,7 +296,7 @@ export default function Passport() {
             </div>
           ));
         })()}
-        <p className="ln-small ln-muted">{p.note || t('learn.passport.labelsComputedFromDated')} {' '}{t('learn.passport.reviewsKeepSkillsFresh')}{' '} <Link className="ln-link" to="/learn/reviews">{t('learn.passport.seeReviewsDue')}</Link>.</p>
+        <p className="ln-small ln-muted">{t('learn.passport.labelsComputedFromDated')} {' '}{t('learn.passport.reviewsKeepSkillsFresh')}{' '} <Link className="ln-link" to="/learn/reviews">{t('learn.passport.seeReviewsDue')}</Link>.</p>
       </section>
 
       <ProvesCard />

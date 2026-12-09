@@ -117,13 +117,13 @@ export default function Topics() {
               </button>
               {open && (
                 <div className="ln-col" style={{ gap: 10 }}>
-                  <span className="ln-small">{c.summary}</span>
+                  <span className="ln-small" data-content>{c.summary}</span>
                   <span className="ln-xs ln-muted">{t('inst.topics.checkedBy')}</span>
                   {c.status === 'draft' && <div className="ln-note">{t('lj.courses.draftNote')}</div>}
                   {c.modules.map(m => (
                     <div key={m.id} className="ln-col" style={{ gap: 6 }}>
                       <b className="ln-small">{t('lj.course.moduleN', { n: m.n })} · {m.title}</b>
-                      {m.lessons.length === 0 && <span className="ln-xs ln-muted">{m.summary}</span>}
+                      {m.lessons.length === 0 && <span className="ln-xs ln-muted" data-content>{m.summary}</span>}
                       <ul className="lj-lessons">
                         {m.lessons.map(l => (
                           <li key={l.id} data-topic-lesson={l.id} style={{ flexWrap: 'wrap' }}>
