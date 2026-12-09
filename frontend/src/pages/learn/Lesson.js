@@ -96,22 +96,34 @@ function TestResults({ results, tr }) {
   const t = tr || ui.t;
   if (!results) return null;
   let hiddenN = 0;
+  // QBX-041: style checks are tips, never failures; they show only when not met.
+  const tests = results.filter(r => !r.hint);
+  const tips = results.filter(r => r.hint && !r.passed && !r.hidden);
   return (
-    <ul className="lj-tests" data-test-results>
-      {results.map((r, i) => {
-        const name = r.hidden ? t('lj.lesson.hiddenTest', { n: (hiddenN += 1) }) : r.name;
-        return (
-          <li key={i} className={r.passed ? 'is-pass' : 'is-fail'} data-passed={r.passed ? 'yes' : 'no'}>
-            {r.passed ? <Check size={16} aria-hidden="true" /> : <X size={16} aria-hidden="true" />}
-            <span className="ln-col" style={{ gap: 2 }}>
-              <b className="ln-small">{name}</b>
-              {!r.passed && !r.hidden && <span className="ln-xs">{t('lj.lesson.expectedGot', { expected: r.expected, got: r.got ?? '—' })}</span>}
-              {!r.passed && r.hidden && <span className="ln-xs">{t('lj.lesson.hiddenFailed')}</span>}
-            </span>
-          </li>
-        );
-      })}
-    </ul>
+    <>
+      <ul className="lj-tests" data-test-results>
+        {tests.map((r, i) => {
+          // A call test reads as one line: isLeap(1900) → false.
+          const label = r.call && (!r.name || r.name === r.call) && r.expected != null ? `${r.call} → ${r.expected}` : r.name;
+          const name = r.hidden ? t('lj.lesson.hiddenTest', { n: (hiddenN += 1) }) : label;
+          return (
+            <li key={i} className={r.passed ? 'is-pass' : 'is-fail'} data-passed={r.passed ? 'yes' : 'no'}>
+              {r.passed ? <Check size={16} aria-hidden="true" /> : <X size={16} aria-hidden="true" />}
+              <span className="ln-col" style={{ gap: 2 }}>
+                <b className="ln-small">{name}</b>
+                {!r.passed && !r.hidden && <span className="ln-xs">{t('lj.lesson.expectedGot', { expected: r.expected, got: r.got ?? '—' })}</span>}
+                {!r.passed && r.hidden && <span className="ln-xs">{t('lj.lesson.hiddenFailed')}</span>}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+      {tips.length > 0 && (
+        <ul className="lj-tests lj-tips" data-style-tips>
+          {tips.map((r, i) => <li key={i} className="ln-xs"><Lightbulb size={14} aria-hidden="true" /> {t('lj.lesson.styleTip', { tip: r.name })}</li>)}
+        </ul>
+      )}
+    </>
   );
 }
 

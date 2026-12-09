@@ -2,6 +2,8 @@
 // learner's language (QBX-037). The error's own name stays in English, as
 // the learner will see it everywhere else.
 const HELP = {
+  // QBX-041: the learner's code compiles, but the grader cannot call a method the task names.
+  'grader:': { en: 'Your code compiles, but the method the task asks for was not found with the same name and parameter types. Keep the method header from the task (name, parameters and return type).', te: 'మీ code compile అయింది, కానీ task అడిగిన method అదే పేరు, అవే parameter types తో దొరకలేదు. Task లో ఉన్న method header (పేరు, parameters, return type) మార్చకండి.', hi: 'आपका code compile हो गया, पर task वाला method उसी नाम और parameter types के साथ नहीं मिला। Task का method header (नाम, parameters, return type) वैसा ही रखिए।' },
   SyntaxError: { en: 'Python could not read a line: look for a missing colon (:), bracket or quote.', te: 'ఒక లైన్‌ని Python చదవలేకపోయింది: colon (:), bracket లేదా quote మిస్ అయిందేమో చూడండి.', hi: 'Python एक लाइन नहीं पढ़ पाया: कोई colon (:), bracket या quote छूटा तो नहीं, देखिए।' },
   IndentationError: { en: 'The spaces at the start of a line are wrong: lines inside if, for, while or def need the same indent (4 spaces).', te: 'లైన్ మొదట్లో spaces తప్పుగా ఉన్నాయి: if, for, while, def లోపలి లైన్లకు ఒకే indent (4 spaces) కావాలి.', hi: 'लाइन की शुरुआत के spaces गलत हैं: if, for, while या def के अंदर की लाइनों में एक जैसा indent (4 spaces) चाहिए।' },
   NameError: { en: 'A name is used before it has a value: check the spelling, and that you created it first.', te: 'విలువ ఇవ్వకముందే ఒక పేరు వాడారు: spelling చూడండి, ముందుగా దాన్ని సృష్టించారో లేదో చూడండి.', hi: 'किसी नाम को मान देने से पहले इस्तेमाल किया गया: spelling देखिए, और पहले उसे बनाया या नहीं।' },

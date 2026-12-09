@@ -1,0 +1,4 @@
+docs/qa/smoke
+docs/qa/regression-*
+docs/qa/review-pack
+*.mp4

@@ -107,6 +107,31 @@
         }
       }
     },
+    "/api/admin/content-review": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "operationId": "get_admin_content_review",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
     "/api/admin/demo": {
       "get": {
         "tags": [
@@ -193,6 +218,31 @@
             "$ref": "#/components/parameters/CsrfToken"
           }
         ]
+      }
+    },
+    "/api/admin/env-check": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "operationId": "get_admin_env_check",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
       }
     },
     "/api/admin/help-requests": {

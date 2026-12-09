@@ -224,6 +224,23 @@
       "call": "(lambda s: (top_three(s), s)[1])([5, 1, 9, 7])",
       "expected": "[5, 1, 9, 7]",
       "hidden": true
+     },
+     {
+      "name": "top_three([10, 20])",
+      "call": "top_three([10, 20])",
+      "expected": "[20, 10]"
+     },
+     {
+      "name": "top_three([5, 5, 5, 5])",
+      "call": "top_three([5, 5, 5, 5])",
+      "expected": "[5, 5, 5]",
+      "hidden": true
+     },
+     {
+      "name": "top_three([3, 9, 1, 9])",
+      "call": "top_three([3, 9, 1, 9])",
+      "expected": "[9, 9, 3]",
+      "hidden": true
      }
     ],
     "hints": [
@@ -525,6 +542,23 @@
       "call": "min_max([7])",
       "expected": "(7, 7)",
       "hidden": true
+     },
+     {
+      "name": "min_max([-5, 0, 5])",
+      "call": "min_max([-5, 0, 5])",
+      "expected": "(-5, 5)"
+     },
+     {
+      "name": "min_max([3, 3, 1])",
+      "call": "min_max([3, 3, 1])",
+      "expected": "(1, 3)",
+      "hidden": true
+     },
+     {
+      "name": "min_max([10, -10])",
+      "call": "min_max([10, -10])",
+      "expected": "(-10, 10)",
+      "hidden": true
      }
     ],
     "hints": [
@@ -814,6 +848,23 @@
      {
       "name": "all the same",
       "call": "unique_count([\"x\", \"x\", \"x\"])",
+      "expected": "1",
+      "hidden": true
+     },
+     {
+      "name": "unique_count([\"a\", \"A\"])",
+      "call": "unique_count([\"a\", \"A\"])",
+      "expected": "2"
+     },
+     {
+      "name": "unique_count([\"p\", \"q\", \"r\", \"p\"])",
+      "call": "unique_count([\"p\", \"q\", \"r\", \"p\"])",
+      "expected": "3",
+      "hidden": true
+     },
+     {
+      "name": "unique_count([\"z\"])",
+      "call": "unique_count([\"z\"])",
       "expected": "1",
       "hidden": true
      }
@@ -1107,6 +1158,23 @@
       "call": "count_votes([\"A\", \"A\", \"A\"])",
       "expected": "{'A': 3}",
       "hidden": true
+     },
+     {
+      "name": "count_votes([\"X\"])",
+      "call": "count_votes([\"X\"])",
+      "expected": "{'X': 1}"
+     },
+     {
+      "name": "count_votes([\"a\", \"b\", \"a\", \"c\", \"b\", \"a\"])",
+      "call": "count_votes([\"a\", \"b\", \"a\", \"c\", \"b\", \"a\"])",
+      "expected": "{'a': 3, 'b': 2, 'c': 1}",
+      "hidden": true
+     },
+     {
+      "name": "count_votes([\"Ravi\", \"ravi\"])",
+      "call": "count_votes([\"Ravi\", \"ravi\"])",
+      "expected": "{'Ravi': 1, 'ravi': 1}",
+      "hidden": true
      }
     ],
     "hints": [
@@ -1387,6 +1455,23 @@
       "call": "initials(\"  anu   priya \")",
       "expected": "'A.P.'",
       "hidden": true
+     },
+     {
+      "name": "initials(\"anu\")",
+      "call": "initials(\"anu\")",
+      "expected": "'A.'"
+     },
+     {
+      "name": "initials(\"Kiran K Reddy\")",
+      "call": "initials(\"Kiran K Reddy\")",
+      "expected": "'K.K.R.'",
+      "hidden": true
+     },
+     {
+      "name": "initials(\"a b c d\")",
+      "call": "initials(\"a b c d\")",
+      "expected": "'A.B.C.D.'",
+      "hidden": true
      }
     ],
     "hints": [
@@ -1595,6 +1680,17 @@
     "name": "top uses by_category",
     "call": "'by_category' in top_category.__code__.co_names",
     "expected": "True",
+    "hidden": true
+   },
+   {
+    "name": "top_category([(\"rent\", 5000)])",
+    "call": "top_category([(\"rent\", 5000)])",
+    "expected": "'rent'"
+   },
+   {
+    "name": "by_category([(\"a\", 1), (\"a\", 2), (\"b\", 3)])",
+    "call": "by_category([(\"a\", 1), (\"a\", 2), (\"b\", 3)])",
+    "expected": "{'a': 3, 'b': 3}",
     "hidden": true
    }
   ],

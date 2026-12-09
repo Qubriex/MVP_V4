@@ -259,6 +259,11 @@
       "call": "_qbx_out(lambda: (show_menu(), show_menu()))",
       "expected": "'1. Tea\\n2. Coffee\\n1. Tea\\n2. Coffee\\n'",
       "hidden": true
+     },
+     {
+      "name": "_qbx_out(show_menu).count('\\n')",
+      "call": "_qbx_out(show_menu).count('\\n')",
+      "expected": "2"
      }
     ],
     "hints": [
@@ -561,6 +566,16 @@
       "call": "_qbx_out(welcome, 'Anu', 'New Delhi')",
       "expected": "'Welcome Anu from New Delhi\\n'",
       "hidden": true
+     },
+     {
+      "name": "_qbx_out(welcome, 'Anu', 'Hyderabad')",
+      "call": "_qbx_out(welcome, 'Anu', 'Hyderabad')",
+      "expected": "'Welcome Anu from Hyderabad\\n'"
+     },
+     {
+      "name": "_qbx_out(welcome, 'Kiran', 'Pune')",
+      "call": "_qbx_out(welcome, 'Kiran', 'Pune')",
+      "expected": "'Welcome Kiran from Pune\\n'"
      }
     ],
     "hints": [
@@ -893,6 +908,17 @@
       "call": "multiply(2.5, 4)",
       "expected": "10.0",
       "hidden": true
+     },
+     {
+      "name": "multiply(7, 8)",
+      "call": "multiply(7, 8)",
+      "expected": "56"
+     },
+     {
+      "name": "multiply(-3, -3)",
+      "call": "multiply(-3, -3)",
+      "expected": "9",
+      "hidden": true
      }
     ],
     "hints": [
@@ -1220,6 +1246,17 @@
       "call": "'sum_to' in sum_to.__code__.co_names",
       "expected": "True",
       "hidden": true
+     },
+     {
+      "name": "sum_to(1)",
+      "call": "sum_to(1)",
+      "expected": "1"
+     },
+     {
+      "name": "sum_to(100)",
+      "call": "sum_to(100)",
+      "expected": "5050",
+      "hidden": true
      }
     ],
     "hints": [
@@ -1440,6 +1477,11 @@
     "call": "'total' in grade.__code__.co_names",
     "expected": "True",
     "hidden": true
+   },
+   {
+    "name": "grade([75, 75])",
+    "call": "grade([75, 75])",
+    "expected": "'A'"
    }
   ],
   "hints": [

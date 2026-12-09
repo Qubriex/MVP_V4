@@ -219,12 +219,34 @@
    ],
    "task": {
     "prompt": {
-     "en": "Write static int safeDivide(int a, int b) that returns a / b, or -1 when b is 0, by catching ArithmeticException.",
-     "te": "ArithmeticException పట్టుకుని a / b return చేసే, b 0 అయితే -1 return చేసే static int safeDivide(int a, int b) రాయండి.",
-     "hi": "ArithmeticException पकड़कर a / b return करने वाला, और b के 0 होने पर -1 return करने वाला static int safeDivide(int a, int b) लिखिए।"
+     "en": "Write static int safeDivide(int a, int b) that returns a / b, or -1 when b is 0, by catching ArithmeticException. Only what the task names is graded: we call it with several values (some are shown under Tests, some are hidden). Your main is just for trying it out.",
+     "te": "ArithmeticException పట్టుకుని a / b return చేసే, b 0 అయితే -1 return చేసే static int safeDivide(int a, int b) రాయండి. Task లో చెప్పినదాన్ని మాత్రమే grade చేస్తాం: దాన్ని వేర్వేరు విలువలతో call చేస్తాం (కొన్ని Tests కింద కనిపిస్తాయి, కొన్ని దాచి ఉంటాయి). మీ main మీరు ప్రయత్నించి చూడటానికి మాత్రమే.",
+     "hi": "ArithmeticException पकड़कर a / b return करने वाला, और b के 0 होने पर -1 return करने वाला static int safeDivide(int a, int b) लिखिए। सिर्फ़ वही grade होता है जो task में लिखा है: हम उसे कई values के साथ call करते हैं (कुछ Tests में दिखते हैं, कुछ छिपे हैं)। आपका main सिर्फ़ आज़माने के लिए है।"
     },
     "starter": "public class Main {\n    static int safeDivide(int a, int b) {\n        return a / b;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(safeDivide(10, 2));\n    }\n}\n",
     "tests": [
+     {
+      "call": "safeDivide(10, 2)",
+      "expected": "5"
+     },
+     {
+      "call": "safeDivide(5, 0)",
+      "expected": "-1"
+     },
+     {
+      "call": "safeDivide(7, 7)",
+      "expected": "1"
+     },
+     {
+      "call": "safeDivide(0, 3)",
+      "expected": "0",
+      "hidden": true
+     },
+     {
+      "call": "safeDivide(-9, 3)",
+      "expected": "-3",
+      "hidden": true
+     },
      {
       "name": "uses try",
       "pattern": "try\\s*\\{"
@@ -519,12 +541,37 @@
    ],
    "task": {
     "prompt": {
-     "en": "Write static int countLines(String fileName) that returns the number of lines in the file, or -1 if the file cannot be read. In main, write two lines to notes.txt first and print countLines(\"notes.txt\").",
-     "te": "File లోని lines సంఖ్యను return చేసే, file చదవలేకపోతే -1 return చేసే static int countLines(String fileName) రాయండి. main లో ముందుగా notes.txt లో రెండు lines రాసి countLines(\"notes.txt\") print చేయండి.",
-     "hi": "static int countLines(String fileName) लिखिए जो file की lines की संख्या return करे, या file न पढ़ पाए तो -1। main में पहले notes.txt में दो lines लिखिए और countLines(\"notes.txt\") print कीजिए।"
+     "en": "Write static int countLines(String fileName) that returns the number of lines in the file, or -1 if the file cannot be read. In main, write two lines to notes.txt first and print countLines(\"notes.txt\"). Only what the task names is graded: we call it with several values (some are shown under Tests, some are hidden). Your main is just for trying it out.",
+     "te": "File లోని lines సంఖ్యను return చేసే, file చదవలేకపోతే -1 return చేసే static int countLines(String fileName) రాయండి. main లో ముందుగా notes.txt లో రెండు lines రాసి countLines(\"notes.txt\") print చేయండి. Task లో చెప్పినదాన్ని మాత్రమే grade చేస్తాం: దాన్ని వేర్వేరు విలువలతో call చేస్తాం (కొన్ని Tests కింద కనిపిస్తాయి, కొన్ని దాచి ఉంటాయి). మీ main మీరు ప్రయత్నించి చూడటానికి మాత్రమే.",
+     "hi": "static int countLines(String fileName) लिखिए जो file की lines की संख्या return करे, या file न पढ़ पाए तो -1। main में पहले notes.txt में दो lines लिखिए और countLines(\"notes.txt\") print कीजिए। सिर्फ़ वही grade होता है जो task में लिखा है: हम उसे कई values के साथ call करते हैं (कुछ Tests में दिखते हैं, कुछ छिपे हैं)। आपका main सिर्फ़ आज़माने के लिए है।"
     },
     "starter": "public class Main {\n    static int countLines(String fileName) {\n        return 0;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(countLines(\"notes.txt\"));\n    }\n}\n",
     "tests": [
+     {
+      "name": "a file with two lines",
+      "run": "java.nio.file.Files.write(java.nio.file.Path.of(\"notes.txt\"), java.util.List.of(\"first\", \"second\")); return Main.countLines(\"notes.txt\");",
+      "expected": "2"
+     },
+     {
+      "call": "countLines(\"missing.txt\")",
+      "expected": "-1"
+     },
+     {
+      "name": "an empty file",
+      "run": "java.nio.file.Files.write(java.nio.file.Path.of(\"empty.txt\"), java.util.List.of()); return Main.countLines(\"empty.txt\");",
+      "expected": "0"
+     },
+     {
+      "name": "a file with five lines",
+      "run": "java.nio.file.Files.write(java.nio.file.Path.of(\"five.txt\"), java.util.List.of(\"a\",\"b\",\"c\",\"d\",\"e\")); return Main.countLines(\"five.txt\");",
+      "expected": "5",
+      "hidden": true
+     },
+     {
+      "call": "countLines(\"no-such-file.txt\")",
+      "expected": "-1",
+      "hidden": true
+     },
      {
       "name": "reads the lines",
       "pattern": "Files\\.readAllLines\\s*\\("
@@ -733,12 +780,38 @@
    "hi": "Marks file loader"
   },
   "prompt": {
-   "en": "Write static double averageFromFile(String fileName) that reads lines \"name,mark\", skips lines whose mark is not a number (catch NumberFormatException), and returns the average of the good marks. Return 0 if the file is missing (catch IOException) or has no good marks. In main, write \"Ravi,80\", \"Sita,absent\", \"Anu,70\" to marks.txt and print the average, then print the average of \"nofile.txt\".",
-   "te": "\"name,mark\" lines చదివి, mark number కాని lines దాటవేసి (NumberFormatException పట్టుకుని), మంచి marks సగటు return చేసే static double averageFromFile(String fileName) రాయండి. File లేకపోతే (IOException పట్టుకుని) లేదా మంచి marks లేకపోతే 0 return చేయండి. main లో marks.txt కి \"Ravi,80\", \"Sita,absent\", \"Anu,70\" రాసి సగటు print చేయండి, తర్వాత \"nofile.txt\" సగటు print చేయండి.",
-   "hi": "static double averageFromFile(String fileName) लिखिए जो \"name,mark\" lines पढ़े, जिन lines का mark number नहीं उन्हें छोड़े (NumberFormatException पकड़कर), और अच्छे marks का औसत return करे। File न हो (IOException पकड़कर) या कोई अच्छा mark न हो तो 0 return कीजिए। main में marks.txt में \"Ravi,80\", \"Sita,absent\", \"Anu,70\" लिखिए और औसत print कीजिए, फिर \"nofile.txt\" का औसत print कीजिए।"
+   "en": "Write static double averageFromFile(String fileName) that reads lines \"name,mark\", skips lines whose mark is not a number (catch NumberFormatException), and returns the average of the good marks. Return 0 if the file is missing (catch IOException) or has no good marks. In main, write \"Ravi,80\", \"Sita,absent\", \"Anu,70\" to marks.txt and print the average, then print the average of \"nofile.txt\". Only what the task names is graded: we call it with several values (some are shown under Tests, some are hidden). Your main is just for trying it out.",
+   "te": "\"name,mark\" lines చదివి, mark number కాని lines దాటవేసి (NumberFormatException పట్టుకుని), మంచి marks సగటు return చేసే static double averageFromFile(String fileName) రాయండి. File లేకపోతే (IOException పట్టుకుని) లేదా మంచి marks లేకపోతే 0 return చేయండి. main లో marks.txt కి \"Ravi,80\", \"Sita,absent\", \"Anu,70\" రాసి సగటు print చేయండి, తర్వాత \"nofile.txt\" సగటు print చేయండి. Task లో చెప్పినదాన్ని మాత్రమే grade చేస్తాం: దాన్ని వేర్వేరు విలువలతో call చేస్తాం (కొన్ని Tests కింద కనిపిస్తాయి, కొన్ని దాచి ఉంటాయి). మీ main మీరు ప్రయత్నించి చూడటానికి మాత్రమే.",
+   "hi": "static double averageFromFile(String fileName) लिखिए जो \"name,mark\" lines पढ़े, जिन lines का mark number नहीं उन्हें छोड़े (NumberFormatException पकड़कर), और अच्छे marks का औसत return करे। File न हो (IOException पकड़कर) या कोई अच्छा mark न हो तो 0 return कीजिए। main में marks.txt में \"Ravi,80\", \"Sita,absent\", \"Anu,70\" लिखिए और औसत print कीजिए, फिर \"nofile.txt\" का औसत print कीजिए। सिर्फ़ वही grade होता है जो task में लिखा है: हम उसे कई values के साथ call करते हैं (कुछ Tests में दिखते हैं, कुछ छिपे हैं)। आपका main सिर्फ़ आज़माने के लिए है।"
   },
   "starter": "public class Main {\n    static double averageFromFile(String fileName) {\n        return 0;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(averageFromFile(\"marks.txt\"));\n    }\n}\n",
   "tests": [
+   {
+    "name": "Ravi 80, Sita absent, Anu 70",
+    "run": "java.nio.file.Files.write(java.nio.file.Path.of(\"marks.txt\"), java.util.List.of(\"Ravi,80\", \"Sita,absent\", \"Anu,70\")); return Main.averageFromFile(\"marks.txt\");",
+    "expected": "75.0"
+   },
+   {
+    "call": "averageFromFile(\"nofile.txt\")",
+    "expected": "0.0"
+   },
+   {
+    "name": "no good marks",
+    "run": "java.nio.file.Files.write(java.nio.file.Path.of(\"bad.txt\"), java.util.List.of(\"A,x\", \"B,y\")); return Main.averageFromFile(\"bad.txt\");",
+    "expected": "0.0"
+   },
+   {
+    "name": "one mark",
+    "run": "java.nio.file.Files.write(java.nio.file.Path.of(\"one.txt\"), java.util.List.of(\"A,35\")); return Main.averageFromFile(\"one.txt\");",
+    "expected": "35.0",
+    "hidden": true
+   },
+   {
+    "name": "three good marks",
+    "run": "java.nio.file.Files.write(java.nio.file.Path.of(\"three.txt\"), java.util.List.of(\"A,10\", \"B,20\", \"C,40\", \"D,?\")); return Main.averageFromFile(\"three.txt\");",
+    "expected": "23.333333333333332",
+    "hidden": true
+   },
    {
     "name": "reads the file",
     "pattern": "Files\\.readAllLines\\s*\\("

@@ -243,12 +243,39 @@
    ],
    "task": {
     "prompt": {
-     "en": "Write class Book with fields String title and int pages, and a method boolean isLong() that is true when pages > 300. In main, make one book and print whether it is long.",
-     "te": "String title, int pages fields, pages > 300 అయితే true ఇచ్చే boolean isLong() method ఉన్న Book class రాయండి. main లో ఒక book చేసి అది long అవునో కాదో print చేయండి.",
-     "hi": "String title और int pages fields वाली Book class लिखिए, और boolean isLong() method जो pages > 300 पर true हो। main में एक book बनाकर print कीजिए कि वह long है या नहीं।"
+     "en": "Write class Book with fields String title and int pages, and a method boolean isLong() that is true when pages > 300. In main, make one book and print whether it is long. Only what the task names is graded: we call it with several values (some are shown under Tests, some are hidden). Your main is just for trying it out.",
+     "te": "String title, int pages fields, pages > 300 అయితే true ఇచ్చే boolean isLong() method ఉన్న Book class రాయండి. main లో ఒక book చేసి అది long అవునో కాదో print చేయండి. Task లో చెప్పినదాన్ని మాత్రమే grade చేస్తాం: దాన్ని వేర్వేరు విలువలతో call చేస్తాం (కొన్ని Tests కింద కనిపిస్తాయి, కొన్ని దాచి ఉంటాయి). మీ main మీరు ప్రయత్నించి చూడటానికి మాత్రమే.",
+     "hi": "String title और int pages fields वाली Book class लिखिए, और boolean isLong() method जो pages > 300 पर true हो। main में एक book बनाकर print कीजिए कि वह long है या नहीं। सिर्फ़ वही grade होता है जो task में लिखा है: हम उसे कई values के साथ call करते हैं (कुछ Tests में दिखते हैं, कुछ छिपे हैं)। आपका main सिर्फ़ आज़माने के लिए है।"
     },
     "starter": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(false);\n    }\n}\n",
     "tests": [
+     {
+      "name": "a 312-page book is long",
+      "run": "Book b = new Book(); b.title = \"Godan\"; b.pages = 312; return b.isLong();",
+      "expected": "true"
+     },
+     {
+      "name": "a 300-page book is not long",
+      "run": "Book b = new Book(); b.pages = 300; return b.isLong();",
+      "expected": "false"
+     },
+     {
+      "name": "a 301-page book is long",
+      "run": "Book b = new Book(); b.pages = 301; return b.isLong();",
+      "expected": "true"
+     },
+     {
+      "name": "a 50-page book",
+      "run": "Book b = new Book(); b.pages = 50; return b.isLong();",
+      "expected": "false",
+      "hidden": true
+     },
+     {
+      "name": "title is kept",
+      "run": "Book b = new Book(); b.title = \"Gitanjali\"; return b.title;",
+      "expected": "Gitanjali",
+      "hidden": true
+     },
      {
       "name": "class Book",
       "pattern": "class\\s+Book\\s*\\{"
@@ -576,12 +603,34 @@
    ],
    "task": {
     "prompt": {
-     "en": "Write class Ticket with fields from, to and fare, a constructor Ticket(String from, String to, int fare), and a second constructor Ticket(String from, String to) that uses fare 100. Print both tickets' fares from main.",
-     "te": "from, to, fare fields, constructor Ticket(String from, String to, int fare), fare 100 వాడే రెండో constructor Ticket(String from, String to) ఉన్న Ticket class రాయండి. main నుంచి రెండు tickets fares print చేయండి.",
-     "hi": "Ticket class लिखिए जिसमें from, to और fare fields हों, constructor Ticket(String from, String to, int fare), और fare 100 लेने वाला दूसरा constructor Ticket(String from, String to)। main से दोनों tickets के fares print कीजिए।"
+     "en": "Write class Ticket with fields from, to and fare, a constructor Ticket(String from, String to, int fare), and a second constructor Ticket(String from, String to) that uses fare 100. Print both tickets' fares from main. Only what the task names is graded: we call it with several values (some are shown under Tests, some are hidden). Your main is just for trying it out.",
+     "te": "from, to, fare fields, constructor Ticket(String from, String to, int fare), fare 100 వాడే రెండో constructor Ticket(String from, String to) ఉన్న Ticket class రాయండి. main నుంచి రెండు tickets fares print చేయండి. Task లో చెప్పినదాన్ని మాత్రమే grade చేస్తాం: దాన్ని వేర్వేరు విలువలతో call చేస్తాం (కొన్ని Tests కింద కనిపిస్తాయి, కొన్ని దాచి ఉంటాయి). మీ main మీరు ప్రయత్నించి చూడటానికి మాత్రమే.",
+     "hi": "Ticket class लिखिए जिसमें from, to और fare fields हों, constructor Ticket(String from, String to, int fare), और fare 100 लेने वाला दूसरा constructor Ticket(String from, String to)। main से दोनों tickets के fares print कीजिए। सिर्फ़ वही grade होता है जो task में लिखा है: हम उसे कई values के साथ call करते हैं (कुछ Tests में दिखते हैं, कुछ छिपे हैं)। आपका main सिर्फ़ आज़माने के लिए है।"
     },
     "starter": "class Ticket {\n    String from;\n    String to;\n    int fare;\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Ticket t = new Ticket();\n        System.out.println(t.fare);\n    }\n}\n",
     "tests": [
+     {
+      "call": "new Ticket(\"Hyderabad\", \"Vijayawada\", 450).fare",
+      "expected": "450"
+     },
+     {
+      "call": "new Ticket(\"Hyderabad\", \"Warangal\").fare",
+      "expected": "100"
+     },
+     {
+      "call": "new Ticket(\"Hyderabad\", \"Warangal\").to",
+      "expected": "Warangal"
+     },
+     {
+      "call": "new Ticket(\"A\", \"B\", 0).fare",
+      "expected": "0",
+      "hidden": true
+     },
+     {
+      "call": "new Ticket(\"X\", \"Y\").from",
+      "expected": "X",
+      "hidden": true
+     },
      {
       "name": "three-value constructor",
       "pattern": "Ticket\\s*\\(\\s*String\\s+\\w+\\s*,\\s*String\\s+\\w+\\s*,\\s*int\\s+\\w+\\s*\\)\\s*\\{[\\s\\S]*this\\.fare\\s*="
@@ -904,12 +953,35 @@
    ],
    "task": {
     "prompt": {
-     "en": "Given class Employee(name, salary) with double pay() returning salary, write class Manager extends Employee with an extra double bonus, a constructor that calls super, and pay() overridden to return salary + bonus.",
-     "te": "pay() salary return చేసే Employee(name, salary) class ఇచ్చాం; అదనపు double bonus, super call చేసే constructor, salary + bonus return చేసేలా override అయిన pay() ఉన్న class Manager extends Employee రాయండి.",
-     "hi": "Employee(name, salary) class दी गई है जिसका double pay() salary return करता है; class Manager extends Employee लिखिए जिसमें अतिरिक्त double bonus हो, super call करने वाला constructor हो, और pay() override होकर salary + bonus return करे।"
+     "en": "Given class Employee(name, salary) with double pay() returning salary, write class Manager extends Employee with an extra double bonus, a constructor that calls super, and pay() overridden to return salary + bonus. Only what the task names is graded: we call it with several values (some are shown under Tests, some are hidden). Your main is just for trying it out.",
+     "te": "pay() salary return చేసే Employee(name, salary) class ఇచ్చాం; అదనపు double bonus, super call చేసే constructor, salary + bonus return చేసేలా override అయిన pay() ఉన్న class Manager extends Employee రాయండి. Task లో చెప్పినదాన్ని మాత్రమే grade చేస్తాం: దాన్ని వేర్వేరు విలువలతో call చేస్తాం (కొన్ని Tests కింద కనిపిస్తాయి, కొన్ని దాచి ఉంటాయి). మీ main మీరు ప్రయత్నించి చూడటానికి మాత్రమే.",
+     "hi": "Employee(name, salary) class दी गई है जिसका double pay() salary return करता है; class Manager extends Employee लिखिए जिसमें अतिरिक्त double bonus हो, super call करने वाला constructor हो, और pay() override होकर salary + bonus return करे। सिर्फ़ वही grade होता है जो task में लिखा है: हम उसे कई values के साथ call करते हैं (कुछ Tests में दिखते हैं, कुछ छिपे हैं)। आपका main सिर्फ़ आज़माने के लिए है।"
     },
     "starter": "class Employee {\n    protected String name;\n    protected double salary;\n\n    Employee(String name, double salary) {\n        this.name = name;\n        this.salary = salary;\n    }\n\n    double pay() {\n        return salary;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(new Employee(\"Anu\", 30000).pay());\n    }\n}\n",
     "tests": [
+     {
+      "call": "new Manager(\"Ravi\", 50000, 8000).pay()",
+      "expected": "58000.0"
+     },
+     {
+      "name": "a Manager used as an Employee",
+      "run": "Employee e = new Manager(\"Anu\", 100, 25); return e.pay();",
+      "expected": "125.0"
+     },
+     {
+      "call": "new Employee(\"Sita\", 30000).pay()",
+      "expected": "30000.0"
+     },
+     {
+      "call": "new Manager(\"Kiran\", 1, 2.5).pay()",
+      "expected": "3.5",
+      "hidden": true
+     },
+     {
+      "call": "new Manager(\"Ravi\", 50000, 8000).name",
+      "expected": "Ravi",
+      "hidden": true
+     },
      {
       "name": "Manager extends Employee",
       "pattern": "class\\s+Manager\\s+extends\\s+Employee"
@@ -1217,12 +1289,36 @@
    ],
    "task": {
     "prompt": {
-     "en": "Given class Shape with double area() returning 0, write Circle(double r) and Square(double side) that extend Shape and override area(). In main, put both in a Shape[] and print the total area (Circle uses 3.14).",
-     "te": "0 return చేసే double area() ఉన్న Shape class ఇచ్చాం; Shape ని extend చేసి area() override చేసే Circle(double r), Square(double side) రాయండి. main లో రెండింటినీ Shape[] లో పెట్టి మొత్తం area print చేయండి (Circle కి 3.14).",
-     "hi": "Shape class दी है जिसका double area() 0 return करता है; Circle(double r) और Square(double side) लिखिए जो Shape extend करें और area() override करें। main में दोनों को Shape[] में रखकर कुल area print कीजिए (Circle के लिए 3.14)।"
+     "en": "Given class Shape with double area() returning 0, write Circle(double r) and Square(double side) that extend Shape and override area(). In main, put both in a Shape[] and print the total area (Circle uses 3.14). Only what the task names is graded: we call it with several values (some are shown under Tests, some are hidden). Your main is just for trying it out.",
+     "te": "0 return చేసే double area() ఉన్న Shape class ఇచ్చాం; Shape ని extend చేసి area() override చేసే Circle(double r), Square(double side) రాయండి. main లో రెండింటినీ Shape[] లో పెట్టి మొత్తం area print చేయండి (Circle కి 3.14). Task లో చెప్పినదాన్ని మాత్రమే grade చేస్తాం: దాన్ని వేర్వేరు విలువలతో call చేస్తాం (కొన్ని Tests కింద కనిపిస్తాయి, కొన్ని దాచి ఉంటాయి). మీ main మీరు ప్రయత్నించి చూడటానికి మాత్రమే.",
+     "hi": "Shape class दी है जिसका double area() 0 return करता है; Circle(double r) और Square(double side) लिखिए जो Shape extend करें और area() override करें। main में दोनों को Shape[] में रखकर कुल area print कीजिए (Circle के लिए 3.14)। सिर्फ़ वही grade होता है जो task में लिखा है: हम उसे कई values के साथ call करते हैं (कुछ Tests में दिखते हैं, कुछ छिपे हैं)। आपका main सिर्फ़ आज़माने के लिए है।"
     },
     "starter": "class Shape {\n    double area() {\n        return 0;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(0.0);\n    }\n}\n",
     "tests": [
+     {
+      "call": "new Circle(1).area()",
+      "expected": "3.14"
+     },
+     {
+      "call": "new Square(2).area()",
+      "expected": "4.0"
+     },
+     {
+      "name": "a Square used as a Shape",
+      "run": "Shape s = new Square(3); return s.area();",
+      "expected": "9.0"
+     },
+     {
+      "name": "total of a Circle(1) and a Square(2)",
+      "run": "Shape[] a = {new Circle(1), new Square(2)}; double t = 0; for (Shape s : a) t += s.area(); return t;",
+      "expected": "7.140000000000001",
+      "hidden": true
+     },
+     {
+      "call": "new Circle(2).area()",
+      "expected": "12.56",
+      "hidden": true
+     },
      {
       "name": "Circle extends Shape",
       "pattern": "class\\s+Circle\\s+extends\\s+Shape"
@@ -1548,12 +1644,34 @@
    ],
    "task": {
     "prompt": {
-     "en": "Write interface Shape { double area(); } and two classes, Circle(double r) and Rect(double w, double h), that implement it. Write static double totalArea(Shape[] shapes) that adds up the areas.",
-     "te": "interface Shape { double area(); }, దాన్ని implement చేసే Circle(double r), Rect(double w, double h) classes రాయండి. Areas కలిపే static double totalArea(Shape[] shapes) రాయండి.",
-     "hi": "interface Shape { double area(); } और उसे implement करने वाली दो classes, Circle(double r) और Rect(double w, double h), लिखिए। Areas जोड़ने वाला static double totalArea(Shape[] shapes) लिखिए।"
+     "en": "Write interface Shape { double area(); } and two classes, Circle(double r) and Rect(double w, double h), that implement it. Write static double totalArea(Shape[] shapes) that adds up the areas. Circle's area is Math.PI * r * r. Only what the task names is graded: we call it with several values (some are shown under Tests, some are hidden). Your main is just for trying it out.",
+     "te": "interface Shape { double area(); }, దాన్ని implement చేసే Circle(double r), Rect(double w, double h) classes రాయండి. Areas కలిపే static double totalArea(Shape[] shapes) రాయండి. Circle area = Math.PI * r * r. Task లో చెప్పినదాన్ని మాత్రమే grade చేస్తాం: దాన్ని వేర్వేరు విలువలతో call చేస్తాం (కొన్ని Tests కింద కనిపిస్తాయి, కొన్ని దాచి ఉంటాయి). మీ main మీరు ప్రయత్నించి చూడటానికి మాత్రమే.",
+     "hi": "interface Shape { double area(); } और उसे implement करने वाली दो classes, Circle(double r) और Rect(double w, double h), लिखिए। Areas जोड़ने वाला static double totalArea(Shape[] shapes) लिखिए। Circle का area = Math.PI * r * r। सिर्फ़ वही grade होता है जो task में लिखा है: हम उसे कई values के साथ call करते हैं (कुछ Tests में दिखते हैं, कुछ छिपे हैं)। आपका main सिर्फ़ आज़माने के लिए है।"
     },
     "starter": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(0.0);\n    }\n}\n",
     "tests": [
+     {
+      "call": "totalArea(new Shape[]{new Rect(2, 3), new Rect(4, 5)})",
+      "expected": "26.0"
+     },
+     {
+      "call": "new Rect(2, 3).area()",
+      "expected": "6.0"
+     },
+     {
+      "call": "totalArea(new Shape[0])",
+      "expected": "0.0"
+     },
+     {
+      "call": "new Circle(1).area()",
+      "expected": "3.141592653589793",
+      "hidden": true
+     },
+     {
+      "call": "totalArea(new Shape[]{new Circle(1), new Rect(1, 1)})",
+      "expected": "4.141592653589793",
+      "hidden": true
+     },
      {
       "name": "interface Shape",
       "pattern": "interface\\s+Shape\\s*\\{\\s*double\\s+area\\s*\\(\\s*\\)\\s*;\\s*\\}"
@@ -1896,12 +2014,39 @@
    ],
    "task": {
     "prompt": {
-     "en": "Write class Student with private String name and private int marks, a constructor Student(String name), a method setMarks(int m) that only accepts 0 to 100, and getMarks().",
-     "te": "private String name, private int marks, constructor Student(String name), 0 నుంచి 100 మాత్రమే అంగీకరించే setMarks(int m), getMarks() ఉన్న Student class రాయండి.",
-     "hi": "private String name और private int marks वाली Student class लिखिए, constructor Student(String name), setMarks(int m) जो सिर्फ़ 0 से 100 माने, और getMarks()।"
+     "en": "Write class Student with private String name and private int marks, a constructor Student(String name), a method setMarks(int m) that only accepts 0 to 100, and getMarks(). Only what the task names is graded: we call it with several values (some are shown under Tests, some are hidden). Your main is just for trying it out.",
+     "te": "private String name, private int marks, constructor Student(String name), 0 నుంచి 100 మాత్రమే అంగీకరించే setMarks(int m), getMarks() ఉన్న Student class రాయండి. Task లో చెప్పినదాన్ని మాత్రమే grade చేస్తాం: దాన్ని వేర్వేరు విలువలతో call చేస్తాం (కొన్ని Tests కింద కనిపిస్తాయి, కొన్ని దాచి ఉంటాయి). మీ main మీరు ప్రయత్నించి చూడటానికి మాత్రమే.",
+     "hi": "private String name और private int marks वाली Student class लिखिए, constructor Student(String name), setMarks(int m) जो सिर्फ़ 0 से 100 माने, और getMarks()। सिर्फ़ वही grade होता है जो task में लिखा है: हम उसे कई values के साथ call करते हैं (कुछ Tests में दिखते हैं, कुछ छिपे हैं)। आपका main सिर्फ़ आज़माने के लिए है।"
     },
     "starter": "class Student {\n    String name;\n    int marks;\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Student s = new Student();\n        s.marks = 150;\n        System.out.println(s.marks);\n    }\n}\n",
     "tests": [
+     {
+      "name": "setMarks(88) then getMarks()",
+      "run": "Student s = new Student(\"Sita\"); s.setMarks(88); return s.getMarks();",
+      "expected": "88"
+     },
+     {
+      "name": "150 is refused, 88 is kept",
+      "run": "Student s = new Student(\"Sita\"); s.setMarks(88); s.setMarks(150); return s.getMarks();",
+      "expected": "88"
+     },
+     {
+      "name": "a new student has 0",
+      "run": "return new Student(\"Anu\").getMarks();",
+      "expected": "0"
+     },
+     {
+      "name": "100 and 0 are accepted",
+      "run": "Student s = new Student(\"A\"); s.setMarks(100); int a = s.getMarks(); s.setMarks(0); return a + \",\" + s.getMarks();",
+      "expected": "100,0",
+      "hidden": true
+     },
+     {
+      "name": "-1 and 101 are refused",
+      "run": "Student s = new Student(\"A\"); s.setMarks(50); s.setMarks(-1); s.setMarks(101); return s.getMarks();",
+      "expected": "50",
+      "hidden": true
+     },
      {
       "name": "private fields",
       "pattern": "private\\s+String\\s+name\\s*;[\\s\\S]*private\\s+int\\s+marks\\s*;"
@@ -2120,12 +2265,39 @@
    "hi": "Library system"
   },
   "prompt": {
-   "en": "Write class Book with private title and boolean available (true at first), a constructor, getTitle(), isAvailable(), and borrow() that returns true and marks it unavailable only if it was available. Write class Library with a private Book[] of size 10 and a count, add(Book), borrow(String title) and availableCount(). Print the result of borrowing \"Godan\" twice and the available count.",
-   "te": "Private title, మొదట true అయిన boolean available, constructor, getTitle(), isAvailable(), అందుబాటులో ఉంటేనే true return చేసి unavailable గా గుర్తించే borrow() ఉన్న Book class రాయండి. Size 10 private Book[], count, add(Book), borrow(String title), availableCount() ఉన్న Library class రాయండి. \"Godan\" ని రెండుసార్లు borrow చేసిన ఫలితం, available count print చేయండి.",
-   "hi": "Private title और शुरू में true वाले boolean available के साथ Book class लिखिए: constructor, getTitle(), isAvailable(), और borrow() जो सिर्फ़ उपलब्ध होने पर true return करे और उसे unavailable करे। Library class लिखिए: size 10 का private Book[] और count, add(Book), borrow(String title) और availableCount()। \"Godan\" को दो बार borrow करने का result और available count print कीजिए।"
+   "en": "Write class Book with private title and boolean available (true at first), a constructor, getTitle(), isAvailable(), and borrow() that returns true and marks it unavailable only if it was available. Write class Library with a private Book[] of size 10 and a count, add(Book), borrow(String title) and availableCount(). Print the result of borrowing \"Godan\" twice and the available count. Only what the task names is graded: we call it with several values (some are shown under Tests, some are hidden). Your main is just for trying it out.",
+   "te": "Private title, మొదట true అయిన boolean available, constructor, getTitle(), isAvailable(), అందుబాటులో ఉంటేనే true return చేసి unavailable గా గుర్తించే borrow() ఉన్న Book class రాయండి. Size 10 private Book[], count, add(Book), borrow(String title), availableCount() ఉన్న Library class రాయండి. \"Godan\" ని రెండుసార్లు borrow చేసిన ఫలితం, available count print చేయండి. Task లో చెప్పినదాన్ని మాత్రమే grade చేస్తాం: దాన్ని వేర్వేరు విలువలతో call చేస్తాం (కొన్ని Tests కింద కనిపిస్తాయి, కొన్ని దాచి ఉంటాయి). మీ main మీరు ప్రయత్నించి చూడటానికి మాత్రమే.",
+   "hi": "Private title और शुरू में true वाले boolean available के साथ Book class लिखिए: constructor, getTitle(), isAvailable(), और borrow() जो सिर्फ़ उपलब्ध होने पर true return करे और उसे unavailable करे। Library class लिखिए: size 10 का private Book[] और count, add(Book), borrow(String title) और availableCount()। \"Godan\" को दो बार borrow करने का result और available count print कीजिए। सिर्फ़ वही grade होता है जो task में लिखा है: हम उसे कई values के साथ call करते हैं (कुछ Tests में दिखते हैं, कुछ छिपे हैं)। आपका main सिर्फ़ आज़माने के लिए है।"
   },
   "starter": "public class Main {\n    public static void main(String[] args) {\n        // build the library here\n    }\n}\n",
   "tests": [
+   {
+    "name": "borrow Godan twice",
+    "run": "Library l = new Library(); l.add(new Book(\"Godan\")); l.add(new Book(\"Gitanjali\")); return l.borrow(\"Godan\") + \" \" + l.borrow(\"Godan\");",
+    "expected": "true false"
+   },
+   {
+    "name": "available count after one borrow",
+    "run": "Library l = new Library(); l.add(new Book(\"Godan\")); l.add(new Book(\"Gitanjali\")); l.borrow(\"Godan\"); return l.availableCount();",
+    "expected": "1"
+   },
+   {
+    "name": "a new book is available",
+    "run": "Book b = new Book(\"X\"); return b.isAvailable() + \" \" + b.getTitle();",
+    "expected": "true X"
+   },
+   {
+    "name": "borrowing a missing title",
+    "run": "Library l = new Library(); l.add(new Book(\"Godan\")); return l.borrow(\"Nope\") + \" \" + l.availableCount();",
+    "expected": "false 1",
+    "hidden": true
+   },
+   {
+    "name": "Book.borrow twice",
+    "run": "Book b = new Book(\"Y\"); return b.borrow() + \" \" + b.borrow() + \" \" + b.isAvailable();",
+    "expected": "true false false",
+    "hidden": true
+   },
    {
     "name": "Book has private fields",
     "pattern": "class\\s+Book\\s*\\{[\\s\\S]*private\\s+String\\s+title\\s*;[\\s\\S]*private\\s+boolean\\s+available"

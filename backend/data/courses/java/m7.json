@@ -219,12 +219,34 @@
    ],
    "task": {
     "prompt": {
-     "en": "Write static ArrayList<String> passed(ArrayList<String> names, ArrayList<Integer> marks) that returns the names whose mark is 35 or more, in the same order.",
-     "te": "35 లేదా ఎక్కువ mark ఉన్న పేర్లను, అదే క్రమంలో return చేసే static ArrayList<String> passed(ArrayList<String> names, ArrayList<Integer> marks) రాయండి.",
-     "hi": "static ArrayList<String> passed(ArrayList<String> names, ArrayList<Integer> marks) लिखिए जो 35 या ज़्यादा mark वाले नाम उसी क्रम में return करे।"
+     "en": "Write static ArrayList<String> passed(ArrayList<String> names, ArrayList<Integer> marks) that returns the names whose mark is 35 or more, in the same order. Only what the task names is graded: we call it with several values (some are shown under Tests, some are hidden). Your main is just for trying it out.",
+     "te": "35 లేదా ఎక్కువ mark ఉన్న పేర్లను, అదే క్రమంలో return చేసే static ArrayList<String> passed(ArrayList<String> names, ArrayList<Integer> marks) రాయండి. Task లో చెప్పినదాన్ని మాత్రమే grade చేస్తాం: దాన్ని వేర్వేరు విలువలతో call చేస్తాం (కొన్ని Tests కింద కనిపిస్తాయి, కొన్ని దాచి ఉంటాయి). మీ main మీరు ప్రయత్నించి చూడటానికి మాత్రమే.",
+     "hi": "static ArrayList<String> passed(ArrayList<String> names, ArrayList<Integer> marks) लिखिए जो 35 या ज़्यादा mark वाले नाम उसी क्रम में return करे। सिर्फ़ वही grade होता है जो task में लिखा है: हम उसे कई values के साथ call करते हैं (कुछ Tests में दिखते हैं, कुछ छिपे हैं)। आपका main सिर्फ़ आज़माने के लिए है।"
     },
     "starter": "import java.util.ArrayList;\nimport java.util.List;\n\npublic class Main {\n    static ArrayList<String> passed(ArrayList<String> names, ArrayList<Integer> marks) {\n        return names;\n    }\n\n    public static void main(String[] args) {\n        ArrayList<String> names = new ArrayList<>(List.of(\"Ravi\", \"Sita\", \"Anu\"));\n        ArrayList<Integer> marks = new ArrayList<>(List.of(30, 88, 35));\n        System.out.println(passed(names, marks));\n    }\n}\n",
     "tests": [
+     {
+      "call": "passed(new ArrayList<>(List.of(\"Ravi\", \"Sita\", \"Anu\")), new ArrayList<>(List.of(30, 88, 35)))",
+      "expected": "[Sita, Anu]"
+     },
+     {
+      "call": "passed(new ArrayList<>(List.of(\"A\")), new ArrayList<>(List.of(34)))",
+      "expected": "[]"
+     },
+     {
+      "call": "passed(new ArrayList<>(List.of(\"A\", \"B\")), new ArrayList<>(List.of(100, 35)))",
+      "expected": "[A, B]"
+     },
+     {
+      "call": "passed(new ArrayList<>(), new ArrayList<>())",
+      "expected": "[]",
+      "hidden": true
+     },
+     {
+      "call": "passed(new ArrayList<>(List.of(\"X\", \"Y\", \"Z\")), new ArrayList<>(List.of(35, 0, 99)))",
+      "expected": "[X, Z]",
+      "hidden": true
+     },
      {
       "name": "makes a new list",
       "pattern": "new\\s+ArrayList\\s*<\\s*>?\\s*\\(\\s*\\)[\\s\\S]*return"
@@ -517,12 +539,34 @@
    ],
    "task": {
     "prompt": {
-     "en": "Write static Map<String, Integer> wordCount(String text) that counts each lower-case word, returning a TreeMap so the keys are sorted.",
-     "te": "ప్రతి lower-case పదాన్ని లెక్కించి, keys sorted గా ఉండేలా TreeMap return చేసే static Map<String, Integer> wordCount(String text) రాయండి.",
-     "hi": "static Map<String, Integer> wordCount(String text) लिखिए जो हर lower-case शब्द गिने और TreeMap return करे ताकि keys sorted हों।"
+     "en": "Write static Map<String, Integer> wordCount(String text) that counts each lower-case word, returning a TreeMap so the keys are sorted. Only what the task names is graded: we call it with several values (some are shown under Tests, some are hidden). Your main is just for trying it out.",
+     "te": "ప్రతి lower-case పదాన్ని లెక్కించి, keys sorted గా ఉండేలా TreeMap return చేసే static Map<String, Integer> wordCount(String text) రాయండి. Task లో చెప్పినదాన్ని మాత్రమే grade చేస్తాం: దాన్ని వేర్వేరు విలువలతో call చేస్తాం (కొన్ని Tests కింద కనిపిస్తాయి, కొన్ని దాచి ఉంటాయి). మీ main మీరు ప్రయత్నించి చూడటానికి మాత్రమే.",
+     "hi": "static Map<String, Integer> wordCount(String text) लिखिए जो हर lower-case शब्द गिने और TreeMap return करे ताकि keys sorted हों। सिर्फ़ वही grade होता है जो task में लिखा है: हम उसे कई values के साथ call करते हैं (कुछ Tests में दिखते हैं, कुछ छिपे हैं)। आपका main सिर्फ़ आज़माने के लिए है।"
     },
     "starter": "import java.util.Map;\nimport java.util.TreeMap;\n\npublic class Main {\n    static Map<String, Integer> wordCount(String text) {\n        return new TreeMap<>();\n    }\n\n    public static void main(String[] args) {\n        System.out.println(wordCount(\"Tea coffee tea\"));\n    }\n}\n",
     "tests": [
+     {
+      "call": "wordCount(\"Tea coffee tea\")",
+      "expected": "{coffee=1, tea=2}"
+     },
+     {
+      "call": "wordCount(\"one\")",
+      "expected": "{one=1}"
+     },
+     {
+      "call": "wordCount(\"b a b A\")",
+      "expected": "{a=2, b=2}"
+     },
+     {
+      "call": "wordCount(\"Dosa  idli   DOSA\")",
+      "expected": "{dosa=2, idli=1}",
+      "hidden": true
+     },
+     {
+      "call": "wordCount(\"x y z x\")",
+      "expected": "{x=2, y=1, z=1}",
+      "hidden": true
+     },
      {
       "name": "splits the text into words",
       "pattern": "\\.split\\s*\\("
@@ -825,12 +869,34 @@
    ],
    "task": {
     "prompt": {
-     "en": "Write static int uniqueCount(String[] names) that returns how many different names are in the array, using a HashSet.",
-     "te": "HashSet వాడి array లో ఎన్ని వేర్వేరు పేర్లు ఉన్నాయో return చేసే static int uniqueCount(String[] names) రాయండి.",
-     "hi": "HashSet से array में कितने अलग नाम हैं यह return करने वाला static int uniqueCount(String[] names) लिखिए।"
+     "en": "Write static int uniqueCount(String[] names) that returns how many different names are in the array, using a HashSet. Only what the task names is graded: we call it with several values (some are shown under Tests, some are hidden). Your main is just for trying it out.",
+     "te": "HashSet వాడి array లో ఎన్ని వేర్వేరు పేర్లు ఉన్నాయో return చేసే static int uniqueCount(String[] names) రాయండి. Task లో చెప్పినదాన్ని మాత్రమే grade చేస్తాం: దాన్ని వేర్వేరు విలువలతో call చేస్తాం (కొన్ని Tests కింద కనిపిస్తాయి, కొన్ని దాచి ఉంటాయి). మీ main మీరు ప్రయత్నించి చూడటానికి మాత్రమే.",
+     "hi": "HashSet से array में कितने अलग नाम हैं यह return करने वाला static int uniqueCount(String[] names) लिखिए। सिर्फ़ वही grade होता है जो task में लिखा है: हम उसे कई values के साथ call करते हैं (कुछ Tests में दिखते हैं, कुछ छिपे हैं)। आपका main सिर्फ़ आज़माने के लिए है।"
     },
     "starter": "public class Main {\n    static int uniqueCount(String[] names) {\n        return names.length;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(uniqueCount(new String[]{\"Ravi\", \"Sita\", \"Ravi\"}));\n    }\n}\n",
     "tests": [
+     {
+      "call": "uniqueCount(new String[]{\"Ravi\", \"Sita\", \"Ravi\"})",
+      "expected": "2"
+     },
+     {
+      "call": "uniqueCount(new String[0])",
+      "expected": "0"
+     },
+     {
+      "call": "uniqueCount(new String[]{\"A\", \"B\", \"C\"})",
+      "expected": "3"
+     },
+     {
+      "call": "uniqueCount(new String[]{\"A\", \"A\", \"A\"})",
+      "expected": "1",
+      "hidden": true
+     },
+     {
+      "call": "uniqueCount(new String[]{\"a\", \"A\"})",
+      "expected": "2",
+      "hidden": true
+     },
      {
       "name": "uses a HashSet",
       "pattern": "HashSet\\s*<\\s*String\\s*>"
@@ -1145,12 +1211,34 @@
    ],
    "task": {
     "prompt": {
-     "en": "Write a generic class Box<T> with a private T item, a constructor, and T get(). Then write a generic method static <T> int countMatches(List<T> list, T value) that returns how many items equal value.",
-     "te": "Private T item, constructor, T get() ఉన్న generic class Box<T> రాయండి. తర్వాత value కి సమానమైన items ఎన్నో return చేసే generic method static <T> int countMatches(List<T> list, T value) రాయండి.",
-     "hi": "Generic class Box<T> लिखिए जिसमें private T item, constructor और T get() हो। फिर generic method static <T> int countMatches(List<T> list, T value) लिखिए जो value के बराबर items की गिनती return करे।"
+     "en": "Write a generic class Box<T> with a private T item, a constructor, and T get(). Then write a generic method static <T> int countMatches(List<T> list, T value) that returns how many items equal value. Only what the task names is graded: we call it with several values (some are shown under Tests, some are hidden). Your main is just for trying it out.",
+     "te": "Private T item, constructor, T get() ఉన్న generic class Box<T> రాయండి. తర్వాత value కి సమానమైన items ఎన్నో return చేసే generic method static <T> int countMatches(List<T> list, T value) రాయండి. Task లో చెప్పినదాన్ని మాత్రమే grade చేస్తాం: దాన్ని వేర్వేరు విలువలతో call చేస్తాం (కొన్ని Tests కింద కనిపిస్తాయి, కొన్ని దాచి ఉంటాయి). మీ main మీరు ప్రయత్నించి చూడటానికి మాత్రమే.",
+     "hi": "Generic class Box<T> लिखिए जिसमें private T item, constructor और T get() हो। फिर generic method static <T> int countMatches(List<T> list, T value) लिखिए जो value के बराबर items की गिनती return करे। सिर्फ़ वही grade होता है जो task में लिखा है: हम उसे कई values के साथ call करते हैं (कुछ Tests में दिखते हैं, कुछ छिपे हैं)। आपका main सिर्फ़ आज़माने के लिए है।"
     },
     "starter": "import java.util.List;\n\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Box and countMatches\");\n    }\n}\n",
     "tests": [
+     {
+      "call": "new Box<>(\"Godan\").get()",
+      "expected": "Godan"
+     },
+     {
+      "call": "countMatches(List.of(\"tea\", \"coffee\", \"tea\"), \"tea\")",
+      "expected": "2"
+     },
+     {
+      "call": "countMatches(List.of(1, 2, 1, 1), 1)",
+      "expected": "3"
+     },
+     {
+      "call": "countMatches(List.of(\"a\"), \"b\")",
+      "expected": "0",
+      "hidden": true
+     },
+     {
+      "call": "new Box<>(42).get()",
+      "expected": "42",
+      "hidden": true
+     },
      {
       "name": "generic class Box<T>",
       "pattern": "class\\s+Box\\s*<\\s*T\\s*>"
@@ -1353,12 +1441,34 @@
    "hi": "Canteen orders"
   },
   "prompt": {
-   "en": "Write static String summary(List<String> orders, Map<String, Integer> menu). Each order is an item name. Return \"Bill: Rs <total>, Items: <distinct items sorted, joined by ', '>, Unknown: <count of items not on the menu>\". Use a TreeSet (or HashSet then sort) for distinct items.",
-   "te": "static String summary(List<String> orders, Map<String, Integer> menu) రాయండి. ప్రతి order ఒక item పేరు. \"Bill: Rs <total>, Items: <వేర్వేరు items sorted, ', ' తో కలిపి>, Unknown: <menu లో లేని items సంఖ్య>\" return చేయండి. వేర్వేరు items కి TreeSet (లేదా HashSet తర్వాత sort) వాడండి.",
-   "hi": "static String summary(List<String> orders, Map<String, Integer> menu) लिखिए। हर order एक item का नाम है। \"Bill: Rs <total>, Items: <अलग items sorted, ', ' से जुड़े>, Unknown: <menu में न होने वाले items की संख्या>\" return कीजिए। अलग items के लिए TreeSet (या HashSet फिर sort) लीजिए।"
+   "en": "Write static String summary(List<String> orders, Map<String, Integer> menu). Each order is an item name. Return \"Bill: Rs <total>, Items: <distinct items sorted, joined by ', '>, Unknown: <count of items not on the menu>\". Use a TreeSet (or HashSet then sort) for distinct items. Only what the task names is graded: we call it with several values (some are shown under Tests, some are hidden). Your main is just for trying it out.",
+   "te": "static String summary(List<String> orders, Map<String, Integer> menu) రాయండి. ప్రతి order ఒక item పేరు. \"Bill: Rs <total>, Items: <వేర్వేరు items sorted, ', ' తో కలిపి>, Unknown: <menu లో లేని items సంఖ్య>\" return చేయండి. వేర్వేరు items కి TreeSet (లేదా HashSet తర్వాత sort) వాడండి. Task లో చెప్పినదాన్ని మాత్రమే grade చేస్తాం: దాన్ని వేర్వేరు విలువలతో call చేస్తాం (కొన్ని Tests కింద కనిపిస్తాయి, కొన్ని దాచి ఉంటాయి). మీ main మీరు ప్రయత్నించి చూడటానికి మాత్రమే.",
+   "hi": "static String summary(List<String> orders, Map<String, Integer> menu) लिखिए। हर order एक item का नाम है। \"Bill: Rs <total>, Items: <अलग items sorted, ', ' से जुड़े>, Unknown: <menu में न होने वाले items की संख्या>\" return कीजिए। अलग items के लिए TreeSet (या HashSet फिर sort) लीजिए। सिर्फ़ वही grade होता है जो task में लिखा है: हम उसे कई values के साथ call करते हैं (कुछ Tests में दिखते हैं, कुछ छिपे हैं)। आपका main सिर्फ़ आज़माने के लिए है।"
   },
   "starter": "import java.util.List;\nimport java.util.Map;\n\npublic class Main {\n    static String summary(List<String> orders, Map<String, Integer> menu) {\n        return \"\";\n    }\n\n    public static void main(String[] args) {\n        Map<String, Integer> menu = Map.of(\"tea\", 15, \"samosa\", 12, \"dosa\", 40);\n        System.out.println(summary(List.of(\"tea\", \"dosa\", \"tea\", \"pizza\"), menu));\n    }\n}\n",
   "tests": [
+   {
+    "call": "summary(List.of(\"tea\", \"dosa\", \"tea\", \"pizza\"), Map.of(\"tea\", 15, \"samosa\", 12, \"dosa\", 40))",
+    "expected": "Bill: Rs 70, Items: dosa, tea, Unknown: 1"
+   },
+   {
+    "call": "summary(List.of(), Map.of(\"tea\", 15))",
+    "expected": "Bill: Rs 0, Items: , Unknown: 0"
+   },
+   {
+    "call": "summary(List.of(\"samosa\"), Map.of(\"samosa\", 12))",
+    "expected": "Bill: Rs 12, Items: samosa, Unknown: 0"
+   },
+   {
+    "call": "summary(List.of(\"x\", \"y\"), Map.of(\"tea\", 15))",
+    "expected": "Bill: Rs 0, Items: , Unknown: 2",
+    "hidden": true
+   },
+   {
+    "call": "summary(List.of(\"tea\", \"samosa\", \"dosa\", \"tea\"), Map.of(\"tea\", 15, \"samosa\", 12, \"dosa\", 40))",
+    "expected": "Bill: Rs 82, Items: dosa, samosa, tea, Unknown: 0",
+    "hidden": true
+   },
    {
     "name": "looks up prices",
     "pattern": "menu\\.(get|getOrDefault|containsKey)\\s*\\("

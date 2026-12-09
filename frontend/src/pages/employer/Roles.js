@@ -151,6 +151,7 @@ export function RoleSearch() {
         <label className="ln-selectwrap"><span>{t('emp.roles.city')}</span><Select value={city} onChange={e => setCity(e.target.value)}><option value="">{t('emp.roles.any')}</option>{['Hyderabad', 'Bengaluru', 'Visakhapatnam', 'Vijayawada', 'Remote'].map(c => <option key={c}>{c}</option>)}</Select></label>
         <label className="ln-selectwrap"><span>{t('emp.roles.readiness')}</span><Select value={band} onChange={e => setBand(e.target.value)}><option value="">{t('emp.roles.all')}</option><option value="ready">{t('emp.roles.ready')}</option><option value="nearly">{t('emp.roles.nearlyReady')}</option><option value="building">{t('emp.roles.building')}</option></Select></label>
         <span className="ln-small ln-muted">{t('emp.roles.studentsOpen', { n: data.total })}</span>
+        <HowCounted>{t('emp.roles.howCounted')}</HowCounted>
       </div>
       <div className="ln-grid" style={{ gridTemplateColumns: 'minmax(0, 2.2fr) minmax(260px, 1fr)', gap: 16 }}>
         <section className="ln-col" style={{ gap: 10, minWidth: 0 }}>

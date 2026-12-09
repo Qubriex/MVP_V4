@@ -114,7 +114,7 @@ export default function Curriculum() {
           {data.topics.length === 0 && <span className="ln-small ln-muted">{tx('inst.curriculum.pathwayAlreadyCoversEmerging')}</span>}
           {data.topics.map(t => (
             <div key={t.id} className="ln-tile ln-between" style={{ padding: 14, flexDirection: 'row', alignItems: 'flex-start', gap: 12 }}>
-              <div className="ln-col" style={{ gap: 4 }}><b>{t.name} <span className="ln-tag ln-tag-success" style={{ marginLeft: 4 }}>{enumText(tx, t.growth)}</span></b><span className="ln-small">{t.covered != null ? <>{t.desc} {tx('inst.curriculum.topicCoverage', { covered: t.covered, total: t.total, missing: t.missing.join(', ') })}</> : t.why}</span></div>
+              <div className="ln-col" style={{ gap: 4 }}><b>{t.name} <span className="ln-tag ln-tag-success" style={{ marginLeft: 4 }}>{enumText(tx, t.growth)}</span></b><span className="ln-small" data-content>{t.covered != null ? <>{t.desc} {tx('inst.curriculum.topicCoverage', { covered: t.covered, total: t.total, missing: t.missing.join(', ') })}</> : t.why}</span></div>
               {role === 'admin' && <button type="button" className="ln-btn ln-btn-sm" onClick={() => draftModule(t)}>{tx('inst.curriculum.draftModule2')}</button>}
             </div>
           ))}

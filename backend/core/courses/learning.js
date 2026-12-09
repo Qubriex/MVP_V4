@@ -235,7 +235,7 @@ const FEEDBACK = {
 // part") is a misconception, and so is any of the lesson's own known wrong
 // ideas (check.misconceptions: [{ pattern, en, te, hi }]). Copying the
 // question does not count. Every attempt records the grader that marked it.
-export const GRADER = 'rules_v2';
+export const GRADER = 'rules_v3';
 const CLAUSE = /[,.;:!?।\n]+|\s+(?:and|but|while|whereas|so|మరియు|కానీ|और|लेकिन)\s+/iu;
 const codeWordsCache = new Map();
 function codeWords(lesson) {
@@ -269,16 +269,32 @@ export function gradeAnswer(lesson, answer, question = '') {
   });
   const clauses = text.split(CLAUSE).map(c => c.trim()).filter(Boolean);
   const misconceptions = [];
+  // rules_v3 (round 2): a meaning that is denied ("// does not give the whole
+  // number") is not an explanation, and one clause that only lists the
+  // ideas' words ("the answer uses tuple change unpack") explains one idea at
+  // most: each idea it explains needs two words of its own.
+  const allAlts = groups.flatMap(g => [...g.terms, ...g.meanings]).map(a => String(a).toLowerCase());
+  const negated = (c, alt) => {
+    const i = c.indexOf(String(alt).toLowerCase());
+    if (i < 0) return false;
+    const before = c.slice(Math.max(0, i - 40), i);
+    return /(\bnot\b|n't\b|\bnever\b|\bno\b|కాదు|లేదు|కాని|नहीं|\bन\b)[^.]{0,30}$/u.test(before) || /^[^,.;]{0,25}(కాదు|లేదు|नहीं)/u.test(c.slice(i + String(alt).length));
+  };
+  const ownWords = (c) => c.split(/\s+/).map(w => w.replace(/[^\p{L}\p{M}\p{N}]/gu, '')).filter(w => (w.length > 1 || /\d/.test(w)) && !allAlts.some(a => a.length > 1 && (w === a || w.startsWith(a)))).length;
+  const credit = clauses.map(c => {
+    const ideas = groups.map((g, gi) => ((g.meanings.length ? g.meanings.some(a => has(c, a) && !negated(c, a)) : g.terms.some(a => hasTerm(c, a) && !negated(c, a))) ? gi : -1)).filter(i => i >= 0);
+    return ideas.length >= 2 && ownWords(c) < 2 * ideas.length ? ideas.slice(0, 1) : ideas;
+  });
   const hit = groups.map((g, gi) => {
-    if (!g.meanings.length) return g.terms.some(a => hasTerm(text, a));
+    if (!g.meanings.length) return credit.some(ideas => ideas.includes(gi));
     const others = groups.filter((_, j) => j !== gi).flatMap(o => o.meanings);
     let explained = false;
-    for (const c of clauses) {
+    clauses.forEach((c, ci) => {
       const term = g.terms.some(a => hasTerm(c, a));
       const meaning = g.meanings.some(a => has(c, a));
       if (term && !meaning && others.some(a => has(c, a))) misconceptions.push({ idea: g.first, clause: c.slice(0, 80) });
-      else if (meaning) explained = true;
-    }
+      else if (credit[ci].includes(gi)) explained = true;
+    });
     return explained;
   });
   for (const m of lesson.check.misconceptions || []) {

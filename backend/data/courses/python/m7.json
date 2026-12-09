@@ -224,6 +224,17 @@
       "call": "buses_needed(1, 50)",
       "expected": "1",
       "hidden": true
+     },
+     {
+      "name": "buses_needed(41, 40)",
+      "call": "buses_needed(41, 40)",
+      "expected": "2"
+     },
+     {
+      "name": "buses_needed(200, 50)",
+      "call": "buses_needed(200, 50)",
+      "expected": "4",
+      "hidden": true
      }
     ],
     "hints": [
@@ -517,6 +528,17 @@
       "name": "uses Counter",
       "call": "'Counter' in top_word.__code__.co_names",
       "expected": "True",
+      "hidden": true
+     },
+     {
+      "name": "top_word(\"a b b\")",
+      "call": "top_word(\"a b b\")",
+      "expected": "'b'"
+     },
+     {
+      "name": "top_word(\"x\")",
+      "call": "top_word(\"x\")",
+      "expected": "'x'",
       "hidden": true
      }
     ],
@@ -829,6 +851,17 @@
       "call": "'pd' in class_report.__code__.co_names",
       "expected": "True",
       "hidden": true
+     },
+     {
+      "name": "class_report([\"A\", \"B\"], [75, 74])",
+      "call": "class_report([\"A\", \"B\"], [75, 74])",
+      "expected": "(74.5, ['A'])"
+     },
+     {
+      "name": "class_report([\"P\", \"Q\", \"R\"], [90, 90, 30])",
+      "call": "class_report([\"P\", \"Q\", \"R\"], [90, 90, 30])",
+      "expected": "(70.0, ['P', 'Q'])",
+      "hidden": true
      }
     ],
     "hints": [
@@ -1039,6 +1072,17 @@
     "name": "uses Counter",
     "call": "'Counter' in summary.__code__.co_names",
     "expected": "True",
+    "hidden": true
+   },
+   {
+    "name": "summary([\"tea\"], {\"tea\": 10})[\"top\"]",
+    "call": "summary([\"tea\"], {\"tea\": 10})[\"top\"]",
+    "expected": "'tea'"
+   },
+   {
+    "name": "summary([\"a\", \"b\", \"b\"], {\"a\": 1.2, \"b\": 1})[\"total\"]",
+    "call": "summary([\"a\", \"b\", \"b\"], {\"a\": 1.2, \"b\": 1})[\"total\"]",
+    "expected": "4",
     "hidden": true
    }
   ],

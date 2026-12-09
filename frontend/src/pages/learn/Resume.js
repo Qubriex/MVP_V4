@@ -176,9 +176,9 @@ export default function Resume() {
     skills: (verified.length + declared.length > 0) && (
       <div className="ln-col" style={{ gap: 6 }}><H>{t('learn.resume.h.skills')}</H>
         <div style={{ display: 'grid', gridTemplateColumns: '110px minmax(0, 1fr)', gap: '4px 12px', fontSize: template === 'compact' ? 10.5 : 11.5, lineHeight: 1.5 }}>
-          {verified.length > 0 && <><b>{t('lj.resume.provenOnQubirex')}</b><span>{verified.join(', ')}</span></>}
-          {(p.learning_skills || []).length > 0 && <><b>{t('learn.resume.learning')}</b><span>{p.learning_skills.join(', ')}</span></>}
-          {declared.length > 0 && <><b>{t('learn.resume.also')}</b><span>{declared.join(', ')}</span></>}
+          {verified.length > 0 && <><b>{t('lj.resume.provenOnQubirex')}</b><span data-content>{verified.join(', ')}</span></>}
+          {(p.learning_skills || []).length > 0 && <><b>{t('learn.resume.learning')}</b><span data-content>{p.learning_skills.join(', ')}</span></>}
+          {declared.length > 0 && <><b>{t('learn.resume.also')}</b><span data-content>{declared.join(', ')}</span></>}
         </div>
       </div>),
     projects: (

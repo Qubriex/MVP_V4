@@ -83,7 +83,7 @@ export default function Standing() {
               </tbody>
             </table>
           </div>
-          <span className="ln-xs ln-muted">{bench.regional.note}</span>
+          <span className="ln-xs ln-muted">{bench.regional.published ? t('inst.bench.notePublished', { n: bench.regional.institutions, region: bench.regional.region }) : t('inst.bench.noteHidden', { n: bench.regional.min_institutions, region: bench.regional.region || t('inst.bench.yourRegion') })}</span>
         </section>
       )}
 

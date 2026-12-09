@@ -9,13 +9,15 @@
 import * as dal from '../db/dal.js';
 import { ulid } from '../db/ulid.js';
 import * as market from '../market/sampleMarket.js';
-import { pathwayMap, coverageOf, nodesForSkill } from '../graph/coverage.js';
+import { pathwayMap, coverageOf, isVerifiedCoverage, nodesForSkill } from '../graph/coverage.js';
 import { jobMatch } from '../insights.js';
 import { matchedRoles } from '../hiringLoop.js';
 import { bandOf, BAND_LABEL } from '../readiness/cohort.js';
 import { mapSeq } from '../util/seq.js';
 
 const parse = (s, d) => { try { return JSON.parse(s); } catch { return d; } };
+// QBX-043: a NULL or non-list column parses to null; always hand back a list.
+const list = (s) => { const v = parse(s, []); return Array.isArray(v) ? v : []; };
 
 async function roleList(user) {
   const qubirex = (await matchedRoles(user)).map(r => ({ id: r.id, title: r.title, employer: r.employer, source: 'qubirex', interview_promise: r.interview_promise, stage: r.stage }));
@@ -30,7 +32,7 @@ async function roleSkills(id) {
     return j ? j.skills.map(s => ({ key: s.key, name: s.name, required: s.required, hours: s.hours })) : null;
   }
   const r = await dal.one('SELECT skills_json FROM employer_roles WHERE id = ?', id);
-  return r ? parse(r.skills_json, []).map(s => ({ key: s.key, name: s.name, required: s.required !== false, hours: market.SKILLS[s.key]?.hours || 6 })) : null;
+  return r ? list(r.skills_json).map(s => ({ key: s.key, name: s.name, required: s.required !== false, hours: market.SKILLS[s.key]?.hours || 6 })) : null;
 }
 
 /** Score one role for a learner: readiness, band and the three bars per skill. */
@@ -38,14 +40,20 @@ async function scoreRole(el, map, mastered, minutesById, skills) {
   const memo = new Map(); const mineMemo = new Map();
   const rows = await mapSeq(skills, async (s) => {
     const course = Math.round(Math.min(1, await coverageOf(s.key, map, { memo })) * 100);
-    const you = Math.round(Math.min(1, await coverageOf(s.key, map, { onlyNodes: mastered, memo: mineMemo })) * 100);
+    const mine = Math.min(1, await coverageOf(s.key, map, { onlyNodes: mastered, memo: mineMemo }));
+    const you = Math.round(mine * 100);
+    // QBX-042: "verified" is one rule on every page (graph/coverage.js
+    // isVerifiedCoverage, 60%). Before, the college and recruiter portals
+    // counted any partial coverage (30%), so they showed higher numbers than
+    // this page for the same student and role.
+    const verified = isVerifiedCoverage(mine);
     const teach = [...await nodesForSkill(s.key, map)];
     const left = teach.filter(n => !mastered.has(n));
     const courseHours = left.reduce((a, n) => a + (minutesById.get(n) || 20), 0) / 60;
     const outside = course === 0 ? (s.hours || 6) : 0;
     return {
       key: s.key, name: s.name, required: !!s.required, you, course, employers: s.required ? 100 : 50,
-      verified: you >= 60, hours_to_close: you >= 60 ? 0 : Math.round((courseHours + outside) * 10) / 10,
+      verified, hours_to_close: verified ? 0 : Math.round((courseHours + outside) * 10) / 10,
       not_in_course: course === 0, nodes_left: left.length
     };
   });
@@ -80,14 +88,14 @@ export async function readinessView(user, { roleId = null } = {}) {
   const roles = await roleList(user);
   const scored = await mapSeq(roles, async (r) => ({ ...r, ...(await scoreRole(el, map, mastered, minutesById, await roleSkills(r.id) || [])) }));
   const profile = await dal.one('SELECT target_roles FROM learner_profiles WHERE learner_id = ?', user.id);
-  const wanted = parse(profile?.target_roles, []).map(x => String(x).toLowerCase());
+  const wanted = list(profile?.target_roles).map(x => String(x).toLowerCase()).filter(Boolean);
   const pick = (roleId && scored.find(r => r.id === roleId))
-    || scored.find(r => wanted.some(w => r.title.toLowerCase().includes(w.replace(/s$/, ''))))
+    || scored.find(r => wanted.some(w => String(r.title || '').toLowerCase().includes(w.replace(/s$/, ''))))
     || [...scored].sort((a, b) => b.readiness - a.readiness)[0] || null;
   const plan = await dal.all('SELECT skill_name, source, created_at FROM learner_plan WHERE learner_id = ? ORDER BY created_at', user.id);
   return {
     roles: scored.map(({ skills, ...r }) => r),
-    best_fit: [...scored].sort((a, b) => b.readiness - a.readiness).slice(0, 3).map(r => ({ id: r.id, title: r.title, employer: r.employer, readiness: r.readiness, band_label: r.band_label })),
+    best_fit: [...scored].sort((a, b) => b.readiness - a.readiness).slice(0, 3).map(r => ({ id: r.id, title: r.title, employer: r.employer, readiness: r.readiness, band: r.band, band_label: r.band_label })),
     role: pick ? {
       ...pick, short: pick.skills.filter(s => s.required && !s.verified).map(s => s.name),
       hours_to_close: Math.round(pick.skills.reduce((a, s) => a + s.hours_to_close, 0) * 10) / 10,

@@ -74,11 +74,11 @@ export default function CommandCentre({ role }) {
           <div className="ln-grid ln-g-3" style={{ gap: 14 }}>
             {cards.map(c => (
               <div key={c.kind} className="ln-card" style={{ padding: 18, borderRadius: 'var(--radius-lg)', gap: 8 }}>
-                <div className="ln-row" style={{ gap: 10 }}><span className={`ln-tag ${TONE[c.kind] || 'ln-tag-info'}`}>{c.count}</span><span style={{ fontSize: 'var(--fs-body)', fontWeight: 600 }}>{c.title}</span></div>
-                <span className="ln-small">{c.body}</span>
+                <div className="ln-row" style={{ gap: 10 }}><span className={`ln-tag ${TONE[c.kind] || 'ln-tag-info'}`}>{c.count}</span><span style={{ fontSize: 'var(--fs-body)', fontWeight: 600 }}>{t(`inst.card.${c.kind}.title`, { count: c.count })}</span></div>
+                <span className="ln-small">{c.kind === 'nearly' && c.skill ? t('inst.card.nearly.bodySkill', { skill: c.skill }) : t(`inst.card.${c.kind}.body`)}</span>
                 <div className="ln-between ln-wrap" style={{ gap: 8 }}>
-                  <Link to={c.href} className="ln-link" style={{ fontSize: 'var(--fs-small)' }}>{c.cta} →</Link>
-                  <WhyThis title={t('inst.commandCentre.whyThis')}>{c.why}</WhyThis>
+                  <Link to={c.href} className="ln-link" style={{ fontSize: 'var(--fs-small)' }}>{t(`inst.card.${c.kind}.cta`)} →</Link>
+                  <WhyThis title={t('inst.commandCentre.whyThis')}>{t(`inst.card.${c.kind}.why`)}</WhyThis>
                 </div>
               </div>
             ))}

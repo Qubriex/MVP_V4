@@ -256,6 +256,17 @@
       "call": "(lambda a, b: a.title)(Book(\"A\", \"x\", 1), Book(\"B\", \"y\", 2))",
       "expected": "'A'",
       "hidden": true
+     },
+     {
+      "name": "Book(\"A\", \"B\", 5).pages",
+      "call": "Book(\"A\", \"B\", 5).pages",
+      "expected": "5"
+     },
+     {
+      "name": "Book(\"X\", \"Y\", 0).author",
+      "call": "Book(\"X\", \"Y\", 0).author",
+      "expected": "'Y'",
+      "hidden": true
      }
     ],
     "hints": [
@@ -554,6 +565,17 @@
       "name": "side 1",
       "call": "Square(1).area()",
       "expected": "1",
+      "hidden": true
+     },
+     {
+      "name": "Square(3).area()",
+      "call": "Square(3).area()",
+      "expected": "9"
+     },
+     {
+      "name": "Shape().area()",
+      "call": "Shape().area()",
+      "expected": "0",
       "hidden": true
      }
     ],
@@ -876,6 +898,12 @@
       "name": "empty list",
       "call": "total_area([])",
       "expected": "0",
+      "hidden": true
+     },
+     {
+      "name": "total_area([Circle(1), Rect(1, 2)])",
+      "call": "total_area([Circle(1), Rect(1, 2)])",
+      "expected": "5.140000000000001",
       "hidden": true
      }
     ],
@@ -1222,6 +1250,12 @@
       "call": "Student(\"A\").set_marks(-5)",
       "expected": "False",
       "hidden": true
+     },
+     {
+      "name": "(lambda s: (s.set_marks(100), s.set_marks(101), s.marks))(Student(\"A\"))",
+      "call": "(lambda s: (s.set_marks(100), s.set_marks(101), s.marks))(Student(\"A\"))",
+      "expected": "(True, False, 100)",
+      "hidden": true
      }
     ],
     "hints": [
@@ -1460,6 +1494,12 @@
     "name": "unknown title",
     "call": "Library().borrow(\"Nothing\")",
     "expected": "False",
+    "hidden": true
+   },
+   {
+    "name": "(lambda lib: (lib.add(Book(\"A\", \"x\")), lib.borrow(\"A\"), lib.available_titles())[2])(Library())",
+    "call": "(lambda lib: (lib.add(Book(\"A\", \"x\")), lib.borrow(\"A\"), lib.available_titles())[2])(Library())",
+    "expected": "[]",
     "hidden": true
    }
   ],
