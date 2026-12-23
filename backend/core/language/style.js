@@ -190,8 +190,19 @@ export function mixed(text, code) {
       ? t.replace(re, (m, ending) => (ending ? `${en} ${ending === 'ను' ? 'ని' : ending}` : en))
       : t.replace(re, en);
   }
-  return t;
+  // QBX-044: "ఆపరేటర్లు (Operators)" becomes "operators (Operators)" once the
+  // Telugu word is swapped for its English one; keep the term once.
+  // Also "for loop (For loops)" and "method (Methods)": same words up to case and a plural s.
+  return t.replace(/(?<![\w-])([A-Za-z][A-Za-z ,/-]*) \(([A-Za-z][A-Za-z ,/-]*)\)/g, (m, a, b) => {
+    const words = a.split(' ');
+    for (let i = 0; i < words.length; i++) {
+      if (sameTerm(words.slice(i).join(' '), b)) return [...words.slice(0, i), b].join(' ');
+    }
+    return m;
+  });
 }
+const termKey = (s) => s.toLowerCase().split(/[\s,]+/).filter(Boolean).map(w => w.replace(/s$/, '')).join(' ');
+const sameTerm = (a, b) => termKey(a) === termKey(b);
 
 /** The text in the style this learner chose: 'full' (native) or 'mix'; null leaves it as written. */
 export function styleOf(lang, mode = currentLearningMode()) {

@@ -824,7 +824,7 @@
       "output": "10\n0"
      },
      {
-      "name": "hidden: 7 shared by 7",
+      "name": "edge case: 7 shared by 7",
       "stdin": "7\n7",
       "output": "1\n0"
      },

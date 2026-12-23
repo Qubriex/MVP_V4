@@ -19,8 +19,8 @@
    "minutes": 20,
    "title": {
     "en": "Lists",
-    "te": "జాబితాలు (lists) (Lists)",
-    "hi": "सूचियाँ (lists) (Lists)"
+    "te": "జాబితాలు (Lists)",
+    "hi": "सूचियाँ (Lists)"
    },
    "oneLine": {
     "en": "A list keeps many values in order, in square brackets, and you can add, change or remove items.",
@@ -645,8 +645,8 @@
    "minutes": 20,
    "title": {
     "en": "Sets",
-    "te": "సమితులు (sets) (Sets)",
-    "hi": "समूह (sets) (Sets)"
+    "te": "సమితులు (Sets)",
+    "hi": "समूह (Sets)"
    },
    "oneLine": {
     "en": "A set holds unique values with no order, so duplicates disappear and checking \"is this in it?\" is fast.",
