@@ -9,7 +9,10 @@ import { mapPathway } from '../../core/graph/coverage.js';
 import { createWorker } from '../../core/events/worker.js';
 import { registerHandlers } from '../../core/events/handlers.js';
 import { verifySdJwt } from '../../core/qep/sdjwt.js';
-import { revokeCredential } from '../../core/return/credentialEngine.js';
+import { revokeCredential, issueCredential, reissueWrongIssuer } from '../../core/return/credentialEngine.js';
+import { checkIssuer, dropIssuerCheckCache } from '../../core/return/issuerCheck.js';
+import { didDocument } from '../../core/return/keyRegistry.js';
+import { getBit } from '../../core/qep/statusList.js';
 import { resetRateLimits } from '../../api/middleware/rateLimit.js';
 
 let app; let A; let P; let learner; let admin;
@@ -145,4 +148,50 @@ describe('renewal (v4.3 §9.5)', () => {
     expect((await request(app).get(`/api/verify/${id}`).expect(200)).body.status).toBe('revoked');
     await expect((async () => await dal.run('DELETE FROM credentials'))()).rejects.toThrow(/append-only/);
   });
+});
+
+describe('QBX-045 the issuer is a domain Qubirex controls', () => {
+  const ENV = ['QBX_ISSUER_HOST', 'VERCEL_ENV', 'QBX_ISSUER_CHECK'];
+  afterEach(() => { ENV.forEach(k => delete process.env[k]); dropIssuerCheckCache(); });
+  const answer = (body, status = 200) => async () => ({ ok: status === 200, status, json: async () => body });
+
+  it('the issuer check needs the domain to serve our did.json with our key', async () => {
+    const down = await checkIssuer('qubriex.com', { fetchImpl: async () => { throw Object.assign(new Error('fetch failed'), { cause: { code: 'ENOTFOUND' } }); }, fresh: true });
+    expect(down).toMatchObject({ ok: false, did: 'did:web:qubriex.com' });
+    expect(down.reason).toMatch(/ENOTFOUND|not be registered/);
+    const ours = await didDocument('qubirex.com');
+    expect((await checkIssuer('qubirex.com', { fetchImpl: answer(ours), fresh: true })).ok).toBe(true);
+    expect((await checkIssuer('qubirex.com', { fetchImpl: answer({ ...ours, id: 'did:web:evil.test' }), fresh: true })).reason).toMatch(/names did:web:evil.test/);
+    const otherKey = { ...ours, verificationMethod: ours.verificationMethod.map(v => ({ ...v, publicKeyJwk: { ...v.publicKeyJwk, n: 'AQAB' } })) };
+    expect((await checkIssuer('qubirex.com', { fetchImpl: answer(otherKey), fresh: true })).reason).toMatch(/does not list Qubirex's signing key/);
+    expect((await checkIssuer('qubirex.com', { fetchImpl: answer({}, 404), fresh: true })).reason).toMatch(/HTTP 404/);
+  });
+
+  it('production refuses to sign a real Passport while the issuer does not resolve to us', async () => {
+    const el = (await dal.one('SELECT el_id FROM credentials WHERE active = 1')).el_id;
+    process.env.VERCEL_ENV = 'production'; process.env.QBX_ISSUER_HOST = 'qubriex.com';
+    const real = globalThis.fetch;
+    globalThis.fetch = async () => { throw Object.assign(new Error('fetch failed'), { cause: { code: 'ENOTFOUND' } }); };
+    try {
+      await expect(issueCredential(el, { reason: 'test' })).rejects.toMatchObject({ status: 503, code: 'issuer_unverified' });
+    } finally { globalThis.fetch = real; }
+  });
+
+  it('Passports under another issuer are listed, then reissued under the current one with the old version revoked', async () => {
+    const before = await dal.one('SELECT evidence_id, version, status_list_id, status_index FROM credentials WHERE active = 1');
+    expect((await reissueWrongIssuer()).wrong).toEqual([]);
+    process.env.QBX_ISSUER_HOST = 'qubirex.com';
+    const listed = await reissueWrongIssuer();
+    expect(listed.issuer).toBe('did:web:qubirex.com');
+    expect(listed.wrong).toEqual([{ evidence_id: before.evidence_id, version: before.version, issuer: 'did:web:qubirex.in' }]);
+    const done = await reissueWrongIssuer({ dryRun: false });
+    expect(done.reissued).toBe(1);
+    const after = await dal.one('SELECT evidence_id, version, sd_jwt FROM credentials WHERE active = 1');
+    expect(after.evidence_id).toBe(before.evidence_id);
+    expect(after.version).toBe(before.version + 1);
+    expect((await verifySdJwt(after.sd_jwt)).payload?.iss || JSON.parse(Buffer.from(after.sd_jwt.split('.')[1], 'base64url')).iss).toBe('did:web:qubirex.com');
+    expect(Boolean(await getBit(before.status_list_id, before.status_index))).toBe(true);
+    expect((await reissueWrongIssuer()).wrong).toEqual([]);
+  });
+
 });

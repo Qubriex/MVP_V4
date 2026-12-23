@@ -52,7 +52,9 @@ export async function autoConfigure(env = process.env) {
     ? (env.VERCEL_BRANCH_URL || env.VERCEL_URL)
     : (env.VERCEL_PROJECT_PRODUCTION_URL || env.VERCEL_URL);
   if (host) {
-    if (!env.PUBLIC_HOST) env.PUBLIC_HOST = host;
+    // QBX-045: the Passport issuer should be set with QBX_ISSUER_HOST; taking the
+    // project's production domain is marked, and admin env-check reports it.
+    if (!env.PUBLIC_HOST) { env.PUBLIC_HOST = host; env.QBX_PUBLIC_HOST_AUTO = '1'; }
     if (!env.PUBLIC_URL) env.PUBLIC_URL = `https://${host}`;
     if (!env.FRONTEND_URL) env.FRONTEND_URL = `https://${host}`;
   }
