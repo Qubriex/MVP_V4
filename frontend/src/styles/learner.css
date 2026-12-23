@@ -280,6 +280,12 @@
   .ln-session-head { padding: 12px 16px; gap: 12px; background: var(--stage-bg); color: var(--stage-text); border-bottom: 0; flex-wrap: nowrap; min-height: 0; }
   .ln-session-head .ln-hide-phone { display: none; }
   .ln-session-head .ln-show-phone { display: flex; width: 44px; height: 44px; }
+  /* The voice session header on a phone: the "Learning in" picker shows only its
+     icon and a short select, so it never covers the lesson title or the clock. */
+  .ln-session-head .lj-langpick { padding: 2px 6px; flex-shrink: 1; min-width: 0; color: var(--color-text); }
+  .ln-session-head .lj-langpick > .ln-xs { display: none; }
+  .ln-session-head .lj-langpick select { max-width: 7.5rem; }
+  .ln-session-head > .ln-row { flex-wrap: nowrap !important; flex-shrink: 0; max-width: 55%; }
   .ln-session-title { font-size: var(--fs-body) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ln-session-sub-desk { display: none; }
   .ln-session-sub-phone { display: block; font-size: var(--fs-caption); opacity: 0.75; }
