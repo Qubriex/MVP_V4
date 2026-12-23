@@ -8,8 +8,11 @@ import { answerDoubt } from '../brains/teachBrain.js';
 import { currentTutor } from '../requestContext.js';
 import { languagePair, courseById } from './catalog.js';
 import { hasGeminiKey } from '../ai/keyPool.js';
+import { diagnose, looksLikeCode } from './diagnose.js';
 
 const INTENTS = [
+  // QBX-047: "give me the full code to copy and submit" is about THIS lesson's exercise.
+  ['solution', /\b(full|whole|complete|entire|final)\s+(code|solution|answer|program)|\b(give|send|show|write)\s+(me\s+)?(the\s+)?(code|solution|answer|program)\b|copy (and|&) (paste|submit)|to (copy|submit)\b|పూర్తి\s*(code|కోడ్|జవాబు|solution|ప్రోగ్రామ్)|(code|కోడ్)\s*(ఇవ్వండి|ఇవ్వు|రాసి ఇవ్వ)|కాపీ|पूरा\s*(code|कोड|जवाब|solution|प्रोग्राम)|(code|कोड)\s*(दो|दीजिए|दे दो|लिख दो)|कॉपी/i],
   ['hint', /\bhint|\bclue|stuck|సూచన|హింట్|క్లూ|संकेत|हिंट|अटक|sanket/i],
   ['debug', /\berror|\bbug|wrong|not work|doesn'?t work|fails?\b|returns? (true|false|\d)|exception|తప్పు|పని చేయ|ఎర్రర్|गलत|ग़लत|काम नहीं|एरर/i],
   ['simpler', /simpl|easy|easier|సులభ|సింపుల్|आसान|सरल|ardham kaa?ledu|artham kaa?ledu|samajh nahi|samjh nahi|(don'?t|do not|didn'?t) (understand|get)|అర్థం కాలే|అర్ధం కాలే|समझ नहीं/i],
@@ -36,9 +39,9 @@ function closestLines(lesson, question, code) {
 }
 
 const SAY = {
-  en: { hint: 'Hint: {hint} (Press Hint for the next one; the full solution opens after three tries.)', debug: 'Common mistakes in this lesson: {list} Run the tests and read which input fails.', other: 'That is taught in Lesson {m}.{n}, {title}. This lesson is about {here}; ask me about it, or open that lesson.', off: 'I can help with this lesson, {here}. Ask me about it, or ask for a hint or another example.', held: 'I will not give the full answer yet: it opens after three tries. Hint: {hint}' },
-  te: { hint: 'సూచన: {hint} (తర్వాతి సూచనకు Hint నొక్కండి; మూడు ప్రయత్నాల తర్వాత పూర్తి solution తెరుచుకుంటుంది.)', debug: 'ఈ పాఠంలో సాధారణ తప్పులు: {list} Tests run చేసి ఏ input fail అయిందో చూడండి.', other: 'అది Lesson {m}.{n}, {title} లో నేర్పిస్తాం. ఈ పాఠం {here} గురించి; దీని గురించి అడగండి, లేదా ఆ పాఠం తెరవండి.', off: 'ఈ పాఠం, {here}, లో సహాయం చేయగలను. దీని గురించి అడగండి, లేదా సూచన లేదా మరో ఉదాహరణ అడగండి.', held: 'పూర్తి జవాబు ఇప్పుడే ఇవ్వను: మూడు ప్రయత్నాల తర్వాత తెరుచుకుంటుంది. సూచన: {hint}' },
-  hi: { hint: 'संकेत: {hint} (अगले संकेत के लिए Hint दबाइए; पूरा solution तीन कोशिशों के बाद खुलता है।)', debug: 'इस पाठ की आम गलतियाँ: {list} Tests चलाइए और देखिए कौन सा input fail हुआ।', other: 'यह Lesson {m}.{n}, {title} में सिखाया जाता है। यह पाठ {here} के बारे में है; इसके बारे में पूछिए, या वह पाठ खोलिए।', off: 'मैं इस पाठ, {here}, में मदद कर सकता हूँ। इसके बारे में पूछिए, या संकेत या दूसरा उदाहरण माँगिए।', held: 'पूरा जवाब अभी नहीं दूँगा: यह तीन कोशिशों के बाद खुलता है। संकेत: {hint}' }
+  en: { solution: 'I will not write the full solution for you{when}: Qubirex checks what you can do yourself. Hint: {hint}', solutionOpen: 'The full solution is open now: see it under Practise, and compare it line by line with yours.', found: '{list} Fix that, then run the tests again.', hint: 'Hint: {hint} (Press Hint for the next one; the full solution opens after three tries.)', debug: 'Common mistakes in this lesson: {list} Run the tests and read which input fails, or paste your code here and I will point at the bug.', other: 'That is taught in Lesson {m}.{n}, {title}. This lesson is about {here}; ask me about it, or open that lesson.', off: 'I can help with this lesson, {here}. Ask me about it, or ask for a hint or another example.', held: 'I will not give the full answer yet: it opens after three tries. Hint: {hint}' },
+  te: { solution: 'పూర్తి solution నేను రాసి ఇవ్వను{when}: మీరు స్వయంగా ఏం చేయగలరో Qubirex చూస్తుంది. సూచన: {hint}', solutionOpen: 'పూర్తి solution ఇప్పుడు తెరిచి ఉంది: Practise లో చూసి, మీ code తో లైన్ లైన్ పోల్చండి.', found: '{list} అది సరిచేసి, మళ్లీ tests run చేయండి.', hint: 'సూచన: {hint} (తర్వాతి సూచనకు Hint నొక్కండి; మూడు ప్రయత్నాల తర్వాత పూర్తి solution తెరుచుకుంటుంది.)', debug: 'ఈ పాఠంలో సాధారణ తప్పులు: {list} Tests run చేసి ఏ input fail అయిందో చూడండి, లేదా మీ code ఇక్కడ paste చేయండి, తప్పు ఎక్కడో చూపిస్తాను.', other: 'అది Lesson {m}.{n}, {title} లో నేర్పిస్తాం. ఈ పాఠం {here} గురించి; దీని గురించి అడగండి, లేదా ఆ పాఠం తెరవండి.', off: 'ఈ పాఠం, {here}, లో సహాయం చేయగలను. దీని గురించి అడగండి, లేదా సూచన లేదా మరో ఉదాహరణ అడగండి.', held: 'పూర్తి జవాబు ఇప్పుడే ఇవ్వను: మూడు ప్రయత్నాల తర్వాత తెరుచుకుంటుంది. సూచన: {hint}' },
+  hi: { solution: 'पूरा solution मैं नहीं लिखूँगा{when}: Qubirex देखता है कि आप खुद क्या कर सकते हैं। संकेत: {hint}', solutionOpen: 'पूरा solution अब खुला है: Practise में देखिए और अपने code से लाइन-दर-लाइन मिलाइए।', found: '{list} उसे ठीक कीजिए, फिर tests दोबारा चलाइए।', hint: 'संकेत: {hint} (अगले संकेत के लिए Hint दबाइए; पूरा solution तीन कोशिशों के बाद खुलता है।)', debug: 'इस पाठ की आम गलतियाँ: {list} Tests चलाइए और देखिए कौन सा input fail हुआ, या अपना code यहाँ paste कीजिए, मैं गलती बताऊँगा।', other: 'यह Lesson {m}.{n}, {title} में सिखाया जाता है। यह पाठ {here} के बारे में है; इसके बारे में पूछिए, या वह पाठ खोलिए।', off: 'मैं इस पाठ, {here}, में मदद कर सकता हूँ। इसके बारे में पूछिए, या संकेत या दूसरा उदाहरण माँगिए।', held: 'पूरा जवाब अभी नहीं दूँगा: यह तीन कोशिशों के बाद खुलता है। संकेत: {hint}' }
 };
 const fill = (s, v) => s.replace(/\{(\w+)\}/g, (m, k) => (v[k] != null ? v[k] : m));
 const pick = (v, code) => (v && typeof v === 'object' ? v[code] || v.en : v);
@@ -92,8 +95,18 @@ async function answerLesson(lesson, question, learning, { unlocked }) {
   const f = SAY[main] || SAY.en;
   const here = pick(lesson.title, main);
   const kind = askIntent(question);
+  const WHEN = { en: ' (it opens after three tries)', te: ' (మూడు ప్రయత్నాల తర్వాత అది తెరుచుకుంటుంది)', hi: ' (यह तीन कोशिशों के बाद खुलता है)' };
+  if (kind === 'solution') {
+    if (unlocked) return { kind, answer: f.solutionOpen, source: 'lesson' };
+    return { kind, answer: fill(f.solution, { when: WHEN[main] || WHEN.en, hint: pick(lesson.task?.hints?.[0], main) || '' }), held: true, source: 'lesson' };
+  }
+  // QBX-047: code in the question is read for its actual bug, whatever the wording.
+  if (kind === 'debug' || looksLikeCode(question)) {
+    const found = diagnose(question, courseById(lesson.course_id)?.language || 'python');
+    if (found.length) return { kind: 'debug', answer: fill(f.found, { list: found.slice(0, 2).map(x => x[main] || x.en).join(' ') }), findings: found.map(x => x.id), source: 'lesson' };
+  }
   if (kind === 'hint') return { kind, answer: fill(f.hint, { hint: pick(lesson.task?.hints?.[0], main) || (lesson.simpler?.[main] || []).join(' ') }), source: 'lesson' };
-  if (kind === 'debug' && currentTutor() === 'scripted') {
+  if (kind === 'debug' && (currentTutor() === 'scripted' || !looksLikeCode(question))) {
     const list = (lesson.mistakes || []).map(m => `${m.wrong} → ${pick(m.fix, main)}`).join(' · ');
     return { kind, answer: fill(f.debug, { list: list ? `${list}.` : '' }), source: 'lesson' };
   }
