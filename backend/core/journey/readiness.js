@@ -9,8 +9,8 @@
 import * as dal from '../db/dal.js';
 import { ulid } from '../db/ulid.js';
 import * as market from '../market/sampleMarket.js';
-import { pathwayMap, coverageOf, isVerifiedCoverage, nodesForSkill } from '../graph/coverage.js';
-import { jobMatch } from '../insights.js';
+import { pathwayMap, coverageOf, nodesForSkill } from '../graph/coverage.js';
+import { skillStanding, confirmedNodes, readinessOf, STATUS_LABEL } from '../readiness/skillCredit.js';
 import { matchedRoles } from '../hiringLoop.js';
 import { bandOf, BAND_LABEL } from '../readiness/cohort.js';
 import { mapSeq } from '../util/seq.js';
@@ -36,28 +36,27 @@ async function roleSkills(id) {
 }
 
 /** Score one role for a learner: readiness, band and the three bars per skill. */
-async function scoreRole(el, map, mastered, minutesById, skills) {
-  const memo = new Map(); const mineMemo = new Map();
+async function scoreRole(el, map, mastered, minutesById, skills, confirmed = new Set()) {
+  const memo = new Map(); const standMemo = {};
   const rows = await mapSeq(skills, async (s) => {
     const course = Math.round(Math.min(1, await coverageOf(s.key, map, { memo })) * 100);
-    const mine = Math.min(1, await coverageOf(s.key, map, { onlyNodes: mastered, memo: mineMemo }));
-    const you = Math.round(mine * 100);
-    // QBX-042: "verified" is one rule on every page (graph/coverage.js
-    // isVerifiedCoverage, 60%). Before, the college and recruiter portals
-    // counted any partial coverage (30%), so they showed higher numbers than
-    // this page for the same student and role.
-    const verified = isVerifiedCoverage(mine);
+    // QBX-042: the skill's standing is readiness/skillCredit.js, the same on
+    // every page: Verified only when Confirmed Passport nodes cover it, Partly
+    // shown when mastered (Partial) nodes do; readiness counts Partly as half.
+    const st = await skillStanding(s.key, map, mastered, confirmed, standMemo);
+    const you = st.you;
+    const verified = st.status === 'verified';
     const teach = [...await nodesForSkill(s.key, map)];
     const left = teach.filter(n => !mastered.has(n));
     const courseHours = left.reduce((a, n) => a + (minutesById.get(n) || 20), 0) / 60;
     const outside = course === 0 ? (s.hours || 6) : 0;
     return {
       key: s.key, name: s.name, required: !!s.required, you, course, employers: s.required ? 100 : 50,
-      verified, hours_to_close: verified ? 0 : Math.round((courseHours + outside) * 10) / 10,
+      verified, status: st.status, status_label: STATUS_LABEL[st.status], partly: st.status === 'partly', credit: st.credit, hours_to_close: verified ? 0 : Math.round((courseHours + outside) * 10) / 10,
       not_in_course: course === 0, nodes_left: left.length
     };
   });
-  const readiness = Math.round(jobMatch({ skills }, k => rows.find(r => r.key === k)?.verified) * 100);
+  const readiness = readinessOf(skills, k => rows.find(r => r.key === k)?.credit || 0);
   return { readiness, band: bandOf(readiness), band_label: BAND_LABEL[bandOf(readiness)], skills: rows };
 }
 
@@ -66,7 +65,8 @@ async function learnerContext(user) {
   const map = await pathwayMap(el.capability_target_id);
   const mastered = new Set((await dal.all('SELECT skill_node_id FROM node_mastery WHERE engagement_learner_id = ? AND advanced_at IS NOT NULL', el.el_id)).map(r => r.skill_node_id));
   const minutesById = new Map((await dal.all(`SELECT sn.id, sn.estimated_minutes FROM skill_nodes sn JOIN skill_clusters sc ON sc.id = sn.cluster_id WHERE sc.capability_target_id = ?`, el.capability_target_id)).map(r => [r.id, r.estimated_minutes || 20]));
-  return { el, map, mastered, minutesById };
+  const confirmed = mastered.size ? await confirmedNodes(el.el_id) : new Set();
+  return { el, map, mastered, minutesById, confirmed };
 }
 
 /**
@@ -76,17 +76,39 @@ async function learnerContext(user) {
  * @returns {Promise<(skills: object[]) => Promise<{ readiness: number, band: string, band_label: string, hours_to_close: number, skills: object[] }>>}
  */
 export async function readinessScorer(user) {
-  const { el, map, mastered, minutesById } = await learnerContext(user);
+  const { el, map, mastered, minutesById, confirmed } = await learnerContext(user);
   return async (skills) => {
-    const r = await scoreRole(el, map, mastered, minutesById, (skills || []).map(s => ({ key: s.key, name: s.name, required: s.required !== false, hours: s.hours })));
+    const r = await scoreRole(el, map, mastered, minutesById, (skills || []).map(s => ({ key: s.key, name: s.name, required: s.required !== false, hours: s.hours })), confirmed);
     return { ...r, hours_to_close: Math.round(r.skills.reduce((a, x) => a + x.hours_to_close, 0) * 10) / 10 };
   };
 }
 
-export async function readinessView(user, { roleId = null } = {}) {
-  const { el, map, mastered, minutesById } = await learnerContext(user);
+/**
+ * QBX-042: a learner's best-fitting role over the same roles as their own
+ * Readiness page (employers' roles that fit them, then market roles). The
+ * college's cohort counts use this, so "ready for their best-fitting role"
+ * means the same role and number the student sees.
+ * @returns {Promise<{ readiness: number, band: string, role: string|null, below_requirements: string[], below_keys: string[], bridge_nodes: string[] }>}
+ */
+export async function bestFit(user) {
+  const ctx = await learnerContext(user);
   const roles = await roleList(user);
-  const scored = await mapSeq(roles, async (r) => ({ ...r, ...(await scoreRole(el, map, mastered, minutesById, await roleSkills(r.id) || [])) }));
+  let best = null;
+  for (const r of roles) {
+    const x = await scoreRole(ctx.el, ctx.map, ctx.mastered, ctx.minutesById, await roleSkills(r.id) || [], ctx.confirmed);
+    if (!best || x.readiness > best.readiness) best = { ...x, title: r.title };
+  }
+  if (!best) return { readiness: 0, band: bandOf(0), role: null, below_requirements: [], below_keys: [], bridge_nodes: [] };
+  const short = best.skills.filter(s => s.required && (s.status === 'not_yet' || s.you < s.employers));
+  const nodes = new Set();
+  for (const s of short) for (const n of await nodesForSkill(s.key, ctx.map)) if (!ctx.mastered.has(n)) nodes.add(n);
+  return { readiness: best.readiness, band: best.band, role: best.title, below_requirements: short.map(s => s.name), below_keys: short.map(s => s.key), bridge_nodes: [...nodes] };
+}
+
+export async function readinessView(user, { roleId = null } = {}) {
+  const { el, map, mastered, minutesById, confirmed } = await learnerContext(user);
+  const roles = await roleList(user);
+  const scored = await mapSeq(roles, async (r) => ({ ...r, ...(await scoreRole(el, map, mastered, minutesById, await roleSkills(r.id) || [], confirmed)) }));
   const profile = await dal.one('SELECT target_roles FROM learner_profiles WHERE learner_id = ?', user.id);
   const wanted = list(profile?.target_roles).map(x => String(x).toLowerCase()).filter(Boolean);
   const pick = (roleId && scored.find(r => r.id === roleId))
@@ -97,7 +119,8 @@ export async function readinessView(user, { roleId = null } = {}) {
     roles: scored.map(({ skills, ...r }) => r),
     best_fit: [...scored].sort((a, b) => b.readiness - a.readiness).slice(0, 3).map(r => ({ id: r.id, title: r.title, employer: r.employer, readiness: r.readiness, band: r.band, band_label: r.band_label })),
     role: pick ? {
-      ...pick, short: pick.skills.filter(s => s.required && !s.verified).map(s => s.name),
+      // QBX-042: never "No skills short" while a required skill is not Verified or sits below the employers' bar.
+      ...pick, short: pick.skills.filter(s => s.required && (s.status === 'not_yet' || s.you < s.employers)).map(s => s.name),
       hours_to_close: Math.round(pick.skills.reduce((a, s) => a + s.hours_to_close, 0) * 10) / 10,
       course_wont_cover: pick.skills.filter(s => s.not_in_course).map(s => s.name)
     } : null,

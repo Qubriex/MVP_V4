@@ -25,11 +25,14 @@ import { resolveTheta } from '../graph/theta.js';
 import { mapSeq } from '../util/seq.js';
 import { nowIsoFor } from '../requestContext.js';
 import { deployEnv } from '../deployEnv.js';
+import { checkIssuer, mustCheckIssuer } from './issuerCheck.js';
 
 const LABEL_RANK = { none: 0, Foundational: 1, Partial: 2, Confirmed: 3 };
 const CODE_EVIDENCE = new Set(['sql_exec', 'python_exec']);
 
-export const issuerHost = () => process.env.PUBLIC_HOST || 'qubirex.in';
+// QBX-045: the issuer host is a domain Qubirex controls, set with QBX_ISSUER_HOST
+// (PUBLIC_HOST still works). Production checks it resolves to our keys before signing.
+export const issuerHost = () => process.env.QBX_ISSUER_HOST || process.env.PUBLIC_HOST || 'qubirex.in';
 export const issuerDid = () => `did:web:${issuerHost()}`;
 // Demo sandboxes (migration 0008) issue under their own issuer and key.
 export const demoIssuerDid = () => `did:web:${issuerHost()}:demo`;
@@ -140,6 +143,10 @@ export async function issueCredential(elId, { reason = 'issue' } = {}) {
   if (!el) throw Object.assign(new Error('Unknown enrolment'), { status: 404 });
   const demo = !!(await dal.one('SELECT sandbox_id FROM institutions WHERE id = ?', el.institution_id))?.sandbox_id;
   const iss = demo ? demoIssuerDid() : issuerDid();
+  if (!demo && mustCheckIssuer()) {
+    const c = await checkIssuer(issuerHost());
+    if (!c.ok) throw Object.assign(new Error(`Passports are not issued while the issuer ${c.did} does not resolve to Qubirex's keys: ${c.reason}. Set QBX_ISSUER_HOST to a domain Qubirex serves.`), { status: 503, code: 'issuer_unverified' });
+  }
   const test = !demo && isTestDeployment();
   // The college programme's skills, plus every course module the learner completed (test and project).
   const skills = [...await skillFacts(elId), ...await courseSkillFacts(el.learner_id)];
@@ -174,6 +181,38 @@ export async function issueCredential(elId, { reason = 'issue' } = {}) {
     await emit(previous ? 'CREDENTIAL_REISSUED' : 'CREDENTIAL_ISSUED', { aggregateType: 'credential', aggregateId: evidenceId, payload: { version, reason } });
     return { evidence_id: evidenceId, version, credential_id: credentialId };
   });
+}
+
+const issuerOf = (compact) => {
+  try { return JSON.parse(Buffer.from(String(compact).split('~')[0].split('.')[1], 'base64url').toString('utf8')).iss || null; } catch { return null; }
+};
+
+/**
+ * QBX-045: active real Passports signed under another issuer than issuerDid()
+ * (e.g. the misspelt did:web:qubriex.com). With dryRun false, each is reissued
+ * under the current issuer (same Evidence ID, next version) and the old
+ * version's status bit is set, so it no longer verifies anywhere.
+ * @returns {Promise<{ issuer: string, wrong: { evidence_id: string, version: number, issuer: string|null }[], reissued: number }>}
+ */
+export async function reissueWrongIssuer({ dryRun = true } = {}) {
+  const rows = await dal.all(`SELECT c.credential_id, c.evidence_id, c.version, c.el_id, c.sd_jwt, c.status_list_id, c.status_index
+    FROM credentials c JOIN engagement_learners el ON el.id = c.el_id JOIN engagements e ON e.id = el.engagement_id JOIN institutions i ON i.id = e.institution_id
+    WHERE c.active = 1 AND i.sandbox_id IS NULL`);
+  const want = issuerDid();
+  const wrong = rows.filter(r => issuerOf(r.sd_jwt) !== want);
+  let reissued = 0;
+  if (!dryRun) {
+    for (const r of wrong) {
+      const out = await issueCredential(r.el_id, { reason: 'issuer_corrected' });
+      if (!out) continue;
+      await dal.tx(async () => {
+        await statusList.setBit(r.status_list_id, r.status_index, true);
+        await emit('CREDENTIAL_REVOKED', { aggregateType: 'credential', aggregateId: r.evidence_id, payload: { reason: 'issuer_corrected', version: r.version } });
+      });
+      reissued += 1;
+    }
+  }
+  return { issuer: want, wrong: wrong.map(r => ({ evidence_id: r.evidence_id, version: r.version, issuer: issuerOf(r.sd_jwt) })), reissued };
 }
 
 export async function revokeCredential(evidenceId, reason = 'revoked') {

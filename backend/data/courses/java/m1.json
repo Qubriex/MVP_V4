@@ -268,12 +268,41 @@
      {
       "en": "Explain the parts of a Java hello program: the class, the main method and println, and what each one does.",
       "te": "Java hello program భాగాలను వివరించండి: class, main method, println; ప్రతిది ఏం చేస్తుందో.",
-      "hi": "Java hello program के हिस्से समझाइए: class, main method और println, और हर एक क्या करता है।"
+      "hi": "Java hello program के हिस्से समझाइए: class, main method और println, और हर एक क्या करता है।",
+      "rubric": [
+       0,
+       1,
+       2
+      ]
      },
      {
       "en": "Explain what javac and the JVM do, and why Java runs on many computers.",
       "te": "javac, JVM ఏం చేస్తాయో, Java చాలా computers లో ఎందుకు నడుస్తుందో వివరించండి.",
-      "hi": "javac और JVM क्या करते हैं, और Java कई computers पर क्यों चलता है, समझाइए।"
+      "hi": "javac और JVM क्या करते हैं, और Java कई computers पर क्यों चलता है, समझाइए।",
+      "rubric": [
+       [
+        "compiles",
+        "compile",
+        "compiler",
+        "bytecode",
+        "javac turns",
+        "కంపైల్",
+        "బైట్‌కోడ్",
+        "कंपाइल",
+        "बाइटकोड"
+       ],
+       [
+        "any computer",
+        "every computer",
+        "many computers",
+        "platform",
+        "jvm runs",
+        "ఏ కంప్యూటర్",
+        "అన్ని కంప్యూటర్",
+        "किसी भी कंप्यूटर",
+        "हर कंप्यूटर"
+       ]
+      ]
      }
     ],
     "keywords": [
@@ -294,7 +323,18 @@
     "challenge": {
      "en": "Say where a Java program starts running.",
      "te": "Java program ఎక్కడ నడవడం మొదలవుతుందో చెప్పండి.",
-     "hi": "Java program कहाँ से चलना शुरू होता है, बताइए।"
+     "hi": "Java program कहाँ से चलना शुरू होता है, बताइए।",
+     "rubric": [
+      1,
+      [
+       "starts",
+       "first",
+       "begins",
+       "entry",
+       "మొదల",
+       "शुरू"
+      ]
+     ]
     }
    }
   },
@@ -563,12 +603,21 @@
      {
       "en": "A shopping app stores an item's name, quantity, price and whether it is in stock. Explain which Java type you would use for each and why.",
       "te": "Shopping app ఒక item పేరు, quantity, price, stock లో ఉందా అనేది దాస్తుంది. ప్రతి దానికి ఏ Java type వాడతారో, ఎందుకో వివరించండి.",
-      "hi": "Shopping app किसी item का नाम, quantity, price और stock में है या नहीं, रखता है। हर एक के लिए कौन-सा Java type लेंगे और क्यों, समझाइए।"
+      "hi": "Shopping app किसी item का नाम, quantity, price और stock में है या नहीं, रखता है। हर एक के लिए कौन-सा Java type लेंगे और क्यों, समझाइए।",
+      "rubric": [
+       0,
+       1,
+       2
+      ]
      },
      {
       "en": "Why does int price = 49.5; give an error? Explain how to fix it.",
       "te": "int price = 49.5; ఎందుకు error ఇస్తుంది? ఎలా సరిచేయాలో వివరించండి.",
-      "hi": "int price = 49.5; error क्यों देता है? कैसे ठीक करें, समझाइए।"
+      "hi": "int price = 49.5; error क्यों देता है? कैसे ठीक करें, समझाइए।",
+      "rubric": [
+       0,
+       1
+      ]
      }
     ],
     "keywords": [
@@ -588,7 +637,11 @@
     "challenge": {
      "en": "Say the difference between int and double.",
      "te": "int, double మధ్య తేడా చెప్పండి.",
-     "hi": "int और double का फ़र्क़ बताइए।"
+     "hi": "int और double का फ़र्क़ बताइए।",
+     "rubric": [
+      0,
+      1
+     ]
     }
    }
   },
@@ -883,12 +936,32 @@
      {
       "en": "Three friends split a Rs 1000 bill. Explain what 1000 / 3, 1000 % 3 and 1000 / 3.0 give in Java and why.",
       "te": "ముగ్గురు స్నేహితులు Rs 1000 bill పంచుకుంటారు. Java లో 1000 / 3, 1000 % 3, 1000 / 3.0 ఏం ఇస్తాయో, ఎందుకో వివరించండి.",
-      "hi": "तीन दोस्त Rs 1000 का bill बाँटते हैं। Java में 1000 / 3, 1000 % 3 और 1000 / 3.0 क्या देते हैं और क्यों, समझाइए।"
+      "hi": "तीन दोस्त Rs 1000 का bill बाँटते हैं। Java में 1000 / 3, 1000 % 3 और 1000 / 3.0 क्या देते हैं और क्यों, समझाइए।",
+      "rubric": [
+       0,
+       1
+      ]
      },
      {
       "en": "Explain && and || with a discount rule like \"total above 500 and a member\".",
       "te": "\"total 500 పైన, member\" లాంటి discount నియమంతో &&, || వివరించండి.",
-      "hi": "\"total 500 से ऊपर और member\" जैसे छूट नियम से && और || समझाइए।"
+      "hi": "\"total 500 से ऊपर और member\" जैसे छूट नियम से && और || समझाइए।",
+      "rubric": [
+       [
+        "&&",
+        "||"
+       ],
+       [
+        "both",
+        "either",
+        "any one",
+        "all true",
+        "రెండూ",
+        "ఏదో ఒకటి",
+        "दोनों",
+        "कोई एक"
+       ]
+      ]
      }
     ],
     "keywords": [
@@ -915,7 +988,24 @@
     "challenge": {
      "en": "Say why 7 / 2 gives 3 in Java.",
      "te": "Java లో 7 / 2 ఎందుకు 3 ఇస్తుందో చెప్పండి.",
-     "hi": "Java में 7 / 2 से 3 क्यों आता है, बताइए।"
+     "hi": "Java में 7 / 2 से 3 क्यों आता है, बताइए।",
+     "rubric": [
+      1,
+      [
+       "drops the decimal",
+       "drop",
+       "drops",
+       "cut",
+       "thrown away",
+       "whole number",
+       "both are int",
+       "integer division",
+       "తీసివే",
+       "పూర్ణ సంఖ్య",
+       "हटा",
+       "पूर्ण संख्या"
+      ]
+     ]
     }
    }
   },
@@ -1213,12 +1303,31 @@
      {
       "en": "Explain the steps to read a number typed by the user in Java and print a fee with two decimals.",
       "te": "Java లో user type చేసిన number చదివి రెండు decimals తో fee print చేసే steps వివరించండి.",
-      "hi": "Java में user का लिखा number पढ़कर दो decimals के साथ fee print करने के steps समझाइए।"
+      "hi": "Java में user का लिखा number पढ़कर दो decimals के साथ fee print करने के steps समझाइए।",
+      "rubric": [
+       0,
+       1,
+       2
+      ]
      },
      {
       "en": "Why does nextLine sometimes return an empty string after nextInt, and how do you fix it?",
       "te": "nextInt తర్వాత nextLine కొన్నిసార్లు ఖాళీ string ఎందుకు ఇస్తుంది, ఎలా సరిచేయాలి?",
-      "hi": "nextInt के बाद nextLine कभी-कभी ख़ाली string क्यों देता है, और कैसे ठीक करें?"
+      "hi": "nextInt के बाद nextLine कभी-कभी ख़ाली string क्यों देता है, और कैसे ठीक करें?",
+      "rubric": [
+       [
+        "nextint",
+        "nextline",
+        "reads"
+       ],
+       [
+        "enter",
+        "leftover",
+        "new line",
+        "మిగిలిన",
+        "बचा"
+       ]
+      ]
      }
     ],
     "keywords": [
@@ -1243,7 +1352,22 @@
     "challenge": {
      "en": "Say the difference between print and println.",
      "te": "print, println మధ్య తేడా చెప్పండి.",
-     "hi": "print और println का फ़र्क़ बताइए।"
+     "hi": "print और println का फ़र्क़ बताइए।",
+     "rubric": [
+      [
+       "println",
+       "print"
+      ],
+      [
+       "new line",
+       "next line",
+       "same line",
+       "కొత్త లైన్",
+       "అదే లైన్",
+       "नई लाइन",
+       "उसी लाइन"
+      ]
+     ]
     }
    }
   }

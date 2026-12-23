@@ -1,14 +1,17 @@
 // core/readiness/cohort.js
 // Readiness for every student in a cohort, one shared definition (v4.3 §12,
 // canvas "Why Nearly ready?"):
-//   readiness = match with the best-fitting target role, on VERIFIED skills
-//               only (mastered nodes covering the JD's skills), 0–100
+//   readiness = the student's best-fitting role on their own Readiness page
+//               (journey/readiness.js bestFit; skill credit from
+//               readiness/skillCredit.js), 0–100 — QBX-042: the same role and
+//               number the student and an employer see
 //   Ready ≥ 80 · Nearly ready 60–79 · Building < 60
 // Also the required skills still missing for that role. Used by Ask Qubirex,
 // the cohort grid, the institution overview, bridge programmes and employer
 // search, so every screen shows the same number. Cached per cohort for a
 // minute; mastery changes are rare within that window.
-import { readinessTimeline } from '../insights.js';
+import { bestFit } from '../journey/readiness.js';
+import { mapSeq } from '../util/seq.js';
 import { legacyHandle as getDb } from '../db/dal.js';
 
 export const BANDS = Object.freeze({ ready: 80, nearly: 60 });
@@ -27,15 +30,13 @@ export async function cohortReadiness(engagement) {
   const hit = cache.get(engagement.id);
   if (hit && Date.now() - hit.at < TTL) return hit.rows;
   const db = getDb();
-  const students = await db.prepare(`SELECT el.id AS el_id, l.id AS learner_id, l.name, l.learner_ref,
+  const students = await db.prepare(`SELECT el.id AS el_id, l.id AS learner_id, l.name, l.learner_ref, el.engagement_id,
       (SELECT COUNT(*) FROM node_mastery nm WHERE nm.engagement_learner_id = el.id AND nm.advanced_at IS NOT NULL) AS nodes_mastered
     FROM engagement_learners el JOIN learners l ON l.id = el.learner_id
     WHERE el.engagement_id = ? AND COALESCE(el.access_status, 'active') != 'removed' ORDER BY l.name`).all(engagement.id);
-  const today = new Date(Date.now() + 5.5 * 3600000).toISOString().slice(0, 10);
-  const r = await readinessTimeline(db, engagement, students.map(s => s.el_id), [today]);
-  const rows = students.map(s => {
-    const x = r.get(s.el_id) || { match: 0, role: null, below_requirements: [], bridge_nodes: [] };
-    return { ...s, nodes_mastered: Number(s.nodes_mastered) || 0, readiness: x.match, band: bandOf(x.match), role: x.role, below_requirements: x.below_requirements, bridge_nodes: x.bridge_nodes || [] };
+  const rows = await mapSeq(students, async (s) => {
+    const x = await bestFit({ id: s.learner_id, el_id: s.el_id, engagement_id: s.engagement_id });
+    return { ...s, nodes_mastered: Number(s.nodes_mastered) || 0, readiness: x.readiness, band: bandOf(x.readiness), role: x.role, below_requirements: x.below_requirements, bridge_nodes: x.bridge_nodes };
   });
   cache.set(engagement.id, { at: Date.now(), rows });
   return rows;

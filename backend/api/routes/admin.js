@@ -13,6 +13,8 @@ import { catalog } from '../../core/courses/catalog.js';
 import crypto from 'crypto';
 import { deployEnv, databaseHost, databaseRole } from '../../core/deployEnv.js';
 import { devLoginEnabled } from '../../core/devLogin.js';
+import { checkIssuer, mustCheckIssuer } from '../../core/return/issuerCheck.js';
+import { issuerHost, reissueWrongIssuer } from '../../core/return/credentialEngine.js';
 
 const router = express.Router();
 
@@ -62,8 +64,19 @@ router.get('/env-check', async (req, res) => {
     demo_enabled: process.env.DEMO_ENABLED === 'true',
     ai: { adapter: process.env.AI_ADAPTER || (process.env.NODE_ENV === 'test' ? 'mock' : 'gemini'), daily_call_cap: Number(process.env.QBX_AI_DAILY_CALL_CAP) || null, monthly_call_cap: Number(process.env.QBX_AI_MONTHLY_CALL_CAP) || null },
     commit: (process.env.VERCEL_GIT_COMMIT_SHA || '').slice(0, 7) || null,
+    // QBX-045: the Passport issuer and whether it resolves to Qubirex's keys.
+    issuer: { ...(await checkIssuer(issuerHost(), { fresh: req.query.fresh === '1' })), source: process.env.QBX_ISSUER_HOST ? 'QBX_ISSUER_HOST' : process.env.QBX_PUBLIC_HOST_AUTO ? 'production domain (automatic: set QBX_ISSUER_HOST)' : process.env.PUBLIC_HOST ? 'PUBLIC_HOST' : 'default', issuing_blocked: mustCheckIssuer() && !(await checkIssuer(issuerHost())).ok },
     checked_at: new Date().toISOString()
   });
+});
+
+// QBX-045: Passports signed under a different issuer than the current one.
+// GET lists them; POST { confirm: true } reissues each under the current issuer
+// and revokes the old version.
+router.get('/passports/issuer', async (req, res) => res.json(await reissueWrongIssuer({ dryRun: true })));
+router.post('/passports/issuer/reissue', async (req, res) => {
+  if (req.body?.confirm !== true) return res.status(400).json({ error: 'Send { "confirm": true } to reissue.' });
+  res.json(await reissueWrongIssuer({ dryRun: false }));
 });
 
 // ─── QBX-028: faculty review progress ("Reviewed: x / 58") ─────────────────

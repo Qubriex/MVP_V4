@@ -431,6 +431,61 @@
         ]
       }
     },
+    "/api/admin/passports/issuer": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "operationId": "get_admin_passports_issuer",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/api/admin/passports/issuer/reissue": {
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "operationId": "post_admin_passports_issuer_reissue",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CsrfToken"
+          }
+        ]
+      }
+    },
     "/api/admin/quality-report": {
       "get": {
         "tags": [

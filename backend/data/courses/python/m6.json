@@ -310,12 +310,35 @@
      {
       "en": "A library app has many books. Explain the difference between a Book class and a book object, using two real books.",
       "te": "Library app లో చాలా books ఉన్నాయి. రెండు నిజమైన books తో Book class, book object మధ్య తేడా వివరించండి.",
-      "hi": "Library app में कई books हैं। दो असली books से Book class और book object का फ़र्क़ समझाइए।"
+      "hi": "Library app में कई books हैं। दो असली books से Book class और book object का फ़र्क़ समझाइए।",
+      "rubric": [
+       0,
+       1
+      ]
      },
      {
       "en": "Explain what self and __init__ do when you write Student(\"Ravi\", 12).",
       "te": "Student(\"Ravi\", 12) రాసినప్పుడు self, __init__ ఏం చేస్తాయో వివరించండి.",
-      "hi": "Student(\"Ravi\", 12) लिखने पर self और __init__ क्या करते हैं, समझाइए।"
+      "hi": "Student(\"Ravi\", 12) लिखने पर self और __init__ क्या करते हैं, समझाइए।",
+      "rubric": [
+       [
+        "__init__",
+        "init",
+        "sets",
+        "runs",
+        "set up",
+        "సెట్",
+        "सेट"
+       ],
+       [
+        "self",
+        "the object itself",
+        "this object",
+        "new object",
+        "ఈ object",
+        "यही object"
+       ]
+      ]
      }
     ],
     "keywords": [
@@ -335,7 +358,11 @@
     "challenge": {
      "en": "Say in one line what a class is and what an object is.",
      "te": "Class అంటే ఏమిటి, object అంటే ఏమిటి ఒక్క line లో చెప్పండి.",
-     "hi": "Class क्या है और object क्या है, एक line में बताइए।"
+     "hi": "Class क्या है और object क्या है, एक line में बताइए।",
+     "rubric": [
+      0,
+      1
+     ]
     }
    }
   },
@@ -620,12 +647,21 @@
      {
       "en": "A payroll app has Employee and Manager. Explain how inheritance avoids copying code and how the manager's pay adds a bonus.",
       "te": "Payroll app లో Employee, Manager ఉన్నాయి. Inheritance code copy ని ఎలా తప్పిస్తుందో, manager pay కి bonus ఎలా కలుస్తుందో వివరించండి.",
-      "hi": "Payroll app में Employee और Manager हैं। Inheritance code copy करने से कैसे बचाता है और manager के pay में bonus कैसे जुड़ता है, समझाइए।"
+      "hi": "Payroll app में Employee और Manager हैं। Inheritance code copy करने से कैसे बचाता है और manager के pay में bonus कैसे जुड़ता है, समझाइए।",
+      "rubric": [
+       0,
+       1,
+       2
+      ]
      },
      {
       "en": "Explain what super() does, with an example.",
       "te": "super() ఏం చేస్తుందో ఉదాహరణతో వివరించండి.",
-      "hi": "super() क्या करता है, उदाहरण से समझाइए।"
+      "hi": "super() क्या करता है, उदाहरण से समझाइए।",
+      "rubric": [
+       0,
+       1
+      ]
      }
     ],
     "keywords": [
@@ -647,7 +683,20 @@
     "challenge": {
      "en": "Say what a child class gets from its parent.",
      "te": "Child class కి parent నుంచి ఏం వస్తుందో చెప్పండి.",
-     "hi": "Child class को parent से क्या मिलता है, बताइए।"
+     "hi": "Child class को parent से क्या मिलता है, बताइए।",
+     "rubric": [
+      0,
+      [
+       "methods",
+       "attributes",
+       "everything",
+       "code",
+       "fields",
+       "data",
+       "పద్ధతులు",
+       "मेथड"
+      ]
+     ]
     }
    }
   },
@@ -948,12 +997,38 @@
      {
       "en": "A payment page supports UPI, card and cash. Explain how polymorphism lets one checkout function handle all three.",
       "te": "Payment page UPI, card, cash సపోర్ట్ చేస్తుంది. Polymorphism ఒకే checkout function మూడింటినీ ఎలా నిర్వహించేలా చేస్తుందో వివరించండి.",
-      "hi": "Payment page UPI, card और cash सपोर्ट करता है। Polymorphism एक checkout function से तीनों कैसे संभालता है, समझाइए।"
+      "hi": "Payment page UPI, card और cash सपोर्ट करता है। Polymorphism एक checkout function से तीनों कैसे संभालता है, समझाइए।",
+      "rubric": [
+       0,
+       [
+        "pay",
+        "own version",
+        "own way",
+        "each class",
+        "సొంత",
+        "अपना"
+       ]
+      ]
      },
      {
       "en": "Explain duck typing with an example of shapes that have area().",
       "te": "area() ఉన్న shapes ఉదాహరణతో duck typing వివరించండి.",
-      "hi": "area() वाले shapes के उदाहरण से duck typing समझाइए।"
+      "hi": "area() वाले shapes के उदाहरण से duck typing समझाइए।",
+      "rubric": [
+       [
+        "duck",
+        "does not check",
+        "any object",
+        "ఏ object",
+        "कोई भी object"
+       ],
+       [
+        "area",
+        "own area",
+        "circle",
+        "square"
+       ]
+      ]
      }
     ],
     "keywords": [
@@ -982,7 +1057,11 @@
     "challenge": {
      "en": "Say what polymorphism means in one line.",
      "te": "Polymorphism అంటే ఏమిటో ఒక్క line లో చెప్పండి.",
-     "hi": "Polymorphism का मतलब एक line में बताइए।"
+     "hi": "Polymorphism का मतलब एक line में बताइए।",
+     "rubric": [
+      0,
+      1
+     ]
     }
    }
   },
@@ -1299,12 +1378,20 @@
      {
       "en": "Explain why a bank account should hide its balance and change it only through deposit and withdraw.",
       "te": "Bank account తన balance ని ఎందుకు దాచి deposit, withdraw ద్వారానే మార్చాలో వివరించండి.",
-      "hi": "Bank account को अपना balance क्यों छिपाना चाहिए और सिर्फ़ deposit और withdraw से बदलना चाहिए, समझाइए।"
+      "hi": "Bank account को अपना balance क्यों छिपाना चाहिए और सिर्फ़ deposit और withdraw से बदलना चाहिए, समझाइए।",
+      "rubric": [
+       0,
+       2
+      ]
      },
      {
       "en": "Explain what an underscore before a name and @property do in Python.",
       "te": "Python లో పేరు ముందు underscore, @property ఏం చేస్తాయో వివరించండి.",
-      "hi": "Python में नाम से पहले underscore और @property क्या करते हैं, समझाइए।"
+      "hi": "Python में नाम से पहले underscore और @property क्या करते हैं, समझाइए।",
+      "rubric": [
+       0,
+       1
+      ]
      }
     ],
     "keywords": [
@@ -1332,7 +1419,24 @@
     "challenge": {
      "en": "Say why data should change only through methods.",
      "te": "Data methods ద్వారానే ఎందుకు మారాలో చెప్పండి.",
-     "hi": "Data सिर्फ़ methods से क्यों बदलना चाहिए, बताइए।"
+     "hi": "Data सिर्फ़ methods से क्यों बदलना चाहिए, बताइए।",
+     "rubric": [
+      [
+       "check",
+       "checks",
+       "validate",
+       "తనిఖీ",
+       "जाँच"
+      ],
+      [
+       "safe",
+       "safely",
+       "hidden",
+       "protected",
+       "సురక్షిత",
+       "सुरक्षित"
+      ]
+     ]
     }
    }
   }

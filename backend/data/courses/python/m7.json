@@ -278,12 +278,41 @@
      {
       "en": "A quiz app must mix questions and pick a lucky winner. Explain which module and which functions you would import and how you would call them.",
       "te": "Quiz app ప్రశ్నలను కలిపి ఒక lucky winner ని ఎంచుకోవాలి. ఏ module, ఏ functions import చేస్తారో, ఎలా call చేస్తారో వివరించండి.",
-      "hi": "Quiz app को प्रश्न मिलाने और एक lucky winner चुनना है। कौन-सा module और कौन-से functions import करेंगे और कैसे call करेंगे, समझाइए।"
+      "hi": "Quiz app को प्रश्न मिलाने और एक lucky winner चुनना है। कौन-सा module और कौन-से functions import करेंगे और कैसे call करेंगे, समझाइए।",
+      "rubric": [
+       0,
+       [
+        "random",
+        "module"
+       ],
+       [
+        "shuffle",
+        "choice",
+        "mixes",
+        "picks",
+        "కలుపు",
+        "ఎంచు",
+        "मिला",
+        "चुन"
+       ]
+      ]
      },
      {
       "en": "Explain the difference between import math and from math import sqrt.",
       "te": "import math, from math import sqrt మధ్య తేడా వివరించండి.",
-      "hi": "import math और from math import sqrt का फ़र्क़ समझाइए।"
+      "hi": "import math और from math import sqrt का फ़र्क़ समझाइए।",
+      "rubric": [
+       0,
+       2,
+       [
+        "directly",
+        "without math.",
+        "only sqrt",
+        "whole module",
+        "నేరుగా",
+        "सीधे"
+       ]
+      ]
      }
     ],
     "keywords": [
@@ -306,7 +335,19 @@
     "challenge": {
      "en": "Say what a module is.",
      "te": "Module అంటే ఏమిటో చెప్పండి.",
-     "hi": "Module क्या है, बताइए।"
+     "hi": "Module क्या है, बताइए।",
+     "rubric": [
+      1,
+      [
+       "file",
+       "code",
+       "functions",
+       "ready-made",
+       "library",
+       "ఫైల్",
+       "फ़ाइल"
+      ]
+     ]
     }
    }
   },
@@ -583,12 +624,20 @@
      {
       "en": "A canteen has a list of complaints. Explain how you would find the top two complaints with the standard library.",
       "te": "Canteen కి complaints list ఉంది. Standard library తో పైన రెండు complaints ఎలా కనుక్కుంటారో వివరించండి.",
-      "hi": "Canteen के पास complaints की list है। Standard library से सबसे ऊपर की दो complaints कैसे निकालेंगे, समझाइए।"
+      "hi": "Canteen के पास complaints की list है। Standard library से सबसे ऊपर की दो complaints कैसे निकालेंगे, समझाइए।",
+      "rubric": [
+       0,
+       2
+      ]
      },
      {
       "en": "Explain what pip and requirements.txt are for in a team project.",
       "te": "Team project లో pip, requirements.txt ఎందుకో వివరించండి.",
-      "hi": "Team project में pip और requirements.txt किसलिए हैं, समझाइए।"
+      "hi": "Team project में pip और requirements.txt किसलिए हैं, समझाइए।",
+      "rubric": [
+       1,
+       2
+      ]
      }
     ],
     "keywords": [
@@ -612,7 +661,11 @@
     "challenge": {
      "en": "Say where pip install is typed and what it does.",
      "te": "pip install ఎక్కడ type చేస్తారో, అది ఏం చేస్తుందో చెప్పండి.",
-     "hi": "pip install कहाँ लिखते हैं और क्या करता है, बताइए।"
+     "hi": "pip install कहाँ लिखते हैं और क्या करता है, बताइए।",
+     "rubric": [
+      1,
+      2
+     ]
     }
    }
   },
@@ -905,12 +958,30 @@
      {
       "en": "A placement cell has every student's marks. Explain how pandas finds the class average and the students who scored 75 or more.",
       "te": "Placement cell దగ్గర ప్రతి విద్యార్థి marks ఉన్నాయి. pandas class సగటు, 75 లేదా ఎక్కువ వచ్చిన విద్యార్థులను ఎలా కనుక్కుంటుందో వివరించండి.",
-      "hi": "Placement cell के पास हर छात्र के marks हैं। pandas class का औसत और 75 या ज़्यादा वाले छात्र कैसे निकालता है, समझाइए।"
+      "hi": "Placement cell के पास हर छात्र के marks हैं। pandas class का औसत और 75 या ज़्यादा वाले छात्र कैसे निकालता है, समझाइए।",
+      "rubric": [
+       0,
+       1,
+       2
+      ]
      },
      {
       "en": "Explain why marks + 5 works on a NumPy array but not on a plain list.",
       "te": "marks + 5 NumPy array పై ఎందుకు పనిచేస్తుంది, సాధారణ list పై ఎందుకు కాదో వివరించండి.",
-      "hi": "marks + 5 NumPy array पर क्यों चलता है पर सादी list पर क्यों नहीं, समझाइए।"
+      "hi": "marks + 5 NumPy array पर क्यों चलता है पर सादी list पर क्यों नहीं, समझाइए।",
+      "rubric": [
+       0,
+       2,
+       [
+        "error",
+        "typeerror",
+        "concatenate",
+        "every element",
+        "each number",
+        "లోపం",
+        "त्रुटि"
+       ]
+      ]
      }
     ],
     "keywords": [
@@ -938,7 +1009,11 @@
     "challenge": {
      "en": "Say what a pandas DataFrame is in one line.",
      "te": "pandas DataFrame అంటే ఏమిటో ఒక్క line లో చెప్పండి.",
-     "hi": "pandas DataFrame क्या है, एक line में बताइए।"
+     "hi": "pandas DataFrame क्या है, एक line में बताइए।",
+     "rubric": [
+      0,
+      2
+     ]
     }
    }
   }

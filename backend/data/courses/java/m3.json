@@ -320,12 +320,36 @@
      {
       "en": "A college prints its name and address on every report. Explain how a method avoids repeating those lines.",
       "te": "College ప్రతి report పై తన పేరు, చిరునామా print చేస్తుంది. Method ఆ lines ని మళ్లీ రాయకుండా ఎలా చేస్తుందో వివరించండి.",
-      "hi": "College हर report पर अपना नाम और पता print करता है। Method उन lines को दोहराने से कैसे बचाता है, समझाइए।"
+      "hi": "College हर report पर अपना नाम और पता print करता है। Method उन lines को दोहराने से कैसे बचाता है, समझाइए।",
+      "rubric": [
+       0,
+       2
+      ]
      },
      {
       "en": "Explain each word in static void printHeader().",
       "te": "static void printHeader() లో ప్రతి పదాన్ని వివరించండి.",
-      "hi": "static void printHeader() के हर शब्द को समझाइए।"
+      "hi": "static void printHeader() के हर शब्द को समझाइए।",
+      "rubric": [
+       1,
+       [
+        "returns nothing",
+        "nothing",
+        "no value",
+        "ఏమీ",
+        "ఏ విలువా ఇవ్వదు",
+        "कुछ नहीं",
+        "कोई मान नहीं"
+       ],
+       [
+        "belongs to the class",
+        "class",
+        "without an object",
+        "no object",
+        "object లేకుండా",
+        "बिना object"
+       ]
+      ]
      }
     ],
     "keywords": [
@@ -348,7 +372,19 @@
     "challenge": {
      "en": "Say what happens when main calls a method.",
      "te": "main ఒక method ని call చేసినప్పుడు ఏమవుతుందో చెప్పండి.",
-     "hi": "main किसी method को call करे तो क्या होता है, बताइए।"
+     "hi": "main किसी method को call करे तो क्या होता है, बताइए।",
+     "rubric": [
+      0,
+      1,
+      [
+       "jumps",
+       "comes back",
+       "back to main",
+       "returns",
+       "వెనక్కి",
+       "वापस"
+      ]
+     ]
     }
    }
   },
@@ -648,12 +684,41 @@
      {
       "en": "A payroll program prints a payslip for 50 employees. Explain how a method with parameters saves work here.",
       "te": "Payroll program 50 employees కి payslip print చేస్తుంది. ఇక్కడ parameters ఉన్న method పని ఎలా తగ్గిస్తుందో వివరించండి.",
-      "hi": "Payroll program 50 employees की payslip print करता है। यहाँ parameters वाला method काम कैसे बचाता है, समझाइए।"
+      "hi": "Payroll program 50 employees की payslip print करता है। यहाँ parameters वाला method काम कैसे बचाता है, समझाइए।",
+      "rubric": [
+       0,
+       1,
+       2
+      ]
      },
      {
       "en": "Explain the difference between a parameter and an argument, with an example.",
       "te": "Parameter, argument మధ్య తేడా ఉదాహరణతో వివరించండి.",
-      "hi": "Parameter और argument का फ़र्क़ उदाहरण से समझाइए।"
+      "hi": "Parameter और argument का फ़र्क़ उदाहरण से समझाइए।",
+      "rubric": [
+       1,
+       [
+        "definition",
+        "declared",
+        "placeholder",
+        "variable",
+        "in the method",
+        "నిర్వచన",
+        "చరరాశి",
+        "परिभाषा",
+        "चर"
+       ],
+       [
+        "value",
+        "passed",
+        "when calling",
+        "actual",
+        "విలువ",
+        "పంప",
+        "मान",
+        "भेज"
+       ]
+      ]
      }
     ],
     "keywords": [
@@ -674,7 +739,21 @@
     "challenge": {
      "en": "Say what void means.",
      "te": "void అంటే ఏమిటో చెప్పండి.",
-     "hi": "void का मतलब बताइए।"
+     "hi": "void का मतलब बताइए।",
+     "rubric": [
+      [
+       "void"
+      ],
+      [
+       "returns nothing",
+       "nothing",
+       "no value",
+       "ఏమీ",
+       "ఏ విలువా ఇవ్వదు",
+       "कुछ नहीं",
+       "कोई मान नहीं"
+      ]
+     ]
     }
    }
   },
@@ -986,12 +1065,34 @@
      {
       "en": "A shop uses withGst(price) in the bill, the receipt and the monthly report. Explain why returning the value is better than printing it inside the method.",
       "te": "Shop bill, receipt, నెలవారీ report లో withGst(price) వాడుతుంది. Method లో print చేయడం కంటే value return చేయడం ఎందుకు మంచిదో వివరించండి.",
-      "hi": "दुकान bill, receipt और मासिक report में withGst(price) इस्तेमाल करती है। Method में print करने से value return करना बेहतर क्यों है, समझाइए।"
+      "hi": "दुकान bill, receipt और मासिक report में withGst(price) इस्तेमाल करती है। Method में print करने से value return करना बेहतर क्यों है, समझाइए।",
+      "rubric": [
+       0,
+       2
+      ]
      },
      {
       "en": "Explain what happens to code after a return line, with the max(a, b) example.",
       "te": "max(a, b) ఉదాహరణతో return line తర్వాత code కి ఏమవుతుందో వివరించండి.",
-      "hi": "max(a, b) उदाहरण से समझाइए कि return line के बाद के code का क्या होता है।"
+      "hi": "max(a, b) उदाहरण से समझाइए कि return line के बाद के code का क्या होता है।",
+      "rubric": [
+       0,
+       [
+        "never runs",
+        "not run",
+        "skipped",
+        "ends",
+        "stops",
+        "exits",
+        "leaves",
+        "నడవదు",
+        "ఆగ",
+        "ముగు",
+        "नहीं चलता",
+        "रुक",
+        "ख़त्म"
+       ]
+      ]
      }
     ],
     "keywords": [
@@ -1016,7 +1117,11 @@
     "challenge": {
      "en": "Say what a return type is.",
      "te": "Return type అంటే ఏమిటో చెప్పండి.",
-     "hi": "Return type क्या है, बताइए।"
+     "hi": "Return type क्या है, बताइए।",
+     "rubric": [
+      0,
+      1
+     ]
     }
    }
   },
@@ -1331,12 +1436,31 @@
      {
       "en": "Explain method overloading with the area of a square and a rectangle, and how Java picks the right one.",
       "te": "చతురస్రం, దీర్ఘచతురస్రం area తో method overloading వివరించండి; Java సరైనదాన్ని ఎలా ఎంచుకుంటుందో చెప్పండి.",
-      "hi": "वर्ग और आयत के area से method overloading समझाइए, और Java सही वाला कैसे चुनता है।"
+      "hi": "वर्ग और आयत के area से method overloading समझाइए, और Java सही वाला कैसे चुनता है।",
+      "rubric": [
+       0,
+       [
+        "number of",
+        "type of",
+        "types",
+        "count",
+        "match",
+        "arguments",
+        "సంఖ్య",
+        "రకం",
+        "संख्या",
+        "प्रकार"
+       ]
+      ]
      },
      {
       "en": "Explain how factorial(4) works with recursion and why the base case is needed.",
       "te": "factorial(4) recursion తో ఎలా పనిచేస్తుందో, base case ఎందుకు అవసరమో వివరించండి.",
-      "hi": "factorial(4) recursion से कैसे चलता है और base case क्यों ज़रूरी है, समझाइए।"
+      "hi": "factorial(4) recursion से कैसे चलता है और base case क्यों ज़रूरी है, समझाइए।",
+      "rubric": [
+       1,
+       2
+      ]
      }
     ],
     "keywords": [
@@ -1365,7 +1489,11 @@
     "challenge": {
      "en": "Say what a base case is and why recursion needs it.",
      "te": "Base case అంటే ఏమిటో, recursion కి ఎందుకు అవసరమో చెప్పండి.",
-     "hi": "Base case क्या है और recursion को इसकी ज़रूरत क्यों है, बताइए।"
+     "hi": "Base case क्या है और recursion को इसकी ज़रूरत क्यों है, बताइए।",
+     "rubric": [
+      1,
+      2
+     ]
     }
    }
   }

@@ -19,8 +19,8 @@
    "minutes": 20,
    "title": {
     "en": "Lists",
-    "te": "జాబితాలు (lists) (Lists)",
-    "hi": "सूचियाँ (lists) (Lists)"
+    "te": "జాబితాలు (Lists)",
+    "hi": "सूचियाँ (Lists)"
    },
    "oneLine": {
     "en": "A list keeps many values in order, in square brackets, and you can add, change or remove items.",
@@ -284,12 +284,29 @@
      {
       "en": "A canteen keeps today's orders in a list. Explain how to get the first and last order, add a new one and count them.",
       "te": "Canteen ఈరోజు orders ని ఒక list లో ఉంచుతుంది. మొదటి, చివరి order ఎలా తీయాలి, కొత్తది ఎలా జోడించాలి, ఎలా లెక్కించాలో వివరించండి.",
-      "hi": "Canteen आज के orders एक list में रखती है। पहला और आख़िरी order कैसे निकालें, नया कैसे जोड़ें और गिनती कैसे करें, समझाइए।"
+      "hi": "Canteen आज के orders एक list में रखती है। पहला और आख़िरी order कैसे निकालें, नया कैसे जोड़ें और गिनती कैसे करें, समझाइए।",
+      "rubric": [
+       0,
+       1,
+       2
+      ]
      },
      {
       "en": "Why does a list of 5 items have no item at index 5? Explain indexing with an example.",
       "te": "5 items ఉన్న list లో index 5 వద్ద item ఎందుకు ఉండదు? ఉదాహరణతో indexing వివరించండి.",
-      "hi": "5 items वाली list में index 5 पर कोई item क्यों नहीं होता? उदाहरण से indexing समझाइए।"
+      "hi": "5 items वाली list में index 5 पर कोई item क्यों नहीं होता? उदाहरण से indexing समझाइए।",
+      "rubric": [
+       0,
+       [
+        "4",
+        "last is",
+        "indexerror",
+        "error",
+        "out of range",
+        "సున్నా నుండి",
+        "शून्य से"
+       ]
+      ]
      }
     ],
     "keywords": [
@@ -319,7 +336,19 @@
     "challenge": {
      "en": "Say why list indexes start at 0.",
      "te": "List indexes 0 నుంచి ఎందుకు మొదలవుతాయో చెప్పండి.",
-     "hi": "List के index 0 से क्यों शुरू होते हैं, बताइए।"
+     "hi": "List के index 0 से क्यों शुरू होते हैं, बताइए।",
+     "rubric": [
+      0,
+      [
+       "first",
+       "offset",
+       "distance",
+       "position",
+       "start",
+       "మొదటి",
+       "पहला"
+      ]
+     ]
     }
    }
   },
@@ -602,12 +631,20 @@
      {
       "en": "A railway app stores a train's fixed route as a tuple of stations. Explain why a tuple fits better than a list here.",
       "te": "Railway app ఒక train స్థిర route ని stations tuple గా ఉంచుతుంది. ఇక్కడ list కంటే tuple ఎందుకు సరిపోతుందో వివరించండి.",
-      "hi": "Railway app किसी train के तय route को stations के tuple में रखता है। यहाँ list से tuple बेहतर क्यों है, समझाइए।"
+      "hi": "Railway app किसी train के तय route को stations के tuple में रखता है। यहाँ list से tuple बेहतर क्यों है, समझाइए।",
+      "rubric": [
+       0,
+       1
+      ]
      },
      {
       "en": "Explain what unpacking a tuple means, using a date of birth stored as (day, month, year).",
       "te": "(day, month, year) గా దాచిన పుట్టిన తేదీతో tuple unpacking అంటే ఏమిటో వివరించండి.",
-      "hi": "(day, month, year) में रखी जन्मतिथि से tuple unpacking का मतलब समझाइए।"
+      "hi": "(day, month, year) में रखी जन्मतिथि से tuple unpacking का मतलब समझाइए।",
+      "rubric": [
+       0,
+       2
+      ]
      }
     ],
     "keywords": [
@@ -635,7 +672,11 @@
     "challenge": {
      "en": "Say when you would use a tuple instead of a list.",
      "te": "List బదులు tuple ఎప్పుడు వాడతారో చెప్పండి.",
-     "hi": "List की जगह tuple कब इस्तेमाल करेंगे, बताइए।"
+     "hi": "List की जगह tuple कब इस्तेमाल करेंगे, बताइए।",
+     "rubric": [
+      0,
+      1
+     ]
     }
    }
   },
@@ -645,8 +686,8 @@
    "minutes": 20,
    "title": {
     "en": "Sets",
-    "te": "సమితులు (sets) (Sets)",
-    "hi": "समूह (sets) (Sets)"
+    "te": "సమితులు (Sets)",
+    "hi": "समूह (Sets)"
    },
    "oneLine": {
     "en": "A set holds unique values with no order, so duplicates disappear and checking \"is this in it?\" is fast.",
@@ -910,12 +951,31 @@
      {
       "en": "An exam hall scanner records some students twice. Explain how a set gives the true number present and how to check if one student came.",
       "te": "Exam hall scanner కొంతమంది విద్యార్థులను రెండుసార్లు నమోదు చేస్తుంది. Set నిజమైన హాజరు సంఖ్య ఎలా ఇస్తుందో, ఒక విద్యార్థి వచ్చారో ఎలా చూడాలో వివరించండి.",
-      "hi": "Exam hall scanner कुछ छात्रों को दो बार दर्ज करता है। Set असली हाज़िरी कैसे देता है, और कोई छात्र आया या नहीं कैसे जाँचें, समझाइए।"
+      "hi": "Exam hall scanner कुछ छात्रों को दो बार दर्ज करता है। Set असली हाज़िरी कैसे देता है, और कोई छात्र आया या नहीं कैसे जाँचें, समझाइए।",
+      "rubric": [
+       0,
+       1,
+       2
+      ]
      },
      {
       "en": "Two clubs have member sets. Explain how to find students in both clubs and in either club.",
       "te": "రెండు clubs కి members sets ఉన్నాయి. రెండింటిలోనూ, ఏదో ఒకదానిలో ఉన్న విద్యార్థులను ఎలా కనుక్కోవాలో వివరించండి.",
-      "hi": "दो clubs के members के sets हैं। दोनों clubs और किसी भी club वाले छात्र कैसे निकालें, समझाइए।"
+      "hi": "दो clubs के members के sets हैं। दोनों clubs और किसी भी club वाले छात्र कैसे निकालें, समझाइए।",
+      "rubric": [
+       0,
+       2,
+       [
+        "union",
+        "intersection",
+        "both",
+        "either",
+        "రెండింటిలో",
+        "ఏదో ఒక",
+        "दोनों",
+        "किसी एक"
+       ]
+      ]
      }
     ],
     "keywords": [
@@ -943,7 +1003,11 @@
     "challenge": {
      "en": "Say what a set does with duplicates.",
      "te": "Set duplicates తో ఏం చేస్తుందో చెప్పండి.",
-     "hi": "Set दोहराव के साथ क्या करता है, बताइए।"
+     "hi": "Set दोहराव के साथ क्या करता है, बताइए।",
+     "rubric": [
+      0,
+      1
+     ]
     }
    }
   },
@@ -1218,12 +1282,30 @@
      {
       "en": "A tea stall wants to look up prices by item name and add new items. Explain how a dictionary does this, and what happens when an item is missing.",
       "te": "టీ కొట్టు item పేరుతో ధరలు వెతికి కొత్త items జోడించాలనుకుంటుంది. Dictionary దీన్ని ఎలా చేస్తుందో, item లేనప్పుడు ఏమవుతుందో వివరించండి.",
-      "hi": "चाय की दुकान item के नाम से दाम देखना और नए items जोड़ना चाहती है। Dictionary यह कैसे करती है, और item न हो तो क्या होता है, समझाइए।"
+      "hi": "चाय की दुकान item के नाम से दाम देखना और नए items जोड़ना चाहती है। Dictionary यह कैसे करती है, और item न हो तो क्या होता है, समझाइए।",
+      "rubric": [
+       0,
+       1,
+       2
+      ]
      },
      {
       "en": "Explain how you would count votes for class representative using a dictionary.",
       "te": "Class representative ఎన్నికల votes ని dictionary తో ఎలా లెక్కిస్తారో వివరించండి.",
-      "hi": "Class representative के votes dictionary से कैसे गिनेंगे, समझाइए।"
+      "hi": "Class representative के votes dictionary से कैसे गिनेंगे, समझाइए।",
+      "rubric": [
+       0,
+       1,
+       [
+        "+ 1",
+        "+= 1",
+        "add one",
+        "count",
+        "increase",
+        "పెంచు",
+        "बढ़ा"
+       ]
+      ]
      }
     ],
     "keywords": [
@@ -1248,7 +1330,11 @@
     "challenge": {
      "en": "Say what a key and a value are in a dictionary.",
      "te": "Dictionary లో key, value అంటే ఏమిటో చెప్పండి.",
-     "hi": "Dictionary में key और value क्या हैं, बताइए।"
+     "hi": "Dictionary में key और value क्या हैं, बताइए।",
+     "rubric": [
+      0,
+      1
+     ]
     }
    }
   },
@@ -1515,12 +1601,46 @@
      {
       "en": "A college form receives names like \"  sita DEVI \". Explain the steps and string methods to store it as \"Sita Devi\".",
       "te": "College form కి \"  sita DEVI \" లాంటి పేర్లు వస్తాయి. దాన్ని \"Sita Devi\" గా ఉంచడానికి steps, string methods వివరించండి.",
-      "hi": "College form में \"  sita DEVI \" जैसे नाम आते हैं। इसे \"Sita Devi\" के रूप में रखने के steps और string methods समझाइए।"
+      "hi": "College form में \"  sita DEVI \" जैसे नाम आते हैं। इसे \"Sita Devi\" के रूप में रखने के steps और string methods समझाइए।",
+      "rubric": [
+       [
+        "strip",
+        "removes the spaces",
+        "spaces",
+        "ఖాళీ",
+        "खाली"
+       ],
+       [
+        "title",
+        "capital",
+        "first letter",
+        "upper",
+        "పెద్ద అక్షర",
+        "बड़ा अक्षर"
+       ]
+      ]
      },
      {
       "en": "Explain split and join with an example of a bus route string \"Ameerpet-Kukatpally-Miyapur\".",
       "te": "\"Ameerpet-Kukatpally-Miyapur\" bus route string ఉదాహరణతో split, join వివరించండి.",
-      "hi": "\"Kashmere Gate-Rajiv Chowk-Saket\" bus route string के उदाहरण से split और join समझाइए।"
+      "hi": "\"Kashmere Gate-Rajiv Chowk-Saket\" bus route string के उदाहरण से split और join समझाइए।",
+      "rubric": [
+       [
+        "split",
+        "breaks",
+        "list of",
+        "విడగొట్ట",
+        "तोड़"
+       ],
+       [
+        "join",
+        "joins",
+        "puts back",
+        "one string",
+        "కలుపు",
+        "जोड़"
+       ]
+      ]
      }
     ],
     "keywords": [
@@ -1547,7 +1667,19 @@
     "challenge": {
      "en": "Say why name.upper() alone does not change name.",
      "te": "ఒక్క name.upper() name ని ఎందుకు మార్చదో చెప్పండి.",
-     "hi": "सिर्फ़ name.upper() से name क्यों नहीं बदलता, बताइए।"
+     "hi": "सिर्फ़ name.upper() से name क्यों नहीं बदलता, बताइए।",
+     "rubric": [
+      2,
+      [
+       "immutable",
+       "returns",
+       "return",
+       "assign",
+       "store it",
+       "కొత్త",
+       "नई"
+      ]
+     ]
     }
    }
   }

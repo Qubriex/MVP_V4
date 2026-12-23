@@ -47,7 +47,8 @@ npm start                   # http://localhost:3001
 | `GEMINI_API_KEY`, `GEMINI_MODEL` | — / `gemini-3.6-flash` | Gemini adapter |
 | `SECURE_CONFIG_DIR` | `./secure-config` | Where the private secure-config repository is mounted |
 | `TRUST_PROXY` | off | Proxy hops, so rate limits and lockout see the client IP |
-| `PUBLIC_HOST`, `PUBLIC_URL` | `qubirex.in` / `FRONTEND_URL` | Issuer did:web host and the base of status-list and verify links |
+| `QBX_ISSUER_HOST` | `PUBLIC_HOST` | QBX-045: the Passport issuer (did:web host). Must be a domain Qubirex owns that serves this app's `/.well-known/did.json`; production refuses to sign real Passports until it does (see `GET /api/admin/env-check` → `issuer`) |
+| `PUBLIC_HOST`, `PUBLIC_URL` | `qubirex.in` / `FRONTEND_URL` | Issuer did:web host (if `QBX_ISSUER_HOST` is not set) and the base of status-list and verify links |
 | `DEV_KEY_DIR` | `./data/dev-keys` | Development signing keys (production keys come from secure-config) |
 | `ITEM_SEED_SECRET` | dev fallback | HMAC secret for check-instance seeds |
 | `LOG_LEVEL` | `info` (`silent` in tests) | Structured JSON logs |

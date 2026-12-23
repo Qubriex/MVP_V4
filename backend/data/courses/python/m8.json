@@ -324,12 +324,32 @@
      {
       "en": "You are asked to build a fee reminder tool for a college. Explain how you would plan it into steps and functions before writing code.",
       "te": "College కోసం fee reminder tool తయారుచేయమన్నారు. Code రాసే ముందు దాన్ని steps, functions గా ఎలా ప్రణాళిక చేస్తారో వివరించండి.",
-      "hi": "आपसे college के लिए fee reminder tool बनाने को कहा गया है। Code लिखने से पहले इसे steps और functions में कैसे बाँटेंगे, समझाइए।"
+      "hi": "आपसे college के लिए fee reminder tool बनाने को कहा गया है। Code लिखने से पहले इसे steps और functions में कैसे बाँटेंगे, समझाइए।",
+      "rubric": [
+       0,
+       1,
+       2
+      ]
      },
      {
       "en": "Why is it better for a function to return a value than to print it?",
       "te": "Function value ని print చేయడం కంటే return చేయడం ఎందుకు మంచిది?",
-      "hi": "Function का value print करने से return करना बेहतर क्यों है?"
+      "hi": "Function का value print करने से return करना बेहतर क्यों है?",
+      "rubric": [
+       2,
+       [
+        "reuse",
+        "use it later",
+        "store",
+        "caller",
+        "other function",
+        "combine",
+        "తిరిగి వాడ",
+        "నిల్వ",
+        "दोबारा",
+        "रख"
+       ]
+      ]
      }
     ],
     "keywords": [
@@ -355,7 +375,19 @@
     "challenge": {
      "en": "Say the first thing you do before coding a big program.",
      "te": "పెద్ద program code చేసే ముందు మొదట చేసే పని చెప్పండి.",
-     "hi": "बड़ा program code करने से पहले सबसे पहला काम बताइए।"
+     "hi": "बड़ा program code करने से पहले सबसे पहला काम बताइए।",
+     "rubric": [
+      0,
+      [
+       "understand",
+       "read",
+       "problem",
+       "requirements",
+       "write down",
+       "అర్థం",
+       "समझ"
+      ]
+     ]
     }
    }
   },
@@ -646,12 +678,35 @@
      {
       "en": "You wrote a grade function for your college. Explain which cases you would test and why boundary marks like 50 and 75 matter.",
       "te": "మీ college కోసం grade function రాశారు. ఏ cases test చేస్తారో, 50, 75 లాంటి హద్దు marks ఎందుకు ముఖ్యమో వివరించండి.",
-      "hi": "आपने college के लिए grade function लिखा। कौन-से cases test करेंगे और 50 और 75 जैसे सीमा marks क्यों ज़रूरी हैं, समझाइए।"
+      "hi": "आपने college के लिए grade function लिखा। कौन-से cases test करेंगे और 50 और 75 जैसे सीमा marks क्यों ज़रूरी हैं, समझाइए।",
+      "rubric": [
+       0,
+       1
+      ]
      },
      {
       "en": "Explain what assert does when the check is true and when it is false.",
       "te": "Check true అయినప్పుడు, false అయినప్పుడు assert ఏం చేస్తుందో వివరించండి.",
-      "hi": "जाँच true होने पर और false होने पर assert क्या करता है, समझाइए।"
+      "hi": "जाँच true होने पर और false होने पर assert क्या करता है, समझाइए।",
+      "rubric": [
+       [
+        "nothing",
+        "silent",
+        "continues",
+        "ఏమీ",
+        "కొనసాగ",
+        "कुछ नहीं",
+        "चलता"
+       ],
+       [
+        "assertionerror",
+        "error",
+        "stops",
+        "fails",
+        "ఆగ",
+        "रुक"
+       ]
+      ]
      }
     ],
     "keywords": [
@@ -678,7 +733,18 @@
     "challenge": {
      "en": "Say what an edge case is, with one example.",
      "te": "Edge case అంటే ఏమిటో ఒక ఉదాహరణతో చెప్పండి.",
-     "hi": "Edge case क्या है, एक उदाहरण से बताइए।"
+     "hi": "Edge case क्या है, एक उदाहरण से बताइए।",
+     "rubric": [
+      1,
+      [
+       "example",
+       "like",
+       "such as",
+       "for instance",
+       "ఉదాహరణ",
+       "उदाहरण"
+      ]
+     ]
     }
    }
   }

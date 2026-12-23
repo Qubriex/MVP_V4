@@ -333,12 +333,31 @@
      {
       "en": "A cinema charges by age: under 12, 12 to 60, over 60. Explain how you would write this with if, else if and else.",
       "te": "Cinema వయస్సు బట్టి వసూలు చేస్తుంది: 12 లోపు, 12–60, 60 పైన. if, else if, else తో ఎలా రాస్తారో వివరించండి.",
-      "hi": "Cinema उम्र के हिसाब से पैसे लेता है: 12 से कम, 12–60, 60 से ऊपर। if, else if और else से कैसे लिखेंगे, समझाइए।"
+      "hi": "Cinema उम्र के हिसाब से पैसे लेता है: 12 से कम, 12–60, 60 से ऊपर। if, else if और else से कैसे लिखेंगे, समझाइए।",
+      "rubric": [
+       0,
+       1
+      ]
      },
      {
       "en": "Why must Strings be compared with .equals and not ==? Give an example.",
       "te": "Strings ని == తో కాకుండా .equals తో ఎందుకు పోల్చాలి? ఉదాహరణ ఇవ్వండి.",
-      "hi": "Strings की तुलना == से नहीं, .equals से क्यों करनी चाहिए? उदाहरण दीजिए।"
+      "hi": "Strings की तुलना == से नहीं, .equals से क्यों करनी चाहिए? उदाहरण दीजिए।",
+      "rubric": [
+       2,
+       [
+        "content",
+        "same text",
+        "same letters",
+        "memory",
+        "reference",
+        "same object",
+        "అక్షరాలు",
+        "మెమరీ",
+        "अक्षर",
+        "मेमोरी"
+       ]
+      ]
      }
     ],
     "keywords": [
@@ -362,7 +381,25 @@
     "challenge": {
      "en": "Say the difference between = and ==.",
      "te": "= , == మధ్య తేడా చెప్పండి.",
-     "hi": "= और == का फ़र्क़ बताइए।"
+     "hi": "= और == का फ़र्क़ बताइए।",
+     "rubric": [
+      1,
+      [
+       "assigns",
+       "assign",
+       "stores",
+       "store",
+       "saves",
+       "puts",
+       "gives a value",
+       "కేటాయి",
+       "నిల్వ",
+       "పెడుతుంది",
+       "असाइन",
+       "रखता",
+       "सहेज"
+      ]
+     ]
     }
    }
   },
@@ -649,12 +686,29 @@
      {
       "en": "Explain the three parts of for (int i = 1; i <= 12; i++) using a monthly sales report.",
       "te": "నెలవారీ sales report తో for (int i = 1; i <= 12; i++) లోని మూడు భాగాలు వివరించండి.",
-      "hi": "मासिक sales report से for (int i = 1; i <= 12; i++) के तीन हिस्से समझाइए।"
+      "hi": "मासिक sales report से for (int i = 1; i <= 12; i++) के तीन हिस्से समझाइए।",
+      "rubric": [
+       0,
+       1
+      ]
      },
      {
       "en": "When would you use the enhanced for loop instead of a counting for loop?",
       "te": "లెక్కించే for loop బదులు enhanced for loop ఎప్పుడు వాడతారు?",
-      "hi": "गिनती वाले for loop की जगह enhanced for loop कब लेंगे?"
+      "hi": "गिनती वाले for loop की जगह enhanced for loop कब लेंगे?",
+      "rubric": [
+       2,
+       [
+        "index",
+        "position",
+        "counter",
+        "count",
+        "ఇండెక్స్",
+        "స్థానం",
+        "स्थान",
+        "इंडेक्स"
+       ]
+      ]
      }
     ],
     "keywords": [
@@ -680,7 +734,18 @@
     "challenge": {
      "en": "Say how many times for (int i = 0; i < 5; i++) runs.",
      "te": "for (int i = 0; i < 5; i++) ఎన్నిసార్లు నడుస్తుందో చెప్పండి.",
-     "hi": "for (int i = 0; i < 5; i++) कितनी बार चलता है, बताइए।"
+     "hi": "for (int i = 0; i < 5; i++) कितनी बार चलता है, बताइए।",
+     "rubric": [
+      0,
+      1,
+      [
+       "5",
+       "five",
+       "0 to 4",
+       "ఐదు",
+       "पाँच"
+      ]
+     ]
     }
    }
   },
@@ -983,12 +1048,20 @@
      {
       "en": "A student pays a Rs 10,000 loan at Rs 4,000 a month. Explain how a while loop finds the number of months, and what stops it.",
       "te": "విద్యార్థి Rs 10,000 loan ని నెలకు Rs 4,000 చొప్పున కడతారు. While loop నెలల సంఖ్యను ఎలా కనుక్కుంటుందో, దాన్ని ఏది ఆపుతుందో వివరించండి.",
-      "hi": "छात्र Rs 10,000 का loan Rs 4,000 प्रति माह चुकाता है। While loop महीनों की संख्या कैसे निकालता है, और उसे क्या रोकता है, समझाइए।"
+      "hi": "छात्र Rs 10,000 का loan Rs 4,000 प्रति माह चुकाता है। While loop महीनों की संख्या कैसे निकालता है, और उसे क्या रोकता है, समझाइए।",
+      "rubric": [
+       0,
+       2
+      ]
      },
      {
       "en": "Explain the difference between while and do-while with an ATM menu.",
       "te": "ATM menu తో while, do-while మధ్య తేడా వివరించండి.",
-      "hi": "ATM menu से while और do-while का फ़र्क़ समझाइए।"
+      "hi": "ATM menu से while और do-while का फ़र्क़ समझाइए।",
+      "rubric": [
+       0,
+       1
+      ]
      }
     ],
     "keywords": [
@@ -1014,7 +1087,18 @@
     "challenge": {
      "en": "Say when a do-while is better than a while.",
      "te": "while కంటే do-while ఎప్పుడు మంచిదో చెప్పండి.",
-     "hi": "while से do-while कब बेहतर है, बताइए।"
+     "hi": "while से do-while कब बेहतर है, बताइए।",
+     "rubric": [
+      1,
+      [
+       "at least",
+       "menu",
+       "show first",
+       "before the check",
+       "కనీసం",
+       "कम से कम"
+      ]
+     ]
     }
    }
   }

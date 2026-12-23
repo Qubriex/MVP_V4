@@ -127,7 +127,13 @@ describe('readiness, requests, apply, Day-One', () => {
   it('readiness for a role: three bars per skill and 2 skills short for S6', async () => {
     const s6 = await as('s6');
     const r = await s6.get('/readiness?role=test-role-0002');
-    expect(r.body.role.band_label).toBe('Nearly ready');
+    // QBX-042 (round 3): S6's mastered skills are Partial on the Passport, so they
+    // count 0.8 (readiness.labelValue.Partial) and show "Partly shown", never
+    // "Verified": 5 of 7 required skills x 0.8 = 57 → Building (it was "Nearly
+    // ready" when a Partial skill counted as verified).
+    expect(r.body.role.readiness).toBe(57);
+    expect(r.body.role.band_label).toBe('Building');
+    expect(r.body.role.skills.find(s => s.key === 'html_css')).toMatchObject({ status: 'partly', verified: false, status_label: 'Partly shown' });
     expect(r.body.role.short.sort()).toEqual(['REST APIs', 'SQL']);
     const sql = r.body.role.skills.find(s => s.key === 'sql');
     expect(sql).toMatchObject({ employers: 100, verified: false });

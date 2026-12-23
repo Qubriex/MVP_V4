@@ -111,7 +111,7 @@ export function CandidatePage() {
       </div>
       <section className="ln-card" style={{ gap: 10 }}>
         <h2 className="ln-h2">{t('emp.pipeline.skillsRoleAsks')}</h2>
-        <div className="ln-row ln-wrap" style={{ gap: 6 }}>{c.skills.map(s => <span key={s.name} className={`ln-tag ${s.verified ? 'ln-tag-success' : 'ln-tag-neutral'}`}>{s.verified ? '✓ ' : ''}{s.name}{s.required ? '' : t('emp.pipeline.optional')}</span>)}</div>
+        <div className="ln-row ln-wrap" style={{ gap: 6 }}>{c.skills.map(s => <span key={s.name} className={`ln-tag ${s.verified ? 'ln-tag-success' : s.partly ? 'ln-tag-warning' : 'ln-tag-neutral'}`} title={s.partly ? t('emp.pipeline.partlyTitle') : undefined}>{s.verified ? '✓ ' : s.partly ? '◐ ' : ''}{s.name}{s.required ? '' : t('emp.pipeline.optional')}</span>)}</div>
       </section>
       {!c.open ? (
         <div className="sk-toofew" role="note"><Lock size={18} aria-hidden="true" /><b>{t('emp.pipeline.hiddenUntilStudentSays')}</b><span>{c.stage === 'requested' ? t('emp.pipeline.askedTheyHaveNot') : c.stage === 'watching' ? t('emp.pipeline.youAreWatchingRequest') : t('emp.pipeline.theySaidNoOr')}</span></div>

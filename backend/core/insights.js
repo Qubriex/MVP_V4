@@ -18,7 +18,8 @@
 // benchmarks come from sampleMarket.js and are labelled sample in the UI.
 // ─────────────────────────────────────────────────────────────────────────────
 import * as market from './market/sampleMarket.js';
-import { pathwayMap, coverageOf, coverageStatus, nodesForSkill, isVerifiedCoverage } from './graph/coverage.js';
+import { pathwayMap, coverageOf, coverageStatus, nodesForSkill } from './graph/coverage.js';
+import { skillStanding, confirmedNodes, matchShare } from './readiness/skillCredit.js';
 import { filterSeq, mapSeq } from './util/seq.js';
 
 const skillOf = (key) => ({ key, ...market.SKILLS[key] });
@@ -134,19 +135,18 @@ async function curriculumCoverage(db, { capabilityTargetId, engagementId = null 
 }
 
 // ─── Where we stand ────────────────────────────────────────────────────────────
-// A learner has verified a skill when their mastered nodes cover it at least
-// 'partly' in the Capability Graph.
-const verifiedSkill = async (key, map, masteredIds, memo = new Map()) => isVerifiedCoverage(await coverageOf(key, map, { onlyNodes: masteredIds, memo }));
-
-function jobMatch(job, isVerified) {
-  let earned = 0; let possible = 0;
-  job.skills.forEach(sk => {
-    const w = sk.required ? 1 : 0.5;
-    possible += w;
-    if (isVerified(sk.key)) earned += w;
-  });
-  return possible ? earned / possible : 0;
+// QBX-042: a job skill's credit is readiness/skillCredit.js (Verified 1,
+// Partly shown 0.5, Not yet 0), the same on every page.
+const intersect = (a, b) => new Set([...a].filter(x => b.has(x)));
+async function creditsFor(keys, map, masteredIds, confirmedIds) {
+  const memo = {};
+  const out = new Map();
+  for (const k of keys) out.set(k, masteredIds.size ? await skillStanding(k, map, masteredIds, intersect(confirmedIds, masteredIds), memo) : { status: 'not_yet', credit: 0 });
+  return out;
 }
+
+/** Share 0–1 of a job's weighted skill credit (readiness/skillCredit.js matchShare). */
+const jobMatch = (job, credit) => matchShare(job.skills, credit);
 
 // Target-role JDs for a cohort: jobs in the given roles, or else every job
 // where the pathway teaches at least one required skill.
@@ -172,10 +172,9 @@ async function standingFor(db, engagement, { roles = null, before = null } = {})
   const keys = [...new Set(jobs.flatMap(j => j.skills.map(sk => sk.key)))];
   const students = await mapSeq(await cohortStudents(db, engagement.id, { before }), async st => {
     const masteredIds = new Set(st.mastered.keys());
-    const memo = new Map();
-    const have = new Set(masteredIds.size ? await filterSeq(keys, k => verifiedSkill(k, map, masteredIds, memo)) : []);
-    const verified = (key) => have.has(key);
-    const perJob = jobs.map(j => ({ job: j, m: jobMatch(j, verified) }));
+    const credits = await creditsFor(keys, map, masteredIds, masteredIds.size ? await confirmedNodes(st.el_id) : new Set());
+    const verified = (key) => credits.get(key)?.status === 'verified';
+    const perJob = jobs.map(j => ({ job: j, m: jobMatch(j, k => credits.get(k)?.credit || 0) }));
     const avg = perJob.length ? perJob.reduce((a, x) => a + x.m, 0) / perJob.length : 0;
     const best = perJob.reduce((b, x) => (!b || x.m > b.m ? x : b), null);
     return { ...st, verified, perJob, index: avg, best: best ? best.m : 0, bestRole: best ? best.job.role : null };
@@ -270,12 +269,12 @@ async function readinessTimeline(db, engagement, elIds, dates) {
   await mapSeq(elIds, async (elId) => {
     const rows = await db.prepare('SELECT skill_node_id, advanced_at FROM node_mastery WHERE engagement_learner_id = ? AND advanced_at IS NOT NULL').all(elId);
     const at = (d) => new Set(rows.filter(r => String(r.advanced_at).replace('T', ' ') <= `${d} 23:59:59`).map(r => r.skill_node_id));
+    const confirmedNow = rows.length ? await confirmedNodes(elId) : new Set();
     const matchAt = async (ids) => {
-      const memo = new Map();
-      const have = new Set(ids.size ? await filterSeq(keys, k => verifiedSkill(k, map, ids, memo)) : []);
-      const perJob = jobs.map(j => ({ job: j, m: jobMatch(j, k => have.has(k)) }));
+      const credits = await creditsFor(keys, map, ids, confirmedNow);
+      const perJob = jobs.map(j => ({ job: j, m: jobMatch(j, k => credits.get(k)?.credit || 0) }));
       const best = perJob.reduce((b, x) => (!b || x.m > b.m ? x : b), null);
-      return { best, have };
+      return { best, have: new Set(keys.filter(k => credits.get(k)?.status === 'verified')) };
     };
     const timeline = await mapSeq(dates, async (d) => {
       const { best } = await matchAt(at(d));
@@ -293,12 +292,4 @@ async function readinessTimeline(db, engagement, elIds, dates) {
   return out;
 }
 
-/** Which of `keys` (market skill keys) the mastered nodes verify, on a pathway. */
-async function verifiedKeys(capabilityTargetId, masteredIds, keys) {
-  if (!masteredIds.size) return new Set();
-  const map = await pathwayMap(capabilityTargetId);
-  const memo = new Map();
-  return new Set(await filterSeq(keys, k => verifiedSkill(k, map, masteredIds, memo)));
-}
-
-export { curriculumCoverage, cohortStanding, pathwayNodes, readinessTimeline, jobMatch, verifiedKeys };
+export { curriculumCoverage, cohortStanding, pathwayNodes, readinessTimeline, jobMatch };

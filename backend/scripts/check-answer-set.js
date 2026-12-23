@@ -16,7 +16,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { courseById } from '../core/courses/catalog.js';
-import { gradeAnswer, GRADER } from '../core/courses/learning.js';
+import { gradeAnswer, rubricFor, GRADER } from '../core/courses/learning.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.resolve(process.argv[2] || path.join(HERE, '../../docs/qa/CHECK_ANSWER_SET.md'));
@@ -24,8 +24,9 @@ const TE = /[ఀ-౿]/; const HI = /[ऀ-ॿ]/;
 const isSymbol = (s) => !/[A-Za-z]{3,}/.test(s) && !TE.test(s) && !HI.test(s);
 const pick = (arr, i) => arr[i % arr.length];
 
-function parts(lesson) {
-  return (lesson.check.keywords || []).map(alts => {
+// QBX-046: the answers explain the ideas of the question asked (its rubric).
+function parts(lesson, question) {
+  return rubricFor(lesson, question).map(alts => {
     const en = alts.filter(a => !TE.test(a) && !HI.test(a));
     const terms = en.filter(isSymbol); const words = en.filter(a => !isSymbol(a));
     return { term: terms[0] || words[0], meanings: words.length ? words : [alts[0]], te: alts.filter(a => TE.test(a)) };
@@ -65,34 +66,39 @@ const rows = [];
 for (const c of ['python', 'java']) {
   for (const m of courseById(c).modules) {
     for (const l of m.lessons) {
-      const q = l.check.questions[0].en; const ps = parts(l);
-      const good = correct(l, ps).map(a => gradeAnswer(l, a, q).passed);
-      const badAnswers = wrong(l, ps, q);
-      const bad = badAnswers.map(a => !gradeAnswer(l, a, q).passed);
-      const slipped = badAnswers.filter((a, i) => !bad[i]);
-      rows.push({ id: l.id, good: good.filter(Boolean).length, bad: bad.filter(Boolean).length, slipped });
+      const row = { id: l.id, good: 0, bad: 0, n: 0, slipped: [] };
+      for (const { en: q } of l.check.questions) {
+        const ps = parts(l, q);
+        const good = correct(l, ps).map(a => gradeAnswer(l, a, q).passed);
+        const badAnswers = wrong(l, ps, q);
+        const bad = badAnswers.map(a => !gradeAnswer(l, a, q).passed);
+        row.good += good.filter(Boolean).length; row.bad += bad.filter(Boolean).length; row.n += 20;
+        row.slipped.push(...badAnswers.filter((a, i) => !bad[i]));
+      }
+      rows.push(row);
     }
   }
 }
 const sum = (k) => rows.reduce((a, r) => a + r[k], 0);
-const md = `# Lesson Check: 40-answer set per Check (QBX-032)
+const N = sum('n'); const Q = N / 20;
+const md = `# Lesson Check: 40 answers per Check question (QBX-032, QBX-046)
 
-Grader: \`${GRADER}\` (rule grader, no AI). ${rows.length} Checks × 40 machine-written answers = ${rows.length * 40}.
+Grader: \`${GRADER}\` (rule grader, no AI). ${rows.length} Checks, ${Q} questions × 40 machine-written answers = ${Q * 40}. Each answer is graded on the rubric of the question it answers (QBX-046).
 Made by \`node backend/scripts/check-answer-set.js\` on ${new Date().toISOString().slice(0, 10)}.
 
 | | Result |
 |---|---|
-| Correct paraphrases passed | **${sum('good')} / ${rows.length * 20}** (${Math.round((sum('good') / (rows.length * 20)) * 100)}%) |
-| Keyword-rich wrong answers failed | **${sum('bad')} / ${rows.length * 20}** (${Math.round((sum('bad') / (rows.length * 20)) * 100)}%) |
+| Correct paraphrases passed | **${sum('good')} / ${N}** (${Math.round((sum('good') / N) * 100)}%) |
+| Keyword-rich wrong answers failed | **${sum('bad')} / ${N}** (${Math.round((sum('bad') / N) * 100)}%) |
 
 What the wrong answers are: the right symbols with no meaning (5), meanings swapped between ideas (5), negated meanings such as "// does not give the whole number" (5), the question copied, "I do not know", off-topic text (5).
 Machine-written answers are a floor. The AI rubric run (\`backend/scripts/mentor-acceptance.js\` and the Check rubric) starts once Gemini billing is approved.
 
 ## Per Check
 
-| Lesson | Correct passed (of 20) | Wrong failed (of 20) | A wrong answer that passed |
+| Lesson | Correct passed | Wrong failed | A wrong answer that passed |
 |---|---|---|---|
-${rows.map(r => `| ${r.id} | ${r.good} | ${r.bad} | ${r.slipped[0] ? `“${r.slipped[0].slice(0, 70).replace(/\|/g, '\\|')}”${r.slipped.length > 1 ? ` (+${r.slipped.length - 1})` : ''}` : '—'} |`).join('\n')}
+${rows.map(r => `| ${r.id} | ${r.good} / ${r.n} | ${r.bad} / ${r.n} | ${r.slipped[0] ? `“${r.slipped[0].slice(0, 70).replace(/\|/g, '\\|')}”${r.slipped.length > 1 ? ` (+${r.slipped.length - 1})` : ''}` : '—'} |`).join('\n')}
 `;
 fs.writeFileSync(OUT, md);
-console.log(`check answer set: correct passed ${sum('good')}/${rows.length * 20}, wrong failed ${sum('bad')}/${rows.length * 20} → ${path.relative(process.cwd(), OUT)}`);
+console.log(`check answer set: correct passed ${sum('good')}/${N}, wrong failed ${sum('bad')}/${N} → ${path.relative(process.cwd(), OUT)}`);
