@@ -51,8 +51,9 @@ describe('QBX-042 one readiness number everywhere', () => {
         total += 1; if (r.band === 'ready') ready += 1;
         const el = await dal.one('SELECT learner_id AS id, engagement_id FROM engagement_learners WHERE id = ?', r.el_id);
         const mine = await readinessView({ id: el.id, el_id: r.el_id, engagement_id: el.engagement_id });
-        const same = mine.roles.find(x => x.title === r.role && x.source === 'market');
-        if (r.role && (!same || same.readiness !== r.readiness)) diffs.push(`${r.name} ${r.role}: college ${r.readiness}, learner ${same ? same.readiness : 'role missing'}`);
+        // Round 3: the college reads the student's own best-fitting role (any source).
+        const best = mine.best_fit[0];
+        if (r.role !== (best?.title || null) || r.readiness !== (best?.readiness || 0)) diffs.push(`${r.name}: college ${r.role} ${r.readiness}, learner ${best?.title} ${best?.readiness}`);
       }
     }
     expect(diffs).toEqual([]);

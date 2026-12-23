@@ -17,7 +17,7 @@ import crypto from 'crypto';
 import * as dal from './db/dal.js';
 import { ulid } from './db/ulid.js';
 import * as market from './market/sampleMarket.js';
-import { jobMatch, verifiedKeys } from './insights.js';
+import { skillStandings, readinessOf } from './readiness/skillCredit.js';
 import { grant, withdraw, LEVELS } from './consent/levels.js';
 import { notify } from './notify.js';
 import { mapSeq } from './util/seq.js';
@@ -123,15 +123,26 @@ async function masteredByEl(elIds) {
   return m;
 }
 
+// QBX-042: a role's skills for one enrolment, scored by readiness/skillCredit.js —
+// the same readiness and the same "Verified" as the learner's own pages.
+async function standingFor(capabilityTargetId, elId, mastered, skills) {
+  const st = await skillStandings({ capabilityTargetId, elId, mastered, keys: skills.map(s => s.key) });
+  const status = (k) => st.get(k)?.status || 'not_yet';
+  return {
+    status,
+    readiness: readinessOf(skills, k => st.get(k)?.credit || 0),
+    verified: skills.filter(k => status(k.key) === 'verified').map(k => k.name),
+    partly: skills.filter(k => status(k.key) === 'partly').map(k => k.name),
+    missing: skills.filter(k => k.required && status(k.key) === 'not_yet').map(k => k.name)
+  };
+}
+
 /** Score each student against a role: readiness, band, verified and missing skills. */
 async function scoreAll(students, skills) {
-  const keys = skills.map(s => s.key);
   const mastered = await masteredByEl(students.map(s => s.el_id));
-  const job = { skills };
   return mapSeq(students, async (s) => {
-    const have = await verifiedKeys(s.capability_target_id, mastered.get(s.el_id) || new Set(), keys);
-    const readiness = Math.round(jobMatch(job, k => have.has(k)) * 100);
-    return { ...s, readiness, band: bandOf(readiness), verified: skills.filter(k => have.has(k.key)).map(k => k.name), missing: skills.filter(k => k.required && !have.has(k.key)).map(k => k.name) };
+    const x = await standingFor(s.capability_target_id, s.el_id, mastered.get(s.el_id) || new Set(), skills);
+    return { ...s, readiness: x.readiness, band: bandOf(x.readiness), verified: x.verified, partly: x.partly, missing: x.missing };
   });
 }
 
@@ -234,8 +245,7 @@ export async function pipeline(employerId, roleId = null) {
   const mastered = await masteredByEl(rows.map(r => r.el_id));
   const out = await mapSeq(rows, async (r) => {
     const skills = parse(r.skills_json, []);
-    const have = await verifiedKeys(r.capability_target_id, mastered.get(r.el_id) || new Set(), skills.map(s => s.key));
-    const readiness = Math.round(jobMatch({ skills }, k => have.has(k)) * 100);
+    const { readiness } = await standingFor(r.capability_target_id, r.el_id, mastered.get(r.el_id) || new Set(), skills);
     const open = OPEN_STAGES.includes(r.stage);
     return {
       id: r.id, role_id: r.role_id, role_title: r.role_title, el_id: r.el_id, code: candidateCode(employerId, r.el_id),
@@ -267,8 +277,8 @@ export async function candidate(employerId, pipelineId, { skillLines, skillFacts
     WHERE p.id = ? AND p.employer_id = ?`, pipelineId, employerId);
   if (!p) return null;
   const skills = parse(p.skills_json, []);
-  const have = await verifiedKeys(p.capability_target_id, (await masteredByEl([p.el_id])).get(p.el_id) || new Set(), skills.map(s => s.key));
-  const readiness = Math.round(jobMatch({ skills }, k => have.has(k)) * 100);
+  const x = await standingFor(p.capability_target_id, p.el_id, (await masteredByEl([p.el_id])).get(p.el_id) || new Set(), skills);
+  const readiness = x.readiness;
   const share = parse(p.share_json, {});
   const lapsed = expired(share);
   const open = OPEN_STAGES.includes(p.stage) && !lapsed;
@@ -276,7 +286,7 @@ export async function candidate(employerId, pipelineId, { skillLines, skillFacts
   const base = {
     id: p.id, code: candidateCode(employerId, p.el_id), role: { id: p.role_id, title: p.role_title, bar: p.bar }, stage: p.stage, stage_label: STAGE_LABEL[p.stage],
     college: p.college, city: p.city, readiness, band_label: BAND_LABEL[bandOf(readiness)], interview_promised: !!p.interview_promised,
-    skills: skills.map(s => ({ name: s.name, required: s.required, verified: have.has(s.key) })), open, shared: granted, asked: share.asked || SHARE_ITEMS,
+    skills: skills.map(s => ({ name: s.name, required: s.required, status: x.status(s.key), verified: x.status(s.key) === 'verified', partly: x.status(s.key) === 'partly' })), open, shared: granted, asked: share.asked || SHARE_ITEMS,
     expires_at: share.expires_at || null, access_expired: lapsed, source: p.source || 'request', interview_at: p.interview_at || null, history: parse(p.history_json, [])
   };
   if (!open) return base;
@@ -373,11 +383,11 @@ export async function matchedRoles(user, { city = '' } = {}) {
   const mine = new Map((await dal.all('SELECT role_id, stage FROM employer_pipeline WHERE el_id = ?', user.el_id)).map(r => [r.role_id, r.stage]));
   return (await mapSeq(roles, async (r) => {
     const skills = parse(r.skills_json, []);
-    const have = await verifiedKeys(e.capability_target_id, mastered, skills.map(s => s.key));
-    const readiness = Math.round(jobMatch({ skills }, k => have.has(k)) * 100);
+    const x = await standingFor(e.capability_target_id, user.el_id, mastered, skills);
+    const readiness = x.readiness;
     return { id: r.id, title: r.title, employer: r.employer, city: r.city, bar: r.bar, readiness, points_short: Math.max(0, r.bar - readiness), interview_promise: !!r.interview_promise,
-      missing: skills.filter(s => s.required && !have.has(s.key)).map(s => s.name),
-      to_verify: skills.filter(s => !have.has(s.key)).sort((a, b) => b.required - a.required).slice(0, 3).map(s => s.name), stage: mine.get(r.id) || null };
+      missing: x.missing, partly: x.partly,
+      to_verify: skills.filter(s => x.status(s.key) !== 'verified').sort((a, b) => b.required - a.required).slice(0, 3).map(s => s.name), stage: mine.get(r.id) || null };
   })).sort((a, b) => a.points_short - b.points_short || b.readiness - a.readiness);
 }
 

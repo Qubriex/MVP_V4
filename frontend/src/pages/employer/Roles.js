@@ -162,7 +162,7 @@ export function RoleSearch() {
                 <tr key={c.ref} data-ref={c.ref}>
                   <td><b className="in-code">{c.code}</b><span className="ln-xs ln-muted" style={{ display: 'block' }}>{c.college} · {c.city || '—'}</span></td>
                   <td><BandPill band={c.band} score={c.readiness} />{!c.meets_bar && <span className="ln-xs ln-muted" style={{ display: 'block' }}>{t('emp.roles.pointsShortShortBar', { points_short: c.points_short })}</span>}</td>
-                  <td className="ln-small">{c.verified.join(', ') || '—'}</td>
+                  <td className="ln-small">{c.verified.join(', ') || '—'}{c.partly?.length ? <div className="ln-xs ln-muted">{t('emp.roles.partly')}: {c.partly.join(', ')}</div> : null}</td>
                   <td className="ln-small">{c.missing.join(', ') || '—'}</td>
                   <td>{c.stage ? <span className="ln-tag ln-tag-neutral">{c.stage === 'watching' ? t('emp.roles.watching') : c.stage === 'requested' ? t('emp.roles.asked') : t('emp.roles.inPipeline')}</span> : (
                     <div className="ln-row" style={{ gap: 6 }}>
