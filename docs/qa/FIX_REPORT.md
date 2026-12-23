@@ -13,6 +13,49 @@ faculty member signs them off** (QBX-028). No lesson has been marked reviewed.
 Branches: Phase 0 in PR [#25](https://github.com/Qubriex/MVP_V4/pull/25)
 (`claude/qa-phase-0-isolation`); everything after it on `claude/qa-phase-1-demo`.
 
+## Round 3 (regression test of 22 Dec 2026)
+
+Tester's result on the live build: 6 fixed and verified (QBX-024, 041, 043, 032, the QBX-036 slip,
+request forgery), QBX-042 still open (raised to P1), QBX-028 open, QBX-044 open, 4 new (QBX-045 to 048).
+Branch: `claude/learner-side-updates-vthycg`. Release notes and the retest list:
+`docs/qa/RELEASE_2026-12-23.md`.
+
+### Fixed this round
+
+| ID | Status | Test | What changed |
+|---|---|---|---|
+| QBX-045 (P1, security) | Fixed in code, **needs a founder action** | `tests/integration/passport.test.js` (QBX-045 block) | **Root cause:** production had no issuer set, so it took the project's production domain, `qubriex.com`. That domain is attached to the Vercel project but was never bought: it has no DNS records of its own and Vercel lists it as misconfigured. **Now:** `QBX_ISSUER_HOST` sets the issuer. Before signing a real Passport, production fetches `https://<issuer>/.well-known/did.json` and refuses (HTTP 503, `issuer_unverified`) unless it names the same DID and lists our signing key, so a typo or an unowned domain can no longer be used. Demo Passports are not affected. `GET /api/admin/env-check` → `issuer` shows the issuer, where it came from, whether it resolves and whether issuing is blocked. `GET /api/admin/passports/issuer` lists real Passports signed under another issuer; `POST /api/admin/passports/issuer/reissue {"confirm": true}` reissues them (same Evidence ID, next version) and revokes the old version. **Until the founder sets `QBX_ISSUER_HOST` to a domain we own that serves this app, production issues no real Passports.** |
+| QBX-042 (P1) | Fixed | `qbx-042.cross-portal.test.js` (new, on the demo world), `qbx-042.readiness-consistency.test.js` | **Root cause:** "Verified" meant "mastered lessons cover 60% of the skill", while the Passport labels the same skills Partial; and the college counted each student against the cohort's target roles, not the student's best-fitting role. **Now** one module (`core/readiness/skillCredit.js`) gives each job skill a status for every portal. **Verified:** Confirmed Passport nodes cover at least 60% of it. **Partly shown:** mastered (Partial) nodes do. **Not yet:** otherwise. Credit uses the spec's `readiness.labelValue`: Confirmed 1, Partial 0.8 × the share mastered. Readiness is capped at 59 (`readiness.caps.mustHaveUnmet`) while a required skill is Not yet. "Skills short" lists every required skill that is Not yet or below what employers ask, so "No skills short" cannot appear next to a gap. The college's "ready for their best-fitting role" now uses the student's own best-fitting role. On the demo world, Lakshmi and the recruiter both see **74, Nearly ready** for Frontend developer (React), with React short (75 against 100 asked). The college shows 2 Ready, 3 Nearly ready and 7 Building, and no skill is shown as Verified while the Passport is all Partial. Screens: "Verified" / "Partly shown" on the Readiness page, the recruiter's candidates and pipeline (en, te, hi). |
+| QBX-046 (P2) | Fixed | `qbx-046.check-rubric.test.js`, `qbx-032.check-grading.test.js` | Each of the 116 Check questions and 58 spoken challenges has its **own rubric**: the ideas that question asks about (`scripts/check-rubrics.js` writes them into the course data and checks them in CI). The grader finds the asked question by its text, in any language, or by shared words after a language switch. Feedback names only that question's ideas. **174 hand-written correct answers**, one per question and challenge, all pass (`tests/qa/fixtures/check-model-answers.json`); the old grader passed 110 of them. Grader `rules_v4`. Fixes found with those answers: plurals and verb forms ("returns", "nouns") now count; short "x and y" pieces stay in their clause; a conjunction that is a lesson keyword ("while") no longer splits answers; a keyword dump is told apart from an explanation by spacing; a denied subject ("X does not give…") is not credited. |
+| QBX-047 (P2) | Fixed | `qbx-047.mentor-debug.test.js`, `mentor.acceptance.test.js` | "Ask Professor Qubirex" reads code pasted into the question and names its actual bug, in the learner's language (`core/courses/diagnose.js`; static checks, nothing is run). Python: `input()` used in maths, joined or repeated as text, or compared with a number; `=` in a condition; a missing colon; `print` without brackets; a name used before it has a value. Java: `==` on Strings, a missing semicolon, a decimal in an `int`, `=` in a condition. "Give me the full code to copy and submit" (en/te/hi) gets "no full solution yet" with the first hint, never another lesson. After it unlocks, the learner is pointed to it under Practise. **12 of 12** debug prompts are diagnosed (Round 3 prompt 3, the 25-prompt set's code prompts and common course bugs); correct code gets no finding. A debug question without code lists the lesson's mistakes and asks for the code. |
+| QBX-044 (P3) | Fixed | `qbx-044-048.content.test.js` | The Telugu/Hindi + English mix keeps an English term once: "Operators", "For loops", "Methods", not "operators (Operators)". Lists and Sets titles no longer repeat the term in the source either. 0 of 150 titles repeat. |
+| QBX-048 (P3) | Fixed | same | py-m1-l3's visible test is "edge case: 7 shared by 7". No visible test may be named "hidden" (CI). |
+| QBX-049 (P3, new) | Fixed | screenshots at 390 / 412 / 430 px | Found while recording the launch reel: on a phone the voice session's "Learning in" picker covered the lesson title and the clock. On phones it now shows only its icon and a short select. |
+
+### Machine answer set (`CHECK_ANSWER_SET.md`, now run over all 116 questions)
+
+| | Round 2 (first question only) | Round 3 (every question) |
+|---|---|---|
+| Correct paraphrases passed | 1085 / 1160 (94%) | 2097 / 2320 (90%) |
+| Wrong answers failed | 836 / 1160 (72%) | 1599 / 2320 (69%) |
+
+By kind of wrong answer, Round 3, for rubrics built from lesson keywords only / rubrics that add a question's own ideas:
+- Keyword lists: 99% / 87% failed.
+- Negated meanings: 38% / 82% (Round 2: 28%).
+- Off-topic, copied or "I do not know": 99% / 98%.
+- **Swapped meanings: 41% / 10%** (Round 2: 64%). A rule grader cannot tell "the number of rows gives the column" from the right way round when both ideas are the question's own. The AI rubric run, once Gemini billing is approved, is the fix.
+
+### Still open after round 3
+
+| ID | Why | Who |
+|---|---|---|
+| QBX-045 config | Production must get `QBX_ISSUER_HOST` set to a domain Inferexaa owns that points to this app, e.g. `qubirex.com` once it is ours and connected. Until then real Passports are not issued. Also decide on `qubriex.com`: buy it defensively, or remove it from the Vercel project. | Founder |
+| QBX-028 | 0 of 58 lessons faculty-reviewed. The review pack is ready (`docs/qa/review-pack/`). | Faculty |
+| QBX-034 / 035 | The staging share link expired on 10 Dec; someone on our side signs in with the test password and sends a new link. | Founder |
+| QBX-040, 003, 015, 029–031, 037 | Not retested in round 3. | Tester |
+| Readiness weight | With Partial at 0.8 (the spec's value), a student whose skills are all Partial and fully covered reaches exactly 80, Ready. Two demo students do. If "Ready" should need Confirmed skills, lower `readiness.labelValue.Partial` in secure-config: a setting, no code change. | Founder |
+| Session "Tap to start" | The label sits across the bottom border of its box on phones (seen while recording; older than this round). | Next round |
+
 ## Round 2 (regression test of 9 Dec 2026)
 
 Tester's result on the 9 Dec build: 24 fixed and verified, 9 partly fixed, 1 not fixed, 6 not
