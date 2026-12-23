@@ -8,7 +8,7 @@ import { freshDb, makeApp, login } from '../helpers/setup.js';
 import { seedTestData } from '../../scripts/testData.js';
 import { LOCAL_TEST_PIN } from '../../scripts/testCredentials.js';
 import { lessonById, courseById } from '../../core/courses/catalog.js';
-import { gradeAnswer, GRADER } from '../../core/courses/learning.js';
+import { gradeAnswer, rubricFor, GRADER } from '../../core/courses/learning.js';
 
 const l = lessonById('py-m1-l3');
 const q = l.check.questions[0].en;
@@ -39,14 +39,15 @@ describe('QBX-032 — meaning-based Check grading', () => {
     const g = gradeAnswer(l, q, q);
     expect(g).toMatchObject({ passed: false, copied: true });
   });
-  it('every lesson\'s Check can be passed by explaining each idea', () => {
-    const unpassable = [];
+  it('every Check question and spoken challenge has a rubric of its own ideas (QBX-046; passability: tests/qa/qbx-046)', () => {
+    const bad = [];
     for (const c of ['python', 'java']) for (const m of courseById(c).modules) for (const les of m.lessons) {
-      const groups = les.check.keywords || [];
-      const answer = groups.map(alts => `here ${alts.join(' ')} is what it means`).join('. ');
-      if (!gradeAnswer(les, answer, les.check.questions[0].en).passed) unpassable.push(les.id);
+      for (const q of [...les.check.questions, les.check.challenge].filter(Boolean)) {
+        const r = rubricFor(les, q.en);
+        if (!Array.isArray(q.rubric) || r.length < 2 || r.length > 4 || r.some(g => !g.length)) bad.push(`${les.id}: ${q.en.slice(0, 40)}`);
+      }
     }
-    expect(unpassable).toEqual([]);
+    expect(bad).toEqual([]);
   });
 });
 

@@ -304,12 +304,31 @@
      {
       "en": "A teacher stores 60 students' marks. Explain how an array helps, how to find the average with a loop, and why marks[60] would fail.",
       "te": "Teacher 60 విద్యార్థుల marks దాస్తారు. Array ఎలా సహాయపడుతుందో, loop తో సగటు ఎలా కనుక్కోవాలో, marks[60] ఎందుకు విఫలమవుతుందో వివరించండి.",
-      "hi": "Teacher 60 छात्रों के marks रखते हैं। Array कैसे मदद करता है, loop से औसत कैसे निकालें, और marks[60] क्यों fail होगा, समझाइए।"
+      "hi": "Teacher 60 छात्रों के marks रखते हैं। Array कैसे मदद करता है, loop से औसत कैसे निकालें, और marks[60] क्यों fail होगा, समझाइए।",
+      "rubric": [
+       0,
+       1,
+       2
+      ]
      },
      {
       "en": "Explain the for-each loop with an example.",
       "te": "For-each loop ని ఉదాహరణతో వివరించండి.",
-      "hi": "For-each loop उदाहरण से समझाइए।"
+      "hi": "For-each loop उदाहरण से समझाइए।",
+      "rubric": [
+       2,
+       [
+        "each",
+        "every",
+        "item",
+        "element",
+        "one by one",
+        "ప్రతి",
+        "ఒక్కొక్క",
+        "हर",
+        "एक-एक"
+       ]
+      ]
      }
     ],
     "keywords": [
@@ -331,7 +350,20 @@
     "challenge": {
      "en": "Say why the last index is length - 1.",
      "te": "చివరి index length - 1 ఎందుకో చెప్పండి.",
-     "hi": "आख़िरी index length - 1 क्यों है, बताइए।"
+     "hi": "आख़िरी index length - 1 क्यों है, बताइए।",
+     "rubric": [
+      1,
+      [
+       "start",
+       "begins",
+       "first index",
+       "zero",
+       "సున్నా",
+       "మొదల",
+       "शून्य",
+       "शुरू"
+      ]
+     ]
     }
    }
   },
@@ -642,12 +674,33 @@
      {
       "en": "A teacher keeps 3 students × 4 subjects of marks. Explain how a 2D array stores them and how to find each student's total.",
       "te": "Teacher 3 విద్యార్థులు × 4 subjects marks ఉంచుతారు. 2D array వాటిని ఎలా దాస్తుందో, ప్రతి విద్యార్థి total ఎలా కనుక్కోవాలో వివరించండి.",
-      "hi": "Teacher 3 छात्र × 4 subjects के marks रखते हैं। 2D array इन्हें कैसे रखता है और हर छात्र का total कैसे निकालें, समझाइए।"
+      "hi": "Teacher 3 छात्र × 4 subjects के marks रखते हैं। 2D array इन्हें कैसे रखता है और हर छात्र का total कैसे निकालें, समझाइए।",
+      "rubric": [
+       0,
+       2
+      ]
      },
      {
       "en": "Explain the difference between g.length and g[0].length.",
       "te": "g.length, g[0].length మధ్య తేడా వివరించండి.",
-      "hi": "g.length और g[0].length का फ़र्क़ समझाइए।"
+      "hi": "g.length और g[0].length का फ़र्क़ समझाइए।",
+      "rubric": [
+       [
+        "number of rows",
+        "rows",
+        "row",
+        "వరుస",
+        "पंक्ति"
+       ],
+       [
+        "number of columns",
+        "columns",
+        "column",
+        "first row",
+        "నిలువ",
+        "कॉलम"
+       ]
+      ]
      }
     ],
     "keywords": [
@@ -672,7 +725,11 @@
     "challenge": {
      "en": "Say what marks[1][2] means.",
      "te": "marks[1][2] అంటే ఏమిటో చెప్పండి.",
-     "hi": "marks[1][2] का मतलब बताइए।"
+     "hi": "marks[1][2] का मतलब बताइए।",
+     "rubric": [
+      0,
+      1
+     ]
     }
    }
   },
@@ -956,12 +1013,32 @@
      {
       "en": "A sign-up form receives \"  Ravi@Mail.com \". Explain which String methods you would use to clean it and check it is an email.",
       "te": "Sign-up form కి \"  Ravi@Mail.com \" వస్తుంది. దాన్ని శుభ్రం చేసి email అని చూడడానికి ఏ String methods వాడతారో వివరించండి.",
-      "hi": "Sign-up form में \"  Ravi@Mail.com \" आता है। इसे साफ़ करने और email है यह जाँचने के लिए कौन-से String methods लेंगे, समझाइए।"
+      "hi": "Sign-up form में \"  Ravi@Mail.com \" आता है। इसे साफ़ करने और email है यह जाँचने के लिए कौन-से String methods लेंगे, समझाइए।",
+      "rubric": [
+       0,
+       1
+      ]
      },
      {
       "en": "Explain why StringBuilder is better than + when building text in a loop.",
       "te": "Loop లో text తయారుచేసేటప్పుడు + కంటే StringBuilder ఎందుకు మంచిదో వివరించండి.",
-      "hi": "Loop में text बनाते समय + से StringBuilder बेहतर क्यों है, समझाइए।"
+      "hi": "Loop में text बनाते समय + से StringBuilder बेहतर क्यों है, समझाइए।",
+      "rubric": [
+       2,
+       [
+        "slow",
+        "slower",
+        "fast",
+        "faster",
+        "time",
+        "memory",
+        "efficient",
+        "నెమ్మది",
+        "వేగం",
+        "धीमा",
+        "तेज़"
+       ]
+      ]
      }
     ],
     "keywords": [
@@ -987,7 +1064,18 @@
     "challenge": {
      "en": "Say why s.toUpperCase() alone does not change s.",
      "te": "ఒక్క s.toUpperCase() s ని ఎందుకు మార్చదో చెప్పండి.",
-     "hi": "सिर्फ़ s.toUpperCase() से s क्यों नहीं बदलता, बताइए।"
+     "hi": "सिर्फ़ s.toUpperCase() से s क्यों नहीं बदलता, बताइए।",
+     "rubric": [
+      2,
+      [
+       "new string",
+       "returns",
+       "assign",
+       "store it",
+       "కొత్త",
+       "नई"
+      ]
+     ]
     }
    }
   }

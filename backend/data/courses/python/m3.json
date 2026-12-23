@@ -307,12 +307,28 @@
      {
       "en": "In a kirana shop app, the same bill header must print for every customer. How would a function help, and how do you define and run it?",
       "te": "కిరాణా shop app లో ప్రతి customer కి ఒకే bill header print అవ్వాలి. Function ఎలా సహాయపడుతుంది, దాన్ని ఎలా నిర్వచించి నడుపుతారు?",
-      "hi": "किराना shop app में हर customer के लिए एक ही bill header print होना है। Function कैसे मदद करेगा, और उसे कैसे बनाकर चलाएँगे?"
+      "hi": "किराना shop app में हर customer के लिए एक ही bill header print होना है। Function कैसे मदद करेगा, और उसे कैसे बनाकर चलाएँगे?",
+      "rubric": [
+       0,
+       2,
+       [
+        "call",
+        "run it",
+        "పిలు",
+        "కాల్",
+        "बुला",
+        "कॉल"
+       ]
+      ]
      },
      {
       "en": "Explain the difference between writing def print_ticket(): and writing print_ticket() in a bus ticket program.",
       "te": "Bus ticket program లో def print_ticket(): రాయడానికి, print_ticket() రాయడానికి తేడా వివరించండి.",
-      "hi": "Bus ticket program में def print_ticket(): लिखने और print_ticket() लिखने में क्या फ़र्क है, समझाइए।"
+      "hi": "Bus ticket program में def print_ticket(): लिखने और print_ticket() लिखने में क्या फ़र्क है, समझाइए।",
+      "rubric": [
+       0,
+       1
+      ]
      }
     ],
     "keywords": [
@@ -344,7 +360,12 @@
     "challenge": {
      "en": "Say in your own words why a function saves work.",
      "te": "Function పని ఎందుకు తగ్గిస్తుందో మీ మాటల్లో చెప్పండి.",
-     "hi": "Function काम क्यों बचाता है, अपने शब्दों में बताइए।"
+     "hi": "Function काम क्यों बचाता है, अपने शब्दों में बताइए।",
+     "rubric": [
+      0,
+      1,
+      2
+     ]
     }
    }
   },
@@ -619,12 +640,22 @@
      {
       "en": "A bus depot prints a ticket for each passenger with their name and stop. Explain parameters and arguments using a print_ticket function.",
       "te": "Bus depot ప్రతి passenger కి పేరు, stop తో ticket print చేస్తుంది. print_ticket function తో parameters, arguments వివరించండి.",
-      "hi": "Bus depot हर passenger के नाम और stop के साथ ticket print करता है। print_ticket function से parameters और arguments समझाइए।"
+      "hi": "Bus depot हर passenger के नाम और stop के साथ ticket print करता है। print_ticket function से parameters और arguments समझाइए।",
+      "rubric": [
+       0,
+       1,
+       2
+      ]
      },
      {
       "en": "Why can one function serve many customers in a recharge app? Use the words parameter and argument.",
       "te": "Recharge app లో ఒకే function చాలా మంది customers కి ఎలా సేవ చేయగలదు? Parameter, argument పదాలు వాడండి.",
-      "hi": "Recharge app में एक ही function कई customers के लिए कैसे काम कर सकता है? Parameter और argument शब्दों का इस्तेमाल कीजिए।"
+      "hi": "Recharge app में एक ही function कई customers के लिए कैसे काम कर सकता है? Parameter और argument शब्दों का इस्तेमाल कीजिए।",
+      "rubric": [
+       0,
+       1,
+       2
+      ]
      }
     ],
     "keywords": [
@@ -646,7 +677,12 @@
     "challenge": {
      "en": "Say what happens to the arguments when you call a function.",
      "te": "Function ని call చేసినప్పుడు arguments కి ఏమవుతుందో చెప్పండి.",
-     "hi": "Function को call करने पर arguments के साथ क्या होता है, बताइए।"
+     "hi": "Function को call करने पर arguments के साथ क्या होता है, बताइए।",
+     "rubric": [
+      0,
+      1,
+      2
+     ]
     }
    }
   },
@@ -965,12 +1001,22 @@
      {
       "en": "In a kirana billing program, function price_of(item) is used to add up the bill. Why must it use return and not print? Explain with what goes wrong otherwise.",
       "te": "కిరాణా billing program లో price_of(item) function తో bill మొత్తం కలుపుతారు. అది print కాకుండా return ఎందుకు వాడాలి? లేకపోతే ఏం తప్పు జరుగుతుందో వివరించండి.",
-      "hi": "किराना billing program में price_of(item) function से bill जोड़ा जाता है। उसे print नहीं, return क्यों इस्तेमाल करना चाहिए? वरना क्या गड़बड़ होगी, समझाइए।"
+      "hi": "किराना billing program में price_of(item) function से bill जोड़ा जाता है। उसे print नहीं, return क्यों इस्तेमाल करना चाहिए? वरना क्या गड़बड़ होगी, समझाइए।",
+      "rubric": [
+       0,
+       1,
+       2
+      ]
      },
      {
       "en": "A cricket app has runs_in_over(balls). The total score adds the result of many calls. Explain what return does here and what the caller receives.",
       "te": "Cricket app లో runs_in_over(balls) ఉంది. Total score చాలా calls ఫలితాలను కలుపుతుంది. ఇక్కడ return ఏం చేస్తుంది, caller కి ఏం అందుతుందో వివరించండి.",
-      "hi": "Cricket app में runs_in_over(balls) है। Total score कई calls के results जोड़ता है। यहाँ return क्या करता है और caller को क्या मिलता है, समझाइए।"
+      "hi": "Cricket app में runs_in_over(balls) है। Total score कई calls के results जोड़ता है। यहाँ return क्या करता है और caller को क्या मिलता है, समझाइए।",
+      "rubric": [
+       0,
+       1,
+       3
+      ]
      }
     ],
     "keywords": [
@@ -1011,7 +1057,12 @@
     "challenge": {
      "en": "Say in your own words the difference between return and print.",
      "te": "return కి print కి తేడా మీ మాటల్లో చెప్పండి.",
-     "hi": "return और print का फ़र्क अपने शब्दों में बताइए।"
+     "hi": "return और print का फ़र्क अपने शब्दों में बताइए।",
+     "rubric": [
+      0,
+      2,
+      3
+     ]
     }
    }
   },
@@ -1300,12 +1351,27 @@
      {
       "en": "A ration shop counts bags in a stack: take one bag, then count the rest. Explain how a recursive function does this and why it needs a base case.",
       "te": "Ration shop లో bags కుప్ప లెక్కిస్తారు: ఒక bag తీసి, మిగతావి లెక్కిస్తారు. Recursive function దీన్ని ఎలా చేస్తుందో, దానికి base case ఎందుకు కావాలో వివరించండి.",
-      "hi": "Ration shop में bags का ढेर गिना जाता है: एक bag उठाओ, फिर बाकी गिनो। Recursive function यह कैसे करता है और उसे base case क्यों चाहिए, समझाइए।"
+      "hi": "Ration shop में bags का ढेर गिना जाता है: एक bag उठाओ, फिर बाकी गिनो। Recursive function यह कैसे करता है और उसे base case क्यों चाहिए, समझाइए।",
+      "rubric": [
+       0,
+       1
+      ]
      },
      {
       "en": "In a school marks program, a variable total is created inside a function. Can the rest of the program print total? Explain local and global scope.",
       "te": "School marks program లో total అనే variable function లోపల తయారైంది. మిగతా program total ని print చేయగలదా? Local, global scope వివరించండి.",
-      "hi": "School marks program में total variable एक function के अंदर बना है। क्या बाकी program total print कर सकता है? Local और global scope समझाइए।"
+      "hi": "School marks program में total variable एक function के अंदर बना है। क्या बाकी program total print कर सकता है? Local और global scope समझाइए।",
+      "rubric": [
+       2,
+       [
+        "outside",
+        "nameerror",
+        "error",
+        "only inside",
+        "బయట",
+        "बाहर"
+       ]
+      ]
      }
     ],
     "keywords": [
@@ -1337,7 +1403,21 @@
     "challenge": {
      "en": "Say what would happen to a recursive function with no base case.",
      "te": "Base case లేని recursive function కి ఏమవుతుందో చెప్పండి.",
-     "hi": "बिना base case वाले recursive function का क्या होगा, बताइए।"
+     "hi": "बिना base case वाले recursive function का क्या होगा, बताइए।",
+     "rubric": [
+      0,
+      1,
+      [
+       "forever",
+       "never stops",
+       "recursionerror",
+       "crash",
+       "ఆగకుండా",
+       "అంతులేని",
+       "अनंत",
+       "कभी नहीं रुक"
+      ]
+     ]
     }
    }
   }

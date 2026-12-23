@@ -306,12 +306,30 @@
      {
       "en": "A shop wants to keep each sale in a file and add new sales every day without losing old ones. Explain which mode to use and how to read the total back.",
       "te": "Shop ప్రతి sale ని file లో ఉంచి, పాతవి పోకుండా రోజూ కొత్తవి జోడించాలి. ఏ mode వాడాలో, total ఎలా మళ్లీ చదవాలో వివరించండి.",
-      "hi": "दुकान हर sale file में रखना और पुरानी खोए बिना रोज़ नई जोड़ना चाहती है। कौन-सा mode लिखें और total कैसे वापस पढ़ें, समझाइए।"
+      "hi": "दुकान हर sale file में रखना और पुरानी खोए बिना रोज़ नई जोड़ना चाहती है। कौन-सा mode लिखें और total कैसे वापस पढ़ें, समझाइए।",
+      "rubric": [
+       0,
+       1,
+       2
+      ]
      },
      {
       "en": "Explain why with open(...) is safer than open() alone.",
       "te": "ఒక్క open() కంటే with open(...) ఎందుకు సురక్షితమో వివరించండి.",
-      "hi": "सिर्फ़ open() से with open(...) ज़्यादा सुरक्षित क्यों है, समझाइए।"
+      "hi": "सिर्फ़ open() से with open(...) ज़्यादा सुरक्षित क्यों है, समझाइए।",
+      "rubric": [
+       1,
+       [
+        "automatically",
+        "itself",
+        "even if",
+        "error",
+        "crash",
+        "తనంతట",
+        "अपने आप",
+        "गलती"
+       ]
+      ]
      }
     ],
     "keywords": [
@@ -342,7 +360,22 @@
     "challenge": {
      "en": "Say the difference between \"w\" and \"a\".",
      "te": "\"w\", \"a\" మధ్య తేడా చెప్పండి.",
-     "hi": "\"w\" और \"a\" में फ़र्क़ बताइए।"
+     "hi": "\"w\" और \"a\" में फ़र्क़ बताइए।",
+     "rubric": [
+      1,
+      [
+       "\"w\"",
+       "overwrite",
+       "overwrites",
+       "erase",
+       "erases",
+       "wipe",
+       "wipes",
+       "starts empty",
+       "తుడిచ",
+       "मिटा"
+      ]
+     ]
     }
    }
   },
@@ -625,12 +658,41 @@
      {
       "en": "A fee app asks the student to type an amount. Explain how try and except stop the app from crashing when they type letters.",
       "te": "Fee app విద్యార్థిని amount type చేయమంటుంది. అక్షరాలు type చేసినప్పుడు app crash కాకుండా try, except ఎలా ఆపుతాయో వివరించండి.",
-      "hi": "Fee app छात्र से amount लिखने को कहता है। अक्षर लिखने पर app crash न हो, इसके लिए try और except कैसे काम करते हैं, समझाइए।"
+      "hi": "Fee app छात्र से amount लिखने को कहता है। अक्षर लिखने पर app crash न हो, इसके लिए try और except कैसे काम करते हैं, समझाइए।",
+      "rubric": [
+       0,
+       [
+        "except",
+        "catches",
+        "catch",
+        "handles",
+        "పట్టు",
+        "पकड़"
+       ],
+       2
+      ]
      },
      {
       "en": "Why is it better to write except ValueError: than a bare except:?",
       "te": "ఒట్టి except: కంటే except ValueError: రాయడం ఎందుకు మంచిది?",
-      "hi": "ख़ाली except: से except ValueError: लिखना बेहतर क्यों है?"
+      "hi": "ख़ाली except: से except ValueError: लिखना बेहतर क्यों है?",
+      "rubric": [
+       1,
+       2,
+       [
+        "hides",
+        "hide",
+        "other errors",
+        "every error",
+        "all errors",
+        "bugs",
+        "silent",
+        "దాచ",
+        "అన్ని తప్పులు",
+        "छिपा",
+        "सभी गलतियाँ"
+       ]
+      ]
      }
     ],
     "keywords": [
@@ -654,7 +716,20 @@
     "challenge": {
      "en": "Say what happens to the rest of a try block after an error.",
      "te": "Error తర్వాత try block లో మిగతాది ఏమవుతుందో చెప్పండి.",
-     "hi": "Error के बाद try block के बाक़ी हिस्से का क्या होता है, बताइए।"
+     "hi": "Error के बाद try block के बाक़ी हिस्से का क्या होता है, बताइए।",
+     "rubric": [
+      0,
+      1,
+      [
+       "skipped",
+       "skip",
+       "jumps",
+       "does not run",
+       "never runs",
+       "దాటి",
+       "छोड़"
+      ]
+     ]
     }
    }
   }

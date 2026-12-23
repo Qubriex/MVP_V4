@@ -304,12 +304,34 @@
      {
       "en": "An ATM app asks for an amount. Explain how try and catch keep it running when the user types letters, and how throw refuses a negative amount.",
       "te": "ATM app amount అడుగుతుంది. User అక్షరాలు type చేసినప్పుడు try, catch దాన్ని ఎలా నడుపుతాయో, throw ప్రతికూల amount ని ఎలా తిరస్కరిస్తుందో వివరించండి.",
-      "hi": "ATM app amount पूछता है। User अक्षर लिखे तो try और catch उसे कैसे चालू रखते हैं, और throw negative amount को कैसे मना करता है, समझाइए।"
+      "hi": "ATM app amount पूछता है। User अक्षर लिखे तो try और catch उसे कैसे चालू रखते हैं, और throw negative amount को कैसे मना करता है, समझाइए।",
+      "rubric": [
+       0,
+       1,
+       2
+      ]
      },
      {
       "en": "Why should you catch a specific exception instead of catch (Exception e) with an empty block?",
       "te": "ఖాళీ block తో catch (Exception e) బదులు నిర్దిష్ట exception ఎందుకు పట్టుకోవాలి?",
-      "hi": "ख़ाली block वाले catch (Exception e) की जगह ख़ास exception क्यों पकड़ना चाहिए?"
+      "hi": "ख़ाली block वाले catch (Exception e) की जगह ख़ास exception क्यों पकड़ना चाहिए?",
+      "rubric": [
+       1,
+       2,
+       [
+        "hides",
+        "hide",
+        "other errors",
+        "every error",
+        "all errors",
+        "bugs",
+        "silent",
+        "దాచ",
+        "అన్ని తప్పులు",
+        "छिपा",
+        "सभी गलतियाँ"
+       ]
+      ]
      }
     ],
     "keywords": [
@@ -325,13 +347,20 @@
       "throw",
       "specific",
       "message",
-      "crash"
+      "crash",
+      "refuse",
+      "yourself",
+      "raise"
      ]
     ],
     "challenge": {
      "en": "Say the difference between catch and throw.",
      "te": "catch, throw మధ్య తేడా చెప్పండి.",
-     "hi": "catch और throw का फ़र्क़ बताइए।"
+     "hi": "catch और throw का फ़र्क़ बताइए।",
+     "rubric": [
+      0,
+      2
+     ]
     }
    }
   },
@@ -633,12 +662,32 @@
      {
       "en": "A shop wants to save sales to a file and read the total the next day. Explain the Java steps and what happens if the file is missing.",
       "te": "Shop sales ని file లో దాచి మరుసటి రోజు total చదవాలనుకుంటుంది. Java steps, file లేకపోతే ఏమవుతుందో వివరించండి.",
-      "hi": "दुकान sales file में सहेजना और अगले दिन total पढ़ना चाहती है। Java steps और file न होने पर क्या होता है, समझाइए।"
+      "hi": "दुकान sales file में सहेजना और अगले दिन total पढ़ना चाहती है। Java steps और file न होने पर क्या होता है, समझाइए।",
+      "rubric": [
+       0,
+       1,
+       2
+      ]
      },
      {
       "en": "Why does Java force you to handle IOException?",
       "te": "IOException ని నిర్వహించాలని Java ఎందుకు బలవంతం చేస్తుంది?",
-      "hi": "Java आपको IOException संभालने के लिए क्यों मजबूर करता है?"
+      "hi": "Java आपको IOException संभालने के लिए क्यों मजबूर करता है?",
+      "rubric": [
+       2,
+       [
+        "checked",
+        "compile",
+        "compiler",
+        "outside",
+        "disk",
+        "may fail",
+        "కంపైల్",
+        "బయట",
+        "बाहर",
+        "डिस्क"
+       ]
+      ]
      }
     ],
     "keywords": [
@@ -662,7 +711,25 @@
     "challenge": {
      "en": "Say what Files.write does to a file that already exists.",
      "te": "ఉన్న file కి Files.write ఏం చేస్తుందో చెప్పండి.",
-     "hi": "मौजूद file के साथ Files.write क्या करता है, बताइए।"
+     "hi": "मौजूद file के साथ Files.write क्या करता है, बताइए।",
+     "rubric": [
+      [
+       "files.write",
+       "write",
+       "writes"
+      ],
+      [
+       "replaces",
+       "overwrite",
+       "overwrites",
+       "old content",
+       "erases",
+       "తుడిచి",
+       "పాత",
+       "मिटा",
+       "पुरान"
+      ]
+     ]
     }
    }
   }

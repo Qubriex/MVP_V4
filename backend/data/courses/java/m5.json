@@ -337,12 +337,31 @@
      {
       "en": "A hostel has 50 rooms. Explain how a Room class and room objects would model them, with fields and one method.",
       "te": "Hostel లో 50 rooms ఉన్నాయి. Room class, room objects వాటిని fields, ఒక method తో ఎలా రూపొందిస్తాయో వివరించండి.",
-      "hi": "Hostel में 50 rooms हैं। Room class और room objects उन्हें fields और एक method से कैसे दिखाएँगे, समझाइए।"
+      "hi": "Hostel में 50 rooms हैं। Room class और room objects उन्हें fields और एक method से कैसे दिखाएँगे, समझाइए।",
+      "rubric": [
+       0,
+       1,
+       2
+      ]
      },
      {
       "en": "Explain what new does and why Room r; alone is not enough.",
       "te": "new ఏం చేస్తుందో, Room r; ఒక్కటే ఎందుకు చాలదో వివరించండి.",
-      "hi": "new क्या करता है और सिर्फ़ Room r; क्यों काफ़ी नहीं, समझाइए।"
+      "hi": "new क्या करता है और सिर्फ़ Room r; क्यों काफ़ी नहीं, समझाइए।",
+      "rubric": [
+       1,
+       [
+        "reference",
+        "null",
+        "memory",
+        "no object",
+        "empty",
+        "ఖాళీ",
+        "మెమరీ",
+        "खाली",
+        "मेमोरी"
+       ]
+      ]
      }
     ],
     "keywords": [
@@ -361,7 +380,11 @@
     "challenge": {
      "en": "Say the difference between a class and an object.",
      "te": "Class, object మధ్య తేడా చెప్పండి.",
-     "hi": "Class और object का फ़र्क़ बताइए।"
+     "hi": "Class और object का फ़र्क़ बताइए।",
+     "rubric": [
+      0,
+      1
+     ]
     }
    }
   },
@@ -693,12 +716,29 @@
      {
       "en": "Explain what a constructor is and what happens when you write new Room(101, 3).",
       "te": "Constructor అంటే ఏమిటో, new Room(101, 3) రాసినప్పుడు ఏమవుతుందో వివరించండి.",
-      "hi": "Constructor क्या है और new Room(101, 3) लिखने पर क्या होता है, समझाइए।"
+      "hi": "Constructor क्या है और new Room(101, 3) लिखने पर क्या होता है, समझाइए।",
+      "rubric": [
+       0,
+       1
+      ]
      },
      {
       "en": "Explain this.number = number and why the word this is needed.",
       "te": "this.number = number, this అనే పదం ఎందుకు అవసరమో వివరించండి.",
-      "hi": "this.number = number और this शब्द क्यों ज़रूरी है, समझाइए।"
+      "hi": "this.number = number और this शब्द क्यों ज़रूरी है, समझाइए।",
+      "rubric": [
+       2,
+       [
+        "field",
+        "same name",
+        "object's own",
+        "instance variable",
+        "ఫీల్డ్",
+        "ఒకే పేరు",
+        "फ़ील्ड",
+        "एक ही नाम"
+       ]
+      ]
      }
     ],
     "keywords": [
@@ -719,7 +759,22 @@
     "challenge": {
      "en": "Say how a constructor is different from a method.",
      "te": "Constructor, method కి ఎలా భిన్నమో చెప్పండి.",
-     "hi": "Constructor, method से कैसे अलग है, बताइए।"
+     "hi": "Constructor, method से कैसे अलग है, बताइए।",
+     "rubric": [
+      0,
+      [
+       "same name as the class",
+       "same name",
+       "no return type",
+       "automatically",
+       "when the object is made",
+       "ఒకే పేరు",
+       "ఆటోమేటిక్",
+       "एक ही नाम",
+       "अपने आप"
+      ],
+      2
+     ]
     }
    }
   },
@@ -1043,12 +1098,20 @@
      {
       "en": "A transport app has Bus and Auto with different fares. Explain how inheritance and overriding let both share Vehicle code but charge differently.",
       "te": "Transport app లో వేర్వేరు fares ఉన్న Bus, Auto ఉన్నాయి. Inheritance, overriding రెండూ Vehicle code పంచుకుంటూ వేరుగా ఎలా వసూలు చేయనిస్తాయో వివరించండి.",
-      "hi": "Transport app में अलग fares वाले Bus और Auto हैं। Inheritance और overriding दोनों को Vehicle code साझा करते हुए अलग किराया कैसे लेने देते हैं, समझाइए।"
+      "hi": "Transport app में अलग fares वाले Bus और Auto हैं। Inheritance और overriding दोनों को Vehicle code साझा करते हुए अलग किराया कैसे लेने देते हैं, समझाइए।",
+      "rubric": [
+       0,
+       1
+      ]
      },
      {
       "en": "Explain what super(...) does in a child constructor.",
       "te": "Child constructor లో super(...) ఏం చేస్తుందో వివరించండి.",
-      "hi": "Child constructor में super(...) क्या करता है, समझाइए।"
+      "hi": "Child constructor में super(...) क्या करता है, समझाइए।",
+      "rubric": [
+       0,
+       2
+      ]
      }
     ],
     "keywords": [
@@ -1071,7 +1134,20 @@
     "challenge": {
      "en": "Say what @Override protects you from.",
      "te": "@Override మిమ్మల్ని దేని నుంచి కాపాడుతుందో చెప్పండి.",
-     "hi": "@Override आपको किससे बचाता है, बताइए।"
+     "hi": "@Override आपको किससे बचाता है, बताइए।",
+     "rubric": [
+      1,
+      [
+       "typo",
+       "spelling",
+       "mistake",
+       "error",
+       "compiler",
+       "wrong name",
+       "తప్పు",
+       "गलती"
+      ]
+     ]
     }
    }
   },
@@ -1381,12 +1457,37 @@
      {
       "en": "A notification service sends by SMS, email and WhatsApp. Explain how polymorphism lets one loop send through all of them.",
       "te": "Notification service SMS, email, WhatsApp ద్వారా పంపుతుంది. Polymorphism ఒకే loop తో అన్నింటి ద్వారా ఎలా పంపేలా చేస్తుందో వివరించండి.",
-      "hi": "Notification service SMS, email और WhatsApp से भेजती है। Polymorphism एक loop से सब के ज़रिए कैसे भेजने देता है, समझाइए।"
+      "hi": "Notification service SMS, email और WhatsApp से भेजती है। Polymorphism एक loop से सब के ज़रिए कैसे भेजने देता है, समझाइए।",
+      "rubric": [
+       [
+        "polymorphism",
+        "override",
+        "overrides",
+        "same method",
+        "బహురూప",
+        "बहुरूप"
+       ],
+       1,
+       2
+      ]
      },
      {
       "en": "Explain the difference between overloading and overriding.",
       "te": "Overloading, overriding మధ్య తేడా వివరించండి.",
-      "hi": "Overloading और overriding का फ़र्क़ समझाइए।"
+      "hi": "Overloading और overriding का फ़र्क़ समझाइए।",
+      "rubric": [
+       0,
+       1,
+       [
+        "overloading",
+        "overload",
+        "different parameters",
+        "same class",
+        "compile time",
+        "పరామితులు",
+        "पैरामीटर"
+       ]
+      ]
      }
     ],
     "keywords": [
@@ -1410,7 +1511,18 @@
     "challenge": {
      "en": "Say which version runs for Notifier n = new Sms(); n.send(...).",
      "te": "Notifier n = new Sms(); n.send(...) కి ఏ version నడుస్తుందో చెప్పండి.",
-     "hi": "Notifier n = new Sms(); n.send(...) पर कौन-सा version चलता है, बताइए।"
+     "hi": "Notifier n = new Sms(); n.send(...) पर कौन-सा version चलता है, बताइए।",
+     "rubric": [
+      2,
+      [
+       "real object",
+       "actual object",
+       "the object",
+       "sms object",
+       "అసలు object",
+       "असली object"
+      ]
+     ]
     }
    }
   },
@@ -1737,12 +1849,28 @@
      {
       "en": "A checkout page must accept UPI, cards and wallets, and new methods later. Explain how an interface and polymorphism make this easy.",
       "te": "Checkout page UPI, cards, wallets, తర్వాత కొత్త పద్ధతులు అంగీకరించాలి. Interface, polymorphism దీన్ని ఎలా సులభం చేస్తాయో వివరించండి.",
-      "hi": "Checkout page को UPI, cards, wallets और बाद में नए तरीक़े स्वीकार करने हैं। Interface और polymorphism इसे कैसे आसान बनाते हैं, समझाइए।"
+      "hi": "Checkout page को UPI, cards, wallets और बाद में नए तरीक़े स्वीकार करने हैं। Interface और polymorphism इसे कैसे आसान बनाते हैं, समझाइए।",
+      "rubric": [
+       0,
+       2
+      ]
      },
      {
       "en": "Explain the difference between extends and implements.",
       "te": "extends, implements మధ్య తేడా వివరించండి.",
-      "hi": "extends और implements का फ़र्क़ समझाइए।"
+      "hi": "extends और implements का फ़र्क़ समझाइए।",
+      "rubric": [
+       1,
+       0,
+       [
+        "inherit",
+        "one class",
+        "parent class",
+        "code",
+        "వారసత్వ",
+        "विरासत"
+       ]
+      ]
      }
     ],
     "keywords": [
@@ -1764,7 +1892,20 @@
     "challenge": {
      "en": "Say why you cannot write new Payment() for an interface.",
      "te": "Interface కి new Payment() ఎందుకు రాయలేమో చెప్పండి.",
-     "hi": "Interface के लिए new Payment() क्यों नहीं लिख सकते, बताइए।"
+     "hi": "Interface के लिए new Payment() क्यों नहीं लिख सकते, बताइए।",
+     "rubric": [
+      0,
+      [
+       "no body",
+       "abstract",
+       "incomplete",
+       "only promises",
+       "not a class",
+       "బాడీ లేదు",
+       "అసంపూర్ణ",
+       "अधूरा"
+      ]
+     ]
     }
    }
   },
@@ -2111,12 +2252,34 @@
      {
       "en": "Explain why a bank account should keep its balance private and change it only through deposit and withdraw.",
       "te": "Bank account balance ని ఎందుకు private గా ఉంచి deposit, withdraw ద్వారానే మార్చాలో వివరించండి.",
-      "hi": "Bank account को balance private क्यों रखना चाहिए और सिर्फ़ deposit और withdraw से क्यों बदलना चाहिए, समझाइए।"
+      "hi": "Bank account को balance private क्यों रखना चाहिए और सिर्फ़ deposit और withdraw से क्यों बदलना चाहिए, समझाइए।",
+      "rubric": [
+       [
+        "private",
+        "hidden",
+        "hide",
+        "directly",
+        "దాచ",
+        "छिपा"
+       ],
+       2
+      ]
      },
      {
       "en": "Explain what a constructor is and what this.name = name does.",
       "te": "Constructor అంటే ఏమిటో, this.name = name ఏం చేస్తుందో వివరించండి.",
-      "hi": "Constructor क्या है और this.name = name क्या करता है, समझाइए।"
+      "hi": "Constructor क्या है और this.name = name क्या करता है, समझाइए।",
+      "rubric": [
+       1,
+       [
+        "this",
+        "current object",
+        "own field",
+        "this object",
+        "ఈ object",
+        "इसी object"
+       ]
+      ]
      }
     ],
     "keywords": [
@@ -2138,7 +2301,21 @@
     "challenge": {
      "en": "Say how a constructor is different from a method.",
      "te": "Constructor, method కి ఎలా భిన్నమో చెప్పండి.",
-     "hi": "Constructor, method से कैसे अलग है, बताइए।"
+     "hi": "Constructor, method से कैसे अलग है, बताइए।",
+     "rubric": [
+      1,
+      [
+       "same name as the class",
+       "same name",
+       "no return type",
+       "automatically",
+       "when the object is made",
+       "ఒకే పేరు",
+       "ఆటోమేటిక్",
+       "एक ही नाम",
+       "अपने आप"
+      ]
+     ]
     }
    }
   }

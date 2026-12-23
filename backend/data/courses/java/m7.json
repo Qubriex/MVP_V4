@@ -308,12 +308,36 @@
      {
       "en": "A delivery app's cart changes as the customer adds and removes dishes. Explain why an ArrayList fits better than an array and which methods you would use.",
       "te": "Customer dishes జోడిస్తూ తీసేస్తూ ఉంటే delivery app cart మారుతుంది. Array కంటే ArrayList ఎందుకు సరిపోతుందో, ఏ methods వాడతారో వివరించండి.",
-      "hi": "Customer के dishes जोड़ने-हटाने से delivery app का cart बदलता है। Array से ArrayList बेहतर क्यों है और कौन-से methods लेंगे, समझाइए।"
+      "hi": "Customer के dishes जोड़ने-हटाने से delivery app का cart बदलता है। Array से ArrayList बेहतर क्यों है और कौन-से methods लेंगे, समझाइए।",
+      "rubric": [
+       0,
+       [
+        "grow",
+        "shrink",
+        "changes size",
+        "add",
+        "remove",
+        "పెరుగు",
+        "बढ़"
+       ]
+      ]
      },
      {
       "en": "Why must you write ArrayList<Integer> and not ArrayList<int>?",
       "te": "ArrayList<int> కాకుండా ArrayList<Integer> ఎందుకు రాయాలి?",
-      "hi": "ArrayList<int> नहीं, ArrayList<Integer> क्यों लिखना होता है?"
+      "hi": "ArrayList<int> नहीं, ArrayList<Integer> क्यों लिखना होता है?",
+      "rubric": [
+       2,
+       [
+        "primitive",
+        "boxing",
+        "autobox",
+        "generics",
+        "objects only",
+        "ప్రిమిటివ్",
+        "प्रिमिटिव"
+       ]
+      ]
      }
     ],
     "keywords": [
@@ -337,7 +361,23 @@
     "challenge": {
      "en": "Say the main difference between an array and an ArrayList.",
      "te": "Array, ArrayList మధ్య ముఖ్య తేడా చెప్పండి.",
-     "hi": "Array और ArrayList का मुख्य फ़र्क़ बताइए।"
+     "hi": "Array और ArrayList का मुख्य फ़र्क़ बताइए।",
+     "rubric": [
+      [
+       "fixed size",
+       "fixed",
+       "స్థిర",
+       "स्थिर"
+      ],
+      [
+       "grow",
+       "shrink",
+       "changes size",
+       "add",
+       "పెరుగు",
+       "बढ़"
+      ]
+     ]
     }
    }
   },
@@ -629,12 +669,20 @@
      {
       "en": "A college election counts votes for each candidate. Explain how a HashMap with getOrDefault does the counting.",
       "te": "College ఎన్నిక ప్రతి అభ్యర్థి votes లెక్కిస్తుంది. getOrDefault ఉన్న HashMap లెక్కింపు ఎలా చేస్తుందో వివరించండి.",
-      "hi": "College चुनाव में हर उम्मीदवार के votes गिने जाते हैं। getOrDefault वाला HashMap गिनती कैसे करता है, समझाइए।"
+      "hi": "College चुनाव में हर उम्मीदवार के votes गिने जाते हैं। getOrDefault वाला HashMap गिनती कैसे करता है, समझाइए।",
+      "rubric": [
+       0,
+       1
+      ]
      },
      {
       "en": "Explain what happens when you put a key that is already in the map.",
       "te": "Map లో ఇప్పటికే ఉన్న key ని put చేస్తే ఏమవుతుందో వివరించండి.",
-      "hi": "Map में पहले से मौजूद key को put करने पर क्या होता है, समझाइए।"
+      "hi": "Map में पहले से मौजूद key को put करने पर क्या होता है, समझाइए।",
+      "rubric": [
+       0,
+       2
+      ]
      }
     ],
     "keywords": [
@@ -659,7 +707,11 @@
     "challenge": {
      "en": "Say what a key and a value are in a HashMap.",
      "te": "HashMap లో key, value అంటే ఏమిటో చెప్పండి.",
-     "hi": "HashMap में key और value क्या हैं, बताइए।"
+     "hi": "HashMap में key और value क्या हैं, बताइए।",
+     "rubric": [
+      0,
+      1
+     ]
     }
    }
   },
@@ -954,12 +1006,21 @@
      {
       "en": "An exam hall scanner records some roll numbers twice. Explain how a HashSet gives the true count and checks whether one student came.",
       "te": "Exam hall scanner కొన్ని roll numbers ని రెండుసార్లు నమోదు చేస్తుంది. HashSet నిజమైన లెక్క ఎలా ఇస్తుందో, ఒక విద్యార్థి వచ్చారో ఎలా చూస్తుందో వివరించండి.",
-      "hi": "Exam hall scanner कुछ roll numbers दो बार दर्ज करता है। HashSet असली गिनती कैसे देता है और कोई छात्र आया या नहीं कैसे जाँचता है, समझाइए।"
+      "hi": "Exam hall scanner कुछ roll numbers दो बार दर्ज करता है। HashSet असली गिनती कैसे देता है और कोई छात्र आया या नहीं कैसे जाँचता है, समझाइए।",
+      "rubric": [
+       0,
+       1,
+       2
+      ]
      },
      {
       "en": "When would you choose a HashSet instead of an ArrayList?",
       "te": "ArrayList బదులు HashSet ఎప్పుడు ఎంచుకుంటారు?",
-      "hi": "ArrayList की जगह HashSet कब चुनेंगे?"
+      "hi": "ArrayList की जगह HashSet कब चुनेंगे?",
+      "rubric": [
+       1,
+       2
+      ]
      }
     ],
     "keywords": [
@@ -985,7 +1046,11 @@
     "challenge": {
      "en": "Say what a HashSet does with duplicates.",
      "te": "HashSet duplicates తో ఏం చేస్తుందో చెప్పండి.",
-     "hi": "HashSet दोहराव के साथ क्या करता है, बताइए।"
+     "hi": "HashSet दोहराव के साथ क्या करता है, बताइए।",
+     "rubric": [
+      0,
+      1
+     ]
     }
    }
   },
@@ -1300,12 +1365,28 @@
      {
       "en": "Explain how one generic Pair<A, B> class can hold (name, marks) and (company, package) without copying code.",
       "te": "ఒకే generic Pair<A, B> class code copy చేయకుండా (name, marks), (company, package) ని ఎలా ఉంచగలదో వివరించండి.",
-      "hi": "एक generic Pair<A, B> class बिना code copy किए (name, marks) और (company, package) कैसे रख सकती है, समझाइए।"
+      "hi": "एक generic Pair<A, B> class बिना code copy किए (name, marks) और (company, package) कैसे रख सकती है, समझाइए।",
+      "rubric": [
+       0,
+       [
+        "without copying",
+        "no copy",
+        "same class",
+        "reuse",
+        "any type",
+        "కాపీ లేకుండా",
+        "बिना कॉपी"
+       ]
+      ]
      },
      {
       "en": "Why does ArrayList<String> stop you adding a number, and why is that useful?",
       "te": "ArrayList<String> number జోడించకుండా ఎందుకు ఆపుతుంది, అది ఎందుకు ఉపయోగకరం?",
-      "hi": "ArrayList<String> number जोड़ने से क्यों रोकता है, और यह क्यों काम का है?"
+      "hi": "ArrayList<String> number जोड़ने से क्यों रोकता है, और यह क्यों काम का है?",
+      "rubric": [
+       1,
+       2
+      ]
      }
     ],
     "keywords": [
@@ -1331,7 +1412,11 @@
     "challenge": {
      "en": "Say what the T in ArrayList<T> stands for.",
      "te": "ArrayList<T> లో T దేనికో చెప్పండి.",
-     "hi": "ArrayList<T> में T किसके लिए है, बताइए।"
+     "hi": "ArrayList<T> में T किसके लिए है, बताइए।",
+     "rubric": [
+      0,
+      1
+     ]
     }
    }
   }

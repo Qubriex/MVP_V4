@@ -266,12 +266,20 @@
      {
       "en": "A tea shop wants a screen to show \"Open\" and then the price list. Explain what a Python program is and how print would do this.",
       "te": "ఒక టీ కొట్టు screen పై \"Open\", తర్వాత ధరల జాబితా చూపించాలి. Python program అంటే ఏమిటో, print దీన్ని ఎలా చేస్తుందో వివరించండి.",
-      "hi": "चाय की दुकान की screen पर \"Open\" और फिर दामों की सूची दिखानी है। Python program क्या है और print यह कैसे करेगा, समझाइए।"
+      "hi": "चाय की दुकान की screen पर \"Open\" और फिर दामों की सूची दिखानी है। Python program क्या है और print यह कैसे करेगा, समझाइए।",
+      "rubric": [
+       0,
+       2
+      ]
      },
      {
       "en": "Explain why print(\"5 + 5\") and print(5 + 5) show different things on the screen.",
       "te": "print(\"5 + 5\"), print(5 + 5) screen పై వేర్వేరుగా ఎందుకు చూపిస్తాయో వివరించండి.",
-      "hi": "print(\"5 + 5\") और print(5 + 5) screen पर अलग-अलग क्यों दिखाते हैं, समझाइए।"
+      "hi": "print(\"5 + 5\") और print(5 + 5) screen पर अलग-अलग क्यों दिखाते हैं, समझाइए।",
+      "rubric": [
+       1,
+       2
+      ]
      }
     ],
     "keywords": [
@@ -300,7 +308,21 @@
     "challenge": {
      "en": "Say in your own words what a program is.",
      "te": "Program అంటే ఏమిటో మీ మాటల్లో చెప్పండి.",
-     "hi": "Program क्या है, अपने शब्दों में बताइए।"
+     "hi": "Program क्या है, अपने शब्दों में बताइए।",
+     "rubric": [
+      2,
+      [
+       "instructions",
+       "instruction",
+       "computer",
+       "commands",
+       "tells",
+       "సూచన",
+       "కంప్యూటర్",
+       "निर्देश",
+       "कंप्यूटर"
+      ]
+     ]
     }
    }
   },
@@ -584,12 +606,37 @@
      {
       "en": "A ration card app stores the family name, number of members, monthly quota in kilograms like 12.5, and whether the card is active. Which data type fits each, and why?",
       "te": "Ration card app కుటుంబం పేరు, సభ్యుల సంఖ్య, 12.5 లాంటి నెలవారీ kilo quota, card active ఆ కాదా నిల్వ చేస్తుంది. ప్రతిదానికి ఏ data type సరిపోతుంది, ఎందుకు?",
-      "hi": "Ration card app परिवार का नाम, सदस्यों की संख्या, 12.5 जैसा मासिक kilo quota और card चालू है या नहीं, रखता है। हर एक के लिए कौन-सा data type ठीक है और क्यों?"
+      "hi": "Ration card app परिवार का नाम, सदस्यों की संख्या, 12.5 जैसा मासिक kilo quota और card चालू है या नहीं, रखता है। हर एक के लिए कौन-सा data type ठीक है और क्यों?",
+      "rubric": [
+       0,
+       1,
+       2,
+       3
+      ]
      },
      {
       "en": "Explain what a variable is and what happens when you write score = 10 and later score = 15.",
       "te": "Variable అంటే ఏమిటో, score = 10 తర్వాత score = 15 రాస్తే ఏమవుతుందో వివరించండి.",
-      "hi": "Variable क्या है, और score = 10 के बाद score = 15 लिखने पर क्या होता है, समझाइए।"
+      "hi": "Variable क्या है, और score = 10 के बाद score = 15 लिखने पर क्या होता है, समझाइए।",
+      "rubric": [
+       3,
+       [
+        "new value",
+        "replace",
+        "replaces",
+        "old value",
+        "overwrite",
+        "15",
+        "name",
+        "label",
+        "కొత్త విలువ",
+        "పాత",
+        "పేరు",
+        "नया मान",
+        "पुरान",
+        "नाम"
+       ]
+      ]
      }
     ],
     "keywords": [
@@ -626,7 +673,13 @@
     "challenge": {
      "en": "Say the four basic data types with one example each.",
      "te": "నాలుగు ప్రాథమిక data types ని ఒక్కో ఉదాహరణతో చెప్పండి.",
-     "hi": "चार मूल data types एक-एक उदाहरण के साथ बताइए।"
+     "hi": "चार मूल data types एक-एक उदाहरण के साथ बताइए।",
+     "rubric": [
+      0,
+      1,
+      2,
+      3
+     ]
     }
    }
   },
@@ -882,12 +935,35 @@
      {
       "en": "In a cricket scorer, 47 runs are scored in 9 overs. Explain how you would find the full overs worth of 5 runs each with // and the leftover runs with %, and what == would be used for.",
       "te": "Cricket scorer లో 9 overs లో 47 runs వచ్చాయి. ఒక్కోటి 5 runs చొప్పున పూర్తి భాగాలు // తో, మిగిలిన runs % తో ఎలా కనుక్కుంటారో, == దేనికి వాడతారో వివరించండి.",
-      "hi": "Cricket scorer में 9 overs में 47 runs बने। 5-5 runs के पूरे हिस्से // से और बचे runs % से कैसे निकालेंगे, और == किसलिए इस्तेमाल होगा, समझाइए।"
+      "hi": "Cricket scorer में 9 overs में 47 runs बने। 5-5 runs के पूरे हिस्से // से और बचे runs % से कैसे निकालेंगे, और == किसलिए इस्तेमाल होगा, समझाइए।",
+      "rubric": [
+       0,
+       1,
+       2
+      ]
      },
      {
       "en": "Explain the difference between = and == with an example from a login screen.",
       "te": "Login screen ఉదాహరణతో = కి == కి తేడా వివరించండి.",
-      "hi": "Login screen के उदाहरण से = और == का फ़र्क समझाइए।"
+      "hi": "Login screen के उदाहरण से = और == का फ़र्क समझाइए।",
+      "rubric": [
+       2,
+       [
+        "assigns",
+        "assign",
+        "stores",
+        "store",
+        "saves",
+        "puts",
+        "gives a value",
+        "కేటాయి",
+        "నిల్వ",
+        "పెడుతుంది",
+        "असाइन",
+        "रखता",
+        "सहेज"
+       ]
+      ]
      }
     ],
     "keywords": [
@@ -917,7 +993,25 @@
     "challenge": {
      "en": "Say what = does and what == does.",
      "te": "= ఏం చేస్తుంది, == ఏం చేస్తుంది చెప్పండి.",
-     "hi": "= क्या करता है और == क्या करता है, बताइए।"
+     "hi": "= क्या करता है और == क्या करता है, बताइए।",
+     "rubric": [
+      2,
+      [
+       "assigns",
+       "assign",
+       "stores",
+       "store",
+       "saves",
+       "puts",
+       "gives a value",
+       "కేటాయి",
+       "నిల్వ",
+       "పెడుతుంది",
+       "असाइन",
+       "रखता",
+       "सहेज"
+      ]
+     ]
     }
    }
   },
@@ -1181,12 +1275,38 @@
      {
       "en": "A canteen counter program asks for the plate count and adds 20 rupees per plate, but it prints 2020 instead of 40 for 2 plates. Explain why and how to fix it.",
       "te": "Canteen counter program plates సంఖ్య అడిగి ప్రతి plate కి 20 రూపాయలు కలుపుతుంది, కానీ 2 plates కి 40 బదులు 2020 print చేస్తోంది. ఎందుకో, ఎలా సరిచేయాలో వివరించండి.",
-      "hi": "Canteen counter program plates की गिनती पूछकर हर plate के 20 रुपये जोड़ता है, पर 2 plates पर 40 की जगह 2020 print करता है। ऐसा क्यों, और कैसे ठीक करें, समझाइए।"
+      "hi": "Canteen counter program plates की गिनती पूछकर हर plate के 20 रुपये जोड़ता है, पर 2 plates पर 40 की जगह 2020 print करता है। ऐसा क्यों, और कैसे ठीक करें, समझाइए।",
+      "rubric": [
+       0,
+       1,
+       [
+        "int(",
+        "convert",
+        "number",
+        "మార్చ",
+        "बदल"
+       ]
+      ]
      },
      {
       "en": "Explain what input() and print() do, using a bus ticket counter as the example.",
       "te": "Bus ticket counter ఉదాహరణతో input(), print() ఏం చేస్తాయో వివరించండి.",
-      "hi": "Bus ticket counter के उदाहरण से input() और print() क्या करते हैं, समझाइए।"
+      "hi": "Bus ticket counter के उदाहरण से input() और print() क्या करते हैं, समझाइए।",
+      "rubric": [
+       0,
+       1,
+       [
+        "shows",
+        "show",
+        "display",
+        "screen",
+        "prints",
+        "చూపి",
+        "తెర",
+        "दिखा",
+        "स्क्रीन"
+       ]
+      ]
      }
     ],
     "keywords": [
@@ -1212,7 +1332,12 @@
     "challenge": {
      "en": "Say why input() needs int() before doing maths.",
      "te": "లెక్కల ముందు input() కి int() ఎందుకు కావాలో చెప్పండి.",
-     "hi": "हिसाब से पहले input() को int() क्यों चाहिए, बताइए।"
+     "hi": "हिसाब से पहले input() को int() क्यों चाहिए, बताइए।",
+     "rubric": [
+      0,
+      1,
+      2
+     ]
     }
    }
   }

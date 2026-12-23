@@ -308,12 +308,31 @@
      {
       "en": "You must build a bus booking app. Explain how you would find the classes and methods from a short description before writing code.",
       "te": "మీరు bus booking app తయారుచేయాలి. Code రాసే ముందు చిన్న వివరణ నుంచి classes, methods ఎలా కనుక్కుంటారో వివరించండి.",
-      "hi": "आपको bus booking app बनाना है। Code लिखने से पहले छोटे विवरण से classes और methods कैसे निकालेंगे, समझाइए।"
+      "hi": "आपको bus booking app बनाना है। Code लिखने से पहले छोटे विवरण से classes और methods कैसे निकालेंगे, समझाइए।",
+      "rubric": [
+       0,
+       1
+      ]
      },
      {
       "en": "Why should each class have only one job? Use the hostel mess example.",
       "te": "ప్రతి class కి ఒకే పని ఎందుకు ఉండాలి? Hostel mess ఉదాహరణ వాడండి.",
-      "hi": "हर class का एक ही काम क्यों होना चाहिए? Hostel mess का उदाहरण लीजिए।"
+      "hi": "हर class का एक ही काम क्यों होना चाहिए? Hostel mess का उदाहरण लीजिए।",
+      "rubric": [
+       2,
+       [
+        "easy to change",
+        "easy to fix",
+        "easy to test",
+        "change",
+        "fix",
+        "bug",
+        "సులభం",
+        "మార్చ",
+        "आसान",
+        "बदल"
+       ]
+      ]
      }
     ],
     "keywords": [
@@ -341,7 +360,11 @@
     "challenge": {
      "en": "Say what nouns and verbs in a problem become in Java.",
      "te": "సమస్యలోని నామవాచకాలు, క్రియలు Java లో ఏమవుతాయో చెప్పండి.",
-     "hi": "समस्या की संज्ञाएँ और क्रियाएँ Java में क्या बनती हैं, बताइए।"
+     "hi": "समस्या की संज्ञाएँ और क्रियाएँ Java में क्या बनती हैं, बताइए।",
+     "rubric": [
+      0,
+      1
+     ]
     }
    }
   },
@@ -620,12 +643,26 @@
      {
       "en": "A fee method gives a discount from 12 months. Explain which test cases you would write and why 11 and 12 both matter.",
       "te": "Fee method 12 నెలల నుంచి తగ్గింపు ఇస్తుంది. ఏ test cases రాస్తారో, 11, 12 రెండూ ఎందుకు ముఖ్యమో వివరించండి.",
-      "hi": "Fee method 12 महीनों से छूट देता है। कौन-से test cases लिखेंगे और 11 और 12 दोनों क्यों ज़रूरी हैं, समझाइए।"
+      "hi": "Fee method 12 महीनों से छूट देता है। कौन-से test cases लिखेंगे और 11 और 12 दोनों क्यों ज़रूरी हैं, समझाइए।",
+      "rubric": [
+       0,
+       [
+        "boundary",
+        "edge",
+        "where the discount starts",
+        "హద్దు",
+        "सीमा"
+       ]
+      ]
      },
      {
       "en": "Explain what a JUnit test method looks like and what assertEquals does.",
       "te": "JUnit test method ఎలా ఉంటుందో, assertEquals ఏం చేస్తుందో వివరించండి.",
-      "hi": "JUnit test method कैसा दिखता है और assertEquals क्या करता है, समझाइए।"
+      "hi": "JUnit test method कैसा दिखता है और assertEquals क्या करता है, समझाइए।",
+      "rubric": [
+       0,
+       1
+      ]
      }
     ],
     "keywords": [
@@ -651,7 +688,11 @@
     "challenge": {
      "en": "Say what a boundary test is, with one example.",
      "te": "హద్దు test అంటే ఏమిటో ఒక ఉదాహరణతో చెప్పండి.",
-     "hi": "सीमा test क्या है, एक उदाहरण से बताइए।"
+     "hi": "सीमा test क्या है, एक उदाहरण से बताइए।",
+     "rubric": [
+      0,
+      2
+     ]
     }
    }
   }

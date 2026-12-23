@@ -235,8 +235,37 @@ const FEEDBACK = {
 // part") is a misconception, and so is any of the lesson's own known wrong
 // ideas (check.misconceptions: [{ pattern, en, te, hi }]). Copying the
 // question does not count. Every attempt records the grader that marked it.
-export const GRADER = 'rules_v3';
-const CLAUSE = /[,.;:!?।\n]+|\s+(?:and|but|while|whereas|so|మరియు|కానీ|और|लेकिन)\s+/iu;
+// rules_v4 (round 3, QBX-046): graded on the asked question's rubric.
+export const GRADER = 'rules_v4';
+// "X does not give the Y": a question's own idea X is the subject of a denial,
+// unless the "not" is part of the idea itself ("does not run").
+const NEG = /(\bnot\b|n't\b|\bnever\b|కాదు|లేదు|नहीं)/u;
+const subjectNegated = (c, alt) => {
+  const i = c.indexOf(String(alt).toLowerCase());
+  return i >= 0 && /^[^,.;]{0,20}?\b(?:does|do|did|is|are|was|will|can)\s+not\b|^[^,.;]{0,20}?n't\b|^[^,.;]{0,30}?(?:కాదు|లేదు|नहीं)/u.test(c.slice(i + String(alt).length));
+};
+const CONJUNCTIONS = ['and', 'but', 'while', 'whereas', 'so', 'మరియు', 'కానీ', 'और', 'लेकिन'];
+const clauseCache = new Map();
+// A conjunction that is also one of the lesson's ideas ("while" in the while-loop
+// lessons, "and"/"or" for && and ||) does not split the answer into clauses.
+function clauseRe(lesson) {
+  if (!clauseCache.has(lesson.id)) {
+    const words = new Set((lesson.check.keywords || []).flat().map(a => String(a).toLowerCase()));
+    const conj = CONJUNCTIONS.filter(c => !words.has(c));
+    clauseCache.set(lesson.id, new RegExp(`\\s+(?:${conj.join('|')})\\s+`, 'iu'));
+  }
+  return clauseCache.get(lesson.id);
+}
+// Sentences split at punctuation, then at conjunctions; a piece of fewer than
+// three words ("grow and shrink") stays with the clause before it.
+function clausesOf(lesson, text) {
+  const out = [];
+  for (const sentence of text.split(/[,.;:!?।\n]+/u)) {
+    const pieces = sentence.split(clauseRe(lesson)).map(c => c.trim()).filter(Boolean);
+    pieces.forEach((p, i) => { if (i > 0 && p.split(/\s+/).length < 3) out[out.length - 1] += ` ${p}`; else out.push(p); });
+  }
+  return out.filter(Boolean);
+}
 const codeWordsCache = new Map();
 function codeWords(lesson) {
   if (!codeWordsCache.has(lesson.id)) {
@@ -250,30 +279,65 @@ const isTerm = (alt, words) => /[^\p{L}\p{M}\s]/u.test(alt) || words.has(alt.toL
 const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const hasTerm = (text, alt) => {
   const a = String(alt).toLowerCase();
-  if (/^[a-z0-9_]+$/.test(a)) return new RegExp(`(^|[^a-z0-9_])${esc(a)}([^a-z0-9_]|$)`).test(text);
+  // "returns", "classes", "called" still name the idea.
+  if (/^[a-z0-9_]+$/.test(a)) return new RegExp(`(^|[^a-z0-9_])${esc(a)}(?:s|es|ed|ing)?([^a-z0-9_]|$)`).test(text);
   return text.includes(a);
 };
 const has = (text, alt) => {
   const a = String(alt).toLowerCase();
   // Short plain words match whole words only ("for" is not "before").
-  if (/^[a-z]{1,4}$/.test(a)) return new RegExp(`(^|[^a-z])${a}([^a-z]|$)`).test(text);
+  if (/^[a-z]{1,4}$/.test(a)) return new RegExp(`(^|[^a-z])${a}(?:s|es)?([^a-z]|$)`).test(text);
   return text.includes(a);
 };
 
-/** Meaning-based rule grading. Same rules for every language. */
+// QBX-046: each Check question and the spoken challenge has its own rubric
+// (check.questions[i].rubric, check.challenge.rubric): the ideas THAT question
+// asks about, as indexes into check.keywords or ideas of its own. The asked
+// question is found by its text in any language; if the learner switched
+// language in between, by the most shared words.
+const qWordsOf = (s) => new Set(String(s || '').toLowerCase().split(/[^\p{L}\p{M}\p{N}=%/&|<>+-]+/u).filter(w => w.length > 1));
+function askedItem(check, question) {
+  const items = [...(check.questions || []), ...(check.challenge ? [check.challenge] : [])];
+  const text = String(question || '').trim();
+  if (!text) return null;
+  const exact = items.find(q => ['en', 'te', 'hi'].some(k => String(q[k] || '').trim() === text));
+  if (exact) return exact;
+  const want = qWordsOf(text);
+  let best = null, bestScore = 0;
+  for (const q of items) {
+    const have = qWordsOf([q.en, q.te, q.hi].join(' '));
+    const score = [...want].filter(w => have.has(w)).length / Math.max(1, want.size);
+    if (score > bestScore) { best = q; bestScore = score; }
+  }
+  return bestScore >= 0.5 ? best : null;
+}
+/** The keyword groups an answer to this question is graded on. */
+export function rubricFor(lesson, question) {
+  const all = lesson.check.keywords || [];
+  const rubric = askedItem(lesson.check, question)?.rubric;
+  if (!Array.isArray(rubric) || !rubric.length) return all;
+  // A question's own ideas (extra: true) explain the lesson's terms; they are never "another idea's meaning".
+  return rubric.map(r => (Number.isInteger(r) ? all[r] : Object.assign([...r], { extra: true }))).filter(g => Array.isArray(g) && g.length);
+}
+
+/** Meaning-based rule grading against the asked question's rubric. Same rules for every language. */
 export function gradeAnswer(lesson, answer, question = '') {
   const text = String(answer || '').toLowerCase();
-  const groups = (lesson.check.keywords || []).map(alts => {
+  const rubric = rubricFor(lesson, question);
+  const outside = (lesson.check.keywords || []).filter(k => !rubric.includes(k));
+  const groups = rubric.map(alts => {
     const words = codeWords(lesson);
-    return { first: alts[0], terms: alts.filter(a => isTerm(a, words)), meanings: alts.filter(a => !isTerm(a, words)) };
+    if (alts.extra) return { first: alts[0], extra: true, terms: [], meanings: [...alts] };
+    return { first: alts[0], extra: false, terms: alts.filter(a => isTerm(a, words)), meanings: alts.filter(a => !isTerm(a, words)) };
   });
-  const clauses = text.split(CLAUSE).map(c => c.trim()).filter(Boolean);
+  const clauses = clausesOf(lesson, text);
   const misconceptions = [];
   // rules_v3 (round 2): a meaning that is denied ("// does not give the whole
   // number") is not an explanation, and one clause that only lists the
   // ideas' words ("the answer uses tuple change unpack") explains one idea at
   // most: each idea it explains needs two words of its own.
-  const allAlts = groups.flatMap(g => [...g.terms, ...g.meanings]).map(a => String(a).toLowerCase());
+  // Every idea word of the lesson, in or out of this question's rubric, is not an "own word".
+  const allAlts = [...groups.flatMap(g => [...g.terms, ...g.meanings]), ...(lesson.check.keywords || []).flat()].map(a => String(a).toLowerCase());
   const negated = (c, alt) => {
     const i = c.indexOf(String(alt).toLowerCase());
     if (i < 0) return false;
@@ -281,18 +345,32 @@ export function gradeAnswer(lesson, answer, question = '') {
     return /(\bnot\b|n't\b|\bnever\b|\bno\b|కాదు|లేదు|కాని|नहीं|\bन\b)[^.]{0,30}$/u.test(before) || /^[^,.;]{0,25}(కాదు|లేదు|नहीं)/u.test(c.slice(i + String(alt).length));
   };
   const ownWords = (c) => c.split(/\s+/).map(w => w.replace(/[^\p{L}\p{M}\p{N}]/gu, '')).filter(w => (w.length > 1 || /\d/.test(w)) && !allAlts.some(a => a.length > 1 && (w === a || w.startsWith(a)))).length;
+  const ideaWords = [...groups.flatMap(g => [...g.terms, ...g.meanings]), ...outside.flat()].map(a => String(a).toLowerCase()).filter(a => a.length > 1 || /\W/.test(a));
+  const listed = (c) => {
+    const toks = c.split(/\s+/).filter(Boolean);
+    const at = toks.map((w, i) => (ideaWords.some(a => { const first = a.split(/\s+/)[0]; return w === first || w.replace(/[^\p{L}\p{M}\p{N}&|%=<>/*+-]/gu, '') === first || (first.length > 3 && w.startsWith(first)); }) ? i : -1)).filter(i => i >= 0);
+    if (at.length < 2) return false;
+    // A number or a bit of code of the learner's own ("start at 0", "a & b") is an explanation, not a list.
+    if (toks.some((w, i) => !at.includes(i) && /[\d&|%=<>/*+()[\]-]/.test(w))) return false;
+    return at.slice(1).every((p, k) => p - at[k] <= 1);
+  };
   const credit = clauses.map(c => {
-    const ideas = groups.map((g, gi) => ((g.meanings.length ? g.meanings.some(a => has(c, a) && !negated(c, a)) : g.terms.some(a => hasTerm(c, a) && !negated(c, a))) ? gi : -1)).filter(i => i >= 0);
-    return ideas.length >= 2 && ownWords(c) < 2 * ideas.length ? ideas.slice(0, 1) : ideas;
+    const ideas = groups.map((g, gi) => ((g.meanings.length ? g.meanings.some(a => has(c, a) && !negated(c, a) && (!g.extra || NEG.test(a) || !subjectNegated(c, a))) : g.terms.some(a => hasTerm(c, a) && !negated(c, a))) ? gi : -1)).filter(i => i >= 0);
+    // A clause that only lists the ideas' words ("the answer uses tuple change
+    // unpack") explains one idea at most: in a list the ideas' words sit side by
+    // side, in an explanation other words come between them ("a & b gives the
+    // intersection").
+    return ideas.length >= 2 && (ownWords(c) === 0 || listed(c)) ? ideas.slice(0, 1) : ideas;
   });
   const hit = groups.map((g, gi) => {
     if (!g.meanings.length) return credit.some(ideas => ideas.includes(gi));
-    const others = groups.filter((_, j) => j !== gi).flatMap(o => o.meanings);
+    // A swapped meaning: this term with another idea's meaning while that idea's own term is absent ("% gives the whole part").
+    const others = groups.filter((o, j) => j !== gi && !o.extra);
     let explained = false;
     clauses.forEach((c, ci) => {
       const term = g.terms.some(a => hasTerm(c, a));
       const meaning = g.meanings.some(a => has(c, a));
-      if (term && !meaning && others.some(a => has(c, a))) misconceptions.push({ idea: g.first, clause: c.slice(0, 80) });
+      if (term && !meaning && others.some(o => o.meanings.some(a => has(c, a)) && !o.terms.some(a => hasTerm(c, a)))) misconceptions.push({ idea: g.first, clause: c.slice(0, 80) });
       else if (credit[ci].includes(gi)) explained = true;
     });
     return explained;

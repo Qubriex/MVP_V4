@@ -317,12 +317,28 @@
      {
       "en": "A job portal wants to remove candidates below 50 and sort the rest by score. Explain how lambdas with removeIf and sort do this.",
       "te": "Job portal 50 కంటే తక్కువ candidates ని తీసేసి మిగతావారిని score బట్టి sort చేయాలనుకుంటుంది. removeIf, sort తో lambdas దీన్ని ఎలా చేస్తాయో వివరించండి.",
-      "hi": "Job portal 50 से कम वाले candidates हटाकर बाक़ी को score से sort करना चाहता है। removeIf और sort के साथ lambdas यह कैसे करते हैं, समझाइए।"
+      "hi": "Job portal 50 से कम वाले candidates हटाकर बाक़ी को score से sort करना चाहता है। removeIf और sort के साथ lambdas यह कैसे करते हैं, समझाइए।",
+      "rubric": [
+       0,
+       1
+      ]
      },
      {
       "en": "Explain what x -> x * 2 means, part by part.",
       "te": "x -> x * 2 అర్థాన్ని భాగం భాగంగా వివరించండి.",
-      "hi": "x -> x * 2 का मतलब हिस्सा-हिस्सा समझाइए।"
+      "hi": "x -> x * 2 का मतलब हिस्सा-हिस्सा समझाइए।",
+      "rubric": [
+       0,
+       2,
+       [
+        "double",
+        "twice",
+        "multiply",
+        "times 2",
+        "రెట్టింపు",
+        "दोगुना"
+       ]
+      ]
      }
     ],
     "keywords": [
@@ -345,7 +361,11 @@
     "challenge": {
      "en": "Say what goes on each side of the arrow in a lambda.",
      "te": "Lambda లో arrow కి ఇరువైపులా ఏం ఉంటుందో చెప్పండి.",
-     "hi": "Lambda में arrow के दोनों तरफ़ क्या होता है, बताइए।"
+     "hi": "Lambda में arrow के दोनों तरफ़ क्या होता है, बताइए।",
+     "rubric": [
+      0,
+      2
+     ]
     }
    }
   },
@@ -684,12 +704,41 @@
      {
       "en": "An online shop wants the total of all orders above Rs 500. Explain, step by step, how a stream with filter and sum gets it.",
       "te": "Online shop Rs 500 పైబడిన అన్ని orders మొత్తం కావాలనుకుంటుంది. filter, sum ఉన్న stream దాన్ని ఎలా పొందుతుందో step by step వివరించండి.",
-      "hi": "Online shop को Rs 500 से ऊपर के सभी orders का जोड़ चाहिए। filter और sum वाला stream इसे कैसे निकालता है, step by step समझाइए।"
+      "hi": "Online shop को Rs 500 से ऊपर के सभी orders का जोड़ चाहिए। filter और sum वाला stream इसे कैसे निकालता है, step by step समझाइए।",
+      "rubric": [
+       0,
+       1,
+       2
+      ]
      },
      {
       "en": "Explain the difference between filter and map with an example.",
       "te": "filter, map మధ్య తేడా ఉదాహరణతో వివరించండి.",
-      "hi": "filter और map का फ़र्क़ उदाहरण से समझाइए।"
+      "hi": "filter और map का फ़र्क़ उदाहरण से समझाइए।",
+      "rubric": [
+       1,
+       [
+        "keeps",
+        "keep",
+        "removes",
+        "select",
+        "only some",
+        "fewer",
+        "ఉంచు",
+        "తీసివే",
+        "रख",
+        "हटा"
+       ],
+       [
+        "changes each",
+        "transform",
+        "convert",
+        "new value",
+        "each item",
+        "మార్చ",
+        "बदल"
+       ]
+      ]
      }
     ],
     "keywords": [
@@ -710,7 +759,21 @@
     "challenge": {
      "en": "Say whether a stream changes the original list.",
      "te": "Stream అసలు list ని మారుస్తుందో లేదో చెప్పండి.",
-     "hi": "Stream असली list बदलता है या नहीं, बताइए।"
+     "hi": "Stream असली list बदलता है या नहीं, बताइए।",
+     "rubric": [
+      0,
+      [
+       "unchanged",
+       "not changed",
+       "stays the same",
+       "new list",
+       "untouched",
+       "అలాగే ఉంటుంది",
+       "కొత్త list",
+       "वैसी ही",
+       "नई list"
+      ]
+     ]
     }
    }
   }

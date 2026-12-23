@@ -1,0 +1,293 @@
+{
+ "_about": "QBX-046: one plain, correct student answer per Check question (q0, q1) and spoken challenge (c), written by hand. Every one must pass the question's rubric.",
+ "jv-m1-l1": {
+  "q0": "The class is the box that holds the program, named like the file. The main method is where the program starts running. System.out.println prints a line of text on the screen.",
+  "q1": "javac compiles the .java file into bytecode. The JVM runs that bytecode, and because there is a JVM for every computer, the same bytecode runs on any computer.",
+  "c": "A Java program starts running from the main method, which is the entry point the JVM looks for first."
+ },
+ "jv-m1-l2": {
+  "q0": "The name is a String because it is text, the quantity is an int because it is a whole number, the price is a double because it has a decimal like 49.5, and in stock is a boolean because it is true or false.",
+  "q1": "An int can hold only a whole number, so 49.5 does not fit and Java gives an error. Use double price = 49.5 because a double holds a decimal value.",
+  "c": "An int holds only whole numbers like 10, while a double holds decimal numbers like 10.5."
+ },
+ "jv-m1-l3": {
+  "q0": "1000 / 3 gives 333 because both are int, so integer division drops the decimal part. 1000 % 3 gives the remainder 1. 1000 / 3.0 gives 333.33 because 3.0 is a double, so the result is a decimal.",
+  "q1": "&& is true only when both conditions are true, so total above 500 && member needs both. || is true when either one is true, so any one condition is enough for the discount.",
+  "c": "7 / 2 gives 3 because both numbers are int, so Java does integer division and drops the decimal part, keeping only the whole number."
+ },
+ "jv-m1-l4": {
+  "q0": "First import java.util.Scanner and make a Scanner on System.in. Then read the number with nextDouble or nextInt. Finally print the fee with printf(\"%.2f\", fee) to show two decimals.",
+  "q1": "nextInt reads only the number and leaves the Enter key in the input. The next nextLine reads that leftover Enter and returns an empty string. Fix it by calling an extra nextLine after nextInt.",
+  "c": "print writes the text and stays on the same line, while println writes the text and then moves to a new line."
+ },
+ "jv-m2-l1": {
+  "q0": "Use if (age < 12) for the child price, else if (age <= 60) for the normal price, and else for the senior price. Each condition is checked in order and only the first true one runs.",
+  "q1": "== checks if two Strings are the same object in memory, not the same letters. .equals compares the content, so name.equals(\"Ravi\") is true when the text matches even if it is a different object.",
+  "c": "= assigns a value to a variable, like x = 5 stores 5. == compares two values and gives true if they are equal."
+ },
+ "jv-m2-l2": {
+  "q0": "int i = 1 is the start at month 1. The condition i <= 12 keeps the loop going until month 12. i++ adds one after each month, so the for loop prints all 12 months of sales.",
+  "q1": "Use the enhanced for loop when you need every item of an array and do not need the index or position. Use a counting for loop when you need the counter, like skipping items or going backwards.",
+  "c": "for (int i = 0; i < 5; i++) runs 5 times, with i going from 0 to 4 because it starts at 0 and stops when i reaches 5."
+ },
+ "jv-m2-l3": {
+  "q0": "The while loop keeps paying while the balance is above zero, subtracting 4000 and counting a month each time. It stops when the condition becomes false because the balance changes every month.",
+  "q1": "A while loop checks the condition first, so it may run zero times. A do-while runs the body once before checking, so an ATM menu shows at least once and then repeats while the user wants.",
+  "c": "A do-while is better when the body must run at least once, like showing a menu first before checking if the user wants to continue."
+ },
+ "jv-m3-l1": {
+  "q0": "Put the name and address lines in one method like printHeader and call it on every report. The method is written once and reused, so we never repeat the same lines.",
+  "q1": "static means the method belongs to the class, so main can call it without an object. void means it returns nothing. printHeader is the name and () means it takes no parameters.",
+  "c": "When main calls a method, Java jumps into the method, runs its lines, and then comes back to main to the next line."
+ },
+ "jv-m3-l2": {
+  "q0": "One method printPayslip(String name, double salary) is written once with parameters. We call it 50 times with each employee's values as arguments, instead of repeating the code.",
+  "q1": "A parameter is the variable in the method definition, like name in greet(String name). An argument is the actual value passed when calling, like \"Ravi\" in greet(\"Ravi\").",
+  "c": "void means the method returns nothing; it does its work, like printing, but gives no value back to the caller."
+ },
+ "jv-m3-l3": {
+  "q0": "If withGst returns the value, the bill, the receipt and the report can each reuse it and do their own thing with it. If it only printed, the caller would get no value back to use.",
+  "q1": "A return line ends the method at once, so any code after it never runs. In max(a, b), after return a, the next lines are skipped.",
+  "c": "The return type says what kind of value the method gives back, like int or double; void means it returns nothing."
+ },
+ "jv-m3-l4": {
+  "q0": "Overloading means two methods with the same name area but different parameters: area(int side) for a square and area(int l, int w) for a rectangle. Java picks the right one by the number and type of arguments.",
+  "q1": "factorial(4) calls itself as 4 * factorial(3), then 3 * factorial(2), and so on. The base case factorial(1) returns 1 and stops the calls; without it the recursion never ends.",
+  "c": "A base case is the simple case where recursion stops and returns directly. Without it the method keeps calling itself and never stops."
+ },
+ "jv-m4-l1": {
+  "q0": "An array int[] marks = new int[60] keeps all marks in one variable with an index from 0 to 59. A for loop adds each mark and divides by 60 for the average. marks[60] fails because the last index is 59, out of bounds.",
+  "q1": "The for-each loop goes through every element of an array one by one, like for (int m : marks) prints each mark without using an index.",
+  "c": "Indexes start at 0, so the first item is 0 and the last index is length - 1."
+ },
+ "jv-m4-l2": {
+  "q0": "A 2D array int[3][4] stores each student as a row and each subject as a column. A nested loop goes over each row, and the inner loop adds the columns to get that student's total.",
+  "q1": "g.length is the number of rows in the 2D array. g[0].length is the length of the first row, which is the number of columns.",
+  "c": "marks[1][2] means row index 1 and column index 2, so the second student's third subject."
+ },
+ "jv-m4-l3": {
+  "q0": "Use trim() to remove the spaces and toLowerCase() to make it lowercase. Then check it with contains(\"@\") and indexOf(\".\") to see it looks like an email.",
+  "q1": "Strings are immutable, so + makes a new copy of the whole text each time in a loop, which is slow. StringBuilder appends to the same object, so it is much faster.",
+  "c": "Strings are immutable, so s.toUpperCase() returns a new string and s stays the same unless you assign it: s = s.toUpperCase()."
+ },
+ "jv-m5-l1": {
+  "q0": "The Room class is the design with fields like number and beds and a method like isFree(). Each of the 50 rooms is an object made with new Room, with its own field values.",
+  "q1": "new creates the object in memory and gives back a reference to it. Room r; only makes an empty reference that points to no object, so it is null and cannot be used yet.",
+  "c": "A class is the design or template, and an object is one real thing made from it with new."
+ },
+ "jv-m5-l2": {
+  "q0": "A constructor is the special block that sets up a new object. new Room(101, 3) creates the object and runs the constructor, which fills the fields number = 101 and beds = 3.",
+  "q1": "this.number is the object's own field and number is the parameter with the same name. this is needed to say we mean the field, so the parameter's value is stored in the object.",
+  "c": "A constructor has the same name as the class and no return type, and it runs automatically when the object is made with new; a method is called by name and can return a value."
+ },
+ "jv-m5-l3": {
+  "q0": "Bus and Auto extend the Vehicle parent class, so they inherit its shared code. Each child class overrides the fare method with @Override to charge in its own way.",
+  "q1": "super(...) in a child constructor calls the parent class constructor first, so the parent's fields are set up before the child adds its own.",
+  "c": "@Override makes the compiler check that you really override a parent method, so a typo or wrong name gives an error instead of a silent mistake."
+ },
+ "jv-m5-l4": {
+  "q0": "SMS, Email and WhatsApp each override the send method of a Notifier parent. One loop calls send on each Notifier, and at runtime Java runs each object's own version.",
+  "q1": "Overloading is the same method name with different parameters in the same class, chosen at compile time. Overriding is when a child class rewrites a parent method with the same signature, chosen at runtime.",
+  "c": "The Sms object's own version of send runs, because Java decides at runtime by the real object, not by the Notifier variable type."
+ },
+ "jv-m5-l5": {
+  "q0": "A Payment interface says every payment must have a pay method. UPI, card and wallet classes implement it, and by polymorphism the checkout calls pay on any of them, so new methods can be added later.",
+  "q1": "extends is used when a class inherits code from one parent class. implements is used when a class promises to write the methods of an interface, and a class can implement many interfaces.",
+  "c": "An interface has no body for its methods, it is only promises, so it is incomplete and you cannot make an object of it with new Payment()."
+ },
+ "jv-m5-l6": {
+  "q0": "Keeping balance private means no other code can change it directly. It changes only through deposit and withdraw methods, which check the amount, so the account stays safe.",
+  "q1": "A constructor sets up a new object when we write new. this.name = name stores the parameter name in the object's own field, because this means the current object.",
+  "c": "A constructor has the same name as the class, has no return type and runs automatically with new; a method has a return type and runs only when called."
+ },
+ "jv-m6-l1": {
+  "q0": "Reading the amount goes inside try. If the user types letters, a NumberFormatException is thrown and the catch block shows a message instead of crashing. For a negative amount we throw an exception to refuse it.",
+  "q1": "Catching a specific exception like NumberFormatException handles only the problem you expect. An empty catch (Exception e) hides every error, so other bugs become silent and the program fails later.",
+  "c": "catch handles an error that happened in the try block, while throw creates and sends an error yourself, for example for a negative amount."
+ },
+ "jv-m6-l2": {
+  "q0": "Use Files.write with a Path to save each sale to the file, and the next day Files.readAllLines to read them and add up the total. If the file is missing, an IOException is thrown, so catch it and show a message.",
+  "q1": "Reading or writing a file depends on the disk outside the program and may fail, so IOException is a checked exception and the compiler forces you to catch it or declare throws.",
+  "c": "Files.write replaces the old content of an existing file and overwrites it with the new lines."
+ },
+ "jv-m7-l1": {
+  "q0": "An ArrayList can grow and shrink, while an array has a fixed size. Use cart.add(dish) to add, cart.remove(dish) to remove and cart.size() to count the dishes.",
+  "q1": "Generics work only with objects, not primitive types, so we use the wrapper class Integer instead of int. Java autoboxes int values into Integer objects.",
+  "c": "An array has a fixed size, while an ArrayList can grow and shrink with add and remove."
+ },
+ "jv-m7-l2": {
+  "q0": "The HashMap uses each candidate's name as the key and the vote count as the value. For each vote, put(name, getOrDefault(name, 0) + 1) adds one, starting from 0 the first time.",
+  "q1": "A key in a map is unique, so putting the same key again replaces the old value with the new one; the map does not get a second entry.",
+  "c": "In a HashMap the key is what you look up by, like a name, and the value is what is stored for it, like the vote count."
+ },
+ "jv-m7-l3": {
+  "q0": "A HashSet keeps each roll number only once, so duplicates are dropped and size() gives the true count. contains(roll) checks fast if one student came.",
+  "q1": "Choose a HashSet when you need unique items and fast contains checks. An ArrayList keeps duplicates and keeps the order with an index.",
+  "c": "A HashSet ignores duplicates: each item is stored only once, so adding the same value again does nothing."
+ },
+ "jv-m7-l4": {
+  "q0": "Pair<A, B> uses type parameters A and B, so the same generic class holds (String, Integer) for name and marks and (String, Double) for company and package without copying code.",
+  "q1": "ArrayList<String> tells the compiler the type is String, so adding a number gives a compile error. That is useful because the mistake is caught early and the list is safe.",
+  "c": "The T in ArrayList<T> is a type parameter: it stands for the type of item the list holds, like String or Integer."
+ },
+ "jv-m8-l1": {
+  "q0": "candidates.removeIf(c -> c.score < 50) uses a lambda rule to remove low scores, and sort with a lambda comparator (a, b) -> b.score - a.score orders the rest by score.",
+  "q1": "In x -> x * 2, x on the left is the parameter, the arrow separates it from the body, and x * 2 on the right is what the function returns, so it doubles the value.",
+  "c": "On the left of the arrow go the parameters of the lambda, and on the right goes the body, the rule or function it runs."
+ },
+ "jv-m8-l2": {
+  "q0": "orders.stream() makes a stream, filter(o -> o > 500) keeps only the big orders, and sum() adds them to get the total.",
+  "q1": "filter keeps only the items that match a condition, so you get fewer items. map changes each item into a new value, like prices to prices with GST.",
+  "c": "A stream does not touch the original list; it stays unchanged and you collect the result into a new list."
+ },
+ "jv-m9-l1": {
+  "q0": "Read the description and underline the nouns, like bus, seat and passenger; they become classes. The verbs, like book and cancel, become methods.",
+  "q1": "If one class does only one job, like Menu only for the menu and Billing only for bills in the hostel mess, it is easy to change or fix one part without breaking the others, and easy to test.",
+  "c": "Nouns in the problem become classes and verbs become methods."
+ },
+ "jv-m9-l2": {
+  "q0": "I would write a test for 11 months and a test for 12 months, plus a normal case. 11 and 12 matter because 12 is the boundary where the discount starts, and edge mistakes like > instead of >= show up there.",
+  "q1": "A JUnit test method has @Test on top and calls the code, then assertEquals(expected, actual) checks the result is what we expect and fails the test if not.",
+  "c": "A boundary test checks the edge value where the rule changes, for example 12 months where the discount starts, and 11 just before it."
+ },
+ "py-m1-l1": {
+  "q0": "A Python program is a list of steps the computer runs line by line in order. print(\"Open\") shows Open first, then the next print lines show the price list.",
+  "q1": "print(\"5 + 5\") has quotes, so it shows the text 5 + 5 as it is. print(5 + 5) has no quotes, so Python calculates the sum and shows 10.",
+  "c": "A program is a list of instructions that tells the computer what to do, step by step."
+ },
+ "py-m1-l2": {
+  "q0": "The family name is a str because it is text, members is an int because it is a whole number, the quota 12.5 is a float because it is a decimal, and active is a bool, True or False.",
+  "q1": "A variable is a name, like a label on a box, that holds a value. score = 10 puts 10 in it, and score = 15 later replaces the old value with the new value 15.",
+  "c": "int is a whole number like 5, float is a decimal like 2.5, str is text like \"Ravi\", and bool is True or False."
+ },
+ "py-m1-l3": {
+  "q0": "47 // 5 gives the whole number of full overs, 9. 47 % 5 gives the remainder, 2 leftover runs. == compares two values, for example to check if the runs are equal to a target.",
+  "q1": "= assigns a value: password = \"abc\" stores the text in the variable. == compares two values, so typed == saved checks if they are equal before logging in.",
+  "c": "= stores a value in a variable, while == compares two values to check if they are equal."
+ },
+ "py-m1-l4": {
+  "q0": "input() always returns text, so \"2\" * 20 joins the string and prints 2020. Convert it with int(input()) so it becomes a number and 2 * 20 gives 40.",
+  "q1": "input() asks the passenger and reads what they type as text, like the stop name. print() shows the ticket on the screen.",
+  "c": "input() gives text, so we convert it with int() to get a number before doing maths."
+ },
+ "py-m2-l1": {
+  "q0": "if distance <= 2 charges 30. elif distance <= 10 charges 15 per km. else charges the fixed 200. Python checks each condition in order and runs only the first true block.",
+  "q1": "Python stops at the first true condition, so the order matters. If we write elif marks >= 35 before elif marks >= 75, a 90 mark student gets the wrong grade because the rest are skipped.",
+  "c": "Python checks the conditions in order, if first, then each elif, and runs the first block whose condition is true, else otherwise."
+ },
+ "py-m2-l2": {
+  "q0": "The for loop takes each bill amount from the list and adds it to total. The total starts at zero so the first bill is added to nothing, otherwise it would be wrong.",
+  "q1": "range(1, 11) gives the numbers 1 to 10, because it stops before 11. A for loop over it prints 5 x i for each number to make the table.",
+  "c": "A for loop takes each item from the list one by one and runs the block for every item."
+ },
+ "py-m2-l3": {
+  "q0": "The while loop keeps asking for the PIN while the condition is true: the PIN is wrong and tries are less than 3. The tries counter changes each time, so it stops after 3 tries or the right PIN.",
+  "q1": "Choose a while loop when you do not know how many times it will run, like filling a water tank until it is full; the condition decides when to stop.",
+  "c": "Something inside must change, like a counter, so the condition becomes false and the loop stops; otherwise it runs forever."
+ },
+ "py-m2-l4": {
+  "q0": "break stops the loop as soon as the first train with free seats is found, so we do not check the rest. continue is used to skip a train, like a cancelled one, and go to the next.",
+  "q1": "A nested loop is a loop inside a loop: the outer loop goes over the 10 rows and the inner loop over the 4 seats in each row, so the inner block runs 40 times.",
+  "c": "break stops the whole loop and leaves it, while continue skips only this round and goes to the next one."
+ },
+ "py-m3-l1": {
+  "q0": "Write the header once in a function with def print_header():, then call print_header() for every customer, so it runs again many times without copying the lines.",
+  "q1": "def print_ticket(): defines the function, it only writes the recipe. print_ticket() calls it, and that is when the lines actually run.",
+  "c": "A function saves work because you write the code once with def and call it many times instead of copying it again."
+ },
+ "py-m3-l2": {
+  "q0": "In def print_ticket(name, stop), name and stop are the parameters. When we call print_ticket(\"Ravi\", \"Ameerpet\"), those are the arguments, the values each ticket uses.",
+  "q1": "The function has parameters like number and amount. Each customer's call passes different arguments, so the same function works with many values.",
+  "c": "When you call a function, each argument's value is given to the matching parameter inside the function."
+ },
+ "py-m3-l3": {
+  "q0": "price_of must return the value so the bill can add it up. If it only prints, the caller gets None back and total + None gives an error, so the bill cannot be calculated.",
+  "q1": "return sends the runs of that over back to the caller. The caller receives the value as a number and adds it to the total score variable.",
+  "c": "return sends a value back to the caller to store and use, while print only shows it on the screen and gives back None."
+ },
+ "py-m3-l4": {
+  "q0": "The function takes one bag and calls itself to count the smaller stack that is left. The base case is an empty stack returning 0, which stops the calls.",
+  "q1": "No. total is a local variable, it exists only inside the function. Printing it outside gives a NameError; to use it, return it or use a global variable.",
+  "c": "Without a base case the function keeps calling itself forever, never stops, and Python crashes with a RecursionError."
+ },
+ "py-m4-l1": {
+  "q0": "orders[0] gives the first order by index and orders[-1] the last one. orders.append(new) adds an order at the end, and len(orders) counts them.",
+  "q1": "Indexes start at 0, so a list of 5 items uses index 0 to 4. The last is index 4, so index 5 is out of range and gives an IndexError.",
+  "c": "The index is the distance from the start, so the first item is at 0."
+ },
+ "py-m4-l2": {
+  "q0": "A tuple cannot change after it is made, so the fixed route of stations stays safe. A list could be changed by mistake, which we do not want here.",
+  "q1": "Unpacking a tuple means putting its items into separate variables: day, month, year = dob gives each variable one value without using an index.",
+  "c": "Use a tuple when the values are fixed and must not change, like a date; use a list when items change."
+ },
+ "py-m4-l3": {
+  "q0": "A set keeps each roll number only once, so duplicates are removed and len(present) gives the true number. The in check, like 101 in present, tells if one student came.",
+  "q1": "a & b gives the intersection, the students in both club sets. a | b gives the union, the students in either club.",
+  "c": "A set removes duplicates: each value is kept only once, so every item is unique."
+ },
+ "py-m4-l4": {
+  "q0": "The dictionary uses the item name as the key and the price as the value, so prices[\"tea\"] looks it up and prices[\"bun\"] = 15 adds a new item. A missing item gives a KeyError, so use get to avoid it.",
+  "q1": "Use the candidate's name as the key and the vote count as the value. For each vote do votes[name] = votes.get(name, 0) + 1 to count it.",
+  "c": "A key is what you look up by, like a name, and the value is what is stored for that key, like a price."
+ },
+ "py-m4-l5": {
+  "q0": "First strip() removes the spaces at both ends, then title() makes it \"Sita Devi\" with the first letters upper.",
+  "q1": "split(\"-\") breaks the route string into a list of stops, [\"Ameerpet\", \"Kukatpally\", \"Miyapur\"]. join puts the list back into one string with a separator, like \" to \".join(stops).",
+  "c": "Strings are immutable, so name.upper() returns a new string; name stays the same unless you assign the result back to it."
+ },
+ "py-m5-l1": {
+  "q0": "Open the file with mode \"a\" to append each sale, so old sales are not lost; using with closes it. Next day open it to read each line and add up the total.",
+  "q1": "with open(...) closes the file automatically, even if an error happens inside, so the file is never left open by mistake.",
+  "c": "\"w\" overwrites the file and erases the old content, while \"a\" appends new lines at the end and keeps the old ones."
+ },
+ "py-m5-l2": {
+  "q0": "Put int(input()) inside try. If the student types letters, a ValueError happens and the except block shows a message instead of letting the app crash.",
+  "q1": "except ValueError: catches only the error we expect and gives a clear message. A bare except: catches all errors and hides other bugs, so real mistakes become silent.",
+  "c": "After an error, the rest of the try block is skipped and Python jumps to the except block."
+ },
+ "py-m6-l1": {
+  "q0": "The Book class is the design with title and author. Each real book, like \"Wings of Fire\" and \"Godan\", is an object made from the class, with its own values.",
+  "q1": "Student(\"Ravi\", 12) makes a new object and runs __init__, which sets the object's name and class. self is the new object itself, so self.name = name stores Ravi in it.",
+  "c": "A class is the design or blueprint, and an object is one real instance made from it."
+ },
+ "py-m6-l2": {
+  "q0": "Manager inherits from the parent Employee class, so it reuses the same code without copying it. The child overrides pay, calls super().pay() and adds the bonus.",
+  "q1": "super() calls the parent class method from the child, for example super().__init__(name) lets the parent set the name before the child adds more.",
+  "c": "A child class gets all the methods and attributes of its parent, so it can reuse the parent's code."
+ },
+ "py-m6-l3": {
+  "q0": "UPI, Card and Cash classes each have a method with the same name, pay. The checkout calls pay on any object, and each class runs its own version; that is polymorphism.",
+  "q1": "Duck typing means Python does not check the class; any object with an area() method works. A Circle and a Square object each have their own area, so one loop can call area on both.",
+  "c": "Polymorphism means one method name, the same method, does different work in different classes."
+ },
+ "py-m6-l4": {
+  "q0": "The balance is hidden as a private attribute so no one changes it directly. It changes only through deposit and withdraw methods, which check the amount and keep it safe.",
+  "q1": "An underscore before a name, like _balance, tells others it is private and should not be touched. @property lets you read it like an attribute, without (), while the method controls access.",
+  "c": "Data should change only through methods because the method can check the value first, so the data stays safe and hidden."
+ },
+ "py-m7-l1": {
+  "q0": "import random brings the random module. random.shuffle(questions) mixes the questions and random.choice(names) picks the lucky winner.",
+  "q1": "import math brings the whole module, so you call math.sqrt(16) with the dot. from math import sqrt brings only sqrt, so you call sqrt(16) directly.",
+  "c": "A module is a file of ready-made code and functions that you can import and use, like math or random."
+ },
+ "py-m7-l2": {
+  "q0": "From the standard library, collections has Counter: Counter(complaints).most_common(2) gives the top two complaints.",
+  "q1": "pip installs a package from the internet in the terminal. requirements.txt lists the packages the project needs, so the whole team installs the same ones with pip install -r.",
+  "c": "pip install is typed in the terminal, and it downloads and installs a package so Python can use it."
+ },
+ "py-m7-l3": {
+  "q0": "pandas reads the marks into a DataFrame. df[\"marks\"].mean() gives the class average, and df[df[\"marks\"] >= 75] filters the students with 75 or more, working on the whole column at once.",
+  "q1": "A NumPy array does maths on every element, so marks + 5 adds 5 to each number. A plain list does not; list + 5 gives a TypeError error because + only joins lists.",
+  "c": "A pandas DataFrame is a table of data with named columns, like a spreadsheet in Python."
+ },
+ "py-m8-l1": {
+  "q0": "First plan the steps: read the student list, find who has dues, make the reminder message, send it. Then make one small function for each step, with its input and output, and test each one.",
+  "q1": "If a function returns the value, the caller can store it, reuse it in other functions and test it. If it only prints, the value is lost and cannot be used later.",
+  "c": "Before coding, first understand the problem and plan the steps on paper."
+ },
+ "py-m8-l2": {
+  "q0": "I would test normal marks and the boundary marks 50 and 75, and just below them, like 49 and 74. Edge values matter because mistakes like > instead of >= show up there, so the test catches them.",
+  "q1": "When the check is true, assert does nothing and the program continues. When it is false, assert stops the program with an AssertionError, so the test fails.",
+  "c": "An edge case is a value at the boundary of a rule, for example 50 marks when the pass mark is 50."
+ }
+}
