@@ -12,6 +12,7 @@ import { useLowBandwidth, recorderOptions } from '../../utils/lowBandwidth';
 import api from '../../utils/api';
 
 import { useUiLang } from '../../context/UiLangContext';
+import MicError from '../shared/MicError';
 export default function AnswerBox({ onSubmit, busy, submitLabel = 'Submit answer' }) {
   const { t: tx } = useUiLang();
   const { user } = useAuth();
@@ -57,7 +58,7 @@ export default function AnswerBox({ onSubmit, busy, submitLabel = 'Submit answer
         onPaste={e => { tracker.current = recordPaste(tracker.current, e.clipboardData.getData('text')); }}
         placeholder={tx('learn.answerBox.explainOwnWordsSpeaking')} />
       {note && <span className="ln-small ln-muted" role="status">{note}</span>}
-      {mic.error && <span className="ln-small" role="alert" style={{ color: 'var(--status-danger)' }}>{mic.error}</span>}
+      <MicError error={mic.error} onType={() => document.getElementById('answer')?.focus()} className="ln-small" style={{ color: 'var(--status-danger)' }} />
       <div className="ln-row ln-wrap" style={{ gap: 10 }}>
         {mic.supported && (
           <button type="button" className="ln-btn" onClick={() => (mic.listening ? mic.stop() : mic.start())} aria-pressed={mic.listening}>

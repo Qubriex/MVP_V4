@@ -12,6 +12,7 @@ import { useSpeechInput, useSpeechOutput } from '../../utils/voice';
 import VoiceStatus from '../../components/learn/VoiceStatus';
 import { errMsg } from '../../utils/errors';
 import { MOCK_JOB_DETAIL } from '../../utils/learnerMockData';
+import MicError from '../../components/shared/MicError';
 
 export default function Interview() {
   const { jobId } = useParams();
@@ -88,9 +89,10 @@ export default function Interview() {
         <p lang={bcp47} className="ln-caption-te" aria-live="polite">{mic.listening && mic.interim ? mic.interim : busy ? '…' : last?.text}</p>
         {!mic.listening && meta.caption_en && <p className="ln-caption-en">{meta.caption_en}</p>}
         <VoiceStatus speech={speech} dark />
-        {(error || mic.error) && (
+        {!error && <MicError error={mic.error} className="ln-banner-check" style={{ borderColor: 'var(--status-danger)', color: 'var(--danger-on-ink)' }} />}
+        {error && (
           <div className="ln-banner-check" role="alert" style={{ borderColor: 'var(--status-danger)', color: 'var(--danger-on-ink)', gap: 10, flexWrap: 'wrap' }}>
-            <span>{error || mic.error}</span>
+            <span>{error}</span>
             {error && !busy && <button type="button" className="ln-btn ln-btn-sm ln-btn-ghost-dark" onClick={() => ask(turnsRef.current)}>{t('learn.interview.tryAgain')}</button>}
           </div>
         )}

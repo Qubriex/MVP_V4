@@ -13,6 +13,7 @@ import { useLowBandwidth } from '../../utils/lowBandwidth';
 import { errMsg } from '../../utils/errors';
 import { Select } from '../shared/ui';
 import LearningLangPicker from './LearningLangPicker';
+import MicError from '../shared/MicError';
 
 const EDITABLE = ['email', 'phone', 'city', 'link_url', 'headline', 'about', 'target_roles', 'preferred_cities', 'graduation_year',
   'expected_salary', 'self_skills', 'experience', 'certifications', 'ui_language', 'voice_prefs', 'education', 'projects',
@@ -211,7 +212,7 @@ export function PersonalSection({ form }) {
           {mic.listening && <span className="ln-small ln-muted ln-indic">{mic.interim || t('learn.profileSections.listening')}</span>}
         </div>
         {heard && !mic.listening && <span className="ln-xs ln-muted ln-indic">{t('learn.profileSections.saidHeard', { heard })}</span>}
-        {(err || mic.error) && <div className="ln-error">{err || mic.error}</div>}
+        {err ? <div className="ln-error">{err}</div> : <MicError error={mic.error} />}
       </div>
     </Section>
   );

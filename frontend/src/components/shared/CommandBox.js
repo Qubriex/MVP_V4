@@ -8,6 +8,7 @@ import { Sparkles, Mic, Search } from 'lucide-react';
 import { useSpeechInput } from '../../utils/voice';
 import { useUiLang } from '../../context/UiLangContext';
 import AskQubirex from './AskQubirex';
+import MicError from './MicError';
 
 const SHORT = { english: ['en', 'en-IN'], telugu: ['te', 'te-IN'], hindi: ['hi', 'hi-IN'] };
 
@@ -42,6 +43,8 @@ export default function CommandBox({ side, placeholder, searchHref }) {
         {searchHref && <button type="button" className="ln-btn ln-btn-sm sk-command-search" disabled={!q.trim()} onClick={search} title={t('shared.commandBox.searchJobs')}><Search size={14} aria-hidden="true" /><span>{t('shared.commandBox.searchJobs')}</span></button>}
         <button type="submit" className="ln-btn ln-btn-primary ln-btn-sm" disabled={!q.trim()}>{t('shared.commandBox.ask')}</button>
       </form>
+      {/* Fault 12: the same message as the voice lesson when the mic is blocked, with typing offered. */}
+      <MicError error={mic.error} onType={() => input.current?.focus()} style={{ marginTop: 8 }} />
       {open && <AskQubirex side={side} initialLang={code} initialQuestion={open} onClose={() => setOpen(null)} />}
     </>
   );

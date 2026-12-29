@@ -401,7 +401,11 @@ export function useSpeechInput({ lang = 'te-IN', onFinal, onAudio, recorder = un
         shownRef.current = (finalRef.current + live).replace(/\s+/g, ' ').trim();
         setInterim(shownRef.current);
       };
-      rec.onerror = (e) => { if (e.error !== 'aborted' && e.error !== 'no-speech') setError(e.error === 'not-allowed' ? 'Microphone permission was blocked.' : 'Could not hear that. Try again or type.'); };
+      // Fault 12: an error CODE; components/shared/MicError.js shows it in the student's language.
+      rec.onerror = (e) => {
+        if (e.error === 'aborted' || e.error === 'no-speech') return;
+        setError(e.error === 'not-allowed' || e.error === 'service-not-allowed' ? 'blocked' : e.error === 'audio-capture' ? 'no_mic' : 'not_heard');
+      };
       rec.onend = () => {
         setListening(false);
         const text = shownRef.current;
@@ -431,11 +435,11 @@ export function useSpeechInput({ lang = 'te-IN', onFinal, onAudio, recorder = un
         rec.start();
         setListening(true);
       } catch (e) {
-        setError('Microphone permission was blocked.');
+        setError(e?.name === 'NotFoundError' ? 'no_mic' : 'blocked');
       }
       return;
     }
-    setError('Voice input is not available in this browser. Please type instead.');
+    setError('unsupported');
   }, [lang]);
 
   const stop = useCallback(() => {

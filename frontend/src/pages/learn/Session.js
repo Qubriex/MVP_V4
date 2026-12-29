@@ -44,6 +44,7 @@ import { useLowBandwidth, recorderOptions } from '../../utils/lowBandwidth';
 import { errMsg } from '../../utils/errors';
 import { ResultCard, cleanAiText } from '../../components/learn/journey';
 import LearningLangPicker from '../../components/learn/LearningLangPicker';
+import MicError from '../../components/shared/MicError';
 
 const APPROACH_NAMES = { native_concept: 'learn.session.approachNames.nativeConcept', analogy: 'learn.session.approachNames.analogy', worked_example: 'learn.session.approachNames.workedExample', decomposition: 'learn.session.approachNames.buildingBlocks', socratic: 'learn.session.approachNames.socratic' };
 const LANG_LABEL = { telugu: 'తెలుగు', hindi: 'हिंदी' };
@@ -522,7 +523,8 @@ export default function Session() {
           </div>
 
           {notice && !error && <div className="ln-banner-check" role="status">{notice}</div>}
-          {(error || mic.error) && <div className="ln-banner-check" role="alert" style={{ borderColor: 'var(--status-danger)', color: 'var(--danger-on-ink)' }}>{error || mic.error}</div>}
+          {error && <div className="ln-banner-check" role="alert" style={{ borderColor: 'var(--status-danger)', color: 'var(--danger-on-ink)' }}>{error}</div>}
+          {!error && <MicError error={mic.error} onType={mode === 'typing' ? undefined : () => setMode('typing')} className="ln-banner-check" style={{ borderColor: 'var(--status-danger)', color: 'var(--danger-on-ink)' }} />}
 
           {mode === 'typing' && phase !== 'result' && (
             <div className="ln-typebar">

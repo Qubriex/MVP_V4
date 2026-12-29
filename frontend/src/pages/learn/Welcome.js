@@ -45,7 +45,7 @@ function VoiceCheck() {
       </div>
       {heard && !mic.listening && <span className="ln-small ln-row" style={{ gap: 6, color: 'var(--status-success)' }} role="status"><CheckCircle2 size={16} aria-hidden="true" />{t('lj.welcome.micWorks')}</span>}
       {!mic.supported && <span className="ln-small ln-muted">{t('lj.welcome.noMic')}</span>}
-      {mic.error && <div className="ln-error">{mic.error}</div>}
+      <MicError error={mic.error} />
     </Section>
   );
 }

@@ -13,6 +13,7 @@ import { useLearningLanguage } from '../../utils/learningLanguage';
 import { LEARNING_LABEL } from '../learn/LearningLangPicker';
 
 import { useUiLang } from '../../context/UiLangContext';
+import MicError from './MicError';
 const SUGGEST = {
   learner: {
     en: ['shared.askQubirex.suggest.whatShouldILearn', 'shared.askQubirex.suggest.howReadyAmI', 'shared.askQubirex.suggest.whatDoesA3Mean', 'shared.askQubirex.suggest.whichSkillShouldI'],
@@ -146,6 +147,7 @@ export default function AskQubirex({ side = 'learner', onClose, initialLang = 'e
         )}
         <button type="submit" className="ln-btn ln-btn-primary ln-btn-sm" disabled={busy || !q.trim()} aria-label={t('shared.askQubirex.ask')}><Send size={15} aria-hidden="true" /></button>
       </form>
+      <MicError error={mic.error} onType={() => inputRef.current?.focus()} />
       <span className="ln-xs ln-muted ln-row" style={{ gap: 6 }}><Info size={13} aria-hidden="true" />{t('shared.askQubirex.answersComeFromOwn')}</span>
     </Drawer>
   );
