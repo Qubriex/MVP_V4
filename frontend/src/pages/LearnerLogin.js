@@ -83,7 +83,7 @@ export default function LearnerLogin() {
   return (
     <div className="ln-login">
       <aside className="ln-login-aside">
-        <a href="/" className="brand-home" aria-label={t('page.learnerLogin.qubirexHome')}><BrandLogo height={48} tone="onDark" /></a>
+        <a href="/" className="brand-home" aria-label={t('page.learnerLogin.qubirexHome')}><BrandLogo height={48} tone="auto" /></a>
         <div className="ln-col ln-hide-phone" style={{ gap: 24 }}>
           <h1 style={{ fontSize: 'var(--fs-display)' }}>{t('page.learnerLogin.learnLanguage')}<br />{t('page.learnerLogin.speakListenBuild')}</h1>
           <p style={{ fontSize: 'var(--fs-h3)', lineHeight: 1.65, color: 'var(--stage-muted)', maxWidth: 460 }}>

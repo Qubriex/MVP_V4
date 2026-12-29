@@ -264,7 +264,7 @@ export function SkillsSection({ form }) {
         <span className="ln-small" style={{ fontWeight: 600, color: 'var(--status-success)' }}>{t('learn.profileSections.verifiedByQubirexFrom')}</span>
         <div className="ln-row ln-wrap" style={{ gap: 8 }}>
           {(draft.verified_skills || []).length === 0 && <span className="ln-small ln-muted">{t('learn.profileSections.skillsAppearHereAs')}</span>}
-          {(draft.verified_skills || []).map(v => <span key={v} className="ln-chip ln-tag-success" style={{ fontWeight: 500 }}>✓ {v}</span>)}
+          {(draft.verified_skills || []).map(v => <span key={v} className="ln-chip ln-tag-verified" style={{ fontWeight: 500 }}>✓ {v}</span>)}
         </div>
       </div>
       <ChipEditor label={t('learn.profileSections.selfDeclared')} values={draft.self_skills} onChange={v => set('self_skills', v)} placeholder={t('learn.profileSections.addSkill')} />

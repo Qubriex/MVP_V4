@@ -14,7 +14,7 @@ export function EmployerAside() {
   const { t } = useUiLang();
   return (
     <aside className="ln-login-aside">
-      <span className="ln-col" style={{ gap: 6 }}><a href="/" className="brand-home" aria-label={t('emp.login.qubirexHome')}><BrandLogo height={48} tone="onDark" /></a><span className="ln-xs" style={{ color: 'var(--stage-muted)', letterSpacing: '0.08em', fontFamily: 'var(--font-body)' }}>{t('signin.forEmployers')}</span></span>
+      <span className="ln-col" style={{ gap: 6 }}><a href="/" className="brand-home" aria-label={t('emp.login.qubirexHome')}><BrandLogo height={48} tone="auto" /></a><span className="ln-xs" style={{ color: 'var(--stage-muted)', letterSpacing: '0.08em', fontFamily: 'var(--font-body)' }}>{t('signin.forEmployers')}</span></span>
       <div className="ln-col ln-hide-phone" style={{ gap: 22 }}>
         <h1 style={{ fontSize: 'var(--fs-display)' }}>{t('emp.login.hireEvidenceNotClaims')}</h1>
         <p style={{ fontSize: 'var(--fs-h3)', lineHeight: 1.65, color: 'var(--stage-muted)', maxWidth: 470 }}>{t('emp.login.everyQubirexSkillBacked')}</p>

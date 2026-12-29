@@ -65,7 +65,7 @@ export default function Readiness() {
               <div key={s.key} className="ln-card ln-col" style={{ gap: 6 }} data-skill={s.key}>
                 <div className="ln-between ln-wrap" style={{ gap: 8 }}>
                   <b>{s.name} {s.required ? '' : <span className="ln-tag ln-tag-neutral">{t('lj.ready.niceToHave')}</span>}</b>
-                  {s.verified ? <span className="ln-tag ln-tag-success">{t('lj.ready.proven')}</span> : s.partly ? <span className="ln-tag ln-tag-warning">{t('lj.ready.partly')}</span> : (
+                  {s.verified ? <span className="ln-tag ln-tag-verified">{t('lj.ready.proven')}</span> : s.partly ? <span className="ln-tag ln-tag-warning">{t('lj.ready.partly')}</span> : (
                     <button type="button" className="ln-btn ln-btn-sm" onClick={() => add(s.name)} disabled={inPlan(s.name)}>
                       {inPlan(s.name) ? <><Check size={14} aria-hidden="true" />{t('lj.ready.inPlan')}</> : <><Plus size={14} aria-hidden="true" />{t('lj.ready.addPlan')}</>}
                     </button>

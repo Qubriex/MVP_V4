@@ -89,13 +89,13 @@ export default function Standing() {
 
       <div className="ln-grid ln-g-2" style={{ gap: 20 }}>
         <section className="ln-card ln-card-dark" style={{ gap: 12 }}>
-          <span className="ln-kicker" style={{ color: 'var(--accent-400)' }}>{t('inst.standing.jobMatchIndex')}</span>
+          <span className="ln-kicker" style={{ color: 'var(--qx-primary)' }}>{t('inst.standing.jobMatchIndex')}</span>
           <div className="ln-row" style={{ alignItems: 'baseline', gap: 14 }}>
             <span style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--fs-display)', fontWeight: 600, lineHeight: 1 }}>{data.index}</span>
             <span style={{ color: 'var(--stage-muted)' }}>{t('inst.standing.vs')}{' '} <b style={{ color: 'var(--stage-text)' }}>{data.comparison.score}</b> {cmpLabel.toLowerCase()}</span>
           </div>
           <span className="ln-small" style={{ color: 'var(--stage-muted)', lineHeight: 1.6 }}>{t('inst.standing.averageShareTargetRole')}</span>
-          <span className="ln-small" style={{ color: data.change_30d >= 0 ? 'var(--stage-listen)' : 'var(--danger-on-ink)' }}>{data.change_30d >= 0 ? '▲' : '▼'} {t('inst.standing.absPointsSinceLast', { abs: Math.abs(data.change_30d) })}</span>
+          <span className="ln-small" style={{ color: data.change_30d >= 0 ? 'var(--ok)' : 'var(--danger)' }}>{data.change_30d >= 0 ? '▲' : '▼'} {t('inst.standing.absPointsSinceLast', { abs: Math.abs(data.change_30d) })}</span>
           <span className="ln-xs" style={{ color: 'var(--stage-muted)' }}>{t('inst.standing.studentsStudentsTargetRoles', { students: data.students })}{' '} {data.target_roles.join(', ') || '—'}</span>
         </section>
         <section className="ln-card">

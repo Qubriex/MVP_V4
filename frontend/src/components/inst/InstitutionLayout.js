@@ -81,14 +81,14 @@ export default function InstitutionLayout() {
       <div className="ln-shell">
         <div className="ln-topbar in-topbar">
           <button type="button" className="in-iconbtn" onClick={() => setOpen(true)} aria-label={t('nav.menu')} aria-expanded={open}><Menu size={20} aria-hidden="true" /></button>
-          <a href="/" className="brand-home" aria-label={t('nav.logoHome')}><BrandLogo height={28} tone="onDark" /></a>
+          <a href="/" className="brand-home" aria-label={t('nav.logoHome')}><BrandLogo height={28} tone="auto" /></a>
           <ThemeToggle />
         </div>
         {open && <div className="ln-scrim" onClick={() => setOpen(false)} aria-hidden="true" />}
 
         <nav className={`ln-sidebar in-sidebar ${open ? 'is-open' : ''}`} aria-label={t('nav.main')}>
           <div className="ln-between">
-            <span className="ln-col" style={{ gap: 4 }}><a href="/" className="brand-home" aria-label={t('nav.logoHome')}><BrandLogo height={38} tone="onDark" /></a><small className="ln-xs" style={{ color: 'var(--ink-muted)', letterSpacing: '0.08em', paddingLeft: 4 }}>{t('inst.kicker')}</small></span>
+            <span className="ln-col" style={{ gap: 4 }}><a href="/" className="brand-home" aria-label={t('nav.logoHome')}><BrandLogo height={38} tone="auto" /></a><small className="ln-xs" style={{ color: 'var(--ink-muted)', letterSpacing: '0.08em', paddingLeft: 4 }}>{t('inst.kicker')}</small></span>
             {open && <button type="button" className="in-iconbtn" onClick={() => setOpen(false)} aria-label={t('nav.closeMenu')}><X size={18} aria-hidden="true" /></button>}
           </div>
           <div className="in-org">

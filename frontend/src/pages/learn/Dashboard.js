@@ -174,7 +174,7 @@ export default function Dashboard() {
       <div className="ln-grid ln-g-hero">
         <section className="ln-card ln-card-dark" style={{ gap: 18, padding: 28 }}>
           <div className="ln-between ln-wrap">
-            <span className="ln-kicker ln-indic" style={{ color: 'var(--accent-400)' }}>{t('dash.continue')}</span>
+            <span className="ln-kicker ln-indic" style={{ color: 'var(--qx-primary)' }}>{t('dash.continue')}</span>
             {data?.current_node_index && (
               <span className="ln-small" style={{ color: 'var(--stage-muted)' }}>
                 {t('learn.dashboard.about')}{' '} {data.current_node_minutes || 20} {' '}{t('learn.dashboard.minNodeCurrentNode', { current_node_index: data.current_node_index, total_nodes: data.total_nodes })}

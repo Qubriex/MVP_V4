@@ -54,7 +54,7 @@ export default function RequestDetail() {
       <PageHeader title={d.source === 'apply' ? t('lj.request.appTitle', { role: d.role_title }) : t('lj.request.title', { employer: d.employer })}
         subtitle={`${d.employer} · ${d.role_title}${d.city ? ` · ${d.city}` : ''}`} crumbs={[{ label: t('nav.jobs'), to: '/learn/jobs' }, { label: d.role_title }]} />
       {d.interview_promised && <div className="ln-card ln-card-warm ln-row" style={{ gap: 8 }}><Handshake size={20} aria-hidden="true" /><b>{t('lj.request.promise')}</b></div>}
-      <div className="ln-row ln-wrap" style={{ gap: 8 }}><StatusWord stage={d.stage} />{d.employer_verified && <span className="ln-tag ln-tag-success">{t('lj.request.verified')}</span>}
+      <div className="ln-row ln-wrap" style={{ gap: 8 }}><StatusWord stage={d.stage} />{d.employer_verified && <span className="ln-tag ln-tag-verified">{t('lj.request.verified')}</span>}
         {d.interview_at && <span className="ln-small">{t('lj.request.interviewOn', { date: fmtDate(d.interview_at) })}</span>}</div>
       {done && <div className="ln-card" role="status">{done}</div>}
       {error && <div className="ln-error" role="alert">{error}</div>}

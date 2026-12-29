@@ -4,8 +4,9 @@
 // line in the artwork is unreadable below about 56 px, so smaller logos use
 // the same artwork without it (public/brand/qubirex-logo-notag-*) and pages
 // show the tagline as real text where it matters (footer, sign-in panels).
-// tone="auto" follows the light/dark theme; tone="onDark" is for surfaces
-// that are dark in both themes (the college sidebar, sign-in side panels).
+// tone="auto" follows the light/dark theme (dark wordmark on cream);
+// tone="onDark" is only for a surface that is dark in both themes (none in
+// the cream theme today).
 import React from 'react';
 
 import { useUiLang } from '../context/UiLangContext';

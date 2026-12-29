@@ -459,7 +459,7 @@ export default function Session() {
           <div className="ln-col ln-stage-main" style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 22, width: '100%' }}>
             <div className={`ln-orb-ring is-${orb}`}><div><div className="ln-orb" /></div></div>
             <div className="ln-col" style={{ alignItems: 'center', gap: 4 }}>
-              <span className="ln-kicker" style={{ color: 'var(--accent-400)' }}>{t('learn.session.professorQubirex')}</span>
+              <span className="ln-kicker" style={{ color: 'var(--qx-primary)' }}>{t('learn.session.professorQubirex')}</span>
               <span className="ln-indic" style={{ fontSize: 'var(--fs-body)', color: 'var(--stage-muted)' }} aria-live="polite">{orbLabel}</span>
             </div>
             <div className={`ln-wave ${orb === 'speaking' || orb === 'listening' ? 'is-on' : ''} ${orb === 'listening' ? 'is-listening' : ''}`} aria-hidden="true">
@@ -523,8 +523,8 @@ export default function Session() {
           </div>
 
           {notice && !error && <div className="ln-banner-check" role="status">{notice}</div>}
-          {error && <div className="ln-banner-check" role="alert" style={{ borderColor: 'var(--status-danger)', color: 'var(--danger-on-ink)' }}>{error}</div>}
-          {!error && <MicError error={mic.error} onType={mode === 'typing' ? undefined : () => setMode('typing')} className="ln-banner-check" style={{ borderColor: 'var(--status-danger)', color: 'var(--danger-on-ink)' }} />}
+          {error && <div className="ln-banner-check" role="alert" style={{ background: 'var(--danger-bg)', borderColor: 'var(--status-danger)', color: 'var(--danger)' }}>{error}</div>}
+          {!error && <MicError error={mic.error} onType={mode === 'typing' ? undefined : () => setMode('typing')} className="ln-banner-check" style={{ background: 'var(--danger-bg)', borderColor: 'var(--status-danger)', color: 'var(--danger)' }} />}
 
           {mode === 'typing' && phase !== 'result' && (
             <div className="ln-typebar">

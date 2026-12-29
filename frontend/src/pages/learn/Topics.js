@@ -85,7 +85,7 @@ export default function Topics() {
           <div>
             <div className="ln-row ln-wrap" style={{ gap: 8 }}>
               <span className="ln-tag ln-tag-lg" style={{ background: 'var(--ok-bg)', color: 'var(--ok)' }}>{enumText(t, featured.growth)}</span>
-              {featured.have_pct >= 20 && <span className="ln-tag ln-tag-lg" style={{ background: 'var(--stage-surface)', color: 'var(--accent-200)' }}>{t('learn.topics.closePath')}</span>}
+              {featured.have_pct >= 20 && <span className="ln-tag ln-tag-lg" style={{ background: 'var(--stage-surface)', color: 'var(--qx-primary)' }}>{t('learn.topics.closePath')}</span>}
             </div>
             <h2 id="featured-topic" style={{ fontSize: 'var(--fs-h1)' }}>{featured.name}</h2>
             <p style={{ fontSize: 'var(--fs-body)', lineHeight: 1.65, color: 'var(--stage-muted)', maxWidth: 520 }}>{featured.desc}</p>

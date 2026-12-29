@@ -226,21 +226,21 @@ export default function Passport() {
           <span>{t('learn.passport.passportIssuedWhenInstitution')}{' '} {p.eligible_skills ? t('learn.passport.alreadyHave', { n: p.eligible_skills }) : t('learn.passport.masterFirstNodeStart')}</span>
         </div>
       ) : (
-        <section className="ln-card ln-card-dark" style={{ gap: 12 }}>
+        <section className="ln-card ln-card-passport" style={{ gap: 12 }}>
           <div className="ln-between ln-wrap" style={{ gap: 12 }}>
             <div className="ln-col" style={{ gap: 4 }}>
-              <span className="ln-kicker" style={{ color: 'var(--accent-400)' }}>{t('learn.passport.evidenceId')}</span>
+              <span className="ln-kicker">{t('learn.passport.evidenceId')}</span>
               <span className="ln-row" style={{ gap: 10 }}><b style={{ fontSize: 'var(--fs-h2)', letterSpacing: '0.04em', fontFamily: 'var(--font-mono)' }}>{p.evidence_id}</b>
                 <button type="button" className="ln-btn ln-btn-sm ln-btn-ghost-dark in-no-print" onClick={copy}><Copy size={14} aria-hidden="true" />{copied ? t('learn.passport.copied') : t('learn.passport.copy')}</button></span>
             </div>
             <div className="ln-row" style={{ gap: 12, alignItems: 'flex-start' }}>
-              <span className={`ln-tag ln-tag-lg ${p.status === 'valid' ? 'ln-tag-success' : 'ln-tag-warning'}`}><ShieldCheck size={14} aria-hidden="true" />{p.status === 'valid' ? t('learn.passport.valid') : p.status}</span>
+              <span className={`ln-tag ln-tag-lg ${p.status === 'valid' ? 'ln-tag-verified' : 'ln-tag-warning'}`}><ShieldCheck size={14} aria-hidden="true" />{p.status === 'valid' ? t('learn.passport.valid') : p.status}</span>
               <QrCode value={link} size={96} label={t('learn.passport.qrCodeScanCheck')} />
             </div>
           </div>
           <span className="ln-small" style={{ color: 'var(--stage-muted)' }}>{t('learn.passport.versionVersionValidFmtdate', { version: p.version, fmtDate: fmtDate(p.valid_from), fmtDate2: fmtDate(p.valid_until) })}</span>
           <Switch className="in-no-print" checked={!!p.public} disabled={busy} onChange={share}>{t('learn.passport.letAnyoneEvidenceId')}</Switch>
-          <a className="ln-link in-no-print" href={`/verify/${p.evidence_id}`} target="_blank" rel="noreferrer" style={{ color: 'var(--accent-400)', alignSelf: 'flex-start', display: 'inline-flex', gap: 4, alignItems: 'center' }}>{t('learn.passport.openPublicCheck')}{' '} <ExternalLink size={13} aria-hidden="true" /></a>
+          <a className="ln-link in-no-print" href={`/verify/${p.evidence_id}`} target="_blank" rel="noreferrer" style={{ color: 'var(--qx-primary)', alignSelf: 'flex-start', display: 'inline-flex', gap: 4, alignItems: 'center' }}>{t('learn.passport.openPublicCheck')}{' '} <ExternalLink size={13} aria-hidden="true" /></a>
         </section>
       )}
 

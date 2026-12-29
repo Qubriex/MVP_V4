@@ -29,7 +29,7 @@ export default function AdminLogin() {
   return (
     <div className="ln-login">
       <aside className="ln-login-aside">
-        <span className="ln-col" style={{ gap: 6 }}><a href="/" className="brand-home" aria-label={t('adm.login.qubirexHome')}><BrandLogo height={48} tone="onDark" /></a><span className="ln-xs" style={{ color: 'var(--stage-muted)', letterSpacing: '0.08em' }}>{t('signin.platformAdmin')}</span></span>
+        <span className="ln-col" style={{ gap: 6 }}><a href="/" className="brand-home" aria-label={t('adm.login.qubirexHome')}><BrandLogo height={48} tone="auto" /></a><span className="ln-xs" style={{ color: 'var(--stage-muted)', letterSpacing: '0.08em' }}>{t('signin.platformAdmin')}</span></span>
         <p className="ln-hide-phone" style={{ fontSize: 'var(--fs-h3)', lineHeight: 1.65, color: 'var(--stage-muted)', maxWidth: 470 }}>{t('adm.login.employerVerificationSkillsOntology')}</p>
         <span />
       </aside>

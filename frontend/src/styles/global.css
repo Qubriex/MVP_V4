@@ -135,26 +135,24 @@ h4, .h4 {
 .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
 
 .btn-primary {
-  background: var(--gradient-accent);
-  color: var(--accent-50);
-  box-shadow: var(--shadow-accent-glow);
+  background: var(--qx-primary);
+  color: var(--qx-on-primary);
+  box-shadow: var(--shadow-sm);
 }
 .btn-primary:hover:not(:disabled) {
-  background: var(--gradient-accent-hover);
-  box-shadow: var(--shadow-accent-glow-lg);
+  background: var(--qx-primary-hover);
+  box-shadow: var(--shadow-md);
 }
 
 .btn-secondary {
-  background: transparent;
-  color: var(--accent-ink);
-  border-color: var(--accent-700);
+  background: var(--qx-card);
+  color: var(--qx-text);
+  border-color: var(--qx-border-strong);
 }
-[data-theme='dark'] .btn-secondary { border-color: var(--accent-500); }
 .btn-secondary:hover:not(:disabled) {
-  background: var(--accent-50);
-  border-color: var(--accent-800);
+  background: var(--qx-raised);
 }
-[data-theme='dark'] .btn-secondary:hover:not(:disabled) { background: rgba(248, 152, 51, 0.1); border-color: var(--accent-400); }
+[data-theme='dark'] .btn-secondary:hover:not(:disabled) { background: var(--qx-primary-tint); border-color: var(--qx-primary); }
 
 .btn-ghost {
   background: transparent;
@@ -205,7 +203,7 @@ h4, .h4 {
 .input:focus, .textarea:focus {
   outline: none;
   border-color: var(--accent-ink);
-  box-shadow: 0 0 0 3px rgba(231, 59, 43, 0.18);
+  box-shadow: var(--qx-focus);
 }
 
 /* ---- Badges / tags -------------------------------------------------------------- */
@@ -226,7 +224,8 @@ h4, .h4 {
 .badge-neutral { background: var(--status-neutral-bg); color: var(--status-neutral); }
 .badge-danger { background: var(--status-danger-bg); color: var(--status-danger); }
 .badge-accent { background: var(--accent-50); color: var(--accent-800); }
-[data-theme='dark'] .badge-accent { background: rgba(248, 152, 51, 0.14); color: var(--accent-400); }
+.badge-verified { background: var(--qx-gold-bg); color: var(--qx-gold-ink); box-shadow: inset 0 0 0 1px var(--qx-gold); }
+[data-theme='dark'] .badge-accent { background: var(--qx-primary-tint); color: var(--qx-primary); }
 
 /* ---- Nav ------------------------------------------------------------------------ */
 .nav {
@@ -236,13 +235,13 @@ h4, .h4 {
   height: var(--nav-height);
   display: flex;
   align-items: center;
-  background: rgba(250, 249, 245, 0.72);
+  background: color-mix(in srgb, var(--qx-bg) 78%, transparent);
   backdrop-filter: blur(14px) saturate(1.4);
   -webkit-backdrop-filter: blur(14px) saturate(1.4);
   border-bottom: 1px solid transparent;
   transition: background var(--transition-base), border-color var(--transition-base);
 }
-[data-theme='dark'] .nav { background: rgba(26, 25, 21, 0.72); }
+[data-theme='dark'] .nav { background: color-mix(in srgb, var(--qx-bg) 78%, transparent); }
 .nav.is-scrolled { border-bottom-color: var(--color-border); box-shadow: var(--shadow-sm); }
 .nav-inner { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); }
 .nav-brand { display: flex; align-items: center; gap: var(--space-2); font-family: var(--font-display); font-weight: 700; font-size: var(--fs-h2); letter-spacing: var(--tracking-snug); }

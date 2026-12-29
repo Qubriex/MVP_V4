@@ -10,8 +10,7 @@
      control the warm paper/charcoal theme. Light values live on `:root`,
      dark overrides live under `[data-theme="dark"]`.
    - Brand (--brand-*, --accent-*) comes from the Qubirex logo: the flame
-     and X gradient (orange #F89833 → red #E73B2B → crimson #BC1F3D) and the
-     wordmark ink #17222B. The accent scale is identical in light and dark mode and is reserved for emphasis elements
+     (see the QX palette below). The accent scale is identical in light and dark mode and is reserved for emphasis elements
      (buttons, links, focus rings, active nav state, progress, small gradient
      washes) — never a full-page or full-section background.
    - Semantic status colors (--status-*) are for engagement/mastery states
@@ -25,72 +24,112 @@
    ========================================================================== */
 
 :root {
-  /* ---- Brand — taken from the Qubirex logo (public/brand/) ----
-     Logo gradient stops (SVG): #F89833 orange · #F1592D orange-red ·
-     #E73B2B red · #C31F44 / #BC1F3D crimson. Wordmark ink: #17222B.
-     Contrast (WCAG, against white): primary #E73B2B is 4.15:1 — below
-     4.5:1, so text and filled buttons use --brand-primary-strong (5.52:1). */
-  --brand-primary: #E73B2B;         /* logo red — decorative, large shapes */
-  --brand-primary-strong: #C4302A;  /* buttons and text on light: 5.52:1 on white */
-  --brand-primary-hover: #A8203C;   /* hover / pressed: 7.15:1 on white */
-  --brand-accent: #F89833;          /* logo orange highlight — never text on light */
-  --brand-accent-strong: #F1592D;   /* logo orange-red — gradients, progress */
-  --brand-crimson: #BC1F3D;         /* logo crimson — gradient end */
-  --brand-ink: #17222B;             /* wordmark ink — text, dark surfaces */
-  --brand-surface: #FAF8F6;         /* page background */
-  --brand-muted: #5B6670;           /* secondary text: 5.54:1 on surface */
-  /* Ink scale for surfaces that are dark in both themes (sidebar, lesson stage) */
-  --ink-900: #121A21; --ink-850: #16212A; --ink-800: #17222B; --ink-750: #1B252E;
-  --ink-700: #22303B; --ink-650: #2A3743; --ink-600: #2C3843; --ink-500: #3A4753;
-  --ink-text: #F5F1EC;   /* 15.6:1 on --ink-900 */
-  --ink-muted: #A9B4BD;  /* 8.3:1 on --ink-900 */
-  --ink-faint: #8A96A0;  /* 5.6:1 on --ink-900 */
-  --danger-on-ink: #FFB4A6; /* errors on always-dark surfaces: 10.2:1 on --ink-850 */
-  --ok-on-ink: #7CC99A;     /* 8.4:1 on --ink-850 */
-  --brand-gradient: linear-gradient(135deg, #F89833 0%, #F1592D 40%, #E73B2B 70%, #BC1F3D 100%);
+  /* ---- QX palette: the one place brand colours are defined (Phase 4) ----
+     Taken from the Qubirex logo. Cream theme. Every other token below and
+     every stylesheet refers to these; no component hard-codes a hex value.
+     Rules: orange and gold are fills only, never text. Text, links and
+     buttons use --qx-primary (#C4302A, 5.24:1 on cream, 5.52:1 on white) or
+     --qx-primary-hover (#BC1F3D, 5.86:1). Gold is only for Verified / Passport. */
+  --qx-flame-1: #F89833;        /* logo orange — fill only */
+  --qx-flame-2: #F1592D;        /* logo orange-red — fill / large gradient text only */
+  --qx-flame-3: #BC1F3D;        /* logo crimson */
+  --qx-primary: #C4302A;        /* text, links, main buttons */
+  --qx-primary-hover: #BC1F3D;  /* hover */
+  --qx-primary-press: #9E1A33;  /* pressed: 7.6:1 on cream */
+  --qx-primary-tint: #FBEAE6;   /* selected / active backgrounds */
+  --qx-on-primary: #FFFFFF;     /* text on --qx-primary: 5.52:1 */
+  --qx-accent: #F89833;         /* fill only */
+  --qx-accent-tint: #FDF0E2;    /* soft orange wash (fill) */
+  --qx-gold: #C79A57;           /* Verified / Passport fills only */
+  --qx-gold-bg: #F5ECD9;        /* Verified badge fill */
+  --qx-gold-ink: #7A5A24;       /* Verified badge text: 5.39:1 on --qx-gold-bg */
+  --qx-bg: #FAF9F5;             /* page */
+  --qx-card: #FFFFFF;           /* cards, inputs */
+  --qx-raised: #F0EEE6;         /* sidebar, stage, raised areas */
+  --qx-raised-2: #E8E5DB;       /* hover on raised */
+  --qx-border: #E5E2D9;         /* card borders */
+  --qx-border-strong: #8D897E;  /* input borders: 3.3:1 on white (WCAG 1.4.11) */
+  --qx-text: #1F1E1D;           /* 15.8:1 on cream */
+  --qx-muted: #5E5D59;          /* 6.26:1 on cream, 5.67:1 on raised */
+  --qx-faint: #6F6D67;          /* hints: 4.9:1 on cream */
+  --qx-code-bg: #F4F2EC;        /* code blocks and the editor */
+  --qx-code-ink: #2B2A27;
+  --qx-code-line: #FDF0E2;      /* active line wash */
+  --qx-gradient: linear-gradient(135deg, #F89833 0%, #F1592D 45%, #BC1F3D 100%); /* fills only */
+  --qx-gradient-text: linear-gradient(90deg, #F1592D 0%, #BC1F3D 100%);          /* large headline words only (3.2:1 end) */
+  --qx-accent-tint-2: #FBE0C2;  /* stronger orange wash (fill) */
+  --qx-focus: 0 0 0 3px rgba(196, 48, 42, 0.20);  /* focus ring */
+  --qx-hover-wash: rgba(31, 30, 29, 0.05);         /* hover on any surface */
+  --qx-ok-glow: 0 0 0 10px rgba(40, 112, 69, 0.16);
+  --qx-viz-1: #C4302A; --qx-viz-2: #2A78D6; --qx-viz-3: #1B8F65; /* chart series, never status */
+  --qx-avatar-a: #B4431F; --qx-avatar-b: #6B4AA0; --qx-avatar-c: #1F6F8B;
+  --qx-dev-bg: #2B2560; --qx-dev-ink: #FFFFFF; --qx-dev-accent: #F6C343; --qx-dev-line: rgba(255, 255, 255, 0.35); /* /dev developer bar only: deliberately not brand */
+  --qx-dm-line: rgba(250, 249, 245, 0.45); /* control borders on the demo bar */
+  --qx-avatar-d: #5B6B1F; --qx-avatar-e: #8B1F5A; --qx-avatar-f: #4A4842; /* demo persona circles, white text 5:1+ */
+
+  /* ---- Older brand names, now pointing at the QX palette ---- */
+  --brand-primary: var(--qx-primary);
+  --brand-primary-strong: var(--qx-primary);
+  --brand-primary-hover: var(--qx-primary-hover);
+  --brand-accent: var(--qx-accent);
+  --brand-accent-strong: var(--qx-flame-2);
+  --brand-crimson: var(--qx-flame-3);
+  --brand-ink: var(--qx-text);
+  --brand-surface: var(--qx-bg);
+  --brand-muted: var(--qx-muted);
+  /* The ink scale used to paint the sidebar and lesson stage dark. In the cream
+     theme those areas are raised cream with dark text. */
+  --ink-900: var(--qx-raised); --ink-850: var(--qx-raised); --ink-800: var(--qx-text); --ink-750: var(--qx-card);
+  --ink-700: var(--qx-card); --ink-650: var(--qx-raised-2); --ink-600: var(--qx-border); --ink-500: var(--qx-border-strong);
+  --ink-text: var(--qx-text);
+  --ink-muted: var(--qx-muted);
+  --ink-faint: var(--qx-faint);
+  --danger-on-ink: var(--danger);
+  --ok-on-ink: var(--ok);
+  --brand-gradient: var(--qx-gradient);
 
   /* Status — each 4.5:1 or better on white and on its own background */
   --ok: #287045;      --ok-bg: #E6F3EB;
   --warn: #9A5B00;    --warn-bg: #FBF0DD;
-  --danger: #B42318;  --danger-bg: #FCE8E6;
+  --danger: #8A2C0D;  --danger-bg: #FBECE4;  /* rust, darker than the brand red and always shown with an icon */
   --info: #2F5F8A;    --info-bg: #E6EEF6;
 
   /* ---- Accent scale (used across the app) mapped onto the brand ---- */
-  --accent-50:  #FEF3EA;
-  --accent-100: #FDE3CF;
-  --accent-200: #FBC9A3;
-  --accent-300: #FAAE73;
-  --accent-400: #F89833;  /* logo orange */
-  --accent-500: #F1592D;  /* logo orange-red */
-  --accent-600: #E73B2B;  /* logo red — primary */
-  --accent-700: #C4302A;  /* strong — text and fills */
-  --accent-800: #A8203C;  /* hover / crimson ink */
-  --accent-900: #7D1A2E;  /* deepest crimson */
+  --accent-50:  var(--qx-accent-tint);   /* warm cards and washes: orange as a fill */
+  --accent-100: var(--qx-primary-tint);
+  --accent-200: var(--qx-border);
+  --accent-300: var(--qx-flame-1);   /* fill only */
+  --accent-400: var(--qx-flame-1);   /* fill only */
+  --accent-500: var(--qx-flame-2);   /* fill only */
+  --accent-600: var(--qx-primary);
+  --accent-700: var(--qx-primary);
+  --accent-800: var(--qx-primary-hover);
+  --accent-900: var(--qx-primary-press);
 
   /* --gradient-accent carries white text (buttons, chat bubbles): its
      lightest point #C4302A is 5.52:1 with white. --gradient-accent-vivid is
      the full logo sweep, only where nothing reads on top of it. */
-  --gradient-accent: linear-gradient(135deg, var(--accent-700) 0%, var(--accent-800) 100%);
-  --gradient-accent-hover: linear-gradient(135deg, var(--accent-800) 0%, var(--accent-900) 100%);
+  --gradient-accent: var(--qx-primary);            /* one flat main-button colour; gradients are for highlights only */
+  --gradient-accent-hover: var(--qx-primary-hover);
   --gradient-accent-vivid: var(--brand-gradient);
   --gradient-accent-wash: linear-gradient(135deg, rgba(248,152,51,0.14) 0%, rgba(241,89,45,0.08) 50%, rgba(188,31,61,0.06) 100%);
-  --shadow-accent-glow: 0 8px 24px -8px rgba(231, 59, 43, 0.40);
-  --shadow-accent-glow-lg: 0 16px 40px -12px rgba(231, 59, 43, 0.45);
+  --shadow-accent-glow: 0 6px 18px -8px rgba(196, 48, 42, 0.30);
+  --shadow-accent-glow-lg: 0 12px 30px -12px rgba(196, 48, 42, 0.32);
 
-  /* Accent for text, icons and links on the page background: 6.75:1 light, 7.97:1 dark. */
-  --accent-ink: var(--accent-800);
+  /* Accent for text, icons and links on the page background: 5.24:1 on cream. */
+  --accent-ink: var(--qx-primary);
 
   /* ---- Base surfaces — light mode (default) ---- */
   --color-bg: var(--brand-surface);
-  --color-bg-alt: #F3EFEA;
-  --color-surface: #FFFFFF;
-  --color-surface-2: #F0EBE5;
-  --color-border: #E6E0D9;
-  --color-border-strong: #D3CBC2;
-  --color-text: var(--brand-ink);
-  --color-text-muted: var(--brand-muted);
-  --color-text-faint: #7A848D;      /* hints only: 3.9:1, never body text */
-  --color-overlay: rgba(23, 34, 43, 0.45);
+  --color-bg-alt: var(--qx-raised);
+  --color-surface: var(--qx-card);
+  --color-surface-2: var(--qx-raised);
+  --color-border: var(--qx-border);
+  --color-border-strong: var(--qx-border-strong);
+  --color-text: var(--qx-text);
+  --color-text-muted: var(--qx-muted);
+  --color-text-faint: var(--qx-faint);
+  --color-overlay: rgba(31, 30, 29, 0.40);
 
   /* ---- Semantic status colors (older names, kept for existing screens) ---- */
   --status-success: var(--ok);
@@ -99,8 +138,8 @@
   --status-info-bg: var(--info-bg);
   --status-warning: var(--warn);
   --status-warning-bg: var(--warn-bg);
-  --status-neutral: #5B6670;
-  --status-neutral-bg: #ECE8E3;
+  --status-neutral: var(--qx-muted);
+  --status-neutral-bg: var(--qx-raised);
   --status-danger: var(--danger);
   --status-danger-bg: var(--danger-bg);
 
@@ -169,9 +208,9 @@
   --radius-full: 999px;
 
   /* ---- Shadows (warm-tinted, never pure black) ---- */
-  --shadow-sm: 0 1px 2px rgba(23, 34, 43, 0.06);
-  --shadow-md: 0 6px 16px -4px rgba(23, 34, 43, 0.10);
-  --shadow-lg: 0 16px 36px -10px rgba(23, 34, 43, 0.14);
+  --shadow-sm: 0 1px 2px rgba(31, 30, 29, 0.05);
+  --shadow-md: 0 4px 14px -4px rgba(31, 30, 29, 0.08);
+  --shadow-lg: 0 12px 30px -10px rgba(31, 30, 29, 0.12);
 
   /* ---- Motion ---- */
   --transition-fast: 150ms ease;
@@ -192,26 +231,30 @@
 }
 
 [data-theme='dark'] {
-  /* Dark set built on the logo ink. Text 15.6:1, muted 8.3:1, accent ink 8.0:1 on --color-bg. */
-  --brand-surface: #121A21;
-  --brand-muted: #A9B4BD;
+  /* Opt-in dark set (theme toggle). Warm near-black from the logo wordmark, no blue-dark surfaces. */
+  --brand-surface: #1A1917;
+  --brand-muted: #B3AFA6;
   --brand-primary-strong: #FF7A5C;  /* links and outlines on dark: 7.3:1 */
   --brand-primary-hover: #FF9A80;
-  --ok: #7CC99A;      --ok-bg: #1C2E25;
-  --warn: #E8B05A;    --warn-bg: #33291A;
-  --danger: #FF8A7A;  --danger-bg: #3A201D;
-  --info: #8FBBE0;    --info-bg: #1C2A37;
+  --ok: #7CC99A;      --ok-bg: #1D2A22;
+  --warn: #E8B05A;    --warn-bg: #322818;
+  --danger: #FF8A7A;  --danger-bg: #3A221C;
+  --info: #8FBBE0;    --info-bg: #1E2630;
 
-  --color-bg: #121A21;
-  --color-bg-alt: #16212A;
-  --color-surface: #1B252E;
-  --color-surface-2: #22303B;
-  --color-border: #2C3843;
-  --color-border-strong: #3A4753;
-  --color-text: #F5F1EC;
-  --color-text-muted: #A9B4BD;
-  --color-text-faint: #7D8994;
+  --color-bg: #1A1917;
+  --color-bg-alt: #211F1D;
+  --color-surface: #262422;
+  --color-surface-2: #2E2C29;
+  --color-border: #3A3733;
+  --color-border-strong: #5A5650;
+  --color-text: #F3F0EA;
+  --color-text-muted: #B3AFA6;
+  --color-text-faint: #8F8B83;
   --color-overlay: rgba(0, 0, 0, 0.6);
+  --qx-bg: #1A1917; --qx-card: #262422; --qx-raised: #211F1D; --qx-raised-2: #2E2C29;
+  --qx-border: #3A3733; --qx-border-strong: #8A857C; --qx-text: #F3F0EA; --qx-muted: #B3AFA6; --qx-faint: #A29E95;
+  --qx-primary: #FF7A5C; --qx-primary-hover: #FF9A80; --qx-primary-press: #FFB3A0; --qx-primary-tint: #3A231E; --qx-on-primary: #1A1917;
+  --qx-gold-bg: #3A3020; --qx-gold-ink: #E6C78F; --qx-code-bg: #211F1D; --qx-code-ink: #EAE6DE; --qx-code-line: #33281C;
 
   --status-success: var(--ok);
   --status-success-bg: var(--ok-bg);
@@ -219,8 +262,8 @@
   --status-info-bg: var(--info-bg);
   --status-warning: var(--warn);
   --status-warning-bg: var(--warn-bg);
-  --status-neutral: #A9B4BD;
-  --status-neutral-bg: #22303B;
+  --status-neutral: #B3AFA6;
+  --status-neutral-bg: #2E2C29;
   --status-danger: var(--danger);
   --status-danger-bg: var(--danger-bg);
 

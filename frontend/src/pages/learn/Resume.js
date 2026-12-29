@@ -15,12 +15,12 @@ import { Select } from '../../components/shared/ui';
 import { useUiLang } from '../../context/UiLangContext';
 import { LoadingRows } from '../../components/shared/EmptyState';
 const TEMPLATES = [
-  { id: 'classic', name: 'Classic', thumb: { borderTop: '6px solid var(--accent-800)' } },
-  { id: 'modern', name: 'Modern', thumb: { borderLeft: '16px solid #201F1A' } },
+  { id: 'classic', name: 'Classic', thumb: { borderTop: '6px solid var(--qx-primary)' } },
+  { id: 'modern', name: 'Modern', thumb: { borderLeft: '16px solid var(--qx-text)' } },
   { id: 'compact', name: 'Compact', thumb: { background: 'repeating-linear-gradient(var(--color-bg-alt) 0 6px, var(--color-border) 6px 8px)' } }
 ];
 const SECTION_NAMES = { summary: 'Summary', skills: 'Skills', projects: 'Projects', education: 'Education', experience: 'Experience', certifications: 'Certifications', capability_record: 'Capability record' };
-const ACCENT = { classic: '#C4302A', modern: '#201F1A', compact: '#3B5A75' };
+const ACCENT = { classic: 'var(--qx-primary)', modern: 'var(--qx-text)', compact: 'var(--info)' };
 
 function orderBy(list, order) {
   if (!order) return list;
@@ -184,12 +184,12 @@ export default function Resume() {
     projects: (
       <div className="ln-col" style={{ gap: 6 }}><H>{t('learn.resume.h.projects')}</H>
         {(p.projects || []).length === 0
-          ? <div style={{ padding: '10px 12px', border: '1px dashed #D6CDB6', borderRadius: 6, fontSize: 11, color: '#6B6659' }}>{t('learn.resume.addProjectProfileWill')}</div>
+          ? <div style={{ padding: '10px 12px', border: '1px dashed var(--qx-border-strong)', borderRadius: 6, fontSize: 11, color: 'var(--qx-muted)' }}>{t('learn.resume.addProjectProfileWill')}</div>
           : p.projects.map(pr => <p key={pr.title}><b>{pr.title}</b>{pr.description ? ` — ${pr.description}` : ''}{(pr.tools || []).length ? ` (${pr.tools.join(', ')})` : ''}{pr.link_url ? ` · ${pr.link_url}` : ''}</p>)}
       </div>),
     education: (p.education || []).length > 0 && (
       <div className="ln-col" style={{ gap: 6 }}><H>{t('learn.resume.h.education')}</H>
-        {p.education.map(e => <div key={e.degree} className="ln-between" style={{ fontSize: 11.5 }}><span><b>{e.degree}</b>{e.institution_name ? ` · ${e.institution_name}` : ''}{e.city ? `, ${e.city}` : ''}{e.grade ? ` · ${e.grade}` : ''}</span><span style={{ color: '#6B6659' }}>{[e.start_year, e.end_year].filter(Boolean).join('–')}</span></div>)}
+        {p.education.map(e => <div key={e.degree} className="ln-between" style={{ fontSize: 11.5 }}><span><b>{e.degree}</b>{e.institution_name ? ` · ${e.institution_name}` : ''}{e.city ? `, ${e.city}` : ''}{e.grade ? ` · ${e.grade}` : ''}</span><span style={{ color: 'var(--qx-muted)' }}>{[e.start_year, e.end_year].filter(Boolean).join('–')}</span></div>)}
       </div>),
     experience: (p.experience || []).length > 0 && (
       <div className="ln-col" style={{ gap: 6 }}><H>{t('learn.resume.h.experience')}</H>
@@ -203,7 +203,7 @@ export default function Resume() {
     capability_record: (
       <div className="ln-col" style={{ gap: 6 }}><H>{t('learn.resume.h.capabilityRecord')}</H>
         <p>{p.engagement_title}{p.institution_name ? `, ${p.institution_name}` : ''} {' '}{t('learn.resume.viaQubirex')}{' '} {record.nodes_mastered ?? 0} {' '}{t('learn.resume.of')}{' '} {record.total_nodes ?? 0} {' '}{t('learn.resume.skillNodesMastered')}{(record.clusters_done || []).length ? ` · ${t('learn.resume.groupsComplete', { list: record.clusters_done.join(', ') })}` : ''}.</p>
-        <span style={{ fontSize: 10.5, color: '#6B6659' }}>{t('learn.resume.eachVerifiedSkillWas')}</span>
+        <span style={{ fontSize: 10.5, color: 'var(--qx-muted)' }}>{t('learn.resume.eachVerifiedSkillWas')}</span>
       </div>)
   };
 
@@ -288,7 +288,7 @@ export default function Resume() {
           <article aria-label={t('learn.resume.resumePreview')} className={`ln-a4 tpl-${template}`}>
             <div className="ln-col" style={{ gap: 4, paddingBottom: 12, borderBottom: `2px solid ${accent}` }}>
               <span style={{ fontFamily: 'var(--font-display)', fontSize: 28, fontWeight: 600, letterSpacing: '-0.01em' }}>{p.name}</span>
-              <span style={{ fontSize: 12, color: '#3A3833' }}>{contact || t('learn.resume.addEmailPhoneCity')}</span>
+              <span style={{ fontSize: 12, color: 'var(--qx-muted)' }}>{contact || t('learn.resume.addEmailPhoneCity')}</span>
             </div>
             {sections.filter(s => s.on).map(s => blocks[s.key] ? <React.Fragment key={s.key}>{blocks[s.key]}</React.Fragment> : null)}
           </article>
