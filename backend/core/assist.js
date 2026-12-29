@@ -9,7 +9,8 @@
 // The model may only link to pages listed in the facts. Without a model the
 // common questions are still answered from the same facts.
 import * as dal from './db/dal.js';
-import { generate, aiNotConfigured, aiUnavailableMessage } from './ai/gateway.js';
+import { generate, generateStream, aiNotConfigured, aiUnavailableMessage } from './ai/gateway.js';
+import { logger } from './logger.js';
 import { cohortReadiness, summarise, BAND_LABEL, BANDS } from './readiness/cohort.js';
 import { liveStatus } from './institutionActivity.js';
 import { mapSeq } from './util/seq.js';
@@ -177,42 +178,137 @@ function quickAnswer(q, facts, links) {
   return null;
 }
 
-/**
- * @returns {Promise<{answer: string, links: {label: string, href: string}[], source: 'model'|'facts'}>}
- */
-export async function ask(req, { question, lang }) {
+// ─── Speed (Fault 5, Sasi's fix list) ───────────────────────────────────────
+// A study question ("for i in range(1,5): print(i) lo 5 enduku print
+// avvatledu?") does not need the learner's progress facts, which cost a
+// dozen database queries (readiness for the whole cohort, the journey). Only
+// questions about progress, the Passport, jobs, reviews or the app fetch them,
+// and those facts are kept for a minute per person.
+const PROGRESS = /\b(ready|readiness|passport|next|review|reviews|progress|job|jobs|placement|apply|applied|employer|certificate|score|rank|college|cohort|batch|nearly|quiet|role|roles|path|record|due|stage|requests?|interview|a[0-3]|l[1-4])\b|నేను|నా |నాకు|నన్ను|मैं|मेरा|मेरी|मेरे|मुझे/iu;
+const STUDY = /[()=:[\]{}<>+*%#]|\b(range|loop|loops|for|while|print|if|elif|else|def|function|method|variable|list|tuple|dict|dictionary|set|class|object|error|exception|index|return|string|str|int|float|array|java|python|sql|code|program|syntax|output|input|why|enduku|endhuku|kyun|kyon|ela|kaise|ante|matlab)\b|రేంజ్|లూప్|ప్రింట్|పైథాన్|పెథాన్|జావా|కోడ్|ఎర్రర్|ఎందుకు|వేరియబుల్|ఫంక్షన్|लूप|प्रिंट|पायथन|जावा|कोड|एरर|क्यों|वेरिएबल|फ़ंक्शन/iu;
+export const isStudyQuestion = (q, { learner = true, fromLessons = null } = {}) => learner && (!!fromLessons || STUDY.test(q)) && !PROGRESS.test(q);
+
+const factsCache = new Map(); // `${actor}:${id}` → { at, value }
+const FACTS_TTL_MS = 60000;
+async function cachedContext(req) {
+  const key = `${req.session?.actor_type}:${req.session?.actor_id || req.user?.id}:${req.session?.institution_id || ''}`;
+  const hit = factsCache.get(key);
+  if (hit && Date.now() - hit.at < FACTS_TTL_MS) return hit.value;
+  const value = await contextFor(req);
+  factsCache.set(key, { at: Date.now(), value });
+  if (factsCache.size > 500) factsCache.delete(factsCache.keys().next().value);
+  return value;
+}
+export const _resetFactsCache = () => factsCache.clear();
+// The links a study answer may use, without the database.
+const STUDY_LINKS = [{ label: 'Explore topics', href: '/learn/topics' }, { label: 'Skill path', href: '/learn/record' }];
+
+/** What the prompt needs: language, facts (only when the question needs them), lesson text, allowed links, timings. */
+async function prepare(req, { question, lang }) {
+  const t0 = Date.now();
   const q = String(question || '').trim().slice(0, 500);
-  const { facts, links } = await contextFor(req);
-  // Learners: the answer follows their learning language unless they pick
-  // another in the Ask box. The question may be in any language or script.
   const learner = req.session?.actor_type === 'learner';
   const chosen = lang && LANG[lang] ? lang : (learner ? (req.user?.learning_language || req.user?.language || 'telugu') : 'en');
   const language = LANG[chosen] || 'English';
   const fromLessons = learner ? lessonAnswer(q, CODE[chosen] || 'en', chosen) : null;
+  const study = isStudyQuestion(q, { learner, fromLessons });
+  const { facts, links } = study ? { facts: {}, links: STUDY_LINKS } : await cachedContext(req);
   const allowed = new Map(links.map(l => [l.href, l]));
-  try {
-    const r = await generate({
-      task: 'ASSIST.ask', thinking: false, maxTokens: 1500, temperature: 0.2, institutionId: req.session?.institution_id || null,
-      schema: { required: ['answer'] },
-      system: `You are Ask Qubirex, the help box inside the Qubirex app. Answer in ${language}, in two to four short, plain sentences, whatever language or script the question is written in (it may be Telugu or Hindi typed in English letters). Keep code, skill names and English technical words (loop, function, JOIN) in English.
+  if (fromLessons) allowed.set(fromLessons.links[0].href, fromLessons.links[0]);
+  return { q, learner, chosen, language, fromLessons, study, facts, links, allowed, timing: { started: t0, ctx_ms: Date.now() - t0 } };
+}
+
+function systemPrompt({ language, fromLessons, links, facts }, format) {
+  return `You are Ask Qubirex, the help box inside the Qubirex app. Answer in ${language}, in two to four short, plain sentences, whatever language or script the question is written in (it may be Telugu or Hindi typed in English letters). Keep code, skill names and English technical words (loop, function, JOIN) in English.
 ${fromLessons ? `If the question is about a study topic, explain it simply using this lesson text: ${fromLessons.answer} — and include the lesson link ${fromLessons.links[0].href}.\n` : ''}For questions about the learner's progress or the app, use ONLY the facts below and the glossary. If the facts do not answer the question, say so plainly and suggest where to look. Never invent names, numbers or people.
 Plain words: no jargon. Groups smaller than 5 people: say "too few to show" instead of naming them, except a staff member's own students.
 Links: you may include up to 2, chosen ONLY from this list (copy href exactly): ${JSON.stringify(links)}
-Respond ONLY with JSON: {"answer": "...", "links": [{"label": "...", "href": "..."}]}
+${format === 'json'
+    ? 'Respond ONLY with JSON: {"answer": "...", "links": [{"label": "...", "href": "..."}]}'
+    : 'Write the answer as plain text (no JSON, no markdown headings). If you include links, put them on one last line exactly like: LINKS: /first/href /second/href'}
 
 FACTS: ${JSON.stringify(facts)}
-GLOSSARY: ${JSON.stringify(GLOSSARY)}`,
-      input: q
+GLOSSARY: ${JSON.stringify(GLOSSARY)}`;
+}
+
+/** The same fallbacks for both ways of asking: lesson text, a quick fact answer, or the AI's own message. */
+function fallback(p, err) {
+  if (p.fromLessons) return { ...p.fromLessons, language: p.chosen };
+  const quick = quickAnswer(p.q, p.facts, p.links);
+  if (quick) return { ...quick, source: 'facts' };
+  if (err?.code === 'demo_limit' || err?.cause?.code === 'demo_limit') return { answer: aiUnavailableMessage(err), links: [], source: 'facts' };
+  if (aiNotConfigured(err)) return { answer: 'Ask Qubirex needs the AI model, which is not set up on this deployment yet. Try Help for common questions.', links: [], source: 'facts' };
+  return null;
+}
+
+/** One log line per question: where the time went, never the question or the answer. */
+function logTiming(req, p, extra) {
+  const total = Date.now() - p.timing.started;
+  const line = { actor: req.session?.actor_type || 'public', study: p.study, lessons: !!p.fromLessons, ctx_ms: p.timing.ctx_ms, ...extra, total_ms: total, region: process.env.VERCEL_REGION || null };
+  (req.log || logger).info('assist.timing', line);
+  return total;
+}
+
+export async function ask(req, { question, lang }) {
+  const p = await prepare(req, { question, lang });
+  const m0 = Date.now();
+  try {
+    const r = await generate({
+      task: 'ASSIST.ask', thinking: false, maxTokens: 1500, temperature: 0.2, institutionId: req.session?.institution_id || null,
+      schema: { required: ['answer'] }, system: systemPrompt(p, 'json'), input: p.q
     });
-    if (fromLessons) allowed.set(fromLessons.links[0].href, fromLessons.links[0]);
-    const out = (r.json.links || []).filter(l => allowed.has(l?.href)).slice(0, 2).map(l => allowed.get(l.href));
-    return { answer: String(r.json.answer || '').trim(), links: out, source: 'model', language: chosen };
+    const out = (r.json.links || []).filter(l => p.allowed.has(l?.href)).slice(0, 2).map(l => p.allowed.get(l.href));
+    const ms = logTiming(req, p, { model_ms: Date.now() - m0, source: 'model', ok: true });
+    return { answer: String(r.json.answer || '').trim(), links: out, source: 'model', language: p.chosen, ms };
   } catch (err) {
-    if (fromLessons) return { ...fromLessons, language: chosen };
-    const quick = quickAnswer(q, facts, links);
-    if (quick) return { ...quick, source: 'facts' };
-    if (err?.code === 'demo_limit') return { answer: aiUnavailableMessage(err), links: [], source: 'facts' };
-    if (aiNotConfigured(err)) return { answer: 'Ask Qubirex needs the AI model, which is not set up on this deployment yet. Try Help for common questions.', links: [], source: 'facts' };
+    const fb = fallback(p, err);
+    const ms = logTiming(req, p, { model_ms: Date.now() - m0, source: fb?.source || 'error', ok: !!fb, error: err?.code || 'failed' });
+    if (fb) return { ...fb, ms };
+    throw err;
+  }
+}
+
+// "LINKS: /a /b" on the last line is links, not text: never shown while it streams.
+// How long a streamed answer may take: the first words within 8 s, all of it within 20 s.
+export const ASK_LIMITS = { firstTokenMs: 8000, totalMs: 20000 };
+const LINKS_LINE = /\n?\s*LINKS:\s*([^\n]*)\s*$/i;
+/**
+ * Ask, streaming (Fault 5). send({ t: 'delta', text }) while the answer is
+ * written, then send({ t: 'done', answer, links, source, ms, first_ms }).
+ * If the AI fails before writing anything, the usual fallback answer is sent
+ * as 'done'; if it fails part-way, an error is thrown and the route says so.
+ */
+export async function askStream(req, { question, lang }, send) {
+  const p = await prepare(req, { question, lang });
+  const m0 = Date.now();
+  let full = '';
+  let shown = 0;
+  const flush = (final) => {
+    // Hold back a last line that is (or may become) the LINKS line.
+    let visible = full;
+    if (!final) {
+      const nl = full.lastIndexOf('\n');
+      const tail = full.slice(nl + 1).trimStart();
+      if ('LINKS:'.startsWith(tail.slice(0, 6).toUpperCase()) || /^LINKS:/i.test(tail)) visible = full.slice(0, nl + 1);
+    } else visible = full.replace(LINKS_LINE, '');
+    if (visible.length > shown) { send({ t: 'delta', text: visible.slice(shown) }); shown = visible.length; }
+  };
+  try {
+    const r = await generateStream({
+      task: 'ASSIST.ask', thinking: false, maxTokens: 1200, temperature: 0.2, institutionId: req.session?.institution_id || null,
+      system: systemPrompt(p, 'text'), input: p.q
+    }, (d) => { full += d; flush(false); }, ASK_LIMITS);
+    full = r.text || full;
+    flush(true);
+    const hrefs = (LINKS_LINE.exec(full)?.[1] || '').split(/\s+/).filter(Boolean);
+    const links = hrefs.filter(h => p.allowed.has(h)).slice(0, 2).map(h => p.allowed.get(h));
+    const answer = full.replace(LINKS_LINE, '').trim();
+    const ms = logTiming(req, p, { first_ms: r.firstMs, model_ms: Date.now() - m0, source: 'model', ok: true, streamed: true });
+    send({ t: 'done', answer, links, source: 'model', language: p.chosen, ms, first_ms: r.firstMs == null ? null : r.firstMs + p.timing.ctx_ms });
+  } catch (err) {
+    const fb = shown === 0 ? fallback(p, err) : null;
+    const ms = logTiming(req, p, { model_ms: Date.now() - m0, source: fb?.source || 'error', ok: !!fb, streamed: true, shown, error: err?.code || err?.cause?.code || 'failed' });
+    if (fb) return send({ t: 'done', ...fb, ms, first_ms: ms });
     throw err;
   }
 }

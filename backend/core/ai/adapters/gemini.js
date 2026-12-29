@@ -350,3 +350,53 @@ export async function voiceDiagnosis({ voice = 'Kore', fresh = false } = {}) {
   }
   return { slots };
 }
+
+// ─── Streaming text (Fault 5, Sasi's fix list: Ask Qubirex answers as it writes) ──
+// onDelta(text) gets each piece as it arrives. The first piece must come within
+// firstTokenMs and the whole answer within totalMs, or the call is stopped.
+// A call that stops BEFORE any text may be retried (once per key, by keyPool);
+// one that stops after text was shown is never retried (status 499 =
+// "request", see keyPool.classify), so no text is ever repeated.
+export async function stream(req, onDelta, { firstTokenMs = 8000, totalMs = 20000 } = {}) {
+  return withGeminiKey(async (key, { slot }) => {
+    const client = clientFor(key, slot);
+    let emitted = 0;
+    const once = async (noThinking) => {
+      const ac = new AbortController();
+      const total = setTimeout(() => ac.abort(), totalMs);
+      let first = setTimeout(() => ac.abort(), firstTokenMs);
+      try {
+        const m = client.getGenerativeModel({
+          model: req.model, systemInstruction: req.system,
+          generationConfig: { temperature: req.temperature ?? 0.2, maxOutputTokens: req.maxTokens || 1024, responseMimeType: 'text/plain', ...(noThinking ? { thinkingConfig: { thinkingBudget: 0 } } : {}) }
+        });
+        const res = await m.generateContentStream(req.input, { signal: ac.signal });
+        let text = '';
+        for await (const chunk of res.stream) {
+          let d = '';
+          try { d = chunk.text(); } catch { d = ''; }
+          if (!d) continue;
+          if (first) { clearTimeout(first); first = null; }
+          emitted += d.length; text += d;
+          onDelta(d);
+        }
+        const out = await res.response;
+        const usage = out.usageMetadata || {};
+        return { text, modelVersion: out.modelVersion || req.model, tokensIn: usage.promptTokenCount ?? null, tokensOut: usage.candidatesTokenCount ?? null, truncated: out.candidates?.[0]?.finishReason === 'MAX_TOKENS' };
+      } catch (err) {
+        const e = ac.signal.aborted ? Object.assign(new Error(emitted ? 'The answer stream timed out' : 'No answer started in time (timeout)'), { code: 'timeout' }) : err;
+        if (emitted) throw Object.assign(e, { status: 499, code: e.code || 'stream_broken' });
+        throw e;
+      } finally {
+        clearTimeout(total);
+        if (first) clearTimeout(first);
+      }
+    };
+    try {
+      return await once(req.thinking === false);
+    } catch (err) {
+      if (!emitted && req.thinking === false && err?.status === 400 && /thinking/i.test(String(err.message))) return once(false);
+      throw upstream(err);
+    }
+  }, { purpose: 'text', label: req.task || 'stream', budgetMs: totalMs });
+}

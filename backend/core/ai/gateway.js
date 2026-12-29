@@ -383,3 +383,37 @@ export async function recordVoiceMetric({ firstMs, turnMs = null, chars = null, 
   await logCall({ task: 'CLIENT.voice_first_audio', adapter: 'client', model: 'browser', ms: firstMs, status: 'ok', institutionId, tokensIn: chars });
   if (turnMs != null) await logCall({ task: 'CLIENT.voice_turn', adapter: 'client', model: 'browser', ms: turnMs, status: 'ok', institutionId });
 }
+
+/**
+ * Streaming text (Fault 5): like generate() — same routing, spend cap, demo
+ * budget and model_calls log — but onDelta(text) gets the answer as it is
+ * written. Adapters without streaming (mock, scripted) answer in one piece.
+ * → { text, modelId, adapter, firstMs, ms }
+ */
+export async function generateStream(req, onDelta, { firstTokenMs = 8000, totalMs = 20000 } = {}) {
+  if (!req?.task) throw new GatewayError('unknown_task', 'generateStream() needs a task');
+  req = withStyle(req);
+  const r = route(req.task);
+  if (!FREE_ADAPTERS.has(r.adapter) && await spendCapReached()) {
+    logger.warn('ai.spend_cap_reached', { task: req.task, alert: true });
+    throw new GatewayError('spend_cap', 'The AI budget for this period is used up.');
+  }
+  const sandbox = currentSandbox();
+  if (sandbox && r.adapter !== 'scripted') await chargeDemoAi(sandbox, { calls: 1 });
+  const adapter = ADAPTERS[r.adapter];
+  const started = Date.now();
+  let firstMs = null;
+  const delta = (d) => { if (firstMs === null) firstMs = Date.now() - started; onDelta(d); };
+  const base = { task: req.task, adapter: r.adapter, model: r.model, promptId: req.promptId, promptVersion: req.promptVersion, institutionId: req.institutionId };
+  try {
+    const out = adapter.stream
+      ? await adapter.stream({ ...req, model: r.model }, delta, { firstTokenMs, totalMs })
+      : await withTimeout(adapter.generate({ ...req, model: r.model }), totalMs).then((o) => { if (o.text) delta(o.text); return o; });
+    const ms = Date.now() - started;
+    await logCall({ ...base, ms, status: out.truncated ? 'truncated' : 'ok', modelVersion: out.modelVersion, tokensIn: out.tokensIn, tokensOut: out.tokensOut });
+    return { text: out.text, modelId: r.model, adapter: r.adapter, firstMs, ms };
+  } catch (err) {
+    await logCall({ ...base, ms: Date.now() - started, status: 'error', error: String(err.message).slice(0, 300) });
+    throw err instanceof GatewayError ? err : Object.assign(new GatewayError(err?.code === 'timeout' ? 'timeout' : 'upstream', 'The model call failed', err), { status: err?.status });
+  }
+}

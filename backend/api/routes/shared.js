@@ -3,6 +3,7 @@
 //   POST /api/notifications/read-all
 //   PUT  /api/notifications/channels     { email, whatsapp, sms }
 //   POST /api/assist/ask                 { question, lang } → Ask Qubirex (own data only)
+//   POST /api/assist/ask/stream          { question, lang } → the same, streamed as NDJSON (Fault 5)
 //   POST /api/help/contact               { type, message, reply_to? } (signed in or not)
 //   GET  /api/help/status                is the service up (public)
 //   GET  /api/glossary                   the plain-words glossary (public)
@@ -14,7 +15,7 @@ import { authenticate } from '../middleware/auth.js';
 import { loadStaff } from '../middleware/staff.js';
 import { rateLimit } from '../middleware/rateLimit.js';
 import { listFor, markAllRead, setChannels } from '../../core/notify.js';
-import { ask, GLOSSARY } from '../../core/assist.js';
+import { ask, askStream, GLOSSARY } from '../../core/assist.js';
 import { aiNotConfigured, aiUnavailableMessage, synthesize } from '../../core/ai/gateway.js';
 import { hit, clientIp } from '../middleware/rateLimit.js';
 import { SAMPLE_LESSON } from '../../core/sampleLesson.js';
@@ -44,12 +45,32 @@ router.post('/assist/ask', signedIn, withStaff, askLimit, async (req, res) => {
   const question = String(req.body?.question || '').trim();
   if (!question) return res.status(400).json({ error: 'Type or say a question.' });
   try {
+    // out.ms: the time taken (the app's Server-Timing header covers the whole request).
     res.json(await ask(req, { question, lang: req.body?.lang }));
   } catch (err) {
     if (aiNotConfigured(err)) return res.status(503).json({ error: aiUnavailableMessage(err) });
     req.log?.warn?.('assist.failed', { error: err.message });
     res.status(502).json({ error: 'Ask Qubirex could not answer right now. Please try again.' });
   }
+});
+
+// Fault 5: the answer arrives as it is written (one JSON object per line).
+// Lines: {"t":"delta","text"} … then {"t":"done","answer","links","ms"} or
+// {"t":"error","error","error_id"}. Same limits as /assist/ask.
+router.post('/assist/ask/stream', signedIn, withStaff, askLimit, async (req, res) => {
+  const question = String(req.body?.question || '').trim();
+  if (!question) return res.status(400).json({ error: 'Type or say a question.' });
+  res.status(200);
+  res.set({ 'Content-Type': 'application/x-ndjson; charset=utf-8', 'Cache-Control': 'no-cache, no-transform', 'X-Accel-Buffering': 'no' });
+  res.flushHeaders?.();
+  const send = (obj) => { if (!res.writableEnded) res.write(`${JSON.stringify(obj)}\n`); };
+  try {
+    await askStream(req, { question, lang: req.body?.lang }, send);
+  } catch (err) {
+    req.log?.warn?.('assist.failed', { error: err.message, code: err.code || err.cause?.code, streamed: true });
+    send({ t: 'error', error: 'Ask Qubirex could not answer right now. Please try again.', error_id: String(req.id).slice(0, 8) });
+  }
+  res.end();
 });
 
 const REPLY_RE = /^([^\s@]+@[^\s@]+\.[^\s@]+|\+?[\d\s-]{7,20})$/;
@@ -82,9 +103,15 @@ router.post('/help/contact', contactLimit, maybeSignedIn, async (req, res) => {
 
 router.get('/help/status', async (req, res) => {
   let db = false;
-  try { await dal.one('SELECT 1 AS ok'); db = true; } catch { db = false; }
+  // Fault 5: one database round trip, timed, from the server's region (VERCEL_REGION),
+  // to judge whether moving the server nearer India would help (no data is read).
+  const trips = [];
+  try {
+    for (let i = 0; i < 3; i += 1) { const t0 = Date.now(); await dal.one('SELECT 1 AS ok'); trips.push(Date.now() - t0); }
+    db = true;
+  } catch { db = false; }
   res.set('Cache-Control', 'no-store');
-  res.json({ ok: db, database: db, ai: hasGeminiKey(), checked_at: new Date().toISOString() });
+  res.json({ ok: db, database: db, ai: hasGeminiKey(), db_roundtrip_ms: trips.length ? Math.min(...trips) : null, server_region: process.env.VERCEL_REGION || null, checked_at: new Date().toISOString() });
 });
 
 router.get('/glossary', (req, res) => res.json(GLOSSARY));

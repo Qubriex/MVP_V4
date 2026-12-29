@@ -5,7 +5,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Mic, Send, Info } from 'lucide-react';
-import api from '../../utils/api';
+import { streamAsk } from '../../utils/askStream';
 import { useSpeechInput } from '../../utils/voice';
 import { errMsg } from '../../utils/errors';
 import Drawer from './Drawer';
@@ -50,16 +50,39 @@ export default function AskQubirex({ side = 'learner', onClose, initialLang = 'e
   const code = SUGGEST_CODE[current] || 'en';
   const bcp47 = BCP47[code];
 
+  // Fault 5: the answer appears as it is written. "Still working…" after 5 s
+  // with nothing yet; stopped at 25 s with "Try again". Never loading forever.
+  const [slow, setSlow] = useState(false);
+  const [retry, setRetry] = useState(null); // { text, as } of the question that failed
+  const ctrl = React.useRef(null);
+  React.useEffect(() => () => ctrl.current?.abort(), []);
   const askIt = async (question, { as = current, again = false } = {}) => {
     const text = String(question || '').trim();
     if (!text || busy) return;
-    setQ(''); setError(''); setBusy(true);
+    setQ(''); setError(''); setRetry(null); setSlow(false); setBusy(true);
     if (!again) setThread(t => [...t, { who: 'you', text }]);
+    const ac = new AbortController();
+    ctrl.current = ac;
+    const started = Date.now();
+    let got = false;
+    const slowTimer = setTimeout(() => { if (!got) setSlow(true); }, 5000);
+    const stopTimer = setTimeout(() => ac.abort(), 25000);
+    // The answer being written is the last message, marked live.
+    const write = (patch) => setThread(t => {
+      const last = t[t.length - 1];
+      return last?.live ? [...t.slice(0, -1), { ...last, ...patch(last) }] : [...t, { who: 'qbx', text: '', links: [], live: true, ...patch({ text: '' }) }];
+    });
     try {
-      const r = await api.post('/assist/ask', { question: text, lang: as });
-      setThread(t => [...t, { who: 'qbx', text: r.data.answer, links: r.data.links || [] }]);
-    } catch (e) { setError(errMsg(e, t('shared.askQubirex.askQubirexCouldNot'))); }
-    setBusy(false);
+      const done = await streamAsk({ question: text, lang: as, signal: ac.signal, onDelta: (d) => { got = true; setSlow(false); write(m => ({ text: m.text + d })); } });
+      write(() => ({ text: done.answer, links: done.links || [], live: false, secs: ((done.ms ?? (Date.now() - started)) / 1000).toFixed(1) }));
+    } catch (e) {
+      setThread(t => (t[t.length - 1]?.live && !t[t.length - 1].text ? t.slice(0, -1) : t.map(m => (m.live ? { ...m, live: false, cut: true } : m))));
+      setError(ac.signal.aborted ? t('shared.askQubirex.tooSlow') : errMsg(e, t('shared.askQubirex.askQubirexCouldNot')));
+      setRetry({ text, as });
+    } finally {
+      clearTimeout(slowTimer); clearTimeout(stopTimer);
+      setSlow(false); setBusy(false);
+    }
   };
   const mic = useSpeechInput({ lang: bcp47, onFinal: (text) => askIt(text) });
   // Opened from a page's command box with a question already typed (learners:
@@ -98,12 +121,19 @@ export default function AskQubirex({ side = 'learner', onClose, initialLang = 'e
       <div className="ln-col sk-thread" aria-live="polite">
         {thread.map((m, i) => (
           <div key={i} className={`sk-msg ${m.who === 'you' ? 'is-you' : ''}`}>
-            <span className="ln-indic" data-ask-msg={m.who}>{m.text}</span>
+            <span className="ln-indic" data-ask-msg={m.who} data-live={m.live ? '1' : undefined}>{m.text}</span>
+            {m.secs && <span className="ln-xs ln-muted" data-ask-secs>{t('shared.askQubirex.answeredIn', { s: m.secs })}</span>}
             {m.links?.length > 0 && <span className="ln-row ln-wrap" style={{ gap: 10 }}>{m.links.map(l => <Link key={l.href} to={l.href} className="ln-link" onClick={onClose}>{l.label}</Link>)}</span>}
           </div>
         ))}
-        {busy && <div className="sk-msg"><span className="ln-typing-dots" aria-label={t('shared.askQubirex.thinking')}><span /><span /><span /></span></div>}
-        {error && <div className="ln-error" role="alert">{error}</div>}
+        {busy && !thread[thread.length - 1]?.live && <div className="sk-msg"><span className="ln-typing-dots" aria-label={t('shared.askQubirex.thinking')}><span /><span /><span /></span></div>}
+        {slow && <span className="ln-small ln-muted" role="status" data-ask-slow>{t('shared.askQubirex.stillWorking')}</span>}
+        {error && (
+          <div className="ln-error ln-row ln-wrap" role="alert" style={{ gap: 10, alignItems: 'center' }} data-ask-error>
+            <span>{error}</span>
+            {retry && <button type="button" className="ln-btn ln-btn-secondary ln-btn-sm" onClick={() => askIt(retry.text, { as: retry.as, again: true })} data-ask-retry>{t('shared.askQubirex.tryAgain')}</button>}
+          </div>
+        )}
       </div>
       <form className="sk-askbar" onSubmit={e => { e.preventDefault(); askIt(q); }}>
         <label htmlFor="ask-q" className="ln-sr">{t('shared.askQubirex.yourQuestion')}</label>
