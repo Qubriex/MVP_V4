@@ -16,12 +16,17 @@ for _m in ("js", "pyodide_js", "pyodide.code", "pyodide.http", "pyodide.ffi", "p
     sys.modules[_m] = None
 def _qbx_run(src, stdin_text):
     out = io.StringIO()
-    feed = iter(stdin_text.split("\\n")) if stdin_text else iter([])
+    lines = stdin_text.split("\\n") if stdin_text else []
+    feed = iter(lines)
+    reads = [0, 0]  # lines read, reads past the end (Fault 8: how many times the loop ran)
     def _input(prompt=""):
         out.write(str(prompt))
         try:
-            return next(feed)
+            v = next(feed)
+            reads[0] += 1
+            return v
         except StopIteration:
+            reads[1] += 1
             return ""
     def _qbx_out(fn, *args, **kwargs):
         buf = io.StringIO()
@@ -42,7 +47,7 @@ def _qbx_run(src, stdin_text):
         err = f"{type(e).__name__}: {e}"
     finally:
         sys.stdout = old
-    return g, out.getvalue(), err
+    return g, out.getvalue(), err, reads[0], reads[1], len(lines)
 def _qbx_call(g, call):
     try:
         return repr(eval(call, g)), None
@@ -116,7 +121,8 @@ parentPort.on('message', async ({ id, code, tests = [], setup = '' }) => {
       } else if (t.output != null) {
         const r = run(src, t.stdin || '');
         const printed = String(r.get(1)).trim(); const err = r.get(2) ?? null;
-        results.push({ name: t.name, hidden: !!t.hidden, passed: !err && sameText(printed, t.output), got: err || printed });
+        // Fault 8: how much input the program read, for a hint that points at the loop.
+        results.push({ name: t.name, hidden: !!t.hidden, passed: !err && sameText(printed, t.output), got: err || printed, reads: Number(r.get(3)), past_end: Number(r.get(4)), given: Number(r.get(5)) });
       } else {
         results.push({ name: t.name, hidden: !!t.hidden, passed: false, got: 'This test cannot run on the server.' });
       }

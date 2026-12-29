@@ -113,7 +113,10 @@ function TestResults({ results, tr }) {
               <span className="ln-col" style={{ gap: 2 }}>
                 <b className="ln-small">{name}</b>
                 {!r.passed && !r.hidden && <span className="ln-xs">{t('lj.lesson.expectedGot', { expected: r.expected, got: r.got ?? '—' })}</span>}
-                {!r.passed && r.hidden && <span className="ln-xs">{t('lj.lesson.hiddenFailed')}</span>}
+                {/* Fault 8: why it failed (loop count, print placement, an error), never the hidden values or the answer. */}
+                {!r.passed && (r.why && r.why.key !== 'output'
+                  ? <span className="ln-xs" data-why={r.why.key}>{t(`lj.lesson.why.${r.why.key}`, r.why)}</span>
+                  : r.hidden && <span className="ln-xs">{t('lj.lesson.hiddenFailed')}</span>)}
               </span>
             </li>
           );

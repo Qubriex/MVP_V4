@@ -100,12 +100,37 @@ export async function gradeCode({ language, code, tests = [], setup = '' }) {
   return { graded: false, passed: false, results: [], error: 'This language is not graded yet.', output: '', runner: 'none' };
 }
 
-/** What the page may show: visible tests in full, hidden ones as pass/fail only. */
+/**
+ * Why a test failed, in a way that helps without giving the answer or the
+ * hidden test's values (Fault 8, Sasi's fix list: the hint said "try zero or a
+ * negative number" when the loop ran one time too few).
+ *   reads_fewer  the program read fewer input lines than the test gave
+ *   reads_more   it asked for more input than the test gave
+ *   lines        it printed a different number of lines than expected
+ *   error        it stopped with an error (the type only)
+ *   output       anything else: the printed result is different
+ */
+export function whyFailed(r, t) {
+  if (!r || r.passed || r.hint || t?.output == null) return null;
+  const got = String(r.got ?? '');
+  const err = /^([A-Z]\w*(Error|Exception)|KeyboardInterrupt|SystemExit)\b/.exec(got);
+  if (err) return { key: 'error', type: err[1] };
+  if (Number.isFinite(r.given) && r.given > 1) {
+    if (r.past_end > 0) return { key: 'reads_more' };
+    if (r.reads < r.given) return { key: 'reads_fewer', reads: r.reads, given: r.given };
+  }
+  const n = (x) => String(x).trim().split('\n').filter(Boolean).length;
+  if (n(got) !== n(t.output)) return { key: 'lines', got: n(got), want: n(t.output) };
+  return { key: 'output' };
+}
+
+/** What the page may show: visible tests in full, hidden ones as pass/fail only (plus why, without values). */
 export function publicResults(results, tests) {
   return results.map((r, i) => {
     const t = tests[i] || {};
-    if (t.hidden) return { hidden: true, passed: !!r.passed, ...(r.hint ? { hint: true } : {}) };
-    return { name: t.name || t.call, passed: !!r.passed, got: r.got ?? null, expected: t.expected ?? t.output ?? (t.lines != null ? `${t.lines} lines` : null), call: t.call || null, stdin: t.stdin ?? null, ...(r.hint ? { hint: true } : {}), ...(t.prints ? { prints: true } : {}) };
+    const why = whyFailed(r, t);
+    if (t.hidden) return { hidden: true, passed: !!r.passed, ...(r.hint ? { hint: true } : {}), ...(why ? { why } : {}) };
+    return { name: t.name || t.call, passed: !!r.passed, got: r.got ?? null, expected: t.expected ?? t.output ?? (t.lines != null ? `${t.lines} lines` : null), call: t.call || null, stdin: t.stdin ?? null, ...(r.hint ? { hint: true } : {}), ...(t.prints ? { prints: true } : {}), ...(why ? { why } : {}) };
   });
 }
 
