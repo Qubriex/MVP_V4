@@ -1,0 +1,2238 @@
+[
+ {
+  "area": "website",
+  "route": "/",
+  "shot": "website-1280.png",
+  "title": "Qubirex | Learn in your language. Prove your skills. Get see",
+  "page_bg": "#121a21",
+  "body_bg": "#121a21",
+  "header_bg": "#121a21",
+  "side_bg": null,
+  "h1": "#f5f1ec",
+  "text": "#f89833",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#ffffff",
+   "border": null
+  },
+  "secondary": {
+   "bg": "#121a21",
+   "fg": "#f5f1ec",
+   "border": "#ffffff/15%"
+  },
+  "link": "#121a21",
+  "card_bg": "#1b252e",
+  "card_border": "#ffffff/8%",
+  "input_bg": "#17222b",
+  "input_border": "#ffffff/15%",
+  "tag": {
+   "bg": "#121a21",
+   "fg": "#f5f1ec"
+  }
+ },
+ {
+  "area": "website",
+  "route": "/te/",
+  "shot": "website-te-1280.png",
+  "title": "Qubirex | మీ భాషలో నేర్చుకోండి. మీ నైపుణ్యాలను నిరూపించండి. ",
+  "page_bg": "#121a21",
+  "body_bg": "#121a21",
+  "header_bg": "#121a21",
+  "side_bg": null,
+  "h1": "#f5f1ec",
+  "text": "#f89833",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#ffffff",
+   "border": null
+  },
+  "secondary": {
+   "bg": "#121a21",
+   "fg": "#f5f1ec",
+   "border": "#ffffff/15%"
+  },
+  "link": "#121a21",
+  "card_bg": "#1b252e",
+  "card_border": "#ffffff/8%",
+  "input_bg": "#17222b",
+  "input_border": "#ffffff/15%",
+  "tag": {
+   "bg": "#121a21",
+   "fg": "#f5f1ec"
+  }
+ },
+ {
+  "area": "website",
+  "route": "/hi/",
+  "shot": "website-hi-1280.png",
+  "title": "Qubirex | अपनी भाषा में सीखिए। अपना हुनर साबित कीजिए। पहचान ",
+  "page_bg": "#121a21",
+  "body_bg": "#121a21",
+  "header_bg": "#121a21",
+  "side_bg": null,
+  "h1": "#f5f1ec",
+  "text": "#f89833",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#ffffff",
+   "border": null
+  },
+  "secondary": {
+   "bg": "#121a21",
+   "fg": "#f5f1ec",
+   "border": "#ffffff/15%"
+  },
+  "link": "#121a21",
+  "card_bg": "#1b252e",
+  "card_border": "#ffffff/8%",
+  "input_bg": "#17222b",
+  "input_border": "#ffffff/15%",
+  "tag": {
+   "bg": "#121a21",
+   "fg": "#f5f1ec"
+  }
+ },
+ {
+  "area": "website",
+  "route": "/privacy/",
+  "shot": "website-privacy-1280.png",
+  "title": "Privacy policy | Qubirex",
+  "page_bg": "#121a21",
+  "body_bg": "#121a21",
+  "header_bg": "#000000/86%",
+  "side_bg": null,
+  "h1": "#f5f1ec",
+  "text": "#a9b4bd",
+  "primary": null,
+  "secondary": null,
+  "link": "#f89833",
+  "card_bg": "#121a21",
+  "card_border": "#f5f1ec",
+  "input_bg": null,
+  "input_border": null,
+  "tag": {
+   "bg": "#121a21",
+   "fg": "#f5f1ec"
+  }
+ },
+ {
+  "area": "website",
+  "route": "/terms/",
+  "shot": "website-terms-1280.png",
+  "title": "Terms of use | Qubirex",
+  "page_bg": "#121a21",
+  "body_bg": "#121a21",
+  "header_bg": "#000000/86%",
+  "side_bg": null,
+  "h1": "#f5f1ec",
+  "text": "#a9b4bd",
+  "primary": null,
+  "secondary": null,
+  "link": "#f89833",
+  "card_bg": "#121a21",
+  "card_border": "#f5f1ec",
+  "input_bg": null,
+  "input_border": null,
+  "tag": {
+   "bg": "#121a21",
+   "fg": "#f5f1ec"
+  }
+ },
+ {
+  "area": "website",
+  "route": "/brand/",
+  "shot": "website-brand-1280.png",
+  "title": "Qubirex · design system",
+  "page_bg": "#121a21",
+  "body_bg": "#121a21",
+  "header_bg": "#000000/86%",
+  "side_bg": null,
+  "h1": null,
+  "text": "#f5f1ec",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#ffffff",
+   "border": null
+  },
+  "secondary": {
+   "bg": "#121a21",
+   "fg": "#f5f1ec",
+   "border": "#ffffff/15%"
+  },
+  "link": null,
+  "card_bg": "#17222b",
+  "card_border": "#ffffff/8%",
+  "input_bg": null,
+  "input_border": null,
+  "tag": {
+   "bg": "#121a21",
+   "fg": "#f89833"
+  }
+ },
+ {
+  "area": "website",
+  "route": "/404.html",
+  "shot": "website-404-html-1280.png",
+  "title": "Page not found",
+  "page_bg": "#121a21",
+  "body_bg": "#121a21",
+  "header_bg": "#000000/86%",
+  "side_bg": null,
+  "h1": "#f5f1ec",
+  "text": "#f5f1ec",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#ffffff",
+   "border": null
+  },
+  "secondary": null,
+  "link": null,
+  "card_bg": null,
+  "card_border": null,
+  "input_bg": null,
+  "input_border": null,
+  "tag": {
+   "bg": "#121a21",
+   "fg": "#f89833"
+  }
+ },
+ {
+  "area": "public",
+  "route": "/",
+  "shot": "public-1280.png",
+  "title": "Home — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": null,
+  "h1": "#17222b",
+  "text": "#a8203c",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": {
+   "bg": "#faf8f6",
+   "fg": "#a8203c",
+   "border": "#c4302a"
+  },
+  "link": "#a8203c",
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": null,
+  "input_border": null,
+  "tag": {
+   "bg": "#faf8f6",
+   "fg": "#a8203c"
+  }
+ },
+ {
+  "area": "public",
+  "route": "/pricing",
+  "shot": "public-pricing-1280.png",
+  "title": "Pricing — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": null,
+  "h1": "#17222b",
+  "text": "#17222b",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": {
+   "bg": "#faf8f6",
+   "fg": "#a8203c",
+   "border": "#c4302a"
+  },
+  "link": "#a8203c",
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": null,
+  "input_border": null,
+  "tag": {
+   "bg": "#faf8f6",
+   "fg": "#a8203c"
+  }
+ },
+ {
+  "area": "public",
+  "route": "/topics",
+  "shot": "public-topics-1280.png",
+  "title": "See our topics — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": null,
+  "h1": "#17222b",
+  "text": "#17222b",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": {
+   "bg": "#faf8f6",
+   "fg": "#a8203c",
+   "border": "#c4302a"
+  },
+  "link": null,
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": null,
+  "input_border": null,
+  "tag": {
+   "bg": "#faf8f6",
+   "fg": "#a8203c"
+  }
+ },
+ {
+  "area": "public",
+  "route": "/topics/sample/py-m2-l2",
+  "shot": "public-topics-sample-py-m2-l2-1280.png",
+  "title": "Free sample lesson — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": null,
+  "h1": null,
+  "text": null,
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": {
+   "bg": "#faf8f6",
+   "fg": "#a8203c",
+   "border": "#c4302a"
+  },
+  "link": "#a8203c",
+  "card_bg": null,
+  "card_border": null,
+  "input_bg": null,
+  "input_border": null,
+  "tag": null
+ },
+ {
+  "area": "public",
+  "route": "/learners",
+  "shot": "public-learners-1280.png",
+  "title": "For learners — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": null,
+  "h1": "#17222b",
+  "text": "#5b6670",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": {
+   "bg": "#faf8f6",
+   "fg": "#a8203c",
+   "border": "#c4302a"
+  },
+  "link": null,
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": null,
+  "input_border": null,
+  "tag": {
+   "bg": "#faf8f6",
+   "fg": "#a8203c"
+  }
+ },
+ {
+  "area": "public",
+  "route": "/colleges",
+  "shot": "public-colleges-1280.png",
+  "title": "For colleges — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": null,
+  "h1": "#17222b",
+  "text": "#5b6670",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": {
+   "bg": "#faf8f6",
+   "fg": "#a8203c",
+   "border": "#c4302a"
+  },
+  "link": null,
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": null,
+  "input_border": null,
+  "tag": {
+   "bg": "#faf8f6",
+   "fg": "#a8203c"
+  }
+ },
+ {
+  "area": "public",
+  "route": "/employers",
+  "shot": "public-employers-1280.png",
+  "title": "For employers — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": null,
+  "h1": "#17222b",
+  "text": "#5b6670",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": {
+   "bg": "#faf8f6",
+   "fg": "#a8203c",
+   "border": "#c4302a"
+  },
+  "link": null,
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": null,
+  "input_border": null,
+  "tag": {
+   "bg": "#faf8f6",
+   "fg": "#a8203c"
+  }
+ },
+ {
+  "area": "public",
+  "route": "/developers",
+  "shot": "public-developers-1280.png",
+  "title": "For developers — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": null,
+  "h1": "#17222b",
+  "text": "#5b6670",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": {
+   "bg": "#faf8f6",
+   "fg": "#a8203c",
+   "border": "#c4302a"
+  },
+  "link": "#a8203c",
+  "card_bg": "#faf8f6",
+  "card_border": "#17222b",
+  "input_bg": null,
+  "input_border": null,
+  "tag": null
+ },
+ {
+  "area": "public",
+  "route": "/demo",
+  "shot": "public-demo-1280.png",
+  "title": "Live demo — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": null,
+  "h1": "#17222b",
+  "text": "#5b6670",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": {
+   "bg": "#faf8f6",
+   "fg": "#a8203c",
+   "border": "#c4302a"
+  },
+  "link": "#a8203c",
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": null,
+  "input_border": null,
+  "tag": {
+   "bg": "#faf8f6",
+   "fg": "#a8203c"
+  }
+ },
+ {
+  "area": "public",
+  "route": "/signin",
+  "shot": "public-signin-1280.png",
+  "title": "Sign in — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": null,
+  "h1": "#17222b",
+  "text": "#17222b",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": {
+   "bg": "#faf8f6",
+   "fg": "#a8203c",
+   "border": "#c4302a"
+  },
+  "link": null,
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#ffffff",
+  "input_border": "#d3cbc2",
+  "tag": {
+   "bg": "#ffffff",
+   "fg": "#a8203c"
+  }
+ },
+ {
+  "area": "public",
+  "route": "/legal/privacy",
+  "shot": "public-legal-privacy-1280.png",
+  "title": "Privacy notice — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": null,
+  "h1": "#17222b",
+  "text": "#17222b",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": {
+   "bg": "#faf8f6",
+   "fg": "#a8203c",
+   "border": "#c4302a"
+  },
+  "link": "#a8203c",
+  "card_bg": "#faf8f6",
+  "card_border": "#17222b",
+  "input_bg": null,
+  "input_border": null,
+  "tag": null
+ },
+ {
+  "area": "public",
+  "route": "/legal/terms",
+  "shot": "public-legal-terms-1280.png",
+  "title": "Terms of use — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": null,
+  "h1": "#17222b",
+  "text": "#17222b",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": {
+   "bg": "#faf8f6",
+   "fg": "#a8203c",
+   "border": "#c4302a"
+  },
+  "link": "#a8203c",
+  "card_bg": "#faf8f6",
+  "card_border": "#17222b",
+  "input_bg": null,
+  "input_border": null,
+  "tag": null
+ },
+ {
+  "area": "public",
+  "route": "/verify",
+  "shot": "public-verify-1280.png",
+  "title": "Verify a Passport — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": null,
+  "h1": "#17222b",
+  "text": "#5b6670",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": {
+   "bg": "#faf8f6",
+   "fg": "#a8203c",
+   "border": "#c4302a"
+  },
+  "link": "#a8203c",
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#ffffff",
+  "input_border": "#d3cbc2",
+  "tag": null
+ },
+ {
+  "area": "public",
+  "route": "/login",
+  "shot": "public-login-1280.png",
+  "title": "College staff sign in — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": null,
+  "side_bg": "#16212a",
+  "h1": "#f5f1ec",
+  "text": "#5b6670",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": null,
+  "link": "#a8203c",
+  "card_bg": null,
+  "card_border": null,
+  "input_bg": "#ffffff",
+  "input_border": "#d3cbc2",
+  "tag": null
+ },
+ {
+  "area": "public",
+  "route": "/learner-login",
+  "shot": "public-learner-login-1280.png",
+  "title": "Learner sign in — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": null,
+  "side_bg": "#16212a",
+  "h1": "#f5f1ec",
+  "text": "#5b6670",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": null,
+  "link": "#a8203c",
+  "card_bg": null,
+  "card_border": null,
+  "input_bg": "#ffffff",
+  "input_border": "#d3cbc2",
+  "tag": null
+ },
+ {
+  "area": "public",
+  "route": "/employer/login",
+  "shot": "public-employer-login-1280.png",
+  "title": "Employer sign in — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": null,
+  "side_bg": "#16212a",
+  "h1": "#f5f1ec",
+  "text": "#5b6670",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": null,
+  "link": "#a8203c",
+  "card_bg": null,
+  "card_border": null,
+  "input_bg": "#ffffff",
+  "input_border": "#d3cbc2",
+  "tag": null
+ },
+ {
+  "area": "public",
+  "route": "/employer/register",
+  "shot": "public-employer-register-1280.png",
+  "title": "Create an employer account — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": null,
+  "side_bg": "#16212a",
+  "h1": "#f5f1ec",
+  "text": "#5b6670",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": null,
+  "link": "#a8203c",
+  "card_bg": null,
+  "card_border": null,
+  "input_bg": "#ffffff",
+  "input_border": "#d3cbc2",
+  "tag": null
+ },
+ {
+  "area": "public",
+  "route": "/admin/login",
+  "shot": "public-admin-login-1280.png",
+  "title": "Admin sign in — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": null,
+  "side_bg": "#16212a",
+  "h1": null,
+  "text": null,
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": null,
+  "link": "#a8203c",
+  "card_bg": null,
+  "card_border": null,
+  "input_bg": "#ffffff",
+  "input_border": "#d3cbc2",
+  "tag": null
+ },
+ {
+  "area": "public",
+  "route": "/no-such-page",
+  "shot": "public-no-such-page-1280.png",
+  "title": "This page does not exist — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": null,
+  "h1": "#17222b",
+  "text": "#5b6670",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": {
+   "bg": "#faf8f6",
+   "fg": "#a8203c",
+   "border": "#c4302a"
+  },
+  "link": null,
+  "card_bg": null,
+  "card_border": null,
+  "input_bg": null,
+  "input_border": null,
+  "tag": {
+   "bg": "#faf8f6",
+   "fg": "#a8203c"
+  }
+ },
+ {
+  "area": "learner",
+  "route": "/learn/dashboard",
+  "shot": "learner-learn-dashboard-1280.png",
+  "title": "My home — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": "#17222b",
+  "primary": {
+   "bg": "#f0ebe5",
+   "fg": "#5b6670",
+   "border": "#e6e0d9"
+  },
+  "secondary": {
+   "bg": "#f0ebe5",
+   "fg": "#5b6670",
+   "border": "#e6e0d9"
+  },
+  "link": "#a8203c",
+  "card_bg": "#fef3ea",
+  "card_border": "#fbc9a3",
+  "input_bg": "#ffffff",
+  "input_border": "#17222b",
+  "tag": {
+   "bg": "#e6f3eb",
+   "fg": "#287045"
+  }
+ },
+ {
+  "area": "learner",
+  "route": "/learn/welcome",
+  "shot": "learner-learn-welcome-1280.png",
+  "title": "Welcome — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": "#17222b",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": {
+   "bg": "#ffffff",
+   "fg": "#17222b",
+   "border": "#d3cbc2"
+  },
+  "link": "#a8203c",
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#ffffff",
+  "input_border": "#17222b",
+  "tag": null
+ },
+ {
+  "area": "learner",
+  "route": "/learn/record",
+  "shot": "learner-learn-record-1280.png",
+  "title": "Skill path & record — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": "#5b6670",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": {
+   "bg": "#ffffff",
+   "fg": "#17222b",
+   "border": "#d3cbc2"
+  },
+  "link": "#a8203c",
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#0b5f57",
+  "input_border": "#ffffff/40%",
+  "tag": {
+   "bg": "#e6f3eb",
+   "fg": "#287045"
+  }
+ },
+ {
+  "area": "learner",
+  "route": "/learn/courses",
+  "shot": "learner-learn-courses-1280.png",
+  "title": "Explore topics — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": "#17222b",
+  "primary": null,
+  "secondary": {
+   "bg": "#ffffff",
+   "fg": "#17222b",
+   "border": "#d3cbc2"
+  },
+  "link": "#a8203c",
+  "card_bg": "#fef3ea",
+  "card_border": "#fbc9a3",
+  "input_bg": "#ffffff",
+  "input_border": "#17222b",
+  "tag": {
+   "bg": "#ece8e3",
+   "fg": "#17222b"
+  }
+ },
+ {
+  "area": "learner",
+  "route": "/learn/courses/python",
+  "shot": "learner-learn-courses-python-1280.png",
+  "title": "పైథాన్ ప్రోగ్రామింగ్ (Python) — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": "#17222b",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": {
+   "bg": "#ffffff",
+   "fg": "#17222b",
+   "border": "#d3cbc2"
+  },
+  "link": "#a8203c",
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#ffffff",
+  "input_border": "#17222b",
+  "tag": {
+   "bg": "#ece8e3",
+   "fg": "#17222b"
+  }
+ },
+ {
+  "area": "learner",
+  "route": "/learn/lesson/py-m2-l2",
+  "shot": "learner-learn-lesson-py-m2-l2-1280.png",
+  "title": "For loops — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": "#17222b",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": {
+   "bg": "#ffffff",
+   "fg": "#17222b",
+   "border": "#d3cbc2"
+  },
+  "link": "#a8203c",
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#ffffff",
+  "input_border": "#17222b",
+  "tag": null
+ },
+ {
+  "area": "learner",
+  "route": "/learn/modules/py-m2/test",
+  "shot": "learner-learn-modules-py-m2-test-1280.png",
+  "title": "Module test — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": null,
+  "primary": {
+   "bg": "#f0ebe5",
+   "fg": "#5b6670",
+   "border": "#e6e0d9"
+  },
+  "secondary": null,
+  "link": "#a8203c",
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#0b5f57",
+  "input_border": "#ffffff/40%",
+  "tag": null
+ },
+ {
+  "area": "learner",
+  "route": "/learn/modules/py-m2/project",
+  "shot": "learner-learn-modules-py-m2-project-1280.png",
+  "title": "Module project — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": "#17222b",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": {
+   "bg": "#ffffff",
+   "fg": "#17222b",
+   "border": "#d3cbc2"
+  },
+  "link": "#a8203c",
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#10131a",
+  "input_border": "#d3cbc2",
+  "tag": null
+ },
+ {
+  "area": "learner",
+  "route": "/learn/session",
+  "shot": "learner-learn-session-1280.png",
+  "title": "Learning session — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#ffffff",
+  "side_bg": "#ffffff",
+  "h1": null,
+  "text": "#fbc9a3",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": {
+   "bg": "#ffffff",
+   "fg": "#17222b",
+   "border": "#d3cbc2"
+  },
+  "link": null,
+  "card_bg": null,
+  "card_border": null,
+  "input_bg": "#ffffff",
+  "input_border": "#17222b",
+  "tag": {
+   "bg": "#e6eef6",
+   "fg": "#2f5f8a"
+  }
+ },
+ {
+  "area": "learner",
+  "route": "/learn/session?mode=type",
+  "shot": "learner-learn-session-mode-type-1280.png",
+  "title": "Learning session — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#ffffff",
+  "side_bg": "#ffffff",
+  "h1": null,
+  "text": "#fbc9a3",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": {
+   "bg": "#ffffff",
+   "fg": "#17222b",
+   "border": "#d3cbc2"
+  },
+  "link": null,
+  "card_bg": null,
+  "card_border": null,
+  "input_bg": "#ffffff",
+  "input_border": "#17222b",
+  "tag": {
+   "bg": "#e6eef6",
+   "fg": "#2f5f8a"
+  }
+ },
+ {
+  "area": "learner",
+  "route": "/learn/reviews",
+  "shot": "learner-learn-reviews-1280.png",
+  "title": "Reviews — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": "#5b6670",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": null,
+  "link": "#a8203c",
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#ffffff",
+  "input_border": "#17222b",
+  "tag": {
+   "bg": "#fde3cf",
+   "fg": "#7d1a2e"
+  }
+ },
+ {
+  "area": "learner",
+  "route": "/learn/passport",
+  "shot": "learner-learn-passport-1280.png",
+  "title": "Capability Passport — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": "#17222b",
+  "primary": null,
+  "secondary": {
+   "bg": "#ffffff",
+   "fg": "#17222b",
+   "border": "#d3cbc2"
+  },
+  "link": "#a8203c",
+  "card_bg": "#16212a",
+  "card_border": "#16212a",
+  "input_bg": "#0b5f57",
+  "input_border": "#ffffff/40%",
+  "tag": {
+   "bg": "#e6f3eb",
+   "fg": "#287045"
+  }
+ },
+ {
+  "area": "learner",
+  "route": "/learn/baseline",
+  "shot": "learner-learn-baseline-1280.png",
+  "title": "Starting check — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": "#17222b",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": {
+   "bg": "#ffffff",
+   "fg": "#17222b",
+   "border": "#d3cbc2"
+  },
+  "link": "#a8203c",
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#0b5f57",
+  "input_border": "#ffffff/40%",
+  "tag": null
+ },
+ {
+  "area": "learner",
+  "route": "/learn/history",
+  "shot": "learner-learn-history-1280.png",
+  "title": "Attempt history — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": "#17222b",
+  "primary": null,
+  "secondary": null,
+  "link": "#a8203c",
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#0b5f57",
+  "input_border": "#ffffff/40%",
+  "tag": {
+   "bg": "#e6f3eb",
+   "fg": "#287045"
+  }
+ },
+ {
+  "area": "learner",
+  "route": "/learn/readiness",
+  "shot": "learner-learn-readiness-1280.png",
+  "title": "Job readiness — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": "#17222b",
+  "primary": null,
+  "secondary": null,
+  "link": "#a8203c",
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#0b5f57",
+  "input_border": "#ffffff/40%",
+  "tag": {
+   "bg": "#fbf0dd",
+   "fg": "#9a5b00"
+  }
+ },
+ {
+  "area": "learner",
+  "route": "/learn/assigned",
+  "shot": "learner-learn-assigned-1280.png",
+  "title": "Assigned by my college — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": null,
+  "primary": null,
+  "secondary": null,
+  "link": "#a8203c",
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#0b5f57",
+  "input_border": "#ffffff/40%",
+  "tag": null
+ },
+ {
+  "area": "learner",
+  "route": "/learn/dayone",
+  "shot": "learner-learn-dayone-1280.png",
+  "title": "Day-One task — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": null,
+  "primary": null,
+  "secondary": null,
+  "link": "#a8203c",
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#0b5f57",
+  "input_border": "#ffffff/40%",
+  "tag": null
+ },
+ {
+  "area": "learner",
+  "route": "/learn/jobs",
+  "shot": "learner-learn-jobs-1280.png",
+  "title": "Jobs & applications — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": "#17222b",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": {
+   "bg": "#ffffff",
+   "fg": "#17222b",
+   "border": "#d3cbc2"
+  },
+  "link": "#a8203c",
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#0b5f57",
+  "input_border": "#ffffff/40%",
+  "tag": {
+   "bg": "#e6f3eb",
+   "fg": "#287045"
+  }
+ },
+ {
+  "area": "learner",
+  "route": "/learn/profile",
+  "shot": "learner-learn-profile-1280.png",
+  "title": "My profile — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": null,
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": "#17222b",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": {
+   "bg": "#ffffff",
+   "fg": "#17222b",
+   "border": "#d3cbc2"
+  },
+  "link": "#a8203c",
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#f3efea",
+  "input_border": "#d3cbc2",
+  "tag": null
+ },
+ {
+  "area": "learner",
+  "route": "/learn/resume",
+  "shot": "learner-learn-resume-1280.png",
+  "title": "Résumé — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": "#3a3833",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": {
+   "bg": "#f0ebe5",
+   "fg": "#5b6670",
+   "border": "#e6e0d9"
+  },
+  "link": "#a8203c",
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#ffffff",
+  "input_border": "#d3cbc2",
+  "tag": null
+ },
+ {
+  "area": "learner",
+  "route": "/learn/settings",
+  "shot": "learner-learn-settings-1280.png",
+  "title": "Settings — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": "#5b6670",
+  "primary": null,
+  "secondary": {
+   "bg": "#ffffff",
+   "fg": "#17222b",
+   "border": "#d3cbc2"
+  },
+  "link": "#a8203c",
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#ffffff",
+  "input_border": "#17222b",
+  "tag": null
+ },
+ {
+  "area": "learner",
+  "route": "/learn/notifications",
+  "shot": "learner-learn-notifications-1280.png",
+  "title": "Notifications — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": "#17222b",
+  "primary": null,
+  "secondary": null,
+  "link": "#a8203c",
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#0b5f57",
+  "input_border": "#ffffff/40%",
+  "tag": null
+ },
+ {
+  "area": "learner",
+  "route": "/learn/skill/dmx83xhkdunp-n1-1",
+  "shot": "learner-learn-skill-dmx83xhkdunp-n1-1-1280.png",
+  "title": "Skill — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": "#17222b",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": null,
+  "link": "#a8203c",
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#ffffff",
+  "input_border": "#17222b",
+  "tag": {
+   "bg": "#e6eef6",
+   "fg": "#2f5f8a"
+  }
+ },
+ {
+  "area": "public",
+  "route": "/verify/QBX-XW5CYF68C8AZ",
+  "shot": "public-verify-QBX-XW5CYF68C8AZ-1280.png",
+  "title": "Passport check — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": null,
+  "h1": "#17222b",
+  "text": "#5b6670",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": {
+   "bg": "#faf8f6",
+   "fg": "#a8203c",
+   "border": "#c4302a"
+  },
+  "link": "#a8203c",
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#ffffff",
+  "input_border": "#d3cbc2",
+  "tag": {
+   "bg": "#e6f3eb",
+   "fg": "#287045"
+  }
+ },
+ {
+  "area": "placement",
+  "route": "/institution/home",
+  "shot": "placement-institution-home-1280.png",
+  "title": "College home — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": "#17222b",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": {
+   "bg": "#ffffff",
+   "fg": "#17222b",
+   "border": "#d3cbc2"
+  },
+  "link": "#a8203c",
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#ffffff",
+  "input_border": "#17222b",
+  "tag": {
+   "bg": "#fbf0dd",
+   "fg": "#9a5b00"
+  }
+ },
+ {
+  "area": "placement",
+  "route": "/institution/team",
+  "shot": "placement-institution-team-1280.png",
+  "title": "Team & roles — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": "#5b6670",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": {
+   "bg": "#ffffff",
+   "fg": "#17222b",
+   "border": "#d3cbc2"
+  },
+  "link": null,
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#ffffff",
+  "input_border": "#d3cbc2",
+  "tag": {
+   "bg": "#e6f3eb",
+   "fg": "#287045"
+  }
+ },
+ {
+  "area": "placement",
+  "route": "/institution/students",
+  "shot": "placement-institution-students-1280.png",
+  "title": "Students & access — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": null,
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": null,
+  "link": null,
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#ffffff",
+  "input_border": "#17222b",
+  "tag": {
+   "bg": "#ece8e3",
+   "fg": "#17222b"
+  }
+ },
+ {
+  "area": "placement",
+  "route": "/institution/students/add",
+  "shot": "placement-institution-students-add-1280.png",
+  "title": "Add students — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": null,
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": "#5b6670",
+  "primary": {
+   "bg": "#f0ebe5",
+   "fg": "#5b6670",
+   "border": "#e6e0d9"
+  },
+  "secondary": {
+   "bg": "#ffffff",
+   "fg": "#17222b",
+   "border": "#d3cbc2"
+  },
+  "link": "#a8203c",
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#ffffff",
+  "input_border": "#d3cbc2",
+  "tag": {
+   "bg": "#e6f3eb",
+   "fg": "#287045"
+  }
+ },
+ {
+  "area": "placement",
+  "route": "/institution/cohorts",
+  "shot": "placement-institution-cohorts-1280.png",
+  "title": "Cohorts — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": null,
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": null,
+  "link": "#17222b",
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#0b5f57",
+  "input_border": "#ffffff/40%",
+  "tag": {
+   "bg": "#e6f3eb",
+   "fg": "#287045"
+  }
+ },
+ {
+  "area": "placement",
+  "route": "/institution/cohorts/new",
+  "shot": "placement-institution-cohorts-new-1280.png",
+  "title": "New cohort — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": "#17222b",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": {
+   "bg": "#ffffff",
+   "fg": "#17222b",
+   "border": "#d3cbc2"
+  },
+  "link": "#a8203c",
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#ffffff",
+  "input_border": "#d3cbc2",
+  "tag": null
+ },
+ {
+  "area": "placement",
+  "route": "/institution/curriculum",
+  "shot": "placement-institution-curriculum-1280.png",
+  "title": "Curriculum — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": "#5b6670",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": {
+   "bg": "#ffffff",
+   "fg": "#17222b",
+   "border": "#d3cbc2"
+  },
+  "link": null,
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#0b5f57",
+  "input_border": "#ffffff/40%",
+  "tag": {
+   "bg": "#e6eef6",
+   "fg": "#2f5f8a"
+  }
+ },
+ {
+  "area": "placement",
+  "route": "/institution/topics",
+  "shot": "placement-institution-topics-1280.png",
+  "title": "Topics — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": "#17222b",
+  "primary": null,
+  "secondary": {
+   "bg": "#ffffff",
+   "fg": "#17222b",
+   "border": "#d3cbc2"
+  },
+  "link": "#a8203c",
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#0b5f57",
+  "input_border": "#ffffff/40%",
+  "tag": {
+   "bg": "#ffffff",
+   "fg": "#17222b"
+  }
+ },
+ {
+  "area": "placement",
+  "route": "/institution/benchmark",
+  "shot": "placement-institution-benchmark-1280.png",
+  "title": "Benchmark — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": "#5b6670",
+  "primary": null,
+  "secondary": {
+   "bg": "#ffffff",
+   "fg": "#17222b",
+   "border": "#d3cbc2"
+  },
+  "link": null,
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#0b5f57",
+  "input_border": "#ffffff/40%",
+  "tag": {
+   "bg": "#e6eef6",
+   "fg": "#2f5f8a"
+  }
+ },
+ {
+  "area": "placement",
+  "route": "/institution/review",
+  "shot": "placement-institution-review-1280.png",
+  "title": "Faculty review — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": "#5b6670",
+  "primary": {
+   "bg": "#f0ebe5",
+   "fg": "#5b6670",
+   "border": "#e6e0d9"
+  },
+  "secondary": {
+   "bg": "#ffffff",
+   "fg": "#17222b",
+   "border": "#d3cbc2"
+  },
+  "link": null,
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#ffffff",
+  "input_border": "#d3cbc2",
+  "tag": null
+ },
+ {
+  "area": "placement",
+  "route": "/institution/bridges",
+  "shot": "placement-institution-bridges-1280.png",
+  "title": "Bridge programmes — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": "#5b6670",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": null,
+  "link": null,
+  "card_bg": null,
+  "card_border": null,
+  "input_bg": "#0b5f57",
+  "input_border": "#ffffff/40%",
+  "tag": null
+ },
+ {
+  "area": "placement",
+  "route": "/institution/placements",
+  "shot": "placement-institution-placements-1280.png",
+  "title": "Placements — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": "#5b6670",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": null,
+  "link": null,
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#0b5f57",
+  "input_border": "#ffffff/40%",
+  "tag": null
+ },
+ {
+  "area": "placement",
+  "route": "/institution/board-report",
+  "shot": "placement-institution-board-report-1280.png",
+  "title": "Board report — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": "#5b6670",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": {
+   "bg": "#ffffff",
+   "fg": "#17222b",
+   "border": "#d3cbc2"
+  },
+  "link": null,
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#0b5f57",
+  "input_border": "#ffffff/40%",
+  "tag": null
+ },
+ {
+  "area": "placement",
+  "route": "/institution/profile",
+  "shot": "placement-institution-profile-1280.png",
+  "title": "My staff profile — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": "#5b6670",
+  "primary": {
+   "bg": "#f0ebe5",
+   "fg": "#5b6670",
+   "border": "#e6e0d9"
+  },
+  "secondary": {
+   "bg": "#ffffff",
+   "fg": "#17222b",
+   "border": "#d3cbc2"
+  },
+  "link": null,
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#ffffff",
+  "input_border": "#d3cbc2",
+  "tag": null
+ },
+ {
+  "area": "placement",
+  "route": "/institution/cohorts/dmx83xhkdunp-eng-te",
+  "shot": "placement-institution-cohorts-dmx83xhkdunp-eng-te-1280.png",
+  "title": "Cohort — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": "#5b6670",
+  "primary": null,
+  "secondary": {
+   "bg": "#ffffff",
+   "fg": "#17222b",
+   "border": "#d3cbc2"
+  },
+  "link": "#a8203c",
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#0b5f57",
+  "input_border": "#ffffff/40%",
+  "tag": {
+   "bg": "#e6f3eb",
+   "fg": "#287045"
+  }
+ },
+ {
+  "area": "placement",
+  "route": "/institution/cohorts/dmx83xhkdunp-eng-te/live",
+  "shot": "placement-institution-cohorts-dmx83xhkdunp-eng-te-live-1280.png",
+  "title": "Live view — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": "#5b6670",
+  "primary": null,
+  "secondary": {
+   "bg": "#ffffff",
+   "fg": "#17222b",
+   "border": "#d3cbc2"
+  },
+  "link": "#a8203c",
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#ffffff",
+  "input_border": "#17222b",
+  "tag": null
+ },
+ {
+  "area": "placement",
+  "route": "/institution/cohorts/dmx83xhkdunp-eng-te/report",
+  "shot": "placement-institution-cohorts-dmx83xhkdunp-eng-te-report-1280.png",
+  "title": "Evidence report — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": "#5b6670",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": {
+   "bg": "#ffffff",
+   "fg": "#17222b",
+   "border": "#d3cbc2"
+  },
+  "link": "#a8203c",
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#0b5f57",
+  "input_border": "#ffffff/40%",
+  "tag": {
+   "bg": "#fbf0dd",
+   "fg": "#9a5b00"
+  }
+ },
+ {
+  "area": "professor",
+  "route": "/institution/home",
+  "shot": "professor-institution-home-1280.png",
+  "title": "College home — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": "#17222b",
+  "primary": {
+   "bg": "#f0ebe5",
+   "fg": "#5b6670",
+   "border": "#e6e0d9"
+  },
+  "secondary": {
+   "bg": "#ffffff",
+   "fg": "#17222b",
+   "border": "#d3cbc2"
+  },
+  "link": "#a8203c",
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#ffffff",
+  "input_border": "#17222b",
+  "tag": {
+   "bg": "#fbf0dd",
+   "fg": "#9a5b00"
+  }
+ },
+ {
+  "area": "professor",
+  "route": "/institution/review",
+  "shot": "professor-institution-review-1280.png",
+  "title": "Faculty review — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": "#5b6670",
+  "primary": {
+   "bg": "#f0ebe5",
+   "fg": "#5b6670",
+   "border": "#e6e0d9"
+  },
+  "secondary": {
+   "bg": "#ffffff",
+   "fg": "#17222b",
+   "border": "#d3cbc2"
+  },
+  "link": null,
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#ffffff",
+  "input_border": "#d3cbc2",
+  "tag": null
+ },
+ {
+  "area": "professor",
+  "route": "/institution/cohorts",
+  "shot": "professor-institution-cohorts-1280.png",
+  "title": "Cohorts — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": null,
+  "primary": null,
+  "secondary": null,
+  "link": "#17222b",
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#0b5f57",
+  "input_border": "#ffffff/40%",
+  "tag": {
+   "bg": "#e6f3eb",
+   "fg": "#287045"
+  }
+ },
+ {
+  "area": "employer",
+  "route": "/employer/home",
+  "shot": "employer-employer-home-1280.png",
+  "title": "Employer home — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": "#5b6670",
+  "primary": {
+   "bg": "#f0ebe5",
+   "fg": "#5b6670",
+   "border": "#e6e0d9"
+  },
+  "secondary": null,
+  "link": "#a8203c",
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#ffffff",
+  "input_border": "#17222b",
+  "tag": {
+   "bg": "#e6f3eb",
+   "fg": "#287045"
+  }
+ },
+ {
+  "area": "employer",
+  "route": "/employer/roles",
+  "shot": "employer-employer-roles-1280.png",
+  "title": "Roles — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": null,
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": null,
+  "link": "#a8203c",
+  "card_bg": null,
+  "card_border": null,
+  "input_bg": "#0b5f57",
+  "input_border": "#ffffff/40%",
+  "tag": {
+   "bg": "#e6f3eb",
+   "fg": "#287045"
+  }
+ },
+ {
+  "area": "employer",
+  "route": "/employer/pipeline",
+  "shot": "employer-employer-pipeline-1280.png",
+  "title": "Pipeline — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": "#5b6670",
+  "primary": null,
+  "secondary": {
+   "bg": "#f0ebe5",
+   "fg": "#5b6670",
+   "border": "#e6e0d9"
+  },
+  "link": null,
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#0b5f57",
+  "input_border": "#ffffff/40%",
+  "tag": null
+ },
+ {
+  "area": "employer",
+  "route": "/employer/colleges",
+  "shot": "employer-employer-colleges-1280.png",
+  "title": "Colleges & insights — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": "#5b6670",
+  "primary": null,
+  "secondary": null,
+  "link": null,
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#0b5f57",
+  "input_border": "#ffffff/40%",
+  "tag": null
+ },
+ {
+  "area": "employer",
+  "route": "/employer/sponsor",
+  "shot": "employer-employer-sponsor-1280.png",
+  "title": "Sponsor a cohort — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": "#5b6670",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": null,
+  "link": null,
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#ffffff",
+  "input_border": "#d3cbc2",
+  "tag": null
+ },
+ {
+  "area": "employer",
+  "route": "/employer/verify-bulk",
+  "shot": "employer-employer-verify-bulk-1280.png",
+  "title": "Bulk verify — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": "#17222b",
+  "primary": {
+   "bg": "#f0ebe5",
+   "fg": "#5b6670",
+   "border": "#e6e0d9"
+  },
+  "secondary": {
+   "bg": "#ffffff",
+   "fg": "#17222b",
+   "border": "#d3cbc2"
+  },
+  "link": "#a8203c",
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#ffffff",
+  "input_border": "#d3cbc2",
+  "tag": null
+ },
+ {
+  "area": "employer",
+  "route": "/employer/templates",
+  "shot": "employer-employer-templates-1280.png",
+  "title": "Day-One Simulation — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": "#17222b",
+  "primary": null,
+  "secondary": null,
+  "link": null,
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#0b5f57",
+  "input_border": "#ffffff/40%",
+  "tag": {
+   "bg": "#ece8e3",
+   "fg": "#17222b"
+  }
+ },
+ {
+  "area": "employer",
+  "route": "/employer/company",
+  "shot": "employer-employer-company-1280.png",
+  "title": "Company — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": null,
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": null,
+  "link": null,
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#ffffff",
+  "input_border": "#d3cbc2",
+  "tag": null
+ },
+ {
+  "area": "employer",
+  "route": "/employer/team",
+  "shot": "employer-employer-team-1280.png",
+  "title": "Team — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": null,
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": null,
+  "link": null,
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#ffffff",
+  "input_border": "#d3cbc2",
+  "tag": null
+ },
+ {
+  "area": "employer",
+  "route": "/employer/api-keys",
+  "shot": "employer-employer-api-keys-1280.png",
+  "title": "API keys — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": "#5b6670",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": {
+   "bg": "#ffffff",
+   "fg": "#17222b",
+   "border": "#d3cbc2"
+  },
+  "link": null,
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#ffffff",
+  "input_border": "#d3cbc2",
+  "tag": null
+ },
+ {
+  "area": "employer",
+  "route": "/employer/billing",
+  "shot": "employer-employer-billing-1280.png",
+  "title": "Plan & billing — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": "#17222b",
+  "primary": null,
+  "secondary": null,
+  "link": null,
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#0b5f57",
+  "input_border": "#ffffff/40%",
+  "tag": null
+ },
+ {
+  "area": "employer",
+  "route": "/employer/roles/dmx83xhkdunp-e1-r2",
+  "shot": "employer-employer-roles-dmx83xhkdunp-e1-r2-1280.png",
+  "title": "Find candidates — Qubirex",
+  "page_bg": "#faf8f6",
+  "body_bg": "#faf8f6",
+  "header_bg": "#faf8f6",
+  "side_bg": "#16212a",
+  "h1": "#17222b",
+  "text": "#5b6670",
+  "primary": {
+   "bg": "#c4302a",
+   "fg": "#fef3ea",
+   "border": null
+  },
+  "secondary": {
+   "bg": "#ffffff",
+   "fg": "#17222b",
+   "border": "#d3cbc2"
+  },
+  "link": "#a8203c",
+  "card_bg": "#ffffff",
+  "card_border": "#e6e0d9",
+  "input_bg": "#0b5f57",
+  "input_border": "#ffffff/40%",
+  "tag": null
+ }
+]
