@@ -203,6 +203,22 @@ export const _resetFactsCache = () => factsCache.clear();
 // The links a study answer may use, without the database.
 const STUDY_LINKS = [{ label: 'Explore topics', href: '/learn/topics' }, { label: 'Skill path', href: '/learn/record' }];
 
+// Fault 11 (Sasi's fix list): a question of one or two words ("ఎందుకు", "why")
+// is unfinished, often a voice question cut short. It gets a friendly "please
+// finish" in the student's language, not an AI call and not an error.
+const FINISH = {
+  en: 'Please finish your question. For example: "Why does range(1, 5) not print 5?"',
+  te: 'దయచేసి మీ ప్రశ్నను పూర్తి చేయండి. ఉదాహరణకు: "range(1, 5) లో 5 ఎందుకు print అవ్వదు?"',
+  hi: 'कृपया अपना सवाल पूरा कीजिए। उदाहरण के लिए: "range(1, 5) में 5 क्यों print नहीं होता?"'
+};
+export function unfinished(q) {
+  const words = String(q || '').match(/[\p{L}\p{M}\p{N}_]+/gu) || [];
+  if (words.length > 2) return false;
+  // A glossary word on its own ("A3?", "passport") still has an answer.
+  return !Object.keys(GLOSSARY).some(k => words.some(w => w.toLowerCase() === k.toLowerCase()));
+}
+const finishReply = (chosen) => ({ answer: FINISH[CODE[chosen] || 'en'] || FINISH.en, links: [], source: 'incomplete', language: chosen });
+
 /** What the prompt needs: language, facts (only when the question needs them), lesson text, allowed links, timings. */
 async function prepare(req, { question, lang }) {
   const t0 = Date.now();
@@ -258,7 +274,10 @@ function logTiming(req, p, extra) {
   return total;
 }
 
+const chosenOf = (req, lang) => (lang && LANG[lang] ? lang : (req.session?.actor_type === 'learner' ? (req.user?.learning_language || req.user?.language || 'telugu') : 'en'));
+
 export async function ask(req, { question, lang }) {
+  if (unfinished(question)) return { ...finishReply(chosenOf(req, lang)), ms: 0 };
   const p = await prepare(req, { question, lang });
   const m0 = Date.now();
   try {
@@ -288,6 +307,11 @@ const LINKS_LINE = /\n?\s*LINKS:\s*([^\n]*)\s*$/i;
  * as 'done'; if it fails part-way, an error is thrown and the route says so.
  */
 export async function askStream(req, { question, lang }, send) {
+  if (unfinished(question)) {
+    const r = finishReply(chosenOf(req, lang));
+    send({ t: 'delta', text: r.answer });
+    return send({ t: 'done', ...r, ms: 0, first_ms: 0 });
+  }
   const p = await prepare(req, { question, lang });
   const m0 = Date.now();
   let full = '';
