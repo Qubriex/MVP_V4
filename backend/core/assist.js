@@ -242,6 +242,15 @@ function fallback(p, err) {
 }
 
 /** One log line per question: where the time went, never the question or the answer. */
+// Why the AI failed, for the log: status and the start of the provider's message (never a key or the question).
+export function causeOf(err) {
+  let e = err;
+  for (let i = 0; i < 4 && e?.cause; i += 1) e = e.cause;
+  const status = e?.upstreamStatus || e?.status || err?.upstreamStatus || err?.status || null;
+  const msg = String(e?.message || err?.message || '').replace(/[?&]key=[^&\s]+/gi, '').replace(/AIza[0-9A-Za-z_-]{10,}/g, '[key]').slice(0, 180);
+  return { status, detail: msg };
+}
+
 function logTiming(req, p, extra) {
   const total = Date.now() - p.timing.started;
   const line = { actor: req.session?.actor_type || 'public', study: p.study, lessons: !!p.fromLessons, ctx_ms: p.timing.ctx_ms, ...extra, total_ms: total, region: process.env.VERCEL_REGION || null };
@@ -262,7 +271,7 @@ export async function ask(req, { question, lang }) {
     return { answer: String(r.json.answer || '').trim(), links: out, source: 'model', language: p.chosen, ms };
   } catch (err) {
     const fb = fallback(p, err);
-    const ms = logTiming(req, p, { model_ms: Date.now() - m0, source: fb?.source || 'error', ok: !!fb, error: err?.code || 'failed' });
+    const ms = logTiming(req, p, { model_ms: Date.now() - m0, source: fb?.source || 'error', ok: !!fb, error: err?.code || 'failed', ...causeOf(err) });
     if (fb) return { ...fb, ms };
     throw err;
   }
@@ -307,7 +316,7 @@ export async function askStream(req, { question, lang }, send) {
     send({ t: 'done', answer, links, source: 'model', language: p.chosen, ms, first_ms: r.firstMs == null ? null : r.firstMs + p.timing.ctx_ms });
   } catch (err) {
     const fb = shown === 0 ? fallback(p, err) : null;
-    const ms = logTiming(req, p, { model_ms: Date.now() - m0, source: fb?.source || 'error', ok: !!fb, streamed: true, shown, error: err?.code || err?.cause?.code || 'failed' });
+    const ms = logTiming(req, p, { model_ms: Date.now() - m0, source: fb?.source || 'error', ok: !!fb, streamed: true, shown, error: err?.code || err?.cause?.code || 'failed', ...causeOf(err) });
     if (fb) return send({ t: 'done', ...fb, ms, first_ms: ms });
     throw err;
   }
