@@ -1,0 +1,3 @@
+Inferexaa button href: https://qubirex-website.vercel.app
+links on the Inferexaa page containing the misspelt domain: 0
+Qubirex site opened at https://qubirex-website.vercel.app/ · misspelt domain in its HTML: 0

@@ -1,0 +1,4 @@
+1) real local server (no AI key): Ask Qubirex Answer in: తెలుగు हिंदी English తెలుగు + English हिंदी + English Why does range(1, 5) not print 5? Ask Qubirex needs the AI model, which is not set up on this deployment yet. Try Help for common questions. Answered in 0.0 s Your question Answers come from your own data.
+at ~5 s: Still working on your answer…
+at ~25 s: Ask Qubirex is taking too long right now.Try again
+answer shown with time: Answered in 1.8 s

@@ -1,0 +1,6 @@
+heard while listening: “ఎందుకు”
+  in the box after stop: “ఎందుకు”
+  sent to the server:    “ఎందుకు”
+  match: true
+  reply: దయచేసి మీ ప్రశ్నను పూర్తి చేయండి. ఉదాహరణకు: "range(1, 5) లో 5 ఎందుకు print అవ్వదు?"
+typed “for loop” → reply: దయచేసి మీ ప్రశ్నను పూర్తి చేయండి. ఉదాహరణకు: "range(1, 5) లో 5 ఎందుకు print అవ్వదు?"

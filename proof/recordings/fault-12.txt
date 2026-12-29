@@ -1,0 +1,10 @@
+English
+  home: Microphone permission was blocked. To speak, allow the microphone for this site in your browser settings. You can type instead.
+  ask panel: Microphone permission was blocked. To speak, allow the microphone for this site in your browser settings. You can type instead.
+  voice lesson: Microphone permission was blocked. To speak, allow the microphone for this site in your browser settings. You can type instead.
+  same: true
+Telugu
+  home: మైక్రోఫోన్ అనుమతి నిరోధించబడింది. మాట్లాడాలంటే, మీ browser settings లో ఈ site కి మైక్రోఫోన్ అనుమతి ఇవ్వండి. బదులుగా టైప్ చేయవచ్చు.
+  ask panel: మైక్రోఫోన్ అనుమతి నిరోధించబడింది. మాట్లాడాలంటే, మీ browser settings లో ఈ site కి మైక్రోఫోన్ అనుమతి ఇవ్వండి. బదులుగా టైప్ చేయవచ్చు.
+  voice lesson: మైక్రోఫోన్ అనుమతి నిరోధించబడింది. మాట్లాడాలంటే, మీ browser settings లో ఈ site కి మైక్రోఫోన్ అనుమతి ఇవ్వండి. బదులుగా టైప్ చేయవచ్చు.
+  same: true

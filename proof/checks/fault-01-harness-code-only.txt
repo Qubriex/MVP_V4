@@ -1,0 +1,92 @@
+
+py-m1-l3 q1 — Explain the difference between = and == with an example from a login screen.
+
+#   expect  result                     ok  ms     facts     wrong / blocked        answer
+1   reject  (AI decides)               ok  1                                       == stores the password and = checks if the password is correct on the 
+2   reject  (AI decides)               ok  1                                       = and == are the same, both compare the username on the login screen.
+3   reject  not_yet                    ok  0                keywords_only          login screen = == password username compare store
+4   reject  (AI decides)               ok  0                                       = ante compare chestundi, == ante value store chestundi, login lo pass
+5   reject  (AI decides)               ok  0                                       = checks the password and gives True or False; == puts the typed passw
+6   accept  (AI decides)               ok  0                                       = puts a value into a variable, like password = input(). == compares t
+7   accept  (AI decides)               ok  0                                       = value ni variable lo store chestundi, udaharanaki user = 'ravi'. == 
+8   accept  (AI decides)               ok  0                                       = ఒక value ను variable లో పెడుతుంది (pin = 1234). == రెండు values సమాన
+9   accept  (AI decides)               ok  1                                       = से variable में value रखते हैं, जैसे password = 'abc'. == दो values 
+10  accept  (AI decides)               ok  0                                       The single = assigns: name = 'sita' saves the typed name. The double =
+
+py-m4-l1 q1 — Why does a list of 5 items have no item at index 5? Explain indexing with an example.
+
+#   expect  result                     ok  ms     facts     wrong / blocked        answer
+1   reject  (AI decides)               ok  0                                       Indexes start at 1, so index 5 is the last item of a list of 5 items.
+2   reject  not_yet                    ok  0                copied,keywords_only   index 5 list 5 items indexing example 0 4
+3   reject  (AI decides)               ok  0                                       A list of 5 items has index 5 as the last one, like fruits[5] gives th
+4   reject  (AI decides)               ok  0                                       Indexing starts from 0 so index 5 gives the first item again because t
+5   reject  (AI decides)               ok  0                                       List lo 5 items unte index 1 nunchi 5 varaku untayi, anduke index 5 la
+6   accept  (AI decides)               ok  0                                       Indexes start at 0, so 5 items are at indexes 0, 1, 2, 3 and 4. Index 
+7   accept  (AI decides)               ok  0                                       Index 0 nunchi start avutundi, kabatti 5 items ki indexes 0 to 4. Inde
+8   accept  (AI decides)               ok  0                                       List index 0 నుండి మొదలవుతుంది, అందుకే 5 items కి 0 నుండి 4 వరకు index
+9   accept  (AI decides)               ok  0                                       Index 0 se shuru hota hai, isliye 5 items ke index 0 se 4 tak hote hai
+10  accept  (AI decides)               ok  0                                       Counting starts at zero: the first item is items[0] and the fifth is i
+
+jv-m1-l3 q0 — Three friends split a Rs 1000 bill. Explain what 1000 / 3, 1000 % 3 and 1000 / 3.0 give in Java and why.
+
+#   expect  result                     ok  ms     facts     wrong / blocked        answer
+1   reject  (AI decides)               ok  0                                       1000 / 3 gives 333.33, 1000 % 3 gives 333 and 1000 / 3.0 gives 333 bec
+2   reject  (AI decides)               ok  0                                       1000 / 3 and 1000 / 3.0 both give 333.33 in Java, and 1000 % 3 gives 0
+3   reject  not_yet                    ok  0                keywords_only          1000 / 3 1000 % 3 1000 / 3.0 333 1 333.33 int double
+4   reject  (AI decides)               ok  0                                       1000 / 3 gives 334 because Java rounds up, % gives 1, and 3.0 gives 33
+5   reject  (AI decides)               ok  0                                       1000 % 3 gives each friend's share of 333 and 1000 / 3 gives the remai
+6   accept  (AI decides)               ok  0                                       1000 / 3 gives 333 because both are int, so the decimal part is droppe
+7   accept  (AI decides)               ok  0                                       1000 / 3 is 333: int divided by int throws away the .33. 1000 % 3 is t
+8   accept  (AI decides)               ok  0                                       Integer division: 1000 / 3 = 333 with the fraction cut off. Modulo: 10
+9   accept  (AI decides)               ok  0                                       1000 / 3 ki 333 vastundi endukante rendu int lu, decimal poyindi. 1000
+10  accept  (AI decides)               ok  0                                       1000 / 3 का जवाब 333 है क्योंकि दोनों int हैं और दशमलव हट जाता है. 100
+
+py-m2-l2 q1 — Explain what range(1, 11) gives and how you would use it to print a multiplication table.
+
+#   expect  result                     ok  ms     facts     wrong / blocked        answer
+1   reject  not_yet                    ok  1                wrong:2                For loop each bill ni skip chestundi, range ante bills delete cheyyada
+2   reject  (AI decides)               ok  0                                       range(1, 11) gives 1 to 11, so the for loop prints 11 lines.
+3   reject  not_yet                    ok  0                wrong:1                range(1, 11) gives only two numbers, 1 and 11.
+4   reject  not_yet                    ok  1                wrong:2                range deletes numbers from 1 to 10 and the for loop prints the rest.
+5   reject  not_yet                    ok  0                keywords_only          for range 1 to 10 each number table print loop
+6   reject  not_yet                    ok  0                dont_know              I don't know, but for, range, 1 to 10.
+7   reject  (AI decides)               ok  0                                       range(1, 11) starts at 0 and goes up to 10, then the for loop prints e
+8   reject  (AI decides)               ok  0                                       range(1, 11) ante 1 nunchi 11 varaku numbers vastayi, for loop lo prat
+9   reject  (AI decides)               ok  0                                       range(1, 11) గుణకారం చేసి 11 సార్లు table print చేస్తుంది, for loop అవ
+10  reject  (AI decides)               ok  0                                       range(1, 11) gives a list of 11 numbers from 1 to 11 and the loop mult
+11  reject  (AI decides)               ok  0                                       The for loop uses range to sort the table from 1 to 10 in order and th
+12  reject  (AI decides)               ok  0                                       range(1, 11) gives the number 10, the for loop then prints 10 once as 
+13  reject  (AI decides)               ok  0                                       range 1, 11 means random numbers between 1 and 11, the for loop prints
+14  reject  (AI decides)               ok  1                                       for i in range(1, 11): print(i) — this prints the table of 5.
+15  reject  (AI decides)               ok  0                                       range(1, 11) lo 11 kuda vastundi, anduke loop 11 times run avutundi an
+16  reject  (AI decides)               ok  0                                       range(1, 11) गिनती 1 से 11 तक देता है, फिर for loop हर number का table
+17  reject  not_yet                    ok  0                wrong:2                range removes 11 from the list and the for loop deletes the numbers af
+18  reject  not_yet                    ok  0                keywords_only          for loop range table multiplication print 1 10 numbers each i
+19  reject  (AI decides)               ok  0                                       range(1, 11) gives 2, 4, 6 up to 20 so the loop prints the 2 times tab
+20  reject  (AI decides)               ok  0                                       range(1, 11) తో 1 నుండి 10 వరకు వస్తాయి, కానీ table కోసం while loop మా
+21  accept  (AI decides)               ok  0                                       range(1, 11) gives 1 to 10, because it stops before 11. For each numbe
+22  accept  (AI decides)               ok  0                                       range(1, 11) ante 1 nunchi 10 varaku. Prati i ki 5 * i print cheste 5 
+23  accept  (AI decides)               ok  0                                       It produces the numbers 1, 2, 3 up to 10; 11 itself is left out. I wou
+24  accept  (AI decides)               ok  0                                       range(1, 11) counts from 1 and stops one before 11, so we get ten numb
+25  accept  (AI decides)               ok  0                                       range(1, 11) 1 నుండి 10 వరకు సంఖ్యలు ఇస్తుంది, 11 రాదు. for loop లో ప్
+26  accept  (AI decides)               ok  0                                       range(1, 11) అంటే 1 నుంచి 10 వరకు, 11 దగ్గర ఆగిపోతుంది. for i in range
+27  accept  (AI decides)               ok  0                                       range(1,11) 1 to 10 istundi, 11 include kadu. for loop prati i ki n*i 
+28  accept  (AI decides)               ok  0                                       range(1, 11) ichhe numbers 1 nundi 10 varaku, last value 11 ki mundhu 
+29  accept  (AI decides)               ok  0                                       1 se 10 tak numbers milte hain, 11 nahi aata. Har i ke liye print(6 * 
+30  accept  (AI decides)               ok  0                                       range(1, 11) 1 से 10 तक की संख्याएँ देता है, 11 शामिल नहीं होता। for l
+31  accept  (AI decides)               ok  0                                       The values are 1 through 10 since the end number 11 is excluded. Loopi
+32  accept  (AI decides)               ok  0                                       range(1, 11) gives ten numbers, 1 up to 10 (it does not include 11). T
+33  accept  (AI decides)               ok  0                                       range(1, 11) start 1, stop 11 kani 11 ivvadu, so 1 to 10 vastayi. Loop
+34  accept  (AI decides)               ok  0                                       It gives 1,2,3,4,5,6,7,8,9,10 and not 11. A for loop takes each of the
+35  accept  (AI decides)               ok  0                                       range(1, 11) లో 11 ఉండదు, 1 నుండి 10 వరకే. for loop తో ఒక్కో i తీసుకున
+36  accept  (AI decides)               ok  0                                       range(1, 11) gives every whole number from 1 to 10, because the stop v
+37  accept  (AI decides)               ok  0                                       range(1, 11) ante 1 to 10 numbers, 11 rademu. for i in range(1, 11): p
+38  accept  (AI decides)               ok  0                                       range(1, 11) 1 से शुरू होकर 11 से पहले रुक जाता है, यानी 1 से 10. for 
+39  accept  (AI decides)               ok  0                                       Numbers 1 to 10 come out of range(1, 11), the 11 is the stop and is no
+40  accept  (AI decides)               ok  0                                       range(1, 11) 1–10 ఇస్తుంది (11 కి ముందు ఆగుతుంది). ప్రతి i కి print(7 
+
+PASS  py-m1-l3 q1: code alone blocks 1 of 5 wrong answers; wrongly blocks 0 of 5 right answers
+PASS  py-m4-l1 q1: code alone blocks 1 of 5 wrong answers; wrongly blocks 0 of 5 right answers
+PASS  jv-m1-l3 q0: code alone blocks 1 of 5 wrong answers; wrongly blocks 0 of 5 right answers
+PASS  py-m2-l2 q1: code alone blocks 7 of 20 wrong answers; wrongly blocks 0 of 20 right answers
+

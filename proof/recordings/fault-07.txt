@@ -1,0 +1,4 @@
+1280 px: tap-to-start inside · typing box present true, visible without scrolling true, mic controls shown 0
+790 px: tap-to-start inside · typing box present true, visible without scrolling true, mic controls shown 0
+768 px: tap-to-start inside · typing box present true, visible without scrolling true, mic controls shown 0
+360 px: tap-to-start inside · typing box present true, visible without scrolling true, mic controls shown 0

@@ -1,0 +1,28 @@
+== /home/user/MVP_V4 (tracked files, git grep -i 'qubriex|[PRICE]')
+backend/tests/qa/fault-02.no-placeholders.test.js:1:// Fault 2 (Sasi's fix list, 26 Dec 2026): the pricing page showed "[PRICE]".
+backend/tests/qa/fault-02.no-placeholders.test.js:2:// No placeholder like [PRICE], [TBD] or [NAME] may reach a page, in the app's
+backend/tests/qa/fault-02.no-placeholders.test.js:11:// [PRICE], [TBD], [COMPANY NAME]: capitals in square brackets inside a quoted string (shown text).
+backend/tests/qa/fault-02.no-placeholders.test.js:16:  it('no [PRICE]-style placeholder anywhere in the app or its translations', () => {
+docs/UI-OVERHAUL-REPORT.md:58:| 14 | Visible placeholders ([PRICE], [Institution name], [Company name], [Name]) | Fixed |
+docs/qa/FIX_REPORT.md:13:Branches: Phase 0 in PR [#25](https://github.com/Qubriex/MVP_V4/pull/25)
+docs/qa/PHASE0_TECH_LEAD_STEPS.md:115:git clone --mirror https://github.com/Qubriex/MVP_V4.git mvp_v4-clean.git
+== /home/user/MVP_V4 (whole folder incl. build output, grep -ri, excluding node_modules/.git)
+/home/user/MVP_V4/backend/tests/qa/fault-02.no-placeholders.test.js:1:// Fault 2 (Sasi's fix list, 26 Dec 2026): the pricing page showed "[PRICE]".
+/home/user/MVP_V4/backend/tests/qa/fault-02.no-placeholders.test.js:2:// No placeholder like [PRICE], [TBD] or [NAME] may reach a page, in the app's
+/home/user/MVP_V4/backend/tests/qa/fault-02.no-placeholders.test.js:11:// [PRICE], [TBD], [COMPANY NAME]: capitals in square brackets inside a quoted string (shown text).
+/home/user/MVP_V4/backend/tests/qa/fault-02.no-placeholders.test.js:16:  it('no [PRICE]-style placeholder anywhere in the app or its translations', () => {
+/home/user/MVP_V4/proof/checks/grep.txt:1:== /home/user/MVP_V4 (tracked files, git grep -i 'qubriex|[PRICE]')
+/home/user/MVP_V4/proof/checks/grep.txt:2:backend/tests/qa/fault-02.no-placeholders.test.js:1:// Fault 2 (Sasi's fix list, 26 Dec 2026): the pricing page showed "[PRICE]"
+/home/user/MVP_V4/proof/checks/grep.txt:3:backend/tests/qa/fault-02.no-placeholders.test.js:2:// No placeholder like [PRICE], [TBD] or [NAME] may reach a page, in the app
+/home/user/MVP_V4/proof/checks/grep.txt:4:backend/tests/qa/fault-02.no-placeholders.test.js:11:// [PRICE], [TBD], [COMPANY NAME]: capitals in square brackets inside a quo
+/home/user/MVP_V4/proof/checks/grep.txt:5:backend/tests/qa/fault-02.no-placeholders.test.js:16:  it('no [PRICE]-style placeholder anywhere in the app or its translations'
+/home/user/MVP_V4/proof/checks/grep.txt:6:docs/UI-OVERHAUL-REPORT.md:58:| 14 | Visible placeholders ([PRICE], [Institution name], [Company name], [Name]) | Fixed |
+/home/user/MVP_V4/proof/checks/grep.txt:7:docs/qa/FIX_REPORT.md:13:Branches: Phase 0 in PR [#25](https://github.com/Qubriex/MVP_V4/pull/25)
+/home/user/MVP_V4/proof/checks/grep.txt:8:docs/qa/PHASE0_TECH_LEAD_STEPS.md:115:git clone --mirror https://github.com/Qubriex/MVP_V4.git mvp_v4-clean.git
+/home/user/MVP_V4/docs/qa/FIX_REPORT.md:13:Branches: Phase 0 in PR [#25](https://github.com/Qubriex/MVP_V4/pull/25)
+/home/user/MVP_V4/docs/qa/PHASE0_TECH_LEAD_STEPS.md:115:git clone --mirror https://github.com/Qubriex/MVP_V4.git mvp_v4-clean.git
+/home/user/MVP_V4/docs/UI-OVERHAUL-REPORT.md:58:| 14 | Visible placeholders ([PRICE], [Institution name], [Company name], [Name]) | Fixed |
+== /home/user/inferexaa-official-website (tracked files, git grep -i 'qubriex|[PRICE]')
+packages/brand/styles/brand.css:80:   (frontend/src/styles/tokens.css in Qubriex/MVP_V4). Keep the two in step.
+== /home/user/inferexaa-official-website (whole folder incl. build output, grep -ri, excluding node_modules/.git)
+/home/user/inferexaa-official-website/packages/brand/styles/brand.css:80:   (frontend/src/styles/tokens.css in Qubriex/MVP_V4). Keep the two in step.

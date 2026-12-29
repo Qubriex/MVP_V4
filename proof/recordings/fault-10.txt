@@ -1,0 +1,10 @@
+heard while listening: “పైథాన్ లో range 1 5 రాస్తే 5 ఎందుకు రాదు”
+  in the box after stop: “పైథాన్ లో range 1 5 రాస్తే 5 ఎందుకు రాదు”
+  sent to the server:    “పైథాన్ లో range 1 5 రాస్తే 5 ఎందుకు రాదు”
+  match: true
+  reply: Ask Qubirex needs the AI model, which is not set up on this deployment yet. Try Help for common questions.
+heard while listening: “for loop ఎన్ని సార్లు తిరుగుతుంది”
+  in the box after stop: “for loop ఎన్ని సార్లు తిరుగుతుంది”
+  sent to the server:    “for loop ఎన్ని సార్లు తిరుగుతుంది”
+  match: true
+  reply: For loop ఒక list లోని ప్రతి item కి, లేదా range లోని ప్రతి number కి ఒక భాగాన్ని మళ్లీ మళ్లీ నడుపుతుంది. Teacher attendance list లోని ప్రతి పేరును ఒక్కొక్కటిగా పిలుస్తారు. For loop అదే చేస్తుంది: for 

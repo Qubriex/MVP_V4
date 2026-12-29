@@ -1,0 +1,38 @@
+=== frontend build (CRA, ESLint as errors)
+Compiled successfully.
+exit=0
+=== frontend check:build
+check-build: OK — none of dev-institution-token, dev-learner-token, DevNav, REACT_APP_DEV_MODE, DEV_LOGIN_SECRET, JWT_SECRET in build/
+exit=0
+=== frontend i18n:check
+i18n-check: OK — 4265 keys in en, te and hi; no untranslated text found.
+exit=0
+=== frontend diagrams:check
+diagrams:check passed — 238 diagrams parse.
+exit=0
+=== frontend unit tests
+Test Suites: 9 passed, 9 total
+Tests:       31 passed, 31 total
+exit=0
+=== backend tests
+ Test Files  8 passed (8)
+      Tests  28 passed (28)
+ Test Files  89 passed (89)
+      Tests  649 passed (649)
+exit=0
+=== backend topics:check
+· AI Basics — draft, 4 modules, 0 lessons: 12 gap(s)
+    draft: outline only, needs lessons and faculty review
+exit=0
+=== secret scan
+Secrets separation check passed.
+exit=0
+=== website build
+19:16:07 [build] 7 page(s) built in 1.79s
+19:16:08 [build] 7 page(s) built in 374ms
+exit=0
+=== website tests
+# tests 8
+# pass 8
+# fail 0
+exit=0

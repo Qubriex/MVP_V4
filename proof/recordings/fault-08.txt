@@ -1,0 +1,14 @@
+Fault 8 · Sasi's code: the loop uses range(1, days) → the hint should be about how many times the loop runs
+  - 3 days: 100, 250, 50 | 400 రావాలి, 350 వచ్చింది | మీ program 4 input lines లో 3 మాత్రమే చదివింది. మీ loop ఎన్నిసార్లు నడుస్తుందో చూడండి.
+  - 1 day: 75 | 75 రావాలి, 0 వచ్చింది | మీ program 2 input lines లో 1 మాత్రమే చదివింది. మీ loop ఎన్నిసార్లు నడుస్తుందో చూడండి.
+  - దాచిన test 1
+  - దాచిన test 2 | మీ program 6 input lines లో 5 మాత్రమే చదివింది. మీ loop ఎన్నిసార్లు నడుస్తుందో చూడండి.
+  - దాచిన test 3 | మీ program 4 input lines లో 3 మాత్రమే చదివింది. మీ loop ఎన్నిసార్లు నడుస్తుందో చూడండి.
+  - input 2, 5, 5 | 10 రావాలి, 5 వచ్చింది | మీ program 3 input lines లో 2 మాత్రమే చదివింది. మీ loop ఎన్నిసార్లు నడుస్తుందో చూడండి.
+Fault 8 · Corrected code → the tests pass
+  - 3 days: 100, 250, 50
+  - 1 day: 75
+  - దాచిన test 1
+  - దాచిన test 2
+  - దాచిన test 3
+  - input 2, 5, 5

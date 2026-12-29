@@ -1,0 +1,6 @@
+Question: TRY 1 · YOU CAN TRY NOW; WE'LL EXPLAIN AGAIN IF NEEDED
+Answer: for loop list total zero each bill range
+  → server: result=fail grader=ai_rubric_v1 message={"good":"","missing":"కేవలం key words కాకుండా, ఏమి జరుగుతుందో పూర్తి వాక్యాల్లో వివరించండి.","wrong":"","next":"Cheat sheet ఒకసారి చదివి, మళ్లీ ప్రయత్నించండి."}
+Question: TRY 2 · YOU CAN TRY NOW; WE'LL EXPLAIN AGAIN IF NEEDED
+Answer: range(1, 11) 1 నుండి 10 వరకు numbers ఇస్తుంది, 11 రాదు. for i in range(1, 11): print(5 * i) అని రాస్తే 5 ఎక్కం వస్తుంది.
+  → server: result=unchecked grader=- message="మీ జవాబును ఇప్పుడు చెక్ చేయలేకపోయాం. దయచేసి మళ్లీ ప్రయత్నించండి."
