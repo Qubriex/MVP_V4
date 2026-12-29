@@ -128,7 +128,7 @@ export async function withGeminiKey(fn, { purpose = 'text', label = purpose, bud
     if (!usable(s)) continue;
     if (from && from !== s.slot) {
       failovers.push(Date.now());
-      logger.warn('ai_failover', { from, to: s.slot, reason: statusOf(last) || 'network', purpose: label, detail: String(last?.message || '').replace(/[?&]key=[^&\s]+/gi, '').replace(/AIza[0-9A-Za-z_-]{10,}/g, '[key]').slice(0, 180) });
+      logger.warn('ai_failover', { from, to: s.slot, reason: statusOf(last) || 'network', purpose: label, detail: String(last?.message || '').replace(/^\[GoogleGenerativeAI Error\]:\s*Error fetching from \S+:\s*/, '').replace(/[?&]key=[^&\s]+/gi, '').replace(/AIza[0-9A-Za-z_-]{10,}/g, '[key]').slice(0, 300) });
     }
     for (let attempt = 0; attempt < 2; attempt += 1) {
       if (Date.now() - started > budget) break;
@@ -150,7 +150,7 @@ export async function withGeminiKey(fn, { purpose = 'text', label = purpose, bud
     }
     from = s.slot;
   }
-  logger.warn('ai_all_keys_failed', { purpose: label, reason: statusOf(last) || 'network', detail: String(last?.message || '').replace(/[?&]key=[^&\s]+/gi, '').replace(/AIza[0-9A-Za-z_-]{10,}/g, '[key]').slice(0, 180) });
+  logger.warn('ai_all_keys_failed', { purpose: label, reason: statusOf(last) || 'network', detail: String(last?.message || '').replace(/^\[GoogleGenerativeAI Error\]:\s*Error fetching from \S+:\s*/, '').replace(/[?&]key=[^&\s]+/gi, '').replace(/AIza[0-9A-Za-z_-]{10,}/g, '[key]').slice(0, 300) });
   // Nothing answered. A rate limit stays a 429 with the wait, so the voice
   // player waits and retries (a 503 would switch the voice off for the visit);
   // voice otherwise answers 502, text the usual "AI busy" 503.

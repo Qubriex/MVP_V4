@@ -247,7 +247,7 @@ export function causeOf(err) {
   let e = err;
   for (let i = 0; i < 4 && e?.cause; i += 1) e = e.cause;
   const status = e?.upstreamStatus || e?.status || err?.upstreamStatus || err?.status || null;
-  const msg = String(e?.message || err?.message || '').replace(/[?&]key=[^&\s]+/gi, '').replace(/AIza[0-9A-Za-z_-]{10,}/g, '[key]').slice(0, 180);
+  const msg = String(e?.message || err?.message || '').replace(/^\[GoogleGenerativeAI Error\]:\s*Error fetching from \S+:\s*/, '').replace(/[?&]key=[^&\s]+/gi, '').replace(/AIza[0-9A-Za-z_-]{10,}/g, '[key]').slice(0, 300);
   return { status, detail: msg };
 }
 
