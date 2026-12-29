@@ -429,7 +429,8 @@ export default function Session() {
       </header>
 
       <div className="ln-session-body">
-        <section className="ln-stage" aria-label={t('learn.session.voiceStage')}>
+        {/* Fault 7 (Sasi's fix list): typing mode shows the text box near the top and no microphone controls. */}
+        <section className={`ln-stage ${mode === 'typing' ? 'is-typing' : ''}`} aria-label={t('learn.session.voiceStage')} data-mode={mode}>
           {phase === 'mastery_check' && (
             <div className="ln-banner-check lj-check-banner ln-indic" role="status" data-check-state>
               <Award size={18} aria-hidden="true" />
@@ -437,7 +438,7 @@ export default function Session() {
               <span className="ln-row" style={{ gap: 4 }}><Clock size={14} aria-hidden="true" />{Math.floor(checkSecs / 60)}:{String(checkSecs % 60).padStart(2, '0')}</span>
             </div>
           )}
-          {!started && !lowBw && phase !== 'result' && (
+          {!started && !lowBw && phase !== 'result' && mode !== 'typing' && (
             <button type="button" className="lj-tapstart" onClick={tapToStart} data-tap-start>
               <Play size={40} aria-hidden="true" />
               <span>{t('lj.session.tapToStart')}</span>
@@ -535,7 +536,14 @@ export default function Session() {
             </div>
           )}
 
-          {phase !== 'result' && (
+          {phase !== 'result' && mode === 'typing' && (
+            <div className="ln-row ln-stage-controls is-typing" style={{ gap: 12, justifyContent: 'center' }}>
+              <button type="button" className="ln-btn lj-type-toggle" aria-pressed onClick={toggleTyping} data-type-toggle>
+                <Mic size={18} aria-hidden="true" />{t('lj.session.speakInstead')}
+              </button>
+            </div>
+          )}
+          {phase !== 'result' && mode !== 'typing' && (
             <div className="ln-row ln-stage-controls" style={{ gap: 18, justifyContent: 'center' }}>
               <button type="button" className="ln-roundbtn" aria-label={t('learn.session.replayLastAnswer')} disabled={!lastAi || !speech.supported} onClick={() => lastAi && say(lastAi.content, lastAi.id)}><RotateCcw size={20} aria-hidden="true" /></button>
               <button type="button" className="ln-roundbtn ln-hide-stage-phone" aria-label={t('learn.session.playbackSpeedRateChange', { rate })} onClick={() => setRate(r => RATES[(RATES.indexOf(r) + 1) % RATES.length])}>{rate.toFixed(1)}×</button>

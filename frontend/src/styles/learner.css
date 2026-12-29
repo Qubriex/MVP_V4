@@ -247,6 +247,14 @@
 .ln-mic:disabled { opacity: 0.5; cursor: not-allowed; }
 .ln-banner-check { align-self: stretch; display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: var(--radius-lg); background: var(--stage-surface); border: 1px solid #E8B05A; color: var(--accent-200); font-size: var(--fs-body); }
 .ln-typebar { align-self: stretch; display: flex; gap: 12px; align-items: flex-end; }
+/* Fault 7 (Sasi's fix list): the stage scrolls instead of squeezing its parts,
+   so "Tap to start" never spills out of its box; typing mode puts the text box
+   right under the tutor's words, with no microphone controls. */
+.ln-stage > * { flex-shrink: 0; }
+.ln-stage.is-typing .ln-orb-ring, .ln-stage.is-typing .ln-wave { display: none; }
+.ln-stage.is-typing .ln-stage-main { flex: 0 0 auto !important; justify-content: flex-start !important; gap: 12px !important; }
+.ln-stage.is-typing .ln-caption-te { font-size: var(--fs-h3); max-height: 34dvh; overflow-y: auto; }
+.ln-stage.is-typing .ln-typebar textarea { min-height: 64px; }
 .ln-typebar textarea { flex: 1; box-sizing: border-box; padding: 14px 16px; border-radius: var(--radius-lg); border: 1px solid var(--stage-border); background: var(--stage-surface); color: var(--stage-text); font-size: var(--fs-body); resize: none; font-family: var(--font-indic); }
 .ln-typebar textarea::placeholder { color: var(--stage-muted); }
 .ln-sidepanel { width: 440px; flex-shrink: 0; box-sizing: border-box; display: flex; flex-direction: column; border-left: 1px solid var(--color-border); background: var(--color-surface); min-height: 0; }
@@ -307,6 +315,11 @@
   .ln-hide-stage-phone { display: none; }
   .ln-stage-controls { position: sticky; bottom: -16px; padding: 10px 0 16px; margin-bottom: -16px; background: var(--stage-bg); width: 100%; }
   .ln-stage-controls .ln-mic { width: 72px; height: 72px; }
+  /* Fault 7: on a phone in typing mode the text box stays in view at the bottom of
+     the stage (the voice controls are gone); the tutor's words scroll above it. */
+  .ln-stage.is-typing .ln-typebar { position: sticky; bottom: -16px; margin-bottom: -16px; padding: 8px 0 16px; background: var(--stage-bg); z-index: 1; order: 2; }
+  .ln-stage.is-typing .ln-stage-controls.is-typing { position: static; margin: 0; padding: 0; order: 1; }
+  .ln-stage.is-typing .ln-caption-te { max-height: 24dvh; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ln-orb, .ln-wave > span { animation: none !important; }
