@@ -21,6 +21,7 @@ import { ResultCard, LabelTag, ConfirmedSteps } from '../../components/learn/jou
 import { fmtDate } from '../../components/learn/evidenceText';
 import { newTracker, recordPaste, provenanceFor } from '../../utils/provenance';
 import LearningLangPicker from '../../components/learn/LearningLangPicker';
+import { useFeatures } from '../../utils/features';
 
 const TABS = ['concept', 'lesson', 'practice', 'apply', 'progress'];
 
@@ -128,6 +129,7 @@ function Challenge({ nodeId, onDone }) {
 }
 
 export default function Skill() {
+  const { spoken_challenge: spokenOn } = useFeatures(); // Fault 6: one switch for the spoken challenge
   const { t } = useUiLang();
   const { nodeId } = useParams();
   const [params, setParams] = useSearchParams();
@@ -225,7 +227,7 @@ export default function Skill() {
             <span className="ln-row" style={{ gap: 6 }}><WhyThis title={t('lj.skill.whyConfirmedTitle')}>{t('lj.skill.whyConfirmed')}</WhyThis></span>
             {data.mastered && <ConfirmedSteps missing={p.missing_for_confirmed} nodeId={nodeId} />}
           </div>
-          {data.mastered && p.missing_for_confirmed.includes('challenge_bound') && <Challenge nodeId={nodeId} onDone={load} />}
+          {spokenOn && data.mastered && p.missing_for_confirmed.includes('challenge_bound') && <Challenge nodeId={nodeId} onDone={load} />}
           <div className="ln-card ln-col" style={{ gap: 8 }}>
             <div className="ln-between"><b>{t('lj.skill.recent')}</b><Link className="ln-link ln-small" to={`/learn/history?node=${nodeId}`}><HistoryIcon size={14} aria-hidden="true" /> {t('lj.skill.allAttempts')}</Link></div>
             {p.recent.length ? p.recent.map(a => (

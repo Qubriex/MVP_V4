@@ -18,6 +18,7 @@ import { nowIsoFor, isTestLearner } from '../requestContext.js';
 import { gradeCode, publicResults, javaTests } from '../runner/grade.js';
 import { isProductionDeploy } from '../deployEnv.js';
 import { markAnswer, itemOf, MARKER } from './mark.js';
+import { spokenChallengeOn } from '../features.js';
 
 /** Every test the server grades a task with (Java adds its run tests). */
 export const gradedTests = (task, language) => (language === 'java' ? javaTests(task) : task.tests);
@@ -222,9 +223,9 @@ export async function nextHint(learnerId, lessonId, { language, solution = false
 
 // ─── The check, the spoken challenge and test-out ───────────────────────────────
 const FEEDBACK = {
-  en: { good: 'You explained: {list}.', missing: 'Explain this next time, in your own words: {list}.', wrong: 'Check this again: {list} — what you wrote does not match what it does.', copied: 'Please answer in your own words, not by repeating the question.', keywords: 'Write full sentences that explain what happens, not only the key words.', short: 'Write what you think in one or two full sentences. A guess is fine.', next: 'Read the cheat sheet once, then try again.', nextPass: 'Well done. Take the spoken challenge to make this stronger.', unchecked: "Couldn't check your answer right now, please try again." },
-  te: { good: 'మీరు వివరించినవి: {list}.', missing: 'తర్వాతిసారి మీ మాటల్లో ఇది కూడా వివరించండి: {list}.', wrong: 'దీన్ని మళ్లీ చూడండి: {list} — మీరు రాసింది అది చేసే పనితో సరిపోలడం లేదు.', copied: 'ప్రశ్నను మళ్లీ రాయకుండా, మీ మాటల్లో జవాబు ఇవ్వండి.', keywords: 'కేవలం key words కాకుండా, ఏమి జరుగుతుందో పూర్తి వాక్యాల్లో వివరించండి.', short: 'మీకు అనిపించింది ఒకటి రెండు పూర్తి వాక్యాల్లో రాయండి. అంచనా అయినా పరవాలేదు.', next: 'Cheat sheet ఒకసారి చదివి, మళ్లీ ప్రయత్నించండి.', nextPass: 'చాలా బాగుంది. దీన్ని ఇంకా బలంగా చేయడానికి మౌఖిక challenge తీసుకోండి.', unchecked: 'మీ జవాబును ఇప్పుడు చెక్ చేయలేకపోయాం. దయచేసి మళ్లీ ప్రయత్నించండి.' },
-  hi: { good: 'आपने समझाया: {list}।', missing: 'अगली बार अपने शब्दों में यह भी समझाइए: {list}।', wrong: 'इसे फिर से देखिए: {list} — आपने जो लिखा, वह उसके काम से मेल नहीं खाता।', copied: 'सवाल दोहराए बिना, अपने शब्दों में जवाब दीजिए।', keywords: 'सिर्फ़ key words नहीं, पूरे वाक्यों में समझाइए कि क्या होता है।', short: 'आपको जो लगता है, एक-दो पूरे वाक्यों में लिखिए। अंदाज़ा भी चलेगा।', next: 'Cheat sheet एक बार पढ़िए, फिर से कोशिश कीजिए।', nextPass: 'बहुत बढ़िया। इसे और मज़बूत करने के लिए मौखिक challenge लीजिए।', unchecked: 'अभी आपका जवाब जाँच नहीं पाए। कृपया फिर से कोशिश कीजिए।' }
+  en: { good: 'You explained: {list}.', missing: 'Explain this next time, in your own words: {list}.', wrong: 'Check this again: {list} — what you wrote does not match what it does.', copied: 'Please answer in your own words, not by repeating the question.', keywords: 'Write full sentences that explain what happens, not only the key words.', short: 'Write what you think in one or two full sentences. A guess is fine.', next: 'Read the cheat sheet once, then try again.', nextPass: 'Well done. Take the spoken challenge to make this stronger.', nextPassPlain: 'Well done.', unchecked: "Couldn't check your answer right now, please try again." },
+  te: { good: 'మీరు వివరించినవి: {list}.', missing: 'తర్వాతిసారి మీ మాటల్లో ఇది కూడా వివరించండి: {list}.', wrong: 'దీన్ని మళ్లీ చూడండి: {list} — మీరు రాసింది అది చేసే పనితో సరిపోలడం లేదు.', copied: 'ప్రశ్నను మళ్లీ రాయకుండా, మీ మాటల్లో జవాబు ఇవ్వండి.', keywords: 'కేవలం key words కాకుండా, ఏమి జరుగుతుందో పూర్తి వాక్యాల్లో వివరించండి.', short: 'మీకు అనిపించింది ఒకటి రెండు పూర్తి వాక్యాల్లో రాయండి. అంచనా అయినా పరవాలేదు.', next: 'Cheat sheet ఒకసారి చదివి, మళ్లీ ప్రయత్నించండి.', nextPass: 'చాలా బాగుంది. దీన్ని ఇంకా బలంగా చేయడానికి మౌఖిక challenge తీసుకోండి.', nextPassPlain: 'చాలా బాగుంది.', unchecked: 'మీ జవాబును ఇప్పుడు చెక్ చేయలేకపోయాం. దయచేసి మళ్లీ ప్రయత్నించండి.' },
+  hi: { good: 'आपने समझाया: {list}।', missing: 'अगली बार अपने शब्दों में यह भी समझाइए: {list}।', wrong: 'इसे फिर से देखिए: {list} — आपने जो लिखा, वह उसके काम से मेल नहीं खाता।', copied: 'सवाल दोहराए बिना, अपने शब्दों में जवाब दीजिए।', keywords: 'सिर्फ़ key words नहीं, पूरे वाक्यों में समझाइए कि क्या होता है।', short: 'आपको जो लगता है, एक-दो पूरे वाक्यों में लिखिए। अंदाज़ा भी चलेगा।', next: 'Cheat sheet एक बार पढ़िए, फिर से कोशिश कीजिए।', nextPass: 'बहुत बढ़िया। इसे और मज़बूत करने के लिए मौखिक challenge लीजिए।', nextPassPlain: 'बहुत बढ़िया।', unchecked: 'अभी आपका जवाब जाँच नहीं पाए। कृपया फिर से कोशिश कीजिए।' }
 };
 
 // ─── Check grading (QBX-032): meaning, not just the right words ─────────────────
@@ -397,7 +398,9 @@ export function gradeAnswer(lesson, answer, question = '') {
 }
 
 function feedbackParts(g, code) {
-  const f = FEEDBACK[code] || FEEDBACK.en;
+  const base = FEEDBACK[code] || FEEDBACK.en;
+  // Fault 6: no advice to take a spoken challenge while it is switched off.
+  const f = spokenChallengeOn() ? base : { ...base, nextPass: base.nextPassPlain };
   if (g.grader === MARKER) {
     // Fault 1: credit only the learner's own words (verified quotes), never a word they did not write.
     const q = (x) => `“${x}”`;
@@ -493,6 +496,7 @@ export async function answerCheck(learnerId, lessonId, { answer, provenance, lan
 export async function answerChallenge(learnerId, lessonId, { answer, mode, language }) {
   const lesson = lessonById(lessonId);
   if (!lesson) throw err(404, 'No such lesson.');
+  if (!spokenChallengeOn()) throw err(409, 'Spoken challenges are not switched on yet.');
   const passedCheck = await dal.one("SELECT 1 FROM course_evidence WHERE learner_id = ? AND lesson_id = ? AND kind IN ('check', 'testout') AND passed = 1", learnerId, lessonId);
   if (!passedCheck) throw err(409, 'Pass the check first; the spoken challenge comes after it.');
   const f = await forced(learnerId, answer);

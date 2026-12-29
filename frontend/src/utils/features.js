@@ -9,11 +9,11 @@ let loading = null;
 const listeners = new Set();
 
 export function useFeatures() {
-  const [value, setValue] = useState(current || { learner_jobs: false, loading: true });
+  const [value, setValue] = useState(current || { learner_jobs: false, spoken_challenge: false, loading: true });
   useEffect(() => {
     listeners.add(setValue);
     if (!current && !loading) {
-      loading = api.get('/learner/features').then(r => { current = r.data; listeners.forEach(fn => fn(current)); }).catch(() => { current = { learner_jobs: false }; listeners.forEach(fn => fn(current)); });
+      loading = api.get('/learner/features').then(r => { current = r.data; listeners.forEach(fn => fn(current)); }).catch(() => { current = { learner_jobs: false, spoken_challenge: false }; listeners.forEach(fn => fn(current)); });
     } else if (current) setValue(current);
     return () => { listeners.delete(setValue); };
   }, []);

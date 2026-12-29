@@ -5,6 +5,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { CheckCircle2, CircleDashed, XCircle, ArrowRight } from 'lucide-react';
+import { useFeatures } from '../../utils/features';
 import { useUiLang } from '../../context/UiLangContext';
 import { LABEL, MISSING, fmtDate } from './evidenceText';
 import api from '../../utils/api';
@@ -52,12 +53,15 @@ export function LabelTag({ label }) {
 /** "How to reach Confirmed": the exact missing pieces, in order. */
 export function ConfirmedSteps({ missing, nodeId }) {
   const { t } = useUiLang();
+  // Fault 6: "spoken challenges are not on yet" only while they are off; one switch (FEATURE_SPOKEN_CHALLENGE).
+  const { spoken_challenge: spoken } = useFeatures();
+  const keyFor = (m) => (m === 'challenge_bound' && spoken ? 'learn.evidenceText.missing.passASpokenChallengeOn' : MISSING[m] || 'lj.confirmed.other');
   if (!missing?.length) return <p className="ln-small" style={{ margin: 0 }}>{t('lj.confirmed.done')}</p>;
   return (
     <div className="ln-col" style={{ gap: 4 }}>
       <b className="ln-small">{t('lj.confirmed.howTo')}</b>
       <ul className="lj-steps">
-        {missing.map(m => <li key={m}>{t(MISSING[m] || 'lj.confirmed.other')}{m === 'second_kind' && nodeId && <> · <Link className="ln-link" to={`/learn/skill/${nodeId}?tab=apply`}>{t('lj.confirmed.openTask')}</Link></>}</li>)}
+        {missing.map(m => <li key={m}>{t(keyFor(m))}{m === 'second_kind' && nodeId && <> · <Link className="ln-link" to={`/learn/skill/${nodeId}?tab=apply`}>{t('lj.confirmed.openTask')}</Link></>}</li>)}
       </ul>
     </div>
   );

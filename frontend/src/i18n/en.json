@@ -2516,6 +2516,7 @@
   "learn.evidenceText.missing.passACheckWhere": "Pass a check where your code is run.",
   "learn.evidenceText.missing.yourReviewIsOverdue": "Your review is overdue — take it to keep the skill fresh.",
   "learn.evidenceText.missing.passASpokenChallenge": "Pass a spoken challenge on your own question, or a supervised test (Day-One). Spoken challenges are not switched on yet.",
+  "learn.evidenceText.missing.passASpokenChallengeOn": "Pass a spoken challenge on your own question, or a supervised test (Day-One).",
   "learn.ui.status.mastered": "✓ Mastered",
   "learn.ui.status.inProgress": "In progress",
   "learn.ui.status.inYourPath": "In your path",

@@ -11,6 +11,7 @@
 //                          a pass is 'challenge' at A2 (typed only for test learners)
 // Practice and tasks count toward a label only after the skill is mastered
 // (labelFn: demonstrations since mastery), which the screens say plainly.
+import { spokenChallengeOn } from '../features.js';
 import crypto from 'crypto';
 import * as dal from '../db/dal.js';
 import { ulid } from '../db/ulid.js';
@@ -110,7 +111,7 @@ export async function skillView(el, nodeId, language) {
   const task = await workTask(el, node, language);
   const nextStep = !mastery ? { key: 'lesson', href: '/learn/session' }
     : label.missing_for_confirmed.includes('second_kind') ? { key: 'task', tab: 'apply' }
-      : label.missing_for_confirmed.includes('challenge_bound') ? { key: 'challenge', tab: 'progress' }
+      : label.missing_for_confirmed.includes('challenge_bound') && spokenChallengeOn() ? { key: 'challenge', tab: 'progress' }
         : label.missing_for_confirmed.length ? { key: 'review', href: '/learn/reviews' } : { key: 'done' };
   return {
     node: { id: node.id, label: node.node_label, group: node.cluster_label, minutes: node.estimated_minutes || 20 },
@@ -189,6 +190,7 @@ export async function answerPractice(el, nodeId, { kind, itemKey, answer, proven
 
 // ─── Spoken challenge (A2) ─────────────────────────────────────────────────────
 export async function startChallenge(el, nodeId, language) {
+  if (!spokenChallengeOn()) throw err(409, 'Spoken challenges are not switched on yet.');
   const node = await nodeFor(el.el_id, nodeId);
   const pass = await dal.one(`SELECT e.id, ca.answer_text FROM evidence_records e JOIN check_answers ca ON ca.evidence_id = e.id
     WHERE e.el_id = ? AND e.node_id = ? AND e.passed = 1 AND e.assurance != 'A0' ORDER BY e.created_at DESC LIMIT 1`, el.el_id, node.id);
@@ -204,6 +206,7 @@ export async function startChallenge(el, nodeId, language) {
 }
 
 export async function answerChallenge(el, challengeId, { answer, mode, language }) {
+  if (!spokenChallengeOn()) throw err(409, 'Spoken challenges are not switched on yet.');
   const ch = await dal.one('SELECT * FROM check_challenges WHERE id = ? AND el_id = ? AND answered_at IS NULL', challengeId, el.el_id);
   if (!ch) throw err(404, 'This challenge is closed.');
   if (mode !== 'voice' && !isTestLearner()) throw err(422, 'The challenge is spoken: answer with your voice.');

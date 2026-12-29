@@ -30,6 +30,7 @@ import VoiceStatus from '../../components/learn/VoiceStatus';
 import { ResultCard } from '../../components/learn/journey';
 import usePageTitle from '../../hooks/usePageTitle';
 import SafeSection from '../../components/shared/SafeSection';
+import { useFeatures } from '../../utils/features';
 
 const STEPS = ['learn', 'code', 'practise', 'check'];
 const RATES = [0.8, 1, 1.2];
@@ -159,6 +160,7 @@ function Quick({ items, lessonId }) {
 }
 
 export default function Lesson() {
+  const { spoken_challenge: spokenOn } = useFeatures(); // Fault 6: one switch for the spoken challenge
   const { t } = useUiLang();
   const { lessonId } = useParams();
   const location = useLocation();
@@ -521,7 +523,7 @@ export default function Lesson() {
                   </div>
                 </ResultCard>
               )}
-              {result?.passed && !challenge && (
+              {spokenOn && result?.passed && !challenge && (
                 <div className="ln-card ln-col" style={{ gap: 8 }} data-challenge>
                   <b>{t('lj.lesson.challengeTitle')}</b>
                   <span className="ln-small">{t('lj.lesson.challengeWhy')}</span>

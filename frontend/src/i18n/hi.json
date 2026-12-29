@@ -2516,6 +2516,7 @@
   "learn.evidenceText.missing.passACheckWhere": "एक ऐसा चेक पास करें जिसमें आपका कोड चलाया जाए।",
   "learn.evidenceText.missing.yourReviewIsOverdue": "आपका दोहराव समय से पीछे है — कौशल ताज़ा रखने के लिए अभी करें।",
   "learn.evidenceText.missing.passASpokenChallenge": "अपने प्रश्न पर बोलकर चुनौती या निगरानी वाला टेस्ट (Day-One) पास करें। बोलकर चुनौती अभी चालू नहीं है।",
+  "learn.evidenceText.missing.passASpokenChallengeOn": "अपने प्रश्न पर बोलकर चुनौती या निगरानी वाला टेस्ट (Day-One) पास करें।",
   "learn.ui.status.mastered": "✓ सीख लिया",
   "learn.ui.status.inProgress": "चल रहा है",
   "learn.ui.status.inYourPath": "आपके रास्ते में",

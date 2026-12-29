@@ -11,6 +11,11 @@ import { JOURNEY } from '../../core/journey/accounts.js';
 import { stageOf, journeyFacts } from '../../core/journey/stage.js';
 import { LOCAL_TEST_PASSWORD, LOCAL_TEST_PIN } from '../../scripts/testCredentials.js';
 
+// This file tests the spoken challenge itself, so it is switched on here (Fault 6: off by default).
+const spokenBefore = process.env.FEATURE_SPOKEN_CHALLENGE;
+process.env.FEATURE_SPOKEN_CHALLENGE = 'true';
+afterAll(() => { if (spokenBefore === undefined) delete process.env.FEATURE_SPOKEN_CHALLENGE; else process.env.FEATURE_SPOKEN_CHALLENGE = spokenBefore; });
+
 const PIN = LOCAL_TEST_PIN;
 const JOIN = { telugu: 'QX-FSD-T01', hindi: 'QX-FSD-T02' };
 const typed = { mode: 'typed', pasted_chars: 0, paste_events: 0, largest_paste: 0 };
