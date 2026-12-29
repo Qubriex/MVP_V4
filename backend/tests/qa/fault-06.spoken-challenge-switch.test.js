@@ -51,8 +51,11 @@ describe('Fault 6 — one switch for the spoken challenge', () => {
     for (const lang of ['en', 'te', 'hi']) {
       const t = JSON.parse(read(`i18n/${lang}.json`));
       expect(t['learn.evidenceText.missing.passASpokenChallengeOn'], lang).toBeTruthy();
-      // the "on" line never says it is off
-      expect(t['learn.evidenceText.missing.passASpokenChallenge'].startsWith(t['learn.evidenceText.missing.passASpokenChallengeOn'].replace(/[.।]$/, ''))).toBe(true);
+      // Switch off: the line offers only the supervised test. It neither offers the
+      // spoken challenge nor says it is off (found while recording Phase 5).
+      const off = t['learn.evidenceText.missing.passASpokenChallenge'];
+      expect(off, lang).toMatch(/Day-One/);
+      expect(off, lang).not.toMatch(/spoken|not switched on|మాట్లాడే|ఆన్ కాలేదు|बोलकर|चालू नहीं/);
     }
   });
 });
