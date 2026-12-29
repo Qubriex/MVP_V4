@@ -84,7 +84,10 @@ export default function AskQubirex({ side = 'learner', onClose, initialLang = 'e
       setSlow(false); setBusy(false);
     }
   };
-  const mic = useSpeechInput({ lang: bcp47, onFinal: (text) => askIt(text) });
+  // Fault 10: what was heard goes into the box; the student checks or edits it and presses Send,
+  // so the question sent is always exactly the text in the box.
+  const inputRef = React.useRef(null);
+  const mic = useSpeechInput({ lang: bcp47, onFinal: (text) => { setQ(text); setTimeout(() => inputRef.current?.focus(), 0); } });
   // Opened from a page's command box with a question already typed (learners:
   // once their learning language is known, so the answer comes in it).
   const asked = React.useRef(false);
@@ -137,7 +140,7 @@ export default function AskQubirex({ side = 'learner', onClose, initialLang = 'e
       </div>
       <form className="sk-askbar" onSubmit={e => { e.preventDefault(); askIt(q); }}>
         <label htmlFor="ask-q" className="ln-sr">{t('shared.askQubirex.yourQuestion')}</label>
-        <input id="ask-q" className="ln-input ln-indic" value={mic.listening ? mic.interim : q} onChange={e => setQ(e.target.value)} placeholder={t('shared.askQubirex.typeSpeakQuestion')} disabled={mic.listening} />
+        <input id="ask-q" ref={inputRef} className="ln-input ln-indic" value={mic.listening ? mic.interim : q} onChange={e => setQ(e.target.value)} placeholder={t('shared.askQubirex.typeSpeakQuestion')} disabled={mic.listening} />
         {mic.supported && (
           <button type="button" className={`sk-mic ${mic.listening ? 'is-on' : ''}`} onClick={() => (mic.listening ? mic.stop() : mic.start())} aria-label={mic.listening ? t('shared.askQubirex.stopListening') : t('shared.askQubirex.speakQuestion')} aria-pressed={mic.listening}><Mic size={18} aria-hidden="true" /></button>
         )}

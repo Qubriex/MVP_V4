@@ -373,6 +373,11 @@ export function useSpeechInput({ lang = 'te-IN', onFinal, onAudio, recorder = un
   const [error, setError] = useState('');
   const recRef = useRef(null);
   const finalRef = useRef('');
+  // Fault 10 (Sasi's fix list): what the box shows right now, finalised or not.
+  // When the mic stops, exactly this is handed over, so the words sent always
+  // match the words the student saw (the browser may not have marked the last
+  // ones final yet).
+  const shownRef = useRef('');
   const mediaRef = useRef(null);
   const handlers = useRef({ onFinal, onAudio, recorder });
   handlers.current = { onFinal, onAudio, recorder };
@@ -381,6 +386,7 @@ export function useSpeechInput({ lang = 'te-IN', onFinal, onAudio, recorder = un
     setError('');
     setInterim('');
     finalRef.current = '';
+    shownRef.current = '';
     if (Recognition) {
       const rec = new Recognition();
       rec.lang = lang;
@@ -392,12 +398,14 @@ export function useSpeechInput({ lang = 'te-IN', onFinal, onAudio, recorder = un
           if (e.results[i].isFinal) finalRef.current += e.results[i][0].transcript + ' ';
           else live += e.results[i][0].transcript;
         }
-        setInterim((finalRef.current + live).trim());
+        shownRef.current = (finalRef.current + live).replace(/\s+/g, ' ').trim();
+        setInterim(shownRef.current);
       };
       rec.onerror = (e) => { if (e.error !== 'aborted' && e.error !== 'no-speech') setError(e.error === 'not-allowed' ? 'Microphone permission was blocked.' : 'Could not hear that. Try again or type.'); };
       rec.onend = () => {
         setListening(false);
-        const text = finalRef.current.trim();
+        const text = shownRef.current;
+        shownRef.current = '';
         setInterim('');
         if (text) handlers.current.onFinal?.(text);
       };

@@ -18,7 +18,8 @@ export default function CommandBox({ side, placeholder, searchHref }) {
   const [open, setOpen] = useState(null);
   const input = useRef(null);
   const [code, bcp47] = SHORT[lang] || SHORT.english;
-  const mic = useSpeechInput({ lang: bcp47, onFinal: (text) => setOpen(text) });
+  // Fault 10: what was heard goes into the box to check and send; never sent on its own.
+  const mic = useSpeechInput({ lang: bcp47, onFinal: (text) => { setQ(text); setTimeout(() => input.current?.focus(), 0); } });
   useEffect(() => {
     const onKey = (e) => {
       if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
