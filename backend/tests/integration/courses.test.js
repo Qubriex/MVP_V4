@@ -2,6 +2,7 @@
 // the learner's learning language, practice results, hints, the check (only
 // after practice is offered first), test-out, the module test and project,
 // and the completed module on the Capability Passport.
+import { setResponder } from '../../core/ai/adapters/mock.js';
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import request from 'supertest';
 import * as dal from '../../core/db/dal.js';
@@ -93,7 +94,7 @@ describe('a lesson, taught first, in the learning language', () => {
     expect((await dal.one("SELECT COUNT(*) AS n FROM course_evidence WHERE learner_id = 'test-j-s3' AND lesson_id = 'py-m3-l3' AND kind = 'practice'")).n).toBe(1);
   });
 
-  it('the check: a fresh question, rule grading with feedback, the label and module progress', async () => {
+  it('the check: a fresh question, marked by meaning with feedback, the label and module progress', async () => {
     const q1 = await post('/lessons/py-m3-l3/check');
     expect(q1.body.question).toBeTruthy();
     const fail = await post('/lessons/py-m3-l3/check/answer', { answer: 'not sure', provenance: { mode: 'typed' } });
@@ -101,7 +102,14 @@ describe('a lesson, taught first, in the learning language', () => {
     expect(fail.body.feedback_parts.missing).toBeTruthy();
     const q2 = await post('/lessons/py-m3-l3/check');
     expect(q2.body.question).not.toBe(q1.body.question);
-    const pass = await post('/lessons/py-m3-l3/check/answer', { answer: 'We use return so the value goes back to the caller and can be stored in a variable; print only shows it and the function gives None.', provenance: { mode: 'typed' } });
+    // Fault 1: the AI marks meaning (a stand-in here); code checks its quotes against the answer.
+    const answer = 'We use return so the value goes back to the caller and can be stored in a variable; print only shows it and the function gives None.';
+    // A deployment without an AI key cannot mark a Check (it fails closed), so this case uses the test AI.
+    process.env.AI_ADAPTER = 'mock';
+    const restoreResponder = setResponder(({ task }) => (task === 'EVAL.check' ? { verdict: 'pass', facts_found: [{ fact: 'F1', quote: 'return so the value goes back to the caller' }, { fact: 'F2', quote: 'print only shows it and the function gives None' }], misconceptions_found: [], feedback: '' } : undefined));
+    const pass = await post('/lessons/py-m3-l3/check/answer', { answer, provenance: { mode: 'typed' } });
+    restoreResponder();
+    process.env.AI_ADAPTER = 'scripted';
     expect(pass.body).toMatchObject({ passed: true, result_band: 'pass' });
     expect(pass.body.label_change.to).not.toBe('none');
     expect(pass.body.next_lesson.id).toBe('py-m3-l4');

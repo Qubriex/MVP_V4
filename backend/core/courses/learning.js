@@ -17,6 +17,7 @@ import { catalog, courseById, moduleById, lessonById, languagePair, LEARNING_LAN
 import { nowIsoFor, isTestLearner } from '../requestContext.js';
 import { gradeCode, publicResults, javaTests } from '../runner/grade.js';
 import { isProductionDeploy } from '../deployEnv.js';
+import { markAnswer, itemOf, MARKER } from './mark.js';
 
 /** Every test the server grades a task with (Java adds its run tests). */
 export const gradedTests = (task, language) => (language === 'java' ? javaTests(task) : task.tests);
@@ -221,9 +222,9 @@ export async function nextHint(learnerId, lessonId, { language, solution = false
 
 // ─── The check, the spoken challenge and test-out ───────────────────────────────
 const FEEDBACK = {
-  en: { good: 'You explained: {list}.', missing: 'Explain this next time, in your own words: {list}.', wrong: 'Check this again: {list} — what you wrote does not match what it does.', copied: 'Please answer in your own words, not by repeating the question.', next: 'Read the cheat sheet once, then try again.', nextPass: 'Well done. Take the spoken challenge to make this stronger.' },
-  te: { good: 'మీరు వివరించినవి: {list}.', missing: 'తర్వాతిసారి మీ మాటల్లో ఇది కూడా వివరించండి: {list}.', wrong: 'దీన్ని మళ్లీ చూడండి: {list} — మీరు రాసింది అది చేసే పనితో సరిపోలడం లేదు.', copied: 'ప్రశ్నను మళ్లీ రాయకుండా, మీ మాటల్లో జవాబు ఇవ్వండి.', next: 'Cheat sheet ఒకసారి చదివి, మళ్లీ ప్రయత్నించండి.', nextPass: 'చాలా బాగుంది. దీన్ని ఇంకా బలంగా చేయడానికి మౌఖిక challenge తీసుకోండి.' },
-  hi: { good: 'आपने समझाया: {list}।', missing: 'अगली बार अपने शब्दों में यह भी समझाइए: {list}।', wrong: 'इसे फिर से देखिए: {list} — आपने जो लिखा, वह उसके काम से मेल नहीं खाता।', copied: 'सवाल दोहराए बिना, अपने शब्दों में जवाब दीजिए।', next: 'Cheat sheet एक बार पढ़िए, फिर से कोशिश कीजिए।', nextPass: 'बहुत बढ़िया। इसे और मज़बूत करने के लिए मौखिक challenge लीजिए।' }
+  en: { good: 'You explained: {list}.', missing: 'Explain this next time, in your own words: {list}.', wrong: 'Check this again: {list} — what you wrote does not match what it does.', copied: 'Please answer in your own words, not by repeating the question.', keywords: 'Write full sentences that explain what happens, not only the key words.', short: 'Write what you think in one or two full sentences. A guess is fine.', next: 'Read the cheat sheet once, then try again.', nextPass: 'Well done. Take the spoken challenge to make this stronger.', unchecked: "Couldn't check your answer right now, please try again." },
+  te: { good: 'మీరు వివరించినవి: {list}.', missing: 'తర్వాతిసారి మీ మాటల్లో ఇది కూడా వివరించండి: {list}.', wrong: 'దీన్ని మళ్లీ చూడండి: {list} — మీరు రాసింది అది చేసే పనితో సరిపోలడం లేదు.', copied: 'ప్రశ్నను మళ్లీ రాయకుండా, మీ మాటల్లో జవాబు ఇవ్వండి.', keywords: 'కేవలం key words కాకుండా, ఏమి జరుగుతుందో పూర్తి వాక్యాల్లో వివరించండి.', short: 'మీకు అనిపించింది ఒకటి రెండు పూర్తి వాక్యాల్లో రాయండి. అంచనా అయినా పరవాలేదు.', next: 'Cheat sheet ఒకసారి చదివి, మళ్లీ ప్రయత్నించండి.', nextPass: 'చాలా బాగుంది. దీన్ని ఇంకా బలంగా చేయడానికి మౌఖిక challenge తీసుకోండి.', unchecked: 'మీ జవాబును ఇప్పుడు చెక్ చేయలేకపోయాం. దయచేసి మళ్లీ ప్రయత్నించండి.' },
+  hi: { good: 'आपने समझाया: {list}।', missing: 'अगली बार अपने शब्दों में यह भी समझाइए: {list}।', wrong: 'इसे फिर से देखिए: {list} — आपने जो लिखा, वह उसके काम से मेल नहीं खाता।', copied: 'सवाल दोहराए बिना, अपने शब्दों में जवाब दीजिए।', keywords: 'सिर्फ़ key words नहीं, पूरे वाक्यों में समझाइए कि क्या होता है।', short: 'आपको जो लगता है, एक-दो पूरे वाक्यों में लिखिए। अंदाज़ा भी चलेगा।', next: 'Cheat sheet एक बार पढ़िए, फिर से कोशिश कीजिए।', nextPass: 'बहुत बढ़िया। इसे और मज़बूत करने के लिए मौखिक challenge लीजिए।', unchecked: 'अभी आपका जवाब जाँच नहीं पाए। कृपया फिर से कोशिश कीजिए।' }
 };
 
 // ─── Check grading (QBX-032): meaning, not just the right words ─────────────────
@@ -397,6 +398,19 @@ export function gradeAnswer(lesson, answer, question = '') {
 
 function feedbackParts(g, code) {
   const f = FEEDBACK[code] || FEEDBACK.en;
+  if (g.grader === MARKER) {
+    // Fault 1: credit only the learner's own words (verified quotes), never a word they did not write.
+    const q = (x) => `“${x}”`;
+    const short = g.blocked?.some(b => b === 'too_short' || b === 'dont_know');
+    const keywords = g.blocked?.includes('keywords_only');
+    const wrongQuotes = [...new Set((g.misconceptions || []).map(m => m.quote).filter(Boolean))];
+    return {
+      good: g.facts?.length ? f.good.replace('{list}', g.facts.map(x => q(x.quote)).join(', ')) : '',
+      missing: g.copied ? f.copied : short ? f.short : keywords ? f.keywords : (g.passed ? '' : g.feedback || ''),
+      wrong: wrongQuotes.length ? f.wrong.replace('{list}', wrongQuotes.map(q).join(', ')) : '',
+      next: g.passed ? (g.feedback ? `${g.feedback} ${f.nextPass}` : f.nextPass) : f.next
+    };
+  }
   const wrongIdeas = [...new Set((g.misconceptions || []).map(m => (m.note ? (m.note[code] || m.note.en) : m.idea)).filter(Boolean))];
   return {
     good: g.matched.length ? f.good.replace('{list}', g.matched.join(', ')) : '',
@@ -405,6 +419,21 @@ function feedbackParts(g, code) {
     next: g.passed ? f.nextPass : f.next
   };
 }
+
+/**
+ * Mark an answer by meaning (core/courses/mark.js). Never passes when the AI
+ * cannot mark it: the result is { unchecked: true } and nothing is recorded.
+ */
+async function markFor(lesson, which, question, answer, language) {
+  const m = await markAnswer({ lessonId: lesson.id, which, question, answer, language });
+  if (m.status !== 'marked') return { unchecked: true, reason: m.reason, grader: MARKER };
+  return { ...m, copied: m.blocked.includes('copied'), matched: m.facts.map(x => x.fact) };
+}
+const forcedResult = (f) => ({ passed: f === 'pass', score: f === 'pass' ? 0.9 : 0.3, matched: [], missing: [], grader: 'forced_test' });
+const uncheckedReply = (language) => {
+  const { main } = languagePair(language);
+  return { result: 'unchecked', passed: false, message: (FEEDBACK[main] || FEEDBACK.en).unchecked };
+};
 
 // Test learners may force a result with #pass / #fail, never on production (QBX-032).
 async function forced(learnerId, answer) {
@@ -438,18 +467,20 @@ export async function answerCheck(learnerId, lessonId, { answer, provenance, lan
   const cur = await dal.one('SELECT * FROM lesson_progress WHERE learner_id = ? AND lesson_id = ?', learnerId, lessonId);
   if (!lesson || !cur?.check_question) throw err(409, 'Start the check first.');
   const before = await lessonLabel(learnerId, lessonId);
-  const f = await forced(learnerId, answer);
-  const g = f ? { passed: f === 'pass', score: f === 'pass' ? 0.9 : 0.3, matched: [], missing: [], grader: 'forced_test' } : gradeAnswer(lesson, answer, cur.check_question);
   const assurance = provenance?.mode === 'voice' ? 'A1' : (Number(provenance?.pasted_chars) > 40 ? 'A0' : 'A1');
   if (assurance === 'A0') return { result: 'hold', message: 'Please answer in your own words: pasted text is not counted.' };
-  await record(learnerId, { lesson, kind: 'check', passed: g.passed, score: g.score, answer, detail: { grader: g.grader, matched: g.matched, missing: g.missing, misconceptions: (g.misconceptions || []).length, copied: !!g.copied } });
+  const f = await forced(learnerId, answer);
+  const g = f ? forcedResult(f) : await markFor(lesson, itemOf(lesson.check, cur.check_question), cur.check_question, answer, language);
+  // Fail closed: an answer the marker could not mark is not passed, not recorded, and the question stays open.
+  if (g.unchecked) return uncheckedReply(language);
+  await record(learnerId, { lesson, kind: 'check', passed: g.passed, score: g.score, answer, detail: { grader: g.grader, verdict: g.verdict, matched: g.matched, missing: g.missing, misconceptions: (g.misconceptions || []).length, blocked: g.blocked || [], dropped: g.dropped || 0, copied: !!g.copied } });
   if (g.passed) await touch(learnerId, lesson, { status: 'done', step: 'result', check_question: null });
   else await touch(learnerId, lesson, { check_question: null });
   const after = await lessonLabel(learnerId, lessonId);
   const { main } = languagePair(language);
   const next = g.passed ? nextLessonAfter(lesson) : null;
   return {
-    passed: g.passed, result_band: g.passed ? 'pass' : g.score >= 0.5 ? 'partial' : 'fail', forced: !!f,
+    passed: g.passed, result_band: g.passed ? 'pass' : (g.verdict ? g.verdict === 'partial' : g.score >= 0.5) ? 'partial' : 'fail', forced: !!f,
     grader: g.grader,
     feedback_parts: f ? { good: '', missing: '', wrong: '', next: '' } : feedbackParts(g, main),
     label_change: { from: before.label, to: after.label, missing_for_confirmed: after.missing_for_confirmed },
@@ -465,7 +496,8 @@ export async function answerChallenge(learnerId, lessonId, { answer, mode, langu
   const passedCheck = await dal.one("SELECT 1 FROM course_evidence WHERE learner_id = ? AND lesson_id = ? AND kind IN ('check', 'testout') AND passed = 1", learnerId, lessonId);
   if (!passedCheck) throw err(409, 'Pass the check first; the spoken challenge comes after it.');
   const f = await forced(learnerId, answer);
-  const g = f ? { passed: f === 'pass', score: f === 'pass' ? 0.9 : 0.3, matched: [], missing: [], grader: 'forced_test' } : gradeAnswer(lesson, answer, lesson.check.challenge?.en || '');
+  const g = f ? forcedResult(f) : await markFor(lesson, { challenge: true }, lesson.check.challenge?.en || '', answer, language);
+  if (g.unchecked) return uncheckedReply(language);
   await record(learnerId, { lesson, kind: 'challenge', passed: g.passed, score: g.score, assurance: mode === 'voice' || f ? 'A2' : 'A1', answer, detail: { grader: g.grader } });
   const { main } = languagePair(language);
   return { passed: g.passed, feedback_parts: feedbackParts(g, main), label: (await lessonLabel(learnerId, lessonId)).label };
@@ -477,8 +509,9 @@ export async function testOut(learnerId, lessonId, { answers = [], language }) {
   if (!lesson) throw err(404, 'No such lesson.');
   const graded = await Promise.all(lesson.check.questions.map(async (q, i) => {
     const f = await forced(learnerId, answers[i]);
-    return f ? { passed: f === 'pass', score: f === 'pass' ? 0.9 : 0.3, matched: [], missing: [], grader: 'forced_test' } : gradeAnswer(lesson, answers[i], q.en);
+    return f ? forcedResult(f) : markFor(lesson, { q: i }, q.en, answers[i], language);
   }));
+  if (graded.some(g => g.unchecked)) return uncheckedReply(language);
   const passed = graded.every(g => g.passed);
   const score = graded.reduce((a, g) => a + g.score, 0) / graded.length;
   await record(learnerId, { lesson, kind: 'testout', passed, score, answer: answers.join('\n'), detail: { grader: graded[0]?.grader } });

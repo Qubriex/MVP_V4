@@ -1,0 +1,59 @@
+{
+  "note": "Fault 1: three more Check questions from other lessons, so the marking is not tuned to the range(1, 11) question only. Wrong answers use the right keywords.",
+  "sets": [
+    {
+      "lesson": "py-m1-l3", "item": { "q": 1 }, "language": "telugu_en",
+      "question": "Explain the difference between = and == with an example from a login screen.",
+      "wrong": [
+        "== stores the password and = checks if the password is correct on the login screen.",
+        "= and == are the same, both compare the username on the login screen.",
+        "login screen = == password username compare store",
+        "= ante compare chestundi, == ante value store chestundi, login lo password == 'abc' ani store chestam.",
+        "= checks the password and gives True or False; == puts the typed password in a variable."
+      ],
+      "right": [
+        "= puts a value into a variable, like password = input(). == compares two values and gives True or False, like if password == saved_password: to let the user log in.",
+        "= value ni variable lo store chestundi, udaharanaki user = 'ravi'. == rendu values same aa kadaa ani check chesi True/False istundi, login lo typed == saved ani check chestam.",
+        "= ఒక value ను variable లో పెడుతుంది (pin = 1234). == రెండు values సమానమా అని చూసి True లేదా False ఇస్తుంది, login లో entered_pin == pin అని check చేస్తాం.",
+        "= से variable में value रखते हैं, जैसे password = 'abc'. == दो values की तुलना करके True या False देता है, login में typed == password check करते हैं.",
+        "The single = assigns: name = 'sita' saves the typed name. The double == asks whether two things are equal and answers True or False, so the login screen checks entered_password == stored_password before opening the account."
+      ]
+    },
+    {
+      "lesson": "py-m4-l1", "item": { "q": 1 }, "language": "telugu_en",
+      "question": "Why does a list of 5 items have no item at index 5? Explain indexing with an example.",
+      "wrong": [
+        "Indexes start at 1, so index 5 is the last item of a list of 5 items.",
+        "index 5 list 5 items indexing example 0 4",
+        "A list of 5 items has index 5 as the last one, like fruits[5] gives the fifth fruit.",
+        "Indexing starts from 0 so index 5 gives the first item again because the list goes round.",
+        "List lo 5 items unte index 1 nunchi 5 varaku untayi, anduke index 5 last item."
+      ],
+      "right": [
+        "Indexes start at 0, so 5 items are at indexes 0, 1, 2, 3 and 4. Index 5 would be a sixth item, which does not exist, so Python gives an IndexError. For example in ['a','b','c','d','e'], 'e' is at index 4.",
+        "Index 0 nunchi start avutundi, kabatti 5 items ki indexes 0 to 4. Index 5 ante 6th item, adi ledu, anduke IndexError vastundi. udaharanaki orders[4] last order.",
+        "List index 0 నుండి మొదలవుతుంది, అందుకే 5 items కి 0 నుండి 4 వరకు indexes. index 5 అంటే ఆరవ item, అది లేదు, అందుకే IndexError వస్తుంది.",
+        "Index 0 se shuru hota hai, isliye 5 items ke index 0 se 4 tak hote hain. Index 5 chhatha item hoga jo hai hi nahi, to IndexError aata hai.",
+        "Counting starts at zero: the first item is items[0] and the fifth is items[4]. items[5] asks for a sixth item that is not there, so it fails with an IndexError."
+      ]
+    },
+    {
+      "lesson": "jv-m1-l3", "item": { "q": 0 }, "language": "english",
+      "question": "Three friends split a Rs 1000 bill. Explain what 1000 / 3, 1000 % 3 and 1000 / 3.0 give in Java and why.",
+      "wrong": [
+        "1000 / 3 gives 333.33, 1000 % 3 gives 333 and 1000 / 3.0 gives 333 because Java rounds doubles.",
+        "1000 / 3 and 1000 / 3.0 both give 333.33 in Java, and 1000 % 3 gives 0.33.",
+        "1000 / 3 1000 % 3 1000 / 3.0 333 1 333.33 int double",
+        "1000 / 3 gives 334 because Java rounds up, % gives 1, and 3.0 gives 333.",
+        "1000 % 3 gives each friend's share of 333 and 1000 / 3 gives the remainder 1."
+      ],
+      "right": [
+        "1000 / 3 gives 333 because both are int, so the decimal part is dropped. 1000 % 3 gives 1, the remainder left over. 1000 / 3.0 gives 333.333... because 3.0 is a double, so the result keeps decimals.",
+        "1000 / 3 is 333: int divided by int throws away the .33. 1000 % 3 is the leftover, 1 rupee. 1000 / 3.0 is 333.3333333 since one side is a double.",
+        "Integer division: 1000 / 3 = 333 with the fraction cut off. Modulo: 1000 % 3 = 1, what remains after giving 333 each. With 3.0 the division is done in double, so 1000 / 3.0 = 333.33.",
+        "1000 / 3 ki 333 vastundi endukante rendu int lu, decimal poyindi. 1000 % 3 ki 1 vastundi, adi remainder. 1000 / 3.0 ki 333.33 vastundi endukante 3.0 double.",
+        "1000 / 3 का जवाब 333 है क्योंकि दोनों int हैं और दशमलव हट जाता है. 1000 % 3 बचा हुआ 1 देता है. 1000 / 3.0 में 3.0 double है, इसलिए 333.33 मिलता है."
+      ]
+    }
+  ]
+}

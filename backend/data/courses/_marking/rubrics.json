@@ -1,0 +1,527 @@
+{
+  "_about": "Fault 1 (Sasi's fix list, 26 Dec 2026): the marking rubric for every Check question (q, in the order of check.questions) and spoken challenge (ch). facts: what a correct answer must state, in any language or script; a pass needs all of them. wrong: wrong ideas that stop a pass. block: regular expressions for wrong ideas that code can spot on its own (they can only stop a pass, never give one); keep them narrow. Fact and wrong-idea text is read by the marker, not shown as written; feedback is written in the learner's language.",
+  "py-m1-l1": {
+    "q": [
+      { "facts": ["A Python program is a list of instructions (lines of code) the computer runs in order, top to bottom.", "print shows text on the screen, so print(\"Open\") first and then print lines for the price list (text inside quotes)."],
+        "wrong": ["print stores or saves the text instead of showing it.", "The lines run in any order or bottom to top.", "Text can be printed without quotes."] },
+      { "facts": ["print(\"5 + 5\") has quotes, so it is text and shows 5 + 5 exactly as written.", "print(5 + 5) has no quotes, so Python calculates the sum and shows 10."],
+        "wrong": ["Both show 10.", "Both show 5 + 5.", "The quotes make Python calculate the sum."] }
+    ],
+    "ch": { "facts": ["A program is a set of instructions that the computer follows, one step after another."], "wrong": ["A program is the computer itself or the screen."] }
+  },
+  "py-m1-l2": {
+    "q": [
+      { "facts": ["Family name is a str (text).", "Number of members is an int (whole number).", "Quota like 12.5 is a float (decimal number).", "Whether the card is active is a bool (True or False)."],
+        "wrong": ["The quota 12.5 is an int.", "Active is stored as a str or int instead of a bool.", "The number of members is a float or str."] },
+      { "facts": ["A variable is a name that stores (points to) a value.", "After score = 10 and then score = 15, score holds 15: the new value replaces the old one."],
+        "wrong": ["score keeps 10, or holds both 10 and 15.", "Writing score = 15 gives an error because score already exists.", "score becomes 25."] }
+    ],
+    "ch": { "facts": ["int with a whole-number example, float with a decimal example, str with a text example, bool with True or False."], "wrong": ["A type is given the wrong kind of example, such as 5.5 for int."] }
+  },
+  "py-m1-l3": {
+    "q": [
+      { "facts": ["47 // 5 gives the number of full 5-run overs worth: 9.", "47 % 5 gives the leftover runs: 2.", "== compares two values and gives True or False (for example to check a score or target)."],
+        "wrong": ["// gives the remainder or % gives the whole part (swapped).", "== stores a value.", "47 // 5 gives 9.4."] },
+      { "facts": ["= stores (assigns) a value into a variable, for example password = \"abc\".", "== compares two values and gives True or False, for example checking the typed password == the saved password."],
+        "wrong": ["= compares and == assigns (swapped).", "= and == do the same thing."] }
+    ],
+    "ch": { "facts": ["= puts a value into a variable.", "== checks whether two values are equal and gives True or False."], "wrong": ["They are swapped, or said to be the same."] }
+  },
+  "py-m1-l4": {
+    "q": [
+      { "facts": ["input() always gives text (a string), so \"2\" * 20 or text joining gives 2020-style text, not maths.", "Fix: convert with int(input(...)) before multiplying, so 2 * 20 gives 40."],
+        "wrong": ["The fix is to use float only for prices, or the problem is the print statement.", "input() gives a number already.", "The fix is to add quotes."] },
+      { "facts": ["input() shows a prompt and reads what the user types (as text), for example the number of tickets or the stop.", "print() shows output on the screen, for example the fare or the ticket."],
+        "wrong": ["input() prints the result.", "print() reads from the keyboard."] }
+    ],
+    "ch": { "facts": ["input() gives text (a string), and maths on text does not add numbers, so int() turns it into a number first."], "wrong": ["input() already gives a number."] }
+  },
+  "py-m2-l1": {
+    "q": [
+      { "facts": ["Python checks the conditions from top to bottom: if (up to 2 km → 30), then elif (up to 10 km → 15 per km), then else (above 10 km → 200).", "Only the first condition that is True runs; else runs when none is True."],
+        "wrong": ["All the matching blocks run.", "else runs every time.", "elif is checked before if."] },
+      { "facts": ["Only the first True condition runs, so the order decides the result.", "A wrong order example: checking marks >= 35 before marks >= 90 gives a 95 the lower grade, because the wider condition is True first."],
+        "wrong": ["Order does not matter because Python checks every condition.", "Python picks the best matching condition."] }
+    ],
+    "ch": { "facts": ["Python checks each condition in order and runs the block of the first one that is True (else if none is)."], "wrong": ["It runs every block that is True."] }
+  },
+  "py-m2-l2": {
+    "q": [
+      { "facts": ["The for loop goes through the list and runs once for each bill, adding each bill amount to the total.", "The total starts at 0 before the loop so the adding begins from nothing (and so the variable exists before the loop adds to it)."],
+        "wrong": ["The loop skips bills or deletes bills from the list.", "The total does not need a starting value, or should start at the first bill and then add it again.", "total = 0 goes inside the loop."],
+        "block": [{ "re": "(range|loop)\\W+(\\w+\\W+){0,4}(delet|remov|erase|tisestundi|తొలగ|తీసేస)", "wrong": 0 }] },
+      { "facts": ["range(1, 11) gives the numbers 1 to 10: it starts at 1 and stops before 11.", "A for loop goes through each of these numbers i and prints the table line, such as n * i (for example 5 * i), for every i."],
+        "wrong": ["range(1, 11) gives 1 to 11, or includes 11.", "range(1, 11) gives only two numbers, 1 and 11.", "range deletes, removes or skips numbers.", "range gives 0 to 10 or 10 numbers starting at 0."],
+        "block": [{ "re": "(range|రేంజ్)\\W+(\\w+\\W+){0,6}(delet|remov|erase|తొలగ|తీసేస)", "wrong": 2 }, { "re": "(only|just|kevalam|matrame|మాత్రమే)\\s+(two|2|rendu|రెండు)\\s+(numbers|sankhyalu|సంఖ్యలు)", "wrong": 1 }] }
+    ],
+    "ch": { "facts": ["A for loop takes each item of the list one by one and runs its block once for every item."], "wrong": ["It runs only once, or deletes the items."] }
+  },
+  "py-m2-l3": {
+    "q": [
+      { "facts": ["The while loop keeps asking for the PIN as long as its condition is True: the PIN is wrong and fewer than 3 tries are used.", "It stops when the PIN is correct or the try count reaches 3, so the count must go up inside the loop."],
+        "wrong": ["The loop stops by itself without anything changing.", "A while loop runs a fixed number of times like range.", "The count goes up outside the loop."] },
+      { "facts": ["Use a while loop when you do not know in advance how many times to repeat: repeat until a condition changes.", "Water tank: keep filling while the tank is not full (the level is below the top); a for loop is for a known list or count."],
+        "wrong": ["while is used for going through a list of items.", "while always runs a fixed number of times."] }
+    ],
+    "ch": { "facts": ["If nothing inside changes the condition, it stays True and the loop never ends (an infinite loop)."], "wrong": ["The loop ends by itself after some time."] }
+  },
+  "py-m2-l4": {
+    "q": [
+      { "facts": ["break leaves the loop as soon as the first train with free seats is found, so the rest of the list is not checked.", "continue skips only the current train (for example a cancelled or full one) and goes on to the next one."],
+        "wrong": ["break skips one train and continues.", "continue stops the whole loop.", "break and continue do the same thing."] },
+      { "facts": ["A nested loop is a loop inside a loop: for each row, the inner loop goes through every seat in that row.", "For 10 rows of 4 seats, the inner block runs 10 × 4 = 40 times."],
+        "wrong": ["The inner block runs 14 times or 10 times.", "The inner loop runs once in total."] }
+    ],
+    "ch": { "facts": ["break leaves the loop completely.", "continue skips the rest of this round and goes to the next round."], "wrong": ["They are swapped."] }
+  },
+  "py-m3-l1": {
+    "q": [
+      { "facts": ["A function puts the header-printing lines in one place so they are written once and reused for every customer.", "Define it with def name(): and the steps indented inside, then run it by calling name() whenever needed."],
+        "wrong": ["Defining the function also runs it.", "You must copy the lines for each customer anyway.", "A function is called with def."] },
+      { "facts": ["def print_ticket(): defines (creates) the function and its steps, but does not run them.", "print_ticket() calls the function, which runs its steps; it can be called many times."],
+        "wrong": ["def print_ticket(): prints the ticket.", "Both lines do the same thing."] }
+    ],
+    "ch": { "facts": ["You write the steps once and call the function whenever you need them, instead of repeating the code."], "wrong": ["A function makes the program run faster by itself."] }
+  },
+  "py-m3-l2": {
+    "q": [
+      { "facts": ["Parameters are the names in the definition, like def print_ticket(name, stop):.", "Arguments are the real values given in the call, like print_ticket(\"Ravi\", \"Ameerpet\"), and they fill the parameters in order."],
+        "wrong": ["Parameters and arguments are swapped.", "Arguments are matched by name only, so order never matters."] },
+      { "facts": ["The function is written once with parameters (for example number and amount).", "Each call passes different arguments for each customer, so the same function works for all of them."],
+        "wrong": ["A new function is needed for each customer.", "Parameters are the actual values."] }
+    ],
+    "ch": { "facts": ["The argument values are put into the parameters, in order, and the function uses them."], "wrong": ["The arguments are ignored or printed."] }
+  },
+  "py-m3-l3": {
+    "q": [
+      { "facts": ["return sends the price back to the caller, so the bill code can add it to the total.", "With print instead, the price is only shown on screen and the function gives back None, so adding fails (error) or the total is wrong."],
+        "wrong": ["print and return do the same thing.", "print gives the value back to the caller."] },
+      { "facts": ["return sends the runs of that over back to the place that called the function.", "The caller receives that number and adds it to the total score."],
+        "wrong": ["return prints the runs.", "The caller receives nothing (None) when return is used."] }
+    ],
+    "ch": { "facts": ["print only shows a value on the screen; return gives the value back to the caller to use."], "wrong": ["They are the same."] }
+  },
+  "py-m3-l4": {
+    "q": [
+      { "facts": ["The function counts one bag and calls itself on the rest of the stack (a smaller job): 1 + count(rest).", "It needs a base case (no bags left → 0) to stop; without it the calls never end (RecursionError)."],
+        "wrong": ["Recursion uses a for loop over the bags.", "The base case is not needed."] },
+      { "facts": ["No: total is local to the function, it exists only inside it, so printing it outside gives an error (NameError).", "A global variable is made outside functions and can be read everywhere; to use the result outside, return total."],
+        "wrong": ["Yes, the rest of the program can print total.", "Local variables are visible everywhere."] }
+    ],
+    "ch": { "facts": ["It keeps calling itself and never stops, until Python stops it with an error (RecursionError)."], "wrong": ["It stops after one call."] }
+  },
+  "py-m4-l1": {
+    "q": [
+      { "facts": ["The first order is orders[0] and the last is orders[-1].", "orders.append(new) adds an order at the end.", "len(orders) counts them."],
+        "wrong": ["The first order is orders[1].", "append adds at the start.", "count() or size() gives the number of items."] },
+      { "facts": ["Indexes start at 0, so 5 items have indexes 0 to 4.", "Index 5 would be the sixth item, which does not exist, so it gives an IndexError."],
+        "wrong": ["Indexes start at 1.", "Index 5 gives the last item."] }
+    ],
+    "ch": { "facts": ["The index counts how far an item is from the start: the first item is 0 steps away."], "wrong": ["Indexes start at 1."] }
+  },
+  "py-m4-l2": {
+    "q": [
+      { "facts": ["A tuple cannot be changed after it is made.", "A train's route is fixed, so a tuple protects it from being changed by mistake."],
+        "wrong": ["A tuple can be changed with append.", "A tuple is faster to edit than a list."] },
+      { "facts": ["Unpacking puts each item of the tuple into its own variable in one line.", "For example day, month, year = dob gives day, month and year their values from (day, month, year)."],
+        "wrong": ["Unpacking deletes the tuple or changes it.", "Unpacking makes a list."] }
+    ],
+    "ch": { "facts": ["Use a tuple for a fixed group of values that should not change."], "wrong": ["Use a tuple when the items will change often."] }
+  },
+  "py-m4-l3": {
+    "q": [
+      { "facts": ["A set keeps each value only once, so set(scans) removes the duplicates and len() gives the true number present.", "roll in present (the in operator) checks whether one student came."],
+        "wrong": ["A set keeps duplicates.", "You check a student with an index like s[0]."] },
+      { "facts": ["a & b gives the students in both clubs (common).", "a | b gives the students in either club (joined, no duplicates)."],
+        "wrong": ["& and | are swapped.", "a + b joins sets."] }
+    ],
+    "ch": { "facts": ["A set removes duplicates: each value is kept only once."], "wrong": ["A set counts or keeps duplicates."] }
+  },
+  "py-m4-l4": {
+    "q": [
+      { "facts": ["A dictionary stores item name → price pairs, so prices[\"tea\"] looks up a price by name.", "prices[\"new item\"] = price adds a new item.", "A missing item with prices[\"x\"] gives a KeyError; get(\"x\", default) avoids it."],
+        "wrong": ["A dictionary is looked up by index number.", "A missing key returns 0 by itself."] },
+      { "facts": ["Use the candidate's name as the key and the number of votes as the value.", "For each vote, add 1 to that name's count, starting at 0 for a new name (for example votes[name] = votes.get(name, 0) + 1)."],
+        "wrong": ["The vote count is the key.", "Counting works without starting a new name at 0."] }
+    ],
+    "ch": { "facts": ["A key is the name used to look something up; the value is the data stored for that key."], "wrong": ["They are swapped."] }
+  },
+  "py-m4-l5": {
+    "q": [
+      { "facts": ["strip() removes the spaces at the start and end.", "title() (or lower then capitalize each word) makes it \"Sita Devi\".", "The result is saved into a variable, because string methods return a new string."],
+        "wrong": ["upper() gives \"Sita Devi\".", "The methods change the original string in place."] },
+      { "facts": ["split(\"-\") breaks the route string into a list of stops: [\"Ameerpet\", \"Kukatpally\", \"Miyapur\"].", "join puts a list back into one string with a chosen separator, for example \" > \".join(stops)."],
+        "wrong": ["split joins text.", "join breaks text into a list."] }
+    ],
+    "ch": { "facts": ["Strings cannot change: upper() returns a new string, so you must store it, like name = name.upper()."], "wrong": ["upper() changes name in place."] }
+  },
+  "py-m5-l1": {
+    "q": [
+      { "facts": ["Use append mode \"a\", which adds new sales at the end without wiping the old ones (\"w\" would wipe the file).", "Read the file back with \"r\", go through each line, turn it into a number and add it up for the total."],
+        "wrong": ["Use \"w\" to keep the old sales.", "Mode \"r\" adds new lines."] },
+      { "facts": ["with open(...) closes the file by itself when the block ends, even if an error happens.", "With open() alone you must remember to call close(), and forgetting it can lose data or keep the file locked."],
+        "wrong": ["with open makes the file read-only.", "There is no difference."] }
+    ],
+    "ch": { "facts": ["\"w\" writes a fresh file and wipes what was there; \"a\" adds to the end and keeps the old content."], "wrong": ["They are swapped."] }
+  },
+  "py-m5-l2": {
+    "q": [
+      { "facts": ["The risky line (turning the typed amount into a number) goes inside try.", "If letters are typed, the error (ValueError) jumps to except, which shows a message instead of the app crashing."],
+        "wrong": ["try fixes the letters into numbers.", "except runs every time."] },
+      { "facts": ["except ValueError: catches only the error you expect and can handle.", "A bare except: also hides other, unexpected errors (bugs), which makes them hard to find."],
+        "wrong": ["A bare except is safer.", "There is no difference."] }
+    ],
+    "ch": { "facts": ["The rest of the try block is skipped; Python jumps to the matching except."], "wrong": ["The rest of the try block still runs."] }
+  },
+  "py-m6-l1": {
+    "q": [
+      { "facts": ["The Book class is the design (template) that says what every book has, like title and author.", "A book object is one real book made from the class, for example two objects for two different books, each with its own title."],
+        "wrong": ["The class is one real book.", "All objects share the same title."] },
+      { "facts": ["__init__ runs automatically when the object is created and sets it up with the values \"Ravi\" and 12.", "self is the new object itself, so self.name = name stores the value in that object."],
+        "wrong": ["self is the class.", "__init__ must be called by hand."] }
+    ],
+    "ch": { "facts": ["A class is a design or template; an object is one thing made from it."], "wrong": ["They are swapped."] }
+  },
+  "py-m6-l2": {
+    "q": [
+      { "facts": ["Manager inherits from Employee (class Manager(Employee):), so it reuses Employee's code without copying it.", "Manager overrides the pay method to add the bonus, for example using super() to get the base pay and adding the bonus."],
+        "wrong": ["Employee inherits from Manager.", "The code must be copied into Manager."] },
+      { "facts": ["super() calls the parent class's method or __init__ from the child.", "Example: super().__init__(name) in a child class, or super().pay() + bonus."],
+        "wrong": ["super() creates a new parent object.", "super() calls the child's own method."] }
+    ],
+    "ch": { "facts": ["The child class gets the parent's methods and data (attributes) and can add or change them."], "wrong": ["The child gets nothing unless it copies the code."] }
+  },
+  "py-m6-l3": {
+    "q": [
+      { "facts": ["Each payment class (UPI, card, cash) has a method with the same name, such as pay().", "The checkout function just calls x.pay() and each class runs its own version, so the checkout does not need if/else for each type."],
+        "wrong": ["The checkout needs an if/else for every payment type.", "All payment classes must be the same class."] },
+      { "facts": ["Duck typing: if an object has the method you need, Python lets you use it, whatever its class.", "Example: a Circle and a Square both have area(), so one loop calls shape.area() for each."],
+        "wrong": ["Duck typing needs every shape to inherit from one class.", "Duck typing checks the type first."] }
+    ],
+    "ch": { "facts": ["The same method name does different work for different kinds of objects."], "wrong": ["It means one class with many names."] }
+  },
+  "py-m6-l4": {
+    "q": [
+      { "facts": ["Hiding the balance stops other code from setting it to any value directly (for example a negative amount).", "deposit and withdraw check the amount (positive, enough balance) before they change the balance."],
+        "wrong": ["Hiding the balance makes it faster.", "Anyone should be able to set the balance directly."] },
+      { "facts": ["An underscore before a name (like _balance) means it is for inside use only; Python does not fully stop access.", "@property lets you read a method like a field (account.balance) without allowing it to be set directly."],
+        "wrong": ["An underscore makes the name impossible to reach.", "@property lets you set the value freely."] }
+    ],
+    "ch": { "facts": ["Methods can check the values, so the data can never be put into a wrong state."], "wrong": ["Methods make data change faster."] }
+  },
+  "py-m7-l1": {
+    "q": [
+      { "facts": ["Import the random module.", "Use random.shuffle(questions) to mix the questions and random.choice(names) to pick the winner."],
+        "wrong": ["Use the math module to pick a winner.", "shuffle returns a new list without changing the old one."] },
+      { "facts": ["import math brings the whole module, and you call its functions with the module name: math.sqrt(x).", "from math import sqrt brings only sqrt, which you call directly as sqrt(x)."],
+        "wrong": ["They are swapped.", "from math import sqrt imports everything."] }
+    ],
+    "ch": { "facts": ["A module is a Python file of ready code (functions) that you can import and use."], "wrong": ["A module is a type of loop."] }
+  },
+  "py-m7-l2": {
+    "q": [
+      { "facts": ["Use Counter from the collections module to count how often each complaint appears.", "most_common(2) gives the top two complaints."],
+        "wrong": ["You must install a package with pip for this.", "most_common(2) gives the two least common."] },
+      { "facts": ["pip installs packages (other people's code) into Python.", "requirements.txt lists the packages (and versions) the project needs, so everyone in the team installs the same ones."],
+        "wrong": ["pip runs the program.", "requirements.txt is the program's code."] }
+    ],
+    "ch": { "facts": ["pip install is typed in the terminal (command line), not inside Python, and it downloads and installs a package."], "wrong": ["It is typed inside the Python program."] }
+  },
+  "py-m7-l3": {
+    "q": [
+      { "facts": ["Put the marks in a DataFrame and use df[\"marks\"].mean() for the class average.", "Use a filter like df[df[\"marks\"] >= 75] to get the students with 75 or more."],
+        "wrong": ["mean() gives the highest mark.", "You must loop over every student by hand in pandas."] },
+      { "facts": ["A NumPy array does the maths on every item at once, so marks + 5 adds 5 to each mark.", "A plain list does not: list + 5 gives an error (a list can only be joined with another list)."],
+        "wrong": ["A list adds 5 to each item too.", "marks + 5 adds a new item 5 to the array."] }
+    ],
+    "ch": { "facts": ["A DataFrame is a table of rows and named columns, like a spreadsheet."], "wrong": ["A DataFrame is a single list of numbers."] }
+  },
+  "py-m8-l1": {
+    "q": [
+      { "facts": ["Write the steps in plain words first (for example read the fee list, find who is due, make the message, send or print it).", "Make one function per step, decide each one's input and output, and have a main part that calls them in order."],
+        "wrong": ["Start by writing all the code in one go and plan later.", "Put everything in one big function."] },
+      { "facts": ["A returned value can be used by other code: stored, added, compared, printed or tested.", "A printed value only appears on the screen and the caller cannot use it (it gets None)."],
+        "wrong": ["Printing is better because the user sees it.", "They are the same."] }
+    ],
+    "ch": { "facts": ["Plan first: write the steps in plain words before writing any code."], "wrong": ["Start typing code straight away."] }
+  },
+  "py-m8-l2": {
+    "q": [
+      { "facts": ["Test normal marks, edge cases and wrong input (for example a negative mark or text).", "Boundary marks like 50 and 75 are where the grade changes, so they are where mistakes like > instead of >= show up; test just below and on the boundary."],
+        "wrong": ["Testing one normal mark is enough.", "Boundaries do not matter if the normal cases pass."] },
+      { "facts": ["When the check is true, assert does nothing and the program goes on.", "When it is false, assert stops with an AssertionError."],
+        "wrong": ["assert prints True or False.", "A false assert is ignored."] }
+    ],
+    "ch": { "facts": ["An edge case is an unusual or limit input, with an example such as 0, an empty list or a boundary mark."], "wrong": ["An edge case is the most common input."] }
+  },
+  "jv-m1-l1": {
+    "q": [
+      { "facts": ["The class (public class Main) holds the program; the file name matches the class name.", "main (public static void main(String[] args)) is where the program starts running.", "System.out.println prints text and moves to a new line."],
+        "wrong": ["The program starts at the first line of the class, not main.", "println reads input."] },
+      { "facts": ["javac compiles the .java source code into bytecode (.class).", "The JVM runs that bytecode; every computer with a JVM can run the same bytecode, so Java runs on many computers."],
+        "wrong": ["javac runs the program.", "Java runs everywhere because it is compiled to each machine's own code."] }
+    ],
+    "ch": { "facts": ["It starts running in the main method."], "wrong": ["It starts at the top of the file."] }
+  },
+  "jv-m1-l2": {
+    "q": [
+      { "facts": ["Name: String (text).", "Quantity: int (whole number).", "Price: double (decimal).", "In stock: boolean (true or false)."],
+        "wrong": ["Price is an int.", "In stock is a String.", "Name is a char."] },
+      { "facts": ["49.5 is a decimal (double) and an int can hold only whole numbers, so it cannot go into an int.", "Fix: declare it as double price = 49.5;."],
+        "wrong": ["The fix is to add quotes.", "The error is a missing semicolon."] }
+    ],
+    "ch": { "facts": ["int holds whole numbers; double holds numbers with decimals."], "wrong": ["They are swapped."] }
+  },
+  "jv-m1-l3": {
+    "q": [
+      { "facts": ["1000 / 3 gives 333, because int divided by int drops the decimal part.", "1000 % 3 gives 1, the remainder.", "1000 / 3.0 gives 333.33… because one side is a double, so the result keeps the decimals."],
+        "wrong": ["1000 / 3 gives 333.33.", "1000 % 3 gives the share 333."] },
+      { "facts": ["&& means both conditions must be true: total > 500 && isMember gives the discount only when both are true.", "|| means at least one must be true, for example total > 500 || isMember gives the discount when either is true."],
+        "wrong": ["&& means either one.", "|| means both."] }
+    ],
+    "ch": { "facts": ["7 and 2 are both int, so integer division drops the decimal part (.5) and gives 3."], "wrong": ["It rounds 3.5 down because of a bug."] }
+  },
+  "jv-m1-l4": {
+    "q": [
+      { "facts": ["Import java.util.Scanner and create Scanner sc = new Scanner(System.in).", "Read the number with sc.nextInt() or sc.nextDouble().", "Print with two decimals using printf(\"%.2f\", fee) (or String.format)."],
+        "wrong": ["println(fee) always shows two decimals.", "nextLine() reads a number as a double."] },
+      { "facts": ["nextInt reads only the number and leaves the Enter (newline) behind.", "The next nextLine reads that leftover Enter and returns \"\"; fix it with an extra sc.nextLine() after nextInt (or read lines and parse)."],
+        "wrong": ["nextLine is broken and should never be used.", "The fix is to call nextInt twice."] }
+    ],
+    "ch": { "facts": ["println prints and moves to a new line; print stays on the same line."], "wrong": ["They are swapped."] }
+  },
+  "jv-m2-l1": {
+    "q": [
+      { "facts": ["if (age < 12) gives the child price, else if (age <= 60) gives the adult price, else gives the senior price.", "Java checks them in order and runs only the first true branch."],
+        "wrong": ["Every true branch runs.", "else needs its own condition."] },
+      { "facts": ["== on Strings checks whether they are the same object in memory, not whether the text is the same.", ".equals compares the text, for example input.equals(\"admin\"), which can be false with == even when the text matches."],
+        "wrong": ["== compares the text.", ".equals assigns a value."] }
+    ],
+    "ch": { "facts": ["= puts a value into a variable; == compares two values."], "wrong": ["They are swapped."] }
+  },
+  "jv-m2-l2": {
+    "q": [
+      { "facts": ["int i = 1 is the start: month 1.", "i <= 12 is the condition: keep going while the month is 12 or less.", "i++ adds 1 after each round, so the loop runs once for each of the 12 months."],
+        "wrong": ["The loop runs 11 times.", "i++ runs before the first round."] },
+      { "facts": ["Use the enhanced for loop (for (Type x : items)) when you want to visit every item and do not need the index.", "Use a counting for loop when you need the index, a step, or only part of the items."],
+        "wrong": ["The enhanced for loop gives you the index.", "The enhanced for loop can skip every second item easily."] }
+    ],
+    "ch": { "facts": ["It runs 5 times (i = 0, 1, 2, 3, 4)."], "wrong": ["It runs 6 times or 4 times."] }
+  },
+  "jv-m2-l3": {
+    "q": [
+      { "facts": ["The loop repeats while the balance is above 0: each round subtracts 4,000 and adds 1 to the months.", "It stops when the balance reaches 0 or below, which takes 3 months."],
+        "wrong": ["It takes 2.5 months, or 2 months.", "The loop stops by itself without the balance changing."] },
+      { "facts": ["while checks the condition first, so it may run zero times.", "do-while runs the body first and checks after, so it runs at least once: good for showing the ATM menu at least once."],
+        "wrong": ["They are swapped.", "do-while never runs if the condition is false."] }
+    ],
+    "ch": { "facts": ["When the body must run at least once before checking, like showing a menu."], "wrong": ["When it might need to run zero times."] }
+  },
+  "jv-m3-l1": {
+    "q": [
+      { "facts": ["The name and address lines are written once inside a method (for example printHeader()).", "Each report calls the method instead of repeating the lines, and a change is made in one place."],
+        "wrong": ["The method must be copied into each report.", "Defining the method prints the header."] },
+      { "facts": ["static: the method belongs to the class and can be called without creating an object.", "void: it returns nothing.", "printHeader is the method's name and () is its (empty) parameter list."],
+        "wrong": ["void means the method is empty or does nothing.", "static means the method cannot change."] }
+    ],
+    "ch": { "facts": ["Java jumps into the method, runs its lines, and then comes back to the next line in main."], "wrong": ["main stops and never comes back."] }
+  },
+  "jv-m3-l2": {
+    "q": [
+      { "facts": ["One method is written with parameters such as name and salary.", "It is called 50 times with different arguments, instead of writing 50 copies of the payslip code."],
+        "wrong": ["You need one method per employee.", "Parameters are the real values."] },
+      { "facts": ["A parameter is the variable in the method's definition, like int marks in static void show(int marks).", "An argument is the actual value passed in the call, like show(85)."],
+        "wrong": ["They are swapped."] }
+    ],
+    "ch": { "facts": ["void means the method does not return a value."], "wrong": ["void means the method has no code or no parameters."] }
+  },
+  "jv-m3-l3": {
+    "q": [
+      { "facts": ["Returning the value gives the GST price back to the caller, so the bill, receipt and report can each use it (add, store, format).", "Printing inside the method only shows it once on screen; the caller cannot use the number and every place is stuck with that printing."],
+        "wrong": ["Printing inside is better because the value is shown.", "Both are the same."] },
+      { "facts": ["return ends the method straight away; lines after it in that path do not run.", "In max(a, b), if a > b it returns a and stops; otherwise it goes on and returns b."],
+        "wrong": ["Code after return still runs.", "max returns both values."] }
+    ],
+    "ch": { "facts": ["The return type is the type of value the method gives back, written before its name (int, double, String, or void for nothing)."], "wrong": ["The return type is the type of the parameters."] }
+  },
+  "jv-m3-l4": {
+    "q": [
+      { "facts": ["Overloading: two methods with the same name area but different parameter lists, area(side) for a square and area(length, width) for a rectangle.", "Java picks the one whose parameters match the arguments in the call (number and types)."],
+        "wrong": ["Java picks by the return type.", "Overloading means the child class replaces the method."] },
+      { "facts": ["factorial(4) returns 4 * factorial(3), which calls itself with smaller numbers: 4 * 3 * 2 * 1 = 24.", "The base case (for example n <= 1 returns 1) stops the calls; without it they never end (StackOverflowError)."],
+        "wrong": ["factorial(4) is 10.", "The base case is optional."] }
+    ],
+    "ch": { "facts": ["A base case is the simple input where the method returns without calling itself; without it the calls never stop."], "wrong": ["The base case is the first call."] }
+  },
+  "jv-m4-l1": {
+    "q": [
+      { "facts": ["One array (int[] marks = new int[60]) holds all 60 marks under one name instead of 60 variables.", "A loop adds every mark to a sum, and the average is sum / 60 (as a double for decimals).", "marks[60] fails because indexes go from 0 to 59, so it throws ArrayIndexOutOfBoundsException."],
+        "wrong": ["The last index is 60.", "marks[60] gives the last mark."] },
+      { "facts": ["The for-each loop (for (int x : arr)) visits every item of the array in order, with no index.", "Example: for (int m : marks) sum += m;"],
+        "wrong": ["The for-each loop gives the index of each item.", "It can change the array size."] }
+    ],
+    "ch": { "facts": ["Indexes start at 0, so for length items the last one is at length - 1."], "wrong": ["Indexes start at 1."] }
+  },
+  "jv-m4-l2": {
+    "q": [
+      { "facts": ["A 2D array int[3][4] has 3 rows (students) and 4 columns (subjects): marks[s][j] is student s's mark in subject j.", "For each student (outer loop over rows), an inner loop adds the 4 subjects to get that student's total."],
+        "wrong": ["Rows are subjects and columns are students without saying so.", "One loop over 12 values gives each student's total with no inner loop."] },
+      { "facts": ["g.length is the number of rows.", "g[0].length is the number of columns in the first row."],
+        "wrong": ["They are swapped.", "g.length is the total number of cells."] }
+    ],
+    "ch": { "facts": ["marks[1][2] is the item in row 1, column 2: the second student's third subject, counting from 0."], "wrong": ["It is the first student's second subject."] }
+  },
+  "jv-m4-l3": {
+    "q": [
+      { "facts": ["trim() removes the spaces at the start and end, and toLowerCase() makes it ravi@mail.com.", "Check it looks like an email with contains(\"@\") (or indexOf) and a dot after it.", "Save the result, because String methods return a new String."],
+        "wrong": ["The methods change the original String.", "equals checks for an @."] },
+      { "facts": ["Strings cannot change, so + in a loop makes a new String every round, which is slow and wastes memory.", "StringBuilder changes the same text with append, and toString() gives the String at the end."],
+        "wrong": ["+ is faster in a loop.", "StringBuilder makes a new object for each append."] }
+    ],
+    "ch": { "facts": ["Strings cannot change: toUpperCase() returns a new String, so you must store it, like s = s.toUpperCase()."], "wrong": ["toUpperCase() changes s in place."] }
+  },
+  "jv-m5-l1": {
+    "q": [
+      { "facts": ["The Room class is the design, with fields such as number, beds and occupied.", "Each of the 50 rooms is an object made with new Room(), with its own field values.", "A method, for example book() or isFree(), works on that room's fields."],
+        "wrong": ["The class is one room.", "All objects share the same field values."] },
+      { "facts": ["new creates a real object in memory and runs the constructor.", "Room r; only declares a variable that points to nothing yet (null), so using it gives a NullPointerException."],
+        "wrong": ["Room r; creates a room.", "new just names the variable."] }
+    ],
+    "ch": { "facts": ["A class is a design or template; an object is one real thing made from it with new."], "wrong": ["They are swapped."] }
+  },
+  "jv-m5-l2": {
+    "q": [
+      { "facts": ["A constructor is a special block with the class's name and no return type that sets up a new object.", "new Room(101, 3) creates a Room and runs the constructor, which stores 101 and 3 in the object's fields (for example number and beds)."],
+        "wrong": ["A constructor returns a value.", "The constructor must be called separately after new."] },
+      { "facts": ["this.number is the object's field; number is the constructor's parameter.", "this is needed because they have the same name; without it, number = number sets the parameter to itself and the field stays unset."],
+        "wrong": ["this creates a new object.", "this.number and number are the same variable."] }
+    ],
+    "ch": { "facts": ["A constructor has the class's name and no return type, and runs automatically with new; a method has a return type and is called by name."], "wrong": ["A constructor returns the object as its return type."] }
+  },
+  "jv-m5-l3": {
+    "q": [
+      { "facts": ["Bus and Auto extend Vehicle, so they reuse its shared fields and methods.", "Each one overrides the fare method (with @Override) to charge in its own way."],
+        "wrong": ["Vehicle extends Bus.", "Each class must copy Vehicle's code."] },
+      { "facts": ["super(...) calls the parent class's constructor from the child's constructor.", "It sets up the parent's fields first, and it must be the first line of the child constructor."],
+        "wrong": ["super(...) creates a separate parent object.", "super(...) can go anywhere in the constructor."] }
+    ],
+    "ch": { "facts": ["@Override makes the compiler check that the method really overrides a parent method, so a typo in the name or parameters gives an error instead of a new method."], "wrong": ["@Override makes the method run faster."] }
+  },
+  "jv-m5-l4": {
+    "q": [
+      { "facts": ["SMS, email and WhatsApp classes share a parent type (an interface or class) with a send method, and each overrides it.", "One loop over a list of that parent type calls n.send(...), and each object runs its own version."],
+        "wrong": ["The loop needs an if/else for each type.", "All channels run the parent's send."] },
+      { "facts": ["Overloading: same method name with different parameters in the same class, chosen at compile time.", "Overriding: a child class replaces a parent's method with the same name and parameters, chosen at run time."],
+        "wrong": ["They are swapped.", "Overloading needs inheritance."] }
+    ],
+    "ch": { "facts": ["The Sms version of send runs, because the actual object is an Sms (overriding is decided at run time)."], "wrong": ["The Notifier version runs."] }
+  },
+  "jv-m5-l5": {
+    "q": [
+      { "facts": ["An interface such as Payment names the method every payment must have, like pay(amount); UPI, Card and Wallet each implement it.", "The checkout code works with the Payment type and calls pay(), so a new payment method only needs a new class, with no change to the checkout."],
+        "wrong": ["The checkout must be changed for every new method.", "An interface contains the full code for every payment."] },
+      { "facts": ["extends is used to inherit from a class (a class can extend only one).", "implements is used to promise the methods of an interface (a class can implement many)."],
+        "wrong": ["They are swapped."] }
+    ],
+    "ch": { "facts": ["An interface only lists methods without their full code, so there is nothing complete to create; you create an object of a class that implements it."], "wrong": ["You can, it just needs a constructor."] }
+  },
+  "jv-m5-l6": {
+    "q": [
+      { "facts": ["A private balance cannot be changed directly from outside, so no code can set a wrong value such as a negative balance.", "deposit and withdraw check the amount (positive, enough money) before changing the balance."],
+        "wrong": ["private makes it faster.", "The balance should be public so anyone can fix it."] },
+      { "facts": ["A constructor has the class's name and no return type, and sets up a new object when new runs.", "this.name = name stores the parameter name into the object's own field name."],
+        "wrong": ["this.name = name creates a new object.", "A constructor returns the object as a value."] }
+    ],
+    "ch": { "facts": ["A constructor has the class's name and no return type, and runs automatically with new; a method has a return type and is called by name."], "wrong": ["A constructor has a return type."] }
+  },
+  "jv-m6-l1": {
+    "q": [
+      { "facts": ["The parsing code goes in try; letters cause a NumberFormatException, which catch handles by showing a message, so the app keeps running.", "throw new IllegalArgumentException(...) refuses a negative amount on purpose."],
+        "wrong": ["catch turns letters into a number.", "throw catches errors."] },
+      { "facts": ["Catching a specific exception handles only the problem you expect.", "catch (Exception e) with an empty block hides every error, including real bugs, so the program fails silently and they are hard to find."],
+        "wrong": ["Catching Exception is always safer.", "An empty catch block fixes the error."] }
+    ],
+    "ch": { "facts": ["catch handles an exception that happened; throw creates (raises) an exception on purpose."], "wrong": ["They are swapped."] }
+  },
+  "jv-m6-l2": {
+    "q": [
+      { "facts": ["Write the sales with Files.write (or a writer) to a file Path, using APPEND to add to old sales.", "Next day, read the lines with Files.readAllLines, turn each into a number and add them up.", "If the file is missing, reading throws an IOException (NoSuchFileException), so check Files.exists or catch it."],
+        "wrong": ["A missing file just gives an empty list.", "Files.write always adds to the end."] },
+      { "facts": ["IOException is a checked exception: file work can fail for reasons outside the program (missing file, no permission, full disk).", "So the compiler forces you to catch it or declare throws IOException."],
+        "wrong": ["Java forces it because file code is always wrong.", "IOException is an unchecked exception."] }
+    ],
+    "ch": { "facts": ["By default Files.write replaces (overwrites) the existing content; StandardOpenOption.APPEND adds to it instead."], "wrong": ["It adds to the end by default."] }
+  },
+  "jv-m7-l1": {
+    "q": [
+      { "facts": ["An array has a fixed size, but an ArrayList grows and shrinks as dishes are added and removed.", "Methods: add, remove, size, get (and contains)."],
+        "wrong": ["An array can grow.", "ArrayList has a fixed size."] },
+      { "facts": ["Generics only work with object types, so a primitive like int cannot be used.", "Integer is the object (wrapper) version of int, and Java converts between them automatically."],
+        "wrong": ["ArrayList<int> works too.", "Integer and int are unrelated."] }
+    ],
+    "ch": { "facts": ["An array has a fixed size; an ArrayList can grow and shrink."], "wrong": ["They are swapped."] }
+  },
+  "jv-m7-l2": {
+    "q": [
+      { "facts": ["The candidate's name is the key and the vote count is the value.", "For each vote: map.put(name, map.getOrDefault(name, 0) + 1), which starts a new name at 0 and adds 1."],
+        "wrong": ["getOrDefault adds a new candidate by itself.", "The count is the key."] },
+      { "facts": ["The new value replaces the old value for that key.", "The map does not get a second copy of the key; its size stays the same."],
+        "wrong": ["The map keeps both values.", "It gives an error."] }
+    ],
+    "ch": { "facts": ["The key is what you look up by, and the value is the data stored for it."], "wrong": ["They are swapped."] }
+  },
+  "jv-m7-l3": {
+    "q": [
+      { "facts": ["A HashSet keeps each roll number only once, so adding all scans removes the duplicates and size() gives the true count.", "contains(roll) checks whether one student came."],
+        "wrong": ["A HashSet keeps duplicates.", "You check a student with get(index)."] },
+      { "facts": ["Choose a HashSet when you need no duplicates and fast contains checks.", "Choose an ArrayList when order, index positions or duplicates matter."],
+        "wrong": ["HashSet keeps items in insertion order.", "HashSet is better when you need get(i)."] }
+    ],
+    "ch": { "facts": ["A HashSet ignores duplicates: adding a value that is already there does nothing."], "wrong": ["It keeps them."] }
+  },
+  "jv-m7-l4": {
+    "q": [
+      { "facts": ["Pair<A, B> uses type parameters, so one class is written once.", "Pair<String, Integer> holds (name, marks) and Pair<String, Double> (or similar) holds (company, package), with no copied class."],
+        "wrong": ["You need a separate class for each pair.", "Generics change types at run time."] },
+      { "facts": ["ArrayList<String> tells the compiler the list holds only Strings, so adding a number is a compile error.", "This is useful because mistakes are caught early and no casting is needed when reading items."],
+        "wrong": ["It converts the number to a String.", "The error only happens when the program runs."] }
+    ],
+    "ch": { "facts": ["T is a type parameter: a placeholder for the type the list will hold, filled in like ArrayList<String>."], "wrong": ["T means text."] }
+  },
+  "jv-m8-l1": {
+    "q": [
+      { "facts": ["removeIf(c -> c.score < 50) removes every candidate below 50.", "sort with a lambda comparator, like list.sort((a, b) -> b.score - a.score) or Comparator.comparing, orders the rest by score."],
+        "wrong": ["removeIf keeps the candidates below 50.", "sort removes candidates."] },
+      { "facts": ["x is the input (parameter) on the left of the arrow.", "-> separates the input from the body.", "x * 2 is the value it returns: double the input."],
+        "wrong": ["x is the output.", "x -> x * 2 changes x permanently."] }
+    ],
+    "ch": { "facts": ["Left of the arrow: the parameters; right of the arrow: the expression or block to run (the result)."], "wrong": ["They are swapped."] }
+  },
+  "jv-m8-l2": {
+    "q": [
+      { "facts": ["orders.stream() makes a stream, filter(o -> o > 500) keeps only the orders above 500.", "mapToInt(...).sum() adds up what is left to give the total."],
+        "wrong": ["filter changes each value.", "The stream changes the original list."] },
+      { "facts": ["filter keeps or drops items by a condition (same items, fewer of them).", "map changes each item into a new value (same number of items), with an example such as prices with GST."],
+        "wrong": ["They are swapped."] }
+    ],
+    "ch": { "facts": ["No: a stream does not change the original list; it gives a new result."], "wrong": ["Yes, it changes the list."] }
+  },
+  "jv-m9-l1": {
+    "q": [
+      { "facts": ["Write a short description and find the nouns: they become classes (for example Bus, Seat, Booking, Passenger).", "The verbs become methods (for example book(), cancel(), search()), each in the class that owns the data."],
+        "wrong": ["Verbs become classes.", "Write all the code first and find classes later."] },
+      { "facts": ["One job per class makes each class small, easy to change and easy to test.", "Hostel mess example: a Menu class plans meals and a Billing class charges students, so a change in billing does not break the menu."],
+        "wrong": ["One big class is easier to change.", "One job per class means one method per class."] }
+    ],
+    "ch": { "facts": ["Nouns become classes; verbs become methods."], "wrong": ["They are swapped."] }
+  },
+  "jv-m9-l2": {
+    "q": [
+      { "facts": ["Write tests for normal cases, the boundary and bad input.", "11 and 12 both matter because the discount starts at 12: 11 must get no discount and 12 must get it, which catches > vs >= mistakes."],
+        "wrong": ["Testing 12 alone is enough.", "Boundary values do not matter."] },
+      { "facts": ["A JUnit test is a method marked @Test that runs the code and checks the result.", "assertEquals(expected, actual) passes when they are equal and fails the test when they differ."],
+        "wrong": ["assertEquals prints both values.", "A test method needs a main method."] }
+    ],
+    "ch": { "facts": ["A boundary test checks values at the edge where behaviour changes, with an example such as 11 and 12 months for a discount from 12."], "wrong": ["A boundary test checks random values."] }
+  }
+}

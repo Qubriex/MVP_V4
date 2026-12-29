@@ -268,13 +268,17 @@ export default function Lesson() {
     setBusy(true);
     try {
       const r = (await api.post(`/learner/lessons/${lessonId}/check/answer`, { answer: text, provenance })).data;
-      if (r.result === 'hold') setError(r.message); else { clear(); setResult(r); setCheck(null); }
+      // 'unchecked' (Fault 1): the marker could not mark it; the answer stays in the box to send again.
+      if (r.result === 'hold' || r.result === 'unchecked') setError(r.message); else { clear(); setResult(r); setCheck(null); }
     } catch (e) { setError(errMsg(e)); }
     setBusy(false);
   };
   const answerChallenge = async (text, provenance, clear) => {
     setBusy(true);
-    try { setChallenge((await api.post(`/learner/lessons/${lessonId}/challenge`, { answer: text, mode: provenance?.mode })).data); clear(); } catch (e) { setError(errMsg(e)); }
+    try {
+      const r = (await api.post(`/learner/lessons/${lessonId}/challenge`, { answer: text, mode: provenance?.mode })).data;
+      if (r.result === 'unchecked') setError(r.message); else { setChallenge(r); clear(); }
+    } catch (e) { setError(errMsg(e)); }
     setBusy(false);
   };
 
@@ -296,7 +300,10 @@ export default function Lesson() {
   };
   const sendTestout = async () => {
     setBusy(true);
-    try { const r = (await api.post(`/learner/lessons/${lessonId}/testout`, { answers: testout.answers })).data; setTestout(x => ({ ...x, result: r })); if (r.known) load(); } catch (e) { setError(errMsg(e)); }
+    try {
+      const r = (await api.post(`/learner/lessons/${lessonId}/testout`, { answers: testout.answers })).data;
+      if (r.result === 'unchecked') setError(r.message); else { setTestout(x => ({ ...x, result: r })); if (r.known) load(); }
+    } catch (e) { setError(errMsg(e)); }
     setBusy(false);
   };
 

@@ -98,7 +98,8 @@ async function logCall(entry) {
 
 async function callOnce(r, req) {
   const adapter = ADAPTERS[r.adapter];
-  return withTimeout(adapter.generate({ ...req, model: r.model, json: !!req.schema }), params.get('ai.timeoutMs'));
+  // A caller that must answer quickly (the Check marker) can ask for a shorter limit.
+  return withTimeout(adapter.generate({ ...req, model: r.model, json: !!req.schema }), Math.min(req.timeoutMs || Infinity, params.get('ai.timeoutMs')));
 }
 
 async function callWithRetry(r, req) {

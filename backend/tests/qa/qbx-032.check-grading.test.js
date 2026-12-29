@@ -9,6 +9,8 @@ import { seedTestData } from '../../scripts/testData.js';
 import { LOCAL_TEST_PIN } from '../../scripts/testCredentials.js';
 import { lessonById, courseById } from '../../core/courses/catalog.js';
 import { gradeAnswer, rubricFor, GRADER } from '../../core/courses/learning.js';
+import { MARKER } from '../../core/courses/mark.js';
+import { setResponder } from '../../core/ai/adapters/mock.js';
 
 const l = lessonById('py-m1-l3');
 const q = l.check.questions[0].en;
@@ -64,10 +66,13 @@ describe('QBX-032 — over the API', () => {
 
   it('records which grader marked each attempt', async () => {
     await post('/lessons/py-m1-l3/check');
+    // Fault 1: the Check is now marked by meaning (core/courses/mark.js); the AI is a stand-in here.
+    const restore = setResponder(({ task }) => (task === 'EVAL.check' ? { verdict: 'not_yet', facts_found: [], misconceptions_found: [{ wrong: 'W1', quote: '% multiplies' }], feedback: '' } : undefined));
     const r = await post('/lessons/py-m1-l3/check/answer', { answer: '// adds, % multiplies, == stores the value in the variable here', provenance: { mode: 'typed' } });
-    expect(r.body).toMatchObject({ passed: false, grader: GRADER });
+    restore();
+    expect(r.body).toMatchObject({ passed: false, grader: MARKER });
     const row = await dal.one("SELECT detail_json FROM course_evidence WHERE lesson_id = 'py-m1-l3' AND kind = 'check' ORDER BY created_at DESC LIMIT 1");
-    expect(JSON.parse(row.detail_json).grader).toBe(GRADER);
+    expect(JSON.parse(row.detail_json).grader).toBe(MARKER);
   });
 
   it('#pass is never honoured on production', async () => {
