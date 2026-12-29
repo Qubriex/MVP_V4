@@ -1,7 +1,7 @@
 // src/pages/employer/Tools.js — /employer/verify-bulk, /employer/templates
 // and /employer/billing (v4.3 canvas E8, E5, E9). Bulk verify takes up to
 // 200 Evidence IDs (pasted or a CSV) and reports each. Day-One templates are
-// short practical tasks per role. Plans show [PRICE] until pricing is set.
+// short practical tasks per role. Plans say "Talk to us for pricing" until pricing is set.
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Upload, KeyRound, Plug } from 'lucide-react';

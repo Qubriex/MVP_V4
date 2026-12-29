@@ -1,11 +1,12 @@
-// src/pages/public/Pricing.js — /pricing. Prices show as [PRICE] until
-// confirmed; GST is added on the invoice.
+// src/pages/public/Pricing.js — /pricing. Colleges and employers see
+// "Talk to us for pricing" until the founder approves real prices (Fault 2,
+// Sasi's fix list); GST is added on the invoice.
 import React from 'react';
 import { Link } from 'react-router-dom';
 import PublicShell from '../../components/public/PublicShell';
 import { useUiLang } from '../../context/UiLangContext';
 
-const PLANS = [['learners', 'price.learnerPrice', '/learner-login', 'price.learnerCta'], ['colleges', '[PRICE]', '/colleges', 'price.collegeCta'], ['employers', '[PRICE]', '/employer/register', 'price.employerCta']];
+const PLANS = [['learners', 'price.learnerPrice', '/learner-login', 'price.learnerCta'], ['colleges', 'price.talkToUs', '/colleges', 'price.collegeCta'], ['employers', 'price.talkToUs', '/employer/register', 'price.employerCta']];
 
 export default function Pricing() {
   const { t } = useUiLang();
@@ -20,7 +21,7 @@ export default function Pricing() {
         {PLANS.map(([side, price, href, cta]) => (
           <article key={side} className="ln-card" style={{ gap: 10 }}>
             <span className="pb-kicker">{t(`nav.${side}`)}</span>
-            <span className="ln-stat" style={{ fontSize: 'var(--fs-h1)' }}>{price.startsWith('[') ? price : t(price)}</span><span className="ln-small ln-muted">{t(`price.${side}Unit`)}</span>
+            <span className="ln-stat" style={{ fontSize: price === 'price.talkToUs' ? 'var(--fs-h2)' : 'var(--fs-h1)' }} data-plan-price={side}>{t(price)}</span><span className="ln-small ln-muted">{t(`price.${side}Unit`)}</span>
             <ul className="ln-small" style={{ margin: 0, paddingLeft: 18, display: 'grid', gap: 6 }}>{[1, 2, 3].map(i => <li key={i}>{t(`price.${side}${i}`)}</li>)}</ul>
             <Link to={href} className="ln-btn ln-btn-secondary ln-btn-sm" style={{ alignSelf: 'flex-start', marginTop: 'auto' }}>{t(cta)}</Link>
           </article>
