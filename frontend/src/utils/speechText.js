@@ -9,13 +9,18 @@ import { codeSpeech } from './codeSpeech.js';
 // What is said aloud: no markdown or symbols, and no English glosses in
 // brackets inside Telugu/Hindi text — switching languages mid-sentence is
 // what makes a voice stumble.
+// Code keeps its meaning (Sasi's fix list, after fault 13): a gloss is a word
+// in brackets after a space ("సున్నా (zero)"); brackets attached to a name are
+// code and are read ("range(1, 6)" → "range 1, 6", not "range"), and a "*"
+// between two values is "times" ("5 * i" → "5 times i", not "5 i").
 export function speakable(text) {
   let t = String(text || '');
   const native = /[ऀ-ॿఀ-౿]/.test(t);
-  if (native) t = t.replace(/\s*\(([A-Za-z0-9 ,.'’&/-]+)\)/g, '');
+  if (native) t = t.replace(/\s+\(([A-Za-z][A-Za-z ,.'’&/-]*)\)/g, '');
   return t
     .replace(/```[\s\S]*?```/g, ' ')
     .replace(/`([^`]*)`/g, '$1')
+    .replace(/([\w)])(?: \* |\*)(?=[\w(])/g, '$1 times ')
     .replace(/[*_#>|~]+/g, ' ')
     .replace(/[()[\]{}"“”]/g, ' ')
     .replace(/\s*[→←↔⇒]\s*/g, ', ')

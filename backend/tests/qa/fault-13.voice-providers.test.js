@@ -61,3 +61,17 @@ describe('Fault 13 — voice providers', () => {
     for (const w of ['range', 'print', 'for loop', 'For loop']) expect(all.includes(w) || all.toLowerCase().includes(w.toLowerCase())).toBe(true);
   });
 });
+
+// Found while preparing the voice test: code lost its meaning when spoken.
+import { speakable } from '../../core/voice/speechText.js';
+describe('Code read aloud keeps its meaning', () => {
+  it('brackets attached to a name are read, a "*" between values is "times"', () => {
+    expect(speakable('range(5) అంటే 0, 1, 2, 3, 4; range(1, 6) అంటే 1 నుంచి 5.')).toBe('range 5 అంటే 0, 1, 2, 3, 4; range 1, 6 అంటే 1 నుంచి 5.');
+    expect(speakable('for i in range(1, 11): print(5 * i)')).toBe('for i in range 1, 11 : print 5 times i');
+    expect(speakable('n*i gives the table')).toBe('n times i gives the table');
+  });
+  it('an English gloss in brackets inside Telugu or Hindi is still left out, and markdown is not read', () => {
+    expect(speakable('total సున్నా (zero) నుంచి మొదలవుతుంది.')).toBe('total సున్నా నుంచి మొదలవుతుంది.');
+    expect(speakable('This is **bold** and *italic* text.')).toBe('This is bold and italic text.');
+  });
+});

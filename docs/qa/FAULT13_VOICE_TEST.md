@@ -49,10 +49,21 @@ starts quickly (see `manifest.json`). To switch, set `QBX_VOICE_PROVIDER` to
 `sarvam` or `elevenlabs`, plus that voice's settings, in Vercel and redeploy.
 To switch back, delete the setting.
 
-## Found while preparing this (not changed)
+## How code is read aloud (fixed on this branch)
 
-The app strips the brackets from code before it is spoken. `range(1, 6)` is said
-as just "range", and `5 * i` as "5 i". So a student hears "range అంటే 1 నుంచి 5"
-without the numbers that explain it. The samples use exactly what students hear
-today. Fixing how code is read aloud is a separate change; it should be decided
-together with the voice choice.
+Before this fix, the app dropped everything in brackets before speaking: `range(1, 6)`
+was said as just "range", and `5 * i` as "5 i". Now code keeps its meaning:
+
+- `range(1, 6)` is said as "range 1, 6";
+- `5 * i` and `n*i` are said as "5 times i" and "n times i";
+- English glosses in brackets inside Telugu or Hindi, like "సున్నా (zero)", are
+  still left out, and Markdown `*italic*` and `**bold**` are not read aloud.
+
+**Before this goes live, re-record the lesson audio.** 181 of the 2,536
+pre-recorded clips (about 56,000 characters, mostly the Telugu and Hindi
+"Listen" lines) now have new text. Until they are re-recorded, each of those
+lines is made live the first time it plays, and that fails while the Gemini
+quota is used up (fault 5). Run `npm run voice:prerender` against the
+production database when the quota allows (it resumes if it stops), or
+**/dev → Tools → Record lesson audio**. Make the voice samples after this,
+so listeners hear the fixed text.
