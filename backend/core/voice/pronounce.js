@@ -31,7 +31,7 @@ export function pronounce(text, bcp47 = 'te-IN', nameOverride) {
   const lang = String(bcp47).slice(0, 2);
   if (!NAME[lang]) return text;
   const name = nameOverride || NAME[lang];
-  let t = String(text).replace(/\bQu?bi?ri?e?x\b/gi, name); // Qubirex, Qubriex
+  let t = String(text).replace(/\bQu?bi?ri?e?x\b/gi, name); // Qubirex and its common misspellings
   (TERMS[lang] || []).forEach(([re, say]) => { t = t.replace(re, say); });
   return t;
 }

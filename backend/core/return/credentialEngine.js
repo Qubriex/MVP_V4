@@ -189,7 +189,7 @@ const issuerOf = (compact) => {
 
 /**
  * QBX-045: active real Passports signed under another issuer than issuerDid()
- * (e.g. the misspelt did:web:qubriex.com). With dryRun false, each is reissued
+ * (e.g. a misspelt did:web domain). With dryRun false, each is reissued
  * under the current issuer (same Evidence ID, next version) and the old
  * version's status bit is set, so it no longer verifies anywhere.
  * @returns {Promise<{ issuer: string, wrong: { evidence_id: string, version: number, issuer: string|null }[], reissued: number }>}

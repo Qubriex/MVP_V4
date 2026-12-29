@@ -156,8 +156,8 @@ describe('QBX-045 the issuer is a domain Qubirex controls', () => {
   const answer = (body, status = 200) => async () => ({ ok: status === 200, status, json: async () => body });
 
   it('the issuer check needs the domain to serve our did.json with our key', async () => {
-    const down = await checkIssuer('qubriex.com', { fetchImpl: async () => { throw Object.assign(new Error('fetch failed'), { cause: { code: 'ENOTFOUND' } }); }, fresh: true });
-    expect(down).toMatchObject({ ok: false, did: 'did:web:qubriex.com' });
+    const down = await checkIssuer('misspelt-domain.example', { fetchImpl: async () => { throw Object.assign(new Error('fetch failed'), { cause: { code: 'ENOTFOUND' } }); }, fresh: true });
+    expect(down).toMatchObject({ ok: false, did: 'did:web:misspelt-domain.example' });
     expect(down.reason).toMatch(/ENOTFOUND|not be registered/);
     const ours = await didDocument('qubirex.com');
     expect((await checkIssuer('qubirex.com', { fetchImpl: answer(ours), fresh: true })).ok).toBe(true);
@@ -169,7 +169,7 @@ describe('QBX-045 the issuer is a domain Qubirex controls', () => {
 
   it('production refuses to sign a real Passport while the issuer does not resolve to us', async () => {
     const el = (await dal.one('SELECT el_id FROM credentials WHERE active = 1')).el_id;
-    process.env.VERCEL_ENV = 'production'; process.env.QBX_ISSUER_HOST = 'qubriex.com';
+    process.env.VERCEL_ENV = 'production'; process.env.QBX_ISSUER_HOST = 'misspelt-domain.example';
     const real = globalThis.fetch;
     globalThis.fetch = async () => { throw Object.assign(new Error('fetch failed'), { cause: { code: 'ENOTFOUND' } }); };
     try {
