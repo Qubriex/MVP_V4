@@ -1,9 +1,10 @@
 import { createRequire } from 'module'; import fs from 'fs';
 const { chromium } = createRequire(import.meta.url)('/opt/node22/lib/node_modules/playwright');
 const [OUT, TAG] = process.argv.slice(2);
-const APP = 'http://localhost:3000', SITE = 'http://localhost:4321';
+const APP = process.env.APP || 'http://localhost:3000', SITE = process.env.SITE || 'http://localhost:4321';
+const ONLY = process.env.ONLY; // 'website' re-shoots just the website pages
 const probe = () => {
-  const hex = (c) => { const m = String(c).match(/[\d.]+/g); if (!m) return null; const [r, g, b, a = 1] = m.map(Number); if (a < 0.05) return null; return '#' + [r, g, b].map(x => Math.round(x).toString(16).padStart(2, '0')).join('') + (a < 0.98 ? `/${Math.round(a * 100)}%` : ''); };
+  const hex = (c) => { const srgb = String(c).startsWith('color(srgb'); const m = String(c).replace('color(srgb', '').match(/[\d.]+/g); if (!m) return null; let [r, g, b, a = 1] = m.map(Number); if (srgb) { r *= 255; g *= 255; b *= 255; } if (a < 0.05) return null; return '#' + [r, g, b].map(x => Math.round(x).toString(16).padStart(2, '0')).join('') + (a < 0.98 ? `/${Math.round(a * 100)}%` : ''); };
   const vis = (el) => { if (!el) return false; const r = el.getBoundingClientRect(); const s = getComputedStyle(el); return r.width > 2 && r.height > 2 && s.visibility !== 'hidden' && s.display !== 'none' && r.bottom > 0; };
   const first = (sel) => [...document.querySelectorAll(sel)].find(vis);
   const bgOf = (el) => { while (el) { const c = hex(getComputedStyle(el).backgroundColor); if (c) return c; el = el.parentElement; } return hex(getComputedStyle(document.documentElement).backgroundColor) || '#ffffff'; };
@@ -14,11 +15,13 @@ const probe = () => {
   const btn = (sel) => { const b = first(sel); if (!b) return null; const s = getComputedStyle(b); return { bg: bgOf(b), fg: hex(s.color), border: hex(s.borderTopColor) }; };
   const primary = btn('.ln-btn-primary, .btn-primary, button.primary');
   const secondary = btn('.ln-btn-secondary, .btn-secondary, .ln-btn:not(.ln-btn-primary):not(.ln-btn-ghost):not(.ln-btn-danger)');
-  const link = first('main a.ln-link, a.ln-link, main a:not(.ln-btn):not(.btn):not([class*="nav"])');
+  const link = first('main a.ln-link, a.ln-link, main a:not(.ln-btn):not(.btn):not(.ln-card-link):not([class*="nav"])');
   const card = first('.ln-card, .card, .pb-card, article');
   const input = first('input:not([type=hidden]):not([type=checkbox]):not([type=radio]), textarea, select');
   const tag = first('.ln-tag, .tag, .badge, .ln-badge, .pill, .kicker, .pb-kicker');
   const cs = (el, k) => (el ? hex(getComputedStyle(el)[k]) : null);
+  // A border colour only counts when the border is drawn (width > 0).
+  const bd = (el) => (el && parseFloat(getComputedStyle(el).borderTopWidth) > 0 ? hex(getComputedStyle(el).borderTopColor) : 'none');
   return {
     title: document.title.slice(0, 60),
     page_bg: bgOf(main), body_bg: hex(getComputedStyle(document.body).backgroundColor) || '#ffffff',
@@ -26,8 +29,8 @@ const probe = () => {
     h1: cs(h1, 'color'), text: cs(p, 'color'),
     primary, secondary,
     link: cs(link, 'color'),
-    card_bg: card ? bgOf(card) : null, card_border: cs(card, 'borderTopColor'),
-    input_bg: input ? bgOf(input) : null, input_border: cs(input, 'borderTopColor'),
+    card_bg: card ? bgOf(card) : null, card_border: bd(card),
+    input_bg: input ? bgOf(input) : null, input_border: bd(input),
     tag: tag ? { bg: bgOf(tag), fg: cs(tag, 'color') } : null
   };
 };
@@ -39,6 +42,9 @@ const shoot = async (area, route) => {
   const slug = `${area}${route}`.replace(/[^a-z0-9]+/gi, '-').replace(/-+$/, '');
   await page.waitForTimeout(1300);
   const data = await page.evaluate(probe);
+  // Scroll through once so scroll-in sections and lazy images are drawn, then back to the top.
+  await page.evaluate(async () => { document.documentElement.style.scrollBehavior = 'auto'; for (let y = 0; y < document.body.scrollHeight; y += 500) { scrollTo(0, y); await new Promise(r => setTimeout(r, 120)); } document.querySelectorAll('.reveal').forEach(e => e.classList.add('is-in')); scrollTo(0, 0); });
+  await page.waitForTimeout(900);
   await page.screenshot({ path: `${OUT}/${slug}-1280.png`, fullPage: true });
   await page.setViewportSize({ width: 360, height: 760 }); await page.waitForTimeout(500);
   await page.screenshot({ path: `${OUT}/${slug}-360.png`, fullPage: false });
@@ -51,6 +57,7 @@ const hrefLike = async (re) => page.evaluate((src) => { const r = new RegExp(src
 
 // 1. Qubirex website
 for (const r of ['/', '/te/', '/hi/', '/privacy/', '/terms/', '/brand/', '/404.html']) await visit('website', SITE, r);
+if (ONLY === 'website') { fs.writeFileSync(`${OUT}/../audit-${TAG}.json`, JSON.stringify(results, null, 1)); await b.close(); process.exit(0); }
 // 2. App, public
 for (const r of ['/', '/pricing', '/topics', '/topics/sample/py-m2-l2', '/learners', '/colleges', '/employers', '/developers', '/demo', '/signin', '/legal/privacy', '/legal/terms', '/verify', '/login', '/learner-login', '/employer/login', '/employer/register', '/admin/login', '/no-such-page']) await visit('public', APP, r);
 // 3. Learner: Lakshmi (demo)
