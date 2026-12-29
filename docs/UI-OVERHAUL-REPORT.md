@@ -55,7 +55,7 @@ The success green was darkened from #2E7D4F (4.42:1, failed) to #287045 after ax
 | 11 | Portal sidebars in different styles | Fixed — **dark ink for all** (reasons below) |
 | 12 | Jargon: cluster / node / bar / Engagement / L-A codes | Fixed — plain words; codes in a glossary popover |
 | 13 | "Partial mastery", freshness % | Fixed — Confirmed / Partial / Not yet; Fresh / Ageing / Needs refresh, % only in the Passport tooltip |
-| 14 | Visible placeholders ([PRICE], [Institution name], [Company name], [Name]) | Fixed |
+| 14 | Visible placeholders (price, institution name, company name and name in square brackets) | Fixed |
 | 15 | "60% match" + "No required skills missing" | Fixed — top skills still to learn (Dashboard, Jobs; market cards already list chips) |
 | 16 | Every tab titled the same | Fixed — unique translated titles per route |
 | 17 | Employer badge meant something else than the page | Fixed — Home = waiting for decision; Company = setup steps |
