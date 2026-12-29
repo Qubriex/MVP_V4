@@ -30,6 +30,7 @@ import { currentSandbox, currentTutor, currentLearningMode } from '../requestCon
 import { styleLine } from '../language/style.js';
 import { chargeDemoAi, DEMO_LIMIT_MESSAGE } from '../demo/budget.js';
 import { hasGeminiKey } from './keyPool.js';
+import { PROVIDERS, liveProvider } from '../voice/providers.js';
 
 const ADAPTERS = { gemini, mock, scripted };
 const DEFAULT_MODEL = { gemini: process.env.GEMINI_MODEL || 'gemini-3.6-flash', mock: 'mock', scripted: 'scripted' };
@@ -331,7 +332,9 @@ export function joinAudio(outs) {
 async function synthesizeOne({ text, language = 'telugu', institutionId = null, prefer = null, pinned = false, fresh = false }) {
   const r = speechRoute();
   const voice = process.env.GEMINI_TTS_VOICE || TTS_VOICE;
-  const key = `${r.adapter}|${voice}|${language}|${text}`;
+  // Fault 13: another voice provider only if QBX_VOICE_PROVIDER names one (default: the current Gemini voice, unchanged).
+  const provider = r.adapter === 'mock' ? 'gemini' : liveProvider();
+  const key = provider === 'gemini' ? `${r.adapter}|${voice}|${language}|${text}` : `${provider}|${language}|${text}`;
   const hit = fresh ? null : (ttsCache.get(key) || await storedSpeech(key));
   if (hit) { ttsCache.set(key, hit); return { ...hit, cached: true, engineName: hit.engineName || engineNameOf(hit.engine) }; }
   // Cached audio above is free; a new clip counts against the spend cap.
@@ -342,7 +345,8 @@ async function synthesizeOne({ text, language = 'telugu', institutionId = null, 
   const started = Date.now();
   const model = r.adapter === 'mock' ? 'mock' : TTS_MODEL();
   try {
-    const out = await withTimeout(ADAPTERS[r.adapter].speak({ model, text, voice, language, prefer }), Math.max(params.get('ai.timeoutMs'), 50000));
+    const speaker = provider === 'gemini' ? ADAPTERS[r.adapter].speak({ model, text, voice, language, prefer }) : PROVIDERS[provider].speak({ text, language });
+    const out = await withTimeout(speaker, Math.max(params.get('ai.timeoutMs'), 50000));
     await logCall({ task: 'TEACH.speak', adapter: r.adapter, model, modelVersion: out.modelVersion, ms: Date.now() - started, status: 'ok', institutionId, tokensIn: text.length });
     const entry = { audio: out.audio, mimeType: out.mimeType, engine: out.modelVersion, slot: out.slot || null };
     if (!fresh) {
