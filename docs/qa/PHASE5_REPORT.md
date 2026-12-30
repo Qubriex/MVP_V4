@@ -376,3 +376,25 @@ When the quota is raised, I will:
 1. run the harness;
 2. re-record Faults 1 and 5 against the preview, after your go-ahead;
 3. then record the 1920 × 1080 walkthrough.
+
+## 6. Update, 30 Dec: a live AI run on free-tier keys (stopped early)
+
+The founder supplied free-tier keys from two new Google projects. The third key was from the old project, which was already over its limit. The full result is in `proof/checks/fault-01-harness-live-partial-2026-12-30.txt`.
+
+**The marking works on the real AI.** In the first set (`=` vs `==`, 10 answers):
+- 4 of 4 marked wrong answers were rejected, each for the right reason (the swapped meaning W0, the "they are the same" idea W2, and a keywords-only answer).
+- 2 of 2 marked correct answers passed, in Telugu-in-English letters and in Telugu script, each with both facts found.
+- False credit: 0.
+
+**The run could not finish:**
+- **Key 1:** its project hit "429 quota exceeded" after about 10 calls.
+- **Key 3:** its project was already over its limit.
+- **Key 2:** it works, but it took 54 s to answer a two-word test. Every Check call on it went past the app's 15 s limit.
+- Altogether: 17 answers not marked (time-outs), 16 quota switches and 3 "high demand" replies.
+
+The free tier's daily limit and today's slowness make the full 70-answer run impossible on these keys. It needs a billed project, or free-tier keys on a day when the model is quick and each project has a fresh daily allowance.
+
+**What a student would see on such a day:**
+- Correct answers took 12–26 s to mark.
+- An answer the AI could not mark showed "we couldn't check your answer, please try again" after about 30 s: two 15 s attempts.
+- Nothing was wrongly passed.

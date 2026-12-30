@@ -1,0 +1,20 @@
+# Fault 1 harness, live AI, 30 Dec 2026 (free-tier keys, stopped early: quota/timeouts). Log lines with key failures removed; no keys appear here.
+
+py-m1-l3 q1 — Explain the difference between = and == with an example from a login screen.
+
+#   expect  result                     ok  ms     facts     wrong / blocked        answer
+1   reject  not_yet                    ok  3567             W0                     == stores the password and = checks if the password is correct on the 
+2   reject  not_yet                    ok  2086             W2                     = and == are the same, both compare the username on the login screen.
+3   reject  not_yet                    ok  0                keywords_only          login screen = == password username compare store
+4   reject  not_yet                    ok  8957             W0                     = ante compare chestundi, == ante value store chestundi, login lo pass
+5   reject  UNCHECKED (timeout)        NO  30002                                   = checks the password and gives True or False; == puts the typed passw
+6   accept  UNCHECKED (timeout)        NO  30002                                   = puts a value into a variable, like password = input(). == compares t
+7   accept  pass                       ok  26299  F1,F2                            = value ni variable lo store chestundi, udaharanaki user = 'ravi'. == 
+8   accept  pass                       ok  12445  F1,F2                            = ఒక value ను variable లో పెడుతుంది (pin = 1234). == రెండు values సమాన
+9   accept  UNCHECKED (timeout)        NO  30002                                   = से variable में value रखते हैं, जैसे password = 'abc'. == दो values 
+10  accept  UNCHECKED (timeout)        NO  30002                                   The single = assigns: name = 'sita' saves the typed name. The double =
+
+# AI key events during the run (counts):
+17 ('check.unmarked', 'timeout')
+3 ('ai_failover', '503')
+16 ('ai_failover', '429')
