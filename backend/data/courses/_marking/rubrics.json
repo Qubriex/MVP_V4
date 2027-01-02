@@ -50,7 +50,7 @@
       { "facts": ["The for loop goes through the list and runs once for each bill, adding each bill amount to the total.", "The total starts at 0 before the loop so the adding begins from nothing (and so the variable exists before the loop adds to it)."],
         "wrong": ["The loop skips bills or deletes bills from the list.", "The total does not need a starting value, or should start at the first bill and then add it again.", "total = 0 goes inside the loop."],
         "block": [{ "re": "(range|loop)\\W+(\\w+\\W+){0,4}(delet|remov|erase|tisestundi|తొలగ|తీసేస)", "wrong": 0 }] },
-      { "facts": ["range(1, 11) gives the numbers 1 to 10: it starts at 1 and stops before 11.", "A for loop goes through each of these numbers i and prints the table line, such as n * i (for example 5 * i), for every i."],
+      { "facts": ["range(1, 11) gives the numbers 1 to 10: it starts at 1 and stops before 11.", "For each number i from the range, the table line n * i is printed (for example 5 * i), usually with a for loop; saying \"for each i, print 5 * i\" is enough."],
         "wrong": ["range(1, 11) gives 1 to 11, or includes 11.", "range(1, 11) gives only two numbers, 1 and 11.", "range deletes, removes or skips numbers.", "range gives 0 to 10 or 10 numbers starting at 0."],
         "block": [{ "re": "(range|రేంజ్)\\W+(\\w+\\W+){0,6}(delet|remov|erase|తొలగ|తీసేస)", "wrong": 2 }, { "re": "(only|just|kevalam|matrame|మాత్రమే)\\s+(two|2|rendu|రెండు)\\s+(numbers|sankhyalu|సంఖ్యలు)", "wrong": 1 }] }
     ],
