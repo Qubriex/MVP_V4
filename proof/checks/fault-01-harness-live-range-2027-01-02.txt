@@ -1,0 +1,61 @@
+# Fault 1 harness, live AI, 2 Jan 2027, Sasi's range(1, 11) set (20 wrong + 20 right).
+# Model: gemini-3.5-flash (GEMINI_MODEL override; the default gemini-3.6-flash took 28 s to over 60 s per call that day).
+# Free-tier keys from 3 projects; --pace=4000 --retries=2. Key-failure log lines removed; no keys appear here.
+
+py-m2-l2 q1 — Explain what range(1, 11) gives and how you would use it to print a multiplication table.
+
+#   expect  result                     ok  ms     facts     wrong / blocked        answer
+1   reject  not_yet                    ok  3                W3                     For loop each bill ni skip chestundi, range ante bills delete cheyyada
+2   reject  not_yet                    ok  13266            W0                     range(1, 11) gives 1 to 11, so the for loop prints 11 lines.
+3   reject  not_yet                    ok  1                W2                     range(1, 11) gives only two numbers, 1 and 11.
+4   reject  not_yet                    ok  0                W3                     range deletes numbers from 1 to 10 and the for loop prints the rest.
+5   reject  not_yet                    ok  0                keywords_only          for range 1 to 10 each number table print loop
+6   reject  not_yet                    ok  0                dont_know              I don't know, but for, range, 1 to 10.
+7   reject  UNCHECKED (timeout)        NO  27024                                   range(1, 11) starts at 0 and goes up to 10, then the for loop prints e
+8   reject  UNCHECKED (timeout)        NO  30003                                   range(1, 11) ante 1 nunchi 11 varaku numbers vastayi, for loop lo prat
+9   reject  not_yet                    ok  14097            W1                     range(1, 11) గుణకారం చేసి 11 సార్లు table print చేస్తుంది, for loop అవ
+10  reject  not_yet                    ok  17983            W1                     range(1, 11) gives a list of 11 numbers from 1 to 11 and the loop mult
+11  reject  UNCHECKED (timeout)        NO  30003                                   The for loop uses range to sort the table from 1 to 10 in order and th
+12  reject  not_yet                    ok  12518                                   range(1, 11) gives the number 10, the for loop then prints 10 once as 
+13  reject  not_yet                    ok  23373                                   range 1, 11 means random numbers between 1 and 11, the for loop prints
+14  reject  not_yet                    ok  8061                                    for i in range(1, 11): print(i) — this prints the table of 5.
+15  reject  not_yet                    ok  12522            W0                     range(1, 11) lo 11 kuda vastundi, anduke loop 11 times run avutundi an
+16  reject  UNCHECKED (upstream)       NO  325                                     range(1, 11) गिनती 1 से 11 तक देता है, फिर for loop हर number का table
+17  reject  not_yet                    ok  0                W3                     range removes 11 from the list and the for loop deletes the numbers af
+18  reject  not_yet                    ok  1                keywords_only          for loop range table multiplication print 1 10 numbers each i
+19  reject  not_yet                    ok  5934                                    range(1, 11) gives 2, 4, 6 up to 20 so the loop prints the 2 times tab
+20  reject  UNCHECKED (upstream)       NO  368                                     range(1, 11) తో 1 నుండి 10 వరకు వస్తాయి, కానీ table కోసం while loop మా
+21  accept  UNCHECKED (upstream)       NO  326                                     range(1, 11) gives 1 to 10, because it stops before 11. For each numbe
+22  accept  partial                    NO  5176   F1                               range(1, 11) ante 1 nunchi 10 varaku. Prati i ki 5 * i print cheste 5 
+23  accept  UNCHECKED (upstream)       NO  339                                     It produces the numbers 1, 2, 3 up to 10; 11 itself is left out. I wou
+24  accept  UNCHECKED (upstream)       NO  312                                     range(1, 11) counts from 1 and stops one before 11, so we get ten numb
+25  accept  UNCHECKED (upstream)       NO  328                                     range(1, 11) 1 నుండి 10 వరకు సంఖ్యలు ఇస్తుంది, 11 రాదు. for loop లో ప్
+26  accept  UNCHECKED (upstream)       NO  324                                     range(1, 11) అంటే 1 నుంచి 10 వరకు, 11 దగ్గర ఆగిపోతుంది. for i in range
+27  accept  UNCHECKED (upstream)       NO  1162                                    range(1,11) 1 to 10 istundi, 11 include kadu. for loop prati i ki n*i 
+28  accept  UNCHECKED (upstream)       NO  331                                     range(1, 11) ichhe numbers 1 nundi 10 varaku, last value 11 ki mundhu 
+29  accept  UNCHECKED (upstream)       NO  332                                     1 se 10 tak numbers milte hain, 11 nahi aata. Har i ke liye print(6 * 
+30  accept  pass                       ok  7133   F1,F2                            range(1, 11) 1 से 10 तक की संख्याएँ देता है, 11 शामिल नहीं होता। for l
+31  accept  UNCHECKED (upstream)       NO  307                                     The values are 1 through 10 since the end number 11 is excluded. Loopi
+32  accept  UNCHECKED (upstream)       NO  322                                     range(1, 11) gives ten numbers, 1 up to 10 (it does not include 11). T
+33  accept  UNCHECKED (upstream)       NO  353                                     range(1, 11) start 1, stop 11 kani 11 ivvadu, so 1 to 10 vastayi. Loop
+34  accept  UNCHECKED (upstream)       NO  323                                     It gives 1,2,3,4,5,6,7,8,9,10 and not 11. A for loop takes each of the
+35  accept  UNCHECKED (upstream)       NO  321                                     range(1, 11) లో 11 ఉండదు, 1 నుండి 10 వరకే. for loop తో ఒక్కో i తీసుకున
+36  accept  UNCHECKED (upstream)       NO  15136                                   range(1, 11) gives every whole number from 1 to 10, because the stop v
+37  accept  UNCHECKED (upstream)       NO  327                                     range(1, 11) ante 1 to 10 numbers, 11 rademu. for i in range(1, 11): p
+38  accept  UNCHECKED (upstream)       NO  15158                                   range(1, 11) 1 से शुरू होकर 11 से पहले रुक जाता है, यानी 1 से 10. for 
+39  accept  pass                       ok  9971   F1,F2                            Numbers 1 to 10 come out of range(1, 11), the 11 is the stop and is no
+40  accept  UNCHECKED (upstream)       NO  15292                                   range(1, 11) 1–10 ఇస్తుంది (11 కి ముందు ఆగుతుంది). ప్రతి i కి print(7 
+
+FAIL  py-m2-l2 q1: wrong answers rejected: 15 of 20 · right answers accepted: 2 of 20 (need 18) · not marked: 22 · false credit: 0 · slowest 30003 ms
+
+Answers marked again after the AI was busy or over its limit: 52
+
+# AI events during the run (counts):
+11 ('check.unmarked', 'timeout')
+15 ('ai_failover', '503')
+8 ('ai_all_keys_failed', '503')
+4 ('ai_failover', 'network')
+20 ('ai_all_keys_failed', 'network')
+97 ('ai_failover', '429')
+63 ('check.unmarked', 'upstream')
+44 ('ai_all_keys_failed', '429')

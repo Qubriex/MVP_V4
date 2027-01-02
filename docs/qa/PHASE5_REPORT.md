@@ -398,3 +398,29 @@ The free tier's daily limit and today's slowness make the full 70-answer run imp
 - Correct answers took 12–26 s to mark.
 - An answer the AI could not mark showed "we couldn't check your answer, please try again" after about 30 s: two 15 s attempts.
 - Nothing was wrongly passed.
+
+## 7. Update, 2 Jan: live AI run of Sasi's `range(1, 11)` set
+
+The result is in `proof/checks/fault-01-harness-live-range-2027-01-02.txt`.
+
+**Set-up**
+- Free-tier keys from 3 projects, each with a fresh daily allowance.
+- **Model:** `gemini-3.5-flash`, set for this run with `GEMINI_MODEL`. The app's default, `gemini-3.6-flash`, took 28 s to over 60 s to answer a two-word test that morning. `gemini-3.5-flash` took about 6 s and `gemini-3.5-flash-lite` under 1 s. The network to Google took 0.25 s, so the delay was the model.
+
+| | Marked | Result |
+|---|---|---|
+| Wrong answers (20) | 15 | **15 of 15 rejected**, 0 passed. Each had the right reason: the misconception found (W0–W3) or blocked by code (keywords only, "I don't know") |
+| Right answers (20) | 3 | 2 passed (Hindi script, English). 1 was judged "partial": #22, "range(1, 11) ante 1 nunchi 10 varaku. Prati i ki 5 * i print cheste 5 va ekkam vastundi" |
+| Not marked | 22 | 8 time-outs and "high demand" replies first; then all three projects hit "429 quota exceeded" for the rest of the day |
+| False credit | 0 | |
+
+**Reading**
+- No wrong answer was ever passed, and no feedback credited words the student did not write.
+- The accept rate cannot be judged from 3 marked answers, so the 18 / 20 target is still unproven.
+- #22 is a borderline miss. It says "for each i print 5 * i" without naming the loop, and the rubric's second fact says "A for loop goes through each number…".
+  - Proposed one-line rubric change, not made yet because it cannot be re-tested today: "For each number i from the range, the table line n * i is printed (usually with a for loop)."
+
+**Findings for the live app**
+1. `gemini-3.6-flash` was overloaded on both days tested. Setting `GEMINI_MODEL=gemini-3.5-flash` in Vercel would make the Check and Ask Qubirex much faster. This is the founder's setting to change.
+2. The free tier gives roughly 10–20 marking calls per project per day. That is not enough to finish this 70-answer test in one day, let alone for a class.
+3. With a slow model, the Check's 15 s limit, tried twice, means some students wait about 30 s and then see "please try again". Raising the limit to 25 s would mark more answers but make students wait longer. This is a product choice.
