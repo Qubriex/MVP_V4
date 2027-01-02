@@ -424,3 +424,12 @@ The result is in `proof/checks/fault-01-harness-live-range-2027-01-02.txt`.
 1. `gemini-3.6-flash` was overloaded on both days tested. Setting `GEMINI_MODEL=gemini-3.5-flash` in Vercel would make the Check and Ask Qubirex much faster. This is the founder's setting to change.
 2. The free tier gives roughly 10–20 marking calls per project per day. That is not enough to finish this 70-answer test in one day, let alone for a class.
 3. With a slow model, the Check's 15 s limit, tried twice, means some students wait about 30 s and then see "please try again". Raising the limit to 25 s would mark more answers but make students wait longer. This is a product choice.
+
+**Rubric change made (commit e02e6b4).** The range(1, 11) table step now reads: "For each number i from the range, the table line n * i is printed (for example 5 * i), usually with a for loop; saying 'for each i, print 5 * i' is enough."
+
+Re-checked on the live AI the same day (`gemini-3.5-flash`):
+- **#22:** now **passes**, with both facts found (F1, F2), in 14.7 s.
+- **Wrong answer #12** ("range(1, 11) gives the number 10…"): still **rejected**.
+- **Wrong answer #14** ("…print(i) — this prints the table of 5"): not marked. The model was in "high demand" and timed out, so this one still needs re-checking.
+
+The code-only harness is unchanged: 0 right answers blocked.
